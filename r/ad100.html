@@ -6,8 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta property="og:type" content="website">
 <meta property="og:title" content="AD100 × Aroma — Projection Wall Previews">
-<meta property="og:description" content="Live motion previews for the 4.8 × 2.8 m projection wall. Updated 29 Nov 2026, 21:37 GST.">
-<meta property="og:image" content="https://aromahub.studio/r/ad100/preview-202611292137.jpg">
+<meta property="og:description" content="Live motion previews for the 4.8 × 2.8 m projection wall. Updated 29 Nov 2026, 23:01 GST.">
+<meta property="og:image" content="https://aromahub.studio/r/ad100/preview-202611292301.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:url" content="https://aromahub.studio/ad100">
@@ -98,11 +98,11 @@
 
     <section class="tile t-names">
       <h2>3 · Glass Wall of Names <span class="tag">Loop 1:00</span></h2>
-      <div class="sub">Layers of tall, thick glass slabs sliding past each other, bending and splitting the light behind them (try the IOR slider), lights whose tails are soft amber particles, a gentle wash of light from above, and 100 editable names scattered freely and lit as a light passes</div>
+      <div class="sub">Glass only at first, lit by drifting amber auras · the logo holds in the centre, then moves aside · 100 editable names fade in softly at random, hold, fade away · columns of glass slide in carrying the names · the light dims back to the start (IOR slider sets how much the glass bends)</div>
       <div class="view" id="vn"><canvas id="n_c" width="1920" height="1120"></canvas></div>
       <div class="ctl"><button id="n_edit">✎ Edit names</button><label style="display:flex;align-items:center;gap:6px;color:var(--dim)">IOR <input id="n_ior" type="range" min="1" max="2" step="0.01" style="width:110px;flex:none"><span id="n_iorv" class="clock" style="min-width:38px"></span></label><input id="n_scrub" type="range" min="0" max="60" step="0.05" value="0"><span class="clock" id="n_clock"></span><button data-rec="n_c" data-scrub="n_scrub" data-dur="60" data-name="AD100_Glass_Names_loop">⏺ Render</button><button data-fs="vn">⛶ Fullscreen</button></div>
       <div id="n_panel" hidden>
-        <div class="note">One name per line. Every name is the same size, scattered freely across the wall with even spacing. Changes apply to the animation and to Render straight away, and are remembered in this browser.</div>
+        <div class="note">One name per line. Every name is the same size: first scattered freely across the wall, then listed in order on five columns of glass. Changes apply to the animation and to Render straight away, and are remembered in this browser.</div>
         <textarea id="n_text" spellcheck="false"></textarea>
         <div class="ctl"><span id="n_count"></span><span style="flex:1"></span><button id="n_copy">Copy list</button><button id="n_reset">Reset to default</button><button id="n_apply">Apply</button></div>
       </div>
@@ -2595,13 +2595,13 @@ function wrap(img,ox,a){ ox=((ox%W)+W)%W; g.globalAlpha=a; g.drawImage(img,ox-W,
 
 /* ---- logo ---- */
 const LOGO=["M1090.95 397.861C1090.95 301.641 1067.06 212.335 1024.27 149.836C986.423 94.2527 946.609 65.4769 884.925 49.6263C846.119 39.6797 791.336 33.7225 743.56 33.7225H542.474V41.1691C596.249 56.0623 611.166 76.3808 611.166 140.847V578.388C611.166 669.822 603.575 732.586 578.253 755.085C566.946 741.894 557.072 709.821 542.527 675.034C532.229 650.354 515.454 604.238 510.729 590.356L308.582 0L106.807 574.452C100.861 590.303 89.0233 625.142 88.0678 628.121C77.1323 658.865 66.7277 678.651 55.7922 697.481C37.8495 727.267 22.8796 741.628 0 754.553V762H214.038L213.879 754.766C184.311 752.373 157.025 731.895 151.77 699.555C150.018 688.811 147.841 654.503 148.001 642.482C148.319 614.238 148.638 562.112 161.75 503.55H370.426L401.215 608.175C402.224 612.164 404.241 618.068 406.205 624.025C417.141 661.737 421.122 680.566 421.122 699.449C421.122 732.16 404.188 748.543 366.392 754.5V761.947H812.251C882.907 761.947 932.701 745.086 976.496 706.363C1048.16 643.865 1091 527.751 1091 397.808M368.462 496.741H162.917C176.826 438.232 201.988 346.214 216.958 296.641L226.938 262.918L236.865 230.153L247.8 197.388C247.8 195.42 261.496 159.783 264.522 148.879L368.462 496.741ZM968.533 402.808C965.879 533.762 950.431 593.069 919.536 644.344C871.972 723.331 848.827 751.256 721.742 754.553V41.3286C850.101 40.584 904.247 87.8167 949.635 227.228C962.588 268.875 968.533 320.47 968.533 402.861", "M1460.04 501.252L1563.67 605.062L1667.3 502.315L1563.67 398.505L1460.04 501.252ZM1792.74 501.252L1896.37 605.062L2000 502.315L1896.37 398.505L1792.74 501.252ZM1223 34V762H1333.95L1334.49 34H1223Z"].map(d=>new Path2D(d));
-const logoSprite=(()=>{ const lw=350, sc=lw/2000, k=mk(lw+120,Math.ceil(762*sc)+120), x=k.getContext('2d');
-  x.translate(60,60); x.scale(sc,sc); const gr=x.createLinearGradient(0,0,0,762); gr.addColorStop(0,'#fff1cf'); gr.addColorStop(0.5,'#f2c98a'); gr.addColorStop(1,'#c98f4c');
-  x.shadowColor='rgba(255,170,80,0.9)'; x.shadowBlur=26; x.fillStyle=gr; for(const p of LOGO) x.fill(p,'evenodd'); x.shadowBlur=0; for(const p of LOGO) x.fill(p,'evenodd'); return k; })();
+const LOGO_W=720, logoSprite=(()=>{ const lw=LOGO_W, sc=lw/2000, k=mk(lw+240,Math.ceil(762*sc)+240), x=k.getContext('2d');
+  x.translate(120,120); x.scale(sc,sc); const gr=x.createLinearGradient(0,0,0,762); gr.addColorStop(0,'#fff1cf'); gr.addColorStop(0.5,'#f2c98a'); gr.addColorStop(1,'#c98f4c');
+  x.shadowColor='rgba(255,170,80,0.9)'; x.shadowBlur=52; x.fillStyle=gr; for(const p of LOGO) x.fill(p,'evenodd'); x.shadowBlur=0; for(const p of LOGO) x.fill(p,'evenodd'); return k; })();
 
 /* ---- comets of light : six passes, each on its own path ---- */
-const RIB=[{t0:1.6,dur:14,ya:.94,yb:.14,dir:1},{t0:8.5,dur:14,ya:.10,yb:.86,dir:-1},{t0:15.5,dur:14,ya:.98,yb:.50,dir:1},
-           {t0:22,dur:14,ya:.52,yb:.06,dir:-1},{t0:28.5,dur:14,ya:.30,yb:.92,dir:1},{t0:38,dur:14,ya:.90,yb:.30,dir:-1}].map((r,k)=>({...r,k}));
+const RIB=[{t0:0.4,dur:13,ya:.94,yb:.14,dir:1},{t0:6,dur:13,ya:.10,yb:.86,dir:-1},{t0:12,dur:13,ya:.98,yb:.50,dir:1},{t0:18,dur:13,ya:.52,yb:.06,dir:-1},
+           {t0:24,dur:13,ya:.30,yb:.92,dir:1},{t0:30,dur:13,ya:.90,yb:.30,dir:-1},{t0:36,dur:13,ya:.16,yb:.70,dir:1}].map((r,k)=>({...r,k}));
 const NR=RIB.length;
 function P(u,t,k){ const R=RIB[k], uu=R.dir>0?u:1-u; return {x:W*(-0.06+1.12*uu),
   y:H*(R.ya+(R.yb-R.ya)*Math.pow(Math.max(u,0),1.12))+H*0.060*Math.sin(TAU*(1.25*u+0.17*k)+TAU*3*t/L)+H*0.026*Math.sin(TAU*2.9*u-TAU*4*t/L+k*1.7)}; }
@@ -2625,10 +2625,10 @@ void main(){
     float lf=0.40+0.60*seed.z, ang=seed.y*TAU, spd=3.0+24.0*seed.z*seed.w;
     vec2 c=P(clamp(hb,0.0,1.0),tb,k,prm);
     vec2 turb=vec2(sin(TAU*(seed.w*3.0+s*0.21)+ang),cos(TAU*(seed.z*3.0+s*0.17)+ang))*(6.0+14.0*seed.y)*smoothstep(0.0,2.0,s);
-    p=c+vec2(cos(ang),sin(ang))*(2.0+10.0*seed.w+spd*s)+turb+vec2(0.0,-7.0)*s;
+    p=c+vec2(cos(ang),sin(ang))*(4.0+26.0*seed.w*seed.z+spd*s)+turb+vec2(0.0,-7.0)*s;
     float e=clamp(age/lf,0.0,1.0);
-    a=step(0.0,hb)*step(hb,1.0)*step(age,lf)*(0.50*pow(1.0-e,1.5)+0.45*exp(-s/0.55))*(0.80+0.20*sin(TAU*(seed.w*9.0+(2.0+floor(seed.y*5.0))*8.0*tau)));
-    sz=mix(2.4,7.0,pow(seed.y,2.2))*(1.0-0.35*e)*(1.0+0.9*exp(-s/0.5));
+    a=step(0.0,hb)*step(hb,1.0)*step(age,lf)*(0.55*pow(1.0-e,1.4)*smoothstep(0.0,0.9,s))*(0.80+0.20*sin(TAU*(seed.w*9.0+(2.0+floor(seed.y*5.0))*8.0*tau)));
+    sz=mix(2.6,7.5,pow(seed.y,2.2))*(1.0-0.30*e);
     if(ref.w>0.5){ vBokeh=1.0; sz=(14.0+30.0*seed.x)*(1.0+0.5*e); a*=0.30; }
   } else if(kind<2.5){
     float d=seed.z; p=vec2(fract(seed.x+0.035*sin(TAU*(tau+seed.w)))*R.x+18.0*sin(TAU*(3.0*tau+seed.w*4.0)), R.y*(1.0-fract(seed.y+(1.0+floor(d*2.0))*tau)));
@@ -2662,7 +2662,7 @@ void main(){ float d=length(gl_PointCoord-0.5)*2.0; float soft=exp(-d*d*2.2)*(1.
 /* ---- names : one size for everyone, scattered freely with even breathing room (no columns, no overlaps).
         Each one lights up when a light passes near it ---- */
 const NAME={size:21,x0:0.035,x1:0.968,y0:0.075,y1:0.905,gx:24,gy:15, keep:[125,425,570,630]};   // keep = the logo's area
-let ITEMS=[];
+let ITEMS=[], COLS=[];
 function build(){
   ITEMS=[]; const n=NAMES.length, size=NAME.size, FONT=s=>`600 ${s}px "Cormorant Garamond", "Times New Roman", serif`, maxW=W*0.30;
   const list=NAMES.map((raw,i)=>{ const name=String(raw).toUpperCase(); let s=size; g.font=FONT(s); let tw=g.measureText(name).width+s*0.09*name.length;
@@ -2685,23 +2685,26 @@ function build(){
       if(glow){ c.shadowColor='rgba(255,160,70,1)'; c.shadowBlur=s*0.95; c.fillStyle='#fff3dc'; c.fillText(name,pad,k.height/2); c.shadowBlur=s*0.35; c.fillText(name,pad,k.height/2); }
       else { c.fillStyle='#f3d3a2'; c.fillText(name,pad,k.height/2); } return k; };
     const cx=x+tw/2; let rev=null, best=1e9, bt=30;
-    for(let tt=1.6; tt<43 && rev===null; tt+=0.08) for(let k=0;k<5;k++){ const h=headAt(k,tt); if(!h) continue; const d=Math.hypot(h.x-cx,(h.y-y)*1.15); if(d<best){ best=d; bt=tt; } if(d<165){ rev=tt; break; } }
+    for(let tt=10.6; tt<26.5 && rev===null; tt+=0.08) for(let k=0;k<NR;k++){ const h=headAt(k,tt); if(!h) continue; const d=Math.hypot(h.x-cx,(h.y-y)*1.15); if(d<best){ best=d; bt=tt; } if(d<165){ rev=tt; break; } }
     if(rev===null) rev=bt+0.5+best/300;
-    rev=Math.min(44.5,rev+rnd()*1.4);
-    ITEMS.push({x,y,pad,w:tw,dim:0.52+0.16*rnd(),a:mkS(false),b:mkS(true),rev,pos:(x/W)*0.75+(1-y/H)*0.25}); }
+    rev=clamp(rev+rnd()*2.2,10.6,27.2);
+    ITEMS.push({x,y,pad,w:tw,dim:0.52+0.16*rnd(),a:mkS(false),b:mkS(true),rev,inD:1.8+1.6*rnd(),out:31+3.0*rnd(),outD:1.4+1.2*rnd()}); }
+  // the columns : every name again, in order, carried by five panes of glass
+  COLS=[]; { const nc=5, rows=Math.ceil(n/nc), X0=W*0.262, X1=W*0.978, gap=18, pw=(X1-X0-gap*(nc-1))/nc, Y0=H*0.085, Y1=H*0.915, ph=Y1-Y0, pitch=Math.min(46,(ph-64)/Math.max(1,rows)), cs=Math.min(19,pitch/1.7);
+    for(let c=0;c<nc;c++){ const k=mk(Math.ceil(pw)+40,Math.ceil(ph)+40), x=k.getContext('2d'); x.translate(20,20);
+      const rr=(a,b,w,h,r)=>{ x.beginPath(); if(x.roundRect) x.roundRect(a,b,w,h,r); else x.rect(a,b,w,h); };
+      let gr=x.createLinearGradient(0,0,0,ph); gr.addColorStop(0,'rgba(255,190,120,0.17)'); gr.addColorStop(0.22,'rgba(255,160,90,0.055)'); gr.addColorStop(1,'rgba(255,150,70,0.085)'); x.fillStyle=gr; rr(0,0,pw,ph,8); x.fill();
+      gr=x.createLinearGradient(0,0,pw,0); gr.addColorStop(0,'rgba(255,220,170,0.16)'); gr.addColorStop(0.07,'rgba(255,200,140,0)'); gr.addColorStop(0.93,'rgba(255,200,140,0)'); gr.addColorStop(1,'rgba(255,220,170,0.11)'); x.fillStyle=gr; rr(0,0,pw,ph,8); x.fill();
+      x.strokeStyle='rgba(255,215,160,0.55)'; x.lineWidth=1.4; x.shadowColor='rgba(255,170,80,0.9)'; x.shadowBlur=10; rr(0.7,0.7,pw-1.4,ph-1.4,8); x.stroke(); x.shadowBlur=0;
+      x.textAlign='center'; x.textBaseline='middle'; x.fillStyle='#f6dcb2';
+      for(let r=0;r<rows;r++){ const idx=c*rows+r; if(idx>=n) break; const name=String(NAMES[idx]).toUpperCase(); let fs=cs; x.font=FONT(fs); let tw=x.measureText(name).width+fs*0.09*name.length;
+        if(tw>pw-30){ fs=fs*(pw-30)/tw; x.font=FONT(fs); } try{ x.letterSpacing=(fs*0.09)+'px'; }catch(e){}
+        x.fillText(name,pw/2,(ph-(rows-1)*pitch)/2+r*pitch); }
+      COLS.push({k,x:X0+c*(pw+gap)-20,y:Y0-20}); } }
   if(PT) PT.fill(ITEMS);
 }
-/* ---- the head of each light : a hot core that hands over to the particle tail ---- */
-function comet(R,t,fade){
-  const head=(t-R.t0)/R.dur; if(head<=0||head>=1) return null; const hp=P(head,t,R.k), N=22, u0=Math.max(0,head-0.085);
-  g.lineCap='butt'; g.lineJoin='round';
-  const pts=[]; for(let i=0;i<=N;i++){ const u=u0+(head-u0)*i/N; pts.push(P(u,R.t0+u*R.dur,R.k)); }
-  for(const [lw,a] of [[40,0.035],[16,0.07],[5,0.18],[2,0.42]]) for(let i=0;i<N;i++){ const f=Math.pow((i+1)/N,2.4);
-    g.strokeStyle=`rgba(255,${(160+45*f)|0},${(70+60*f)|0},${a*f*fade})`; g.lineWidth=lw*(0.3+0.7*f); g.beginPath(); g.moveTo(pts[i].x,pts[i].y); g.lineTo(pts[i+1].x,pts[i+1].y); g.stroke(); }
-  const rg=g.createRadialGradient(hp.x,hp.y,0,hp.x,hp.y,150); rg.addColorStop(0,`rgba(255,205,140,${0.62*fade})`); rg.addColorStop(0.16,`rgba(255,170,85,${0.28*fade})`); rg.addColorStop(1,'rgba(255,150,60,0)');
-  g.fillStyle=rg; g.fillRect(hp.x-150,hp.y-150,300,300);
-  return hp;
-}
+/* ---- an aura has no head : this only reports where it is, so the glass and the names can react ---- */
+function comet(R,t){ const head=(t-R.t0)/R.dur; return head<=0||head>=1?null:P(head,t,R.k); }
 /* ---- glass wall : three parallax layers of tall, thick glass slabs of uneven width sliding past each other.
         Each slab shifts and bends what is behind it (strength = index of refraction), splits the colours at its bevels,
         and its edges catch the passing lights as vertical streaks. The bending is strong at first and eases so the names read ---- */
@@ -2757,37 +2760,45 @@ void main(){
   return { canvas:c, draw(src,t,fade,wake,heads){ x.texImage2D(x.TEXTURE_2D,0,x.RGB,x.RGB,x.UNSIGNED_BYTE,src);
       x.uniform1f(U('t'),t); x.uniform1f(U('ior'),IOR); x.uniform1f(U('wake'),wake); x.uniform1f(U('fade'),fade);
       const h=[]; for(let i=0;i<6;i++){ const q=heads[i]; h.push(q?q.x:-9999,q?q.y:-9999,q?1:0); } x.uniform3fv(U('HEAD'),h);
-      x.uniform1f(U('env'),0.36+0.64*(1-ss(6,20,t))+0.64*ss(50,57,t));
+      x.uniform1f(U('env'),0.36+0.64*(1-ss(0.5,5,t))+0.64*ss(55,60,t));
       x.drawArrays(x.TRIANGLE_STRIP,0,4); } }; })();
-/* ---- frame ---- */
+/* ---- frame ----
+   0-2 glass only, low light, the auras start to fly · 2-8 logo large in the centre · 8-10.5 logo travels to its place
+   10.5-28 names fade in softly at random as an aura passes · hold · 31-35.5 they fade out at random
+   35-39 five columns of glass slide in carrying the names · hold · 52-60 everything dims back to the first frame */
 function frame(t){
-  t=((t%L)+L)%L; const fade=1-ss(52.5,57.6,t), wake=ss(1.5,11,t), amb=(0.10+0.90*wake)*(0.88+0.12*cyc(t,3))*fade;
+  t=((t%L)+L)%L; const lum=0.30+0.70*ss(1,9,t)*(1-ss(52,59.5,t)), amb=lum*(0.90+0.10*cyc(t,3));
   // 1) the scene behind the glass
   g.setTransform(1,0,0,1,0,0); g.globalCompositeOperation='source-over'; g.globalAlpha=1; g.filter='none';
   g.fillStyle='#000'; g.fillRect(0,0,W,H);
   const bg=g.createLinearGradient(0,0,0,H); bg.addColorStop(0,'rgba(24,13,6,1)'); bg.addColorStop(0.55,'rgba(30,15,6,1)'); bg.addColorStop(1,'rgba(52,24,8,1)');
-  g.globalAlpha=0.9*wake*fade; g.fillStyle=bg; g.fillRect(0,0,W,H);
+  g.globalAlpha=0.9*lum; g.fillStyle=bg; g.fillRect(0,0,W,H);
   g.globalCompositeOperation='lighter';
   wrap(G3, 26*cyc(t,1), 0.42*amb); wrap(G2, -34*cyc(t,1,0.6), 0.24*amb);
-  for(const it of ITEMS){ const k=t-it.rev; if(k<0) continue;
-    const hold=0.40*Math.exp(-Math.pow((((t-44.5)/8)*1.25-0.12)-it.pos,2)/0.006)*(t>43.5?1:0);
-    const fl=Math.exp(-k/1.7), a=(it.dim+(1-it.dim)*fl*0.6)*ss(0,0.7,k)*fade, sx=it.x-it.pad, sy=it.y-it.a.height/2;
-    g.globalAlpha=clamp(a); g.drawImage(it.a,sx,sy);
-    const gl=clamp(fl*0.95+hold)*fade; if(gl>0.01){ g.globalAlpha=gl; g.drawImage(it.b,sx,sy); } }
-  const la=ss(4.0,8.5,t)*fade; if(la>0){ g.globalAlpha=la*(0.92+0.08*cyc(t,6)); g.drawImage(logoSprite, W*0.055, H*0.47-logoSprite.height/2); }
+  for(const it of ITEMS){ const k=t-it.rev; if(k<0) continue; const o=1-ss(it.out,it.out+it.outD,t); if(o<=0) continue;
+    const i=ss(0,it.inD,k), fl=Math.exp(-k/3.0)*ss(0,1.4,k), sx=it.x-it.pad, sy=it.y-it.a.height/2;
+    g.globalAlpha=clamp((it.dim+(1-it.dim)*fl*0.6)*i*o); g.drawImage(it.a,sx,sy);
+    const gl=clamp(fl*0.85)*o; if(gl>0.01){ g.globalAlpha=gl; g.drawImage(it.b,sx,sy); } }
+  { const la=ss(2.0,3.6,t)*(1-ss(54.5,58.2,t)); if(la>0){ const m=ss(8.0,10.5,t), sB=1.0, sS=350/LOGO_W, sc=sB+(sS-sB)*m, lw=logoSprite.width*sc, lh=logoSprite.height*sc;
+      const xB=W/2-logoSprite.width/2, xS=W*0.055+60-120*sS, x=xB+(xS-xB)*m, y=H*0.47-lh/2;
+      g.globalAlpha=la*(0.93+0.07*cyc(t,6)); g.drawImage(logoSprite,x,y,lw,lh); } }
   rg_.setTransform(1,0,0,1,0,0); rg_.globalCompositeOperation='source-over'; rg_.clearRect(0,0,W,H); rg_.globalCompositeOperation='lighter';
-  const hk=[]; { const keep=g; g=rg_; g.globalAlpha=1; RIB.forEach((R,i)=>{ hk[i]=comet(R,t,fade); }); g=keep; }
-  if(PT){ PT.draw(t,fade,wake,hk); rg_.globalAlpha=1; rg_.drawImage(PT.canvas,0,0); }
+  const hk=RIB.map(R=>comet(R,t)).filter(Boolean).slice(0,6);
+  if(PT){ PT.draw(t,1,lum,hk); rg_.globalAlpha=1; rg_.drawImage(PT.canvas,0,0); }
   g.globalAlpha=1; g.drawImage(RL,0,0);
-  g.filter='blur(22px)'; g.globalAlpha=0.60; g.drawImage(RL,0,0); g.filter='blur(7px)'; g.globalAlpha=0.40; g.drawImage(RL,0,0); g.filter='none';      // soft bloom
-  g.globalAlpha=1; const fg=g.createLinearGradient(0,H,0,H*0.60); const fa=(0.34+0.05*cyc(t,7)+0.03*cyc(t,13,1))*ss(1.5,10,t)*fade;
+  g.filter='blur(26px)'; g.globalAlpha=0.75; g.drawImage(RL,0,0); g.filter='blur(8px)'; g.globalAlpha=0.40; g.drawImage(RL,0,0); g.filter='none';      // the aura's glow
+  g.globalAlpha=1; const fg=g.createLinearGradient(0,H,0,H*0.60); const fa=(0.34+0.05*cyc(t,7)+0.03*cyc(t,13,1))*(lum-0.18);
   fg.addColorStop(0,`rgba(255,140,50,${fa})`); fg.addColorStop(0.35,`rgba(255,115,38,${fa*0.30})`); fg.addColorStop(1,'rgba(255,110,30,0)'); g.fillStyle=fg; g.fillRect(0,H*0.60,W,H*0.40);
   g.globalCompositeOperation='source-over'; g.globalAlpha=1;
   // 2) seen through the moving glass
   out.setTransform(1,0,0,1,0,0); out.globalCompositeOperation='source-over'; out.globalAlpha=1;
-  if(GLASS){ GLASS.draw(SC,t,fade,wake,hk); out.drawImage(GLASS.canvas,0,0); } else out.drawImage(SC,0,0);
+  if(GLASS){ GLASS.draw(SC,t,1,lum,hk); out.drawImage(GLASS.canvas,0,0); } else out.drawImage(SC,0,0);
+  // 3) the columns of glass that carry the names, in front
+  out.globalCompositeOperation='lighter';
+  for(let i=0;i<COLS.length;i++){ const c=COLS[i], e=ss(35+i*0.55,38+i*0.55,t), a=e*(1-ss(51.5+i*0.35,54.8+i*0.35,t)); if(a<=0.003) continue;
+    out.globalAlpha=a; out.drawImage(c.k, c.x+Math.pow(1-e,2)*W*0.26, c.y); }
+  out.globalCompositeOperation='source-over'; out.globalAlpha=1;
   const vg=out.createRadialGradient(W/2,H*0.50,H*0.40,W/2,H*0.50,W*0.74); vg.addColorStop(0,'rgba(0,0,0,0)'); vg.addColorStop(1,'rgba(0,0,0,0.42)'); out.fillStyle=vg; out.fillRect(0,0,W,H);
-  const blk=Math.max(1-ss(0.2,1.8,t), ss(57.6,59.4,t)); if(blk>0){ out.globalAlpha=blk; out.fillStyle='#000'; out.fillRect(0,0,W,H); out.globalAlpha=1; }
 }
 window.renderNames=frame;
 build(); (document.fonts&&document.fonts.load?document.fonts.load('600 40px "Cormorant Garamond"'):Promise.resolve()).then(()=>{ build(); window.NAMES_READY=true; }).catch(()=>{ window.NAMES_READY=true; });
