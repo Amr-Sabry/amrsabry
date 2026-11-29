@@ -6,8 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta property="og:type" content="website">
 <meta property="og:title" content="AD100 × Aroma — Projection Wall Previews">
-<meta property="og:description" content="Live motion previews for the 4.8 × 2.8 m projection wall. Updated 29 Nov 2026, 23:04 GST.">
-<meta property="og:image" content="https://aromahub.studio/r/ad100/preview-202611292304.jpg">
+<meta property="og:description" content="Live motion previews for the 4.8 × 2.8 m projection wall. Updated 30 Nov 2026, 00:38 GST.">
+<meta property="og:image" content="https://aromahub.studio/r/ad100/preview-202611300038.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:url" content="https://aromahub.studio/ad100">
@@ -98,7 +98,7 @@
 
     <section class="tile t-names">
       <h2>3 · Glass Wall of Names <span class="tag">Loop 1:00</span></h2>
-      <div class="sub">Glass only at first, lit by drifting amber auras · the logo holds in the centre, then moves aside · 100 editable names fade in softly at random, hold, fade away · columns of glass slide in carrying the names · the light dims back to the start (IOR slider sets how much the glass bends)</div>
+      <div class="sub">The logo in the centre behind glass, with fine threads of light · it moves aside · 100 editable names fade in softly at random, hold, fade away · columns of glass slide in carrying the names · the logo returns to the centre and the loop restarts (IOR slider sets how much the glass bends)</div>
       <div class="view" id="vn"><canvas id="n_c" width="1920" height="1120"></canvas></div>
       <div class="ctl"><button id="n_edit">✎ Edit names</button><label style="display:flex;align-items:center;gap:6px;color:var(--dim)">IOR <input id="n_ior" type="range" min="1" max="2" step="0.01" style="width:110px;flex:none"><span id="n_iorv" class="clock" style="min-width:38px"></span></label><input id="n_scrub" type="range" min="0" max="60" step="0.05" value="0"><span class="clock" id="n_clock"></span><button data-rec="n_c" data-scrub="n_scrub" data-dur="60" data-name="AD100_Glass_Names_loop">⏺ Render</button><button data-fs="vn">⛶ Fullscreen</button></div>
       <div id="n_panel" hidden>
@@ -2649,7 +2649,6 @@ void main(){ float d=length(gl_PointCoord-0.5)*2.0; float soft=exp(-d*d*2.2)*(1.
   let pr; try{ pr=x.createProgram(); x.attachShader(pr,sh(x.VERTEX_SHADER,VS)); x.attachShader(pr,sh(x.FRAGMENT_SHADER,FS)); x.linkProgram(pr); if(!x.getProgramParameter(pr,x.LINK_STATUS)) throw new Error(x.getProgramInfoLog(pr)); }catch(e){ console.error(e); window.PT_ERR=String(e); return null; }
   x.useProgram(pr); const buf=x.createBuffer(); let count=0; const U=n=>x.getUniformLocation(pr,n);
   function fill(items){ const r=rng(4242), d=[]; const add=(kind,rf,pm)=>{ d.push(r(),r(),r(),r(), rf[0],rf[1],rf[2],rf[3], pm[0],pm[1],pm[2],pm[3], kind); };
-    for(const R of RIB) for(let i=0;i<6500;i++) add(1,[R.k,R.t0,R.dur,r()>0.955?1:0],[R.ya,R.yb,R.dir,0]);
     for(let i=0;i<420;i++) add(2,[0,0,0,1],[0,0,0,0]);                 // only soft out-of-focus motes : no sharp bright dots
     const f=new Float32Array(d); count=f.length/13; x.bindBuffer(x.ARRAY_BUFFER,buf); x.bufferData(x.ARRAY_BUFFER,f,x.STATIC_DRAW);
     const at=(n,sz,off)=>{ const l=x.getAttribLocation(pr,n); x.enableVertexAttribArray(l); x.vertexAttribPointer(l,sz,x.FLOAT,false,52,off); }; at('seed',4,0); at('ref',4,16); at('prm',4,32); at('kind',1,48); }
@@ -2703,8 +2702,21 @@ function build(){
       COLS.push({k,x:X0+c*(pw+gap)-20,y:0}); } }
   if(PT) PT.fill(ITEMS);
 }
-/* ---- an aura has no head : this only reports where it is, so the glass and the names can react ---- */
-function comet(R,t){ const head=(t-R.t0)/R.dur; return head<=0||head>=1?null:P(head,t,R.k); }
+/* ---- each light is a few fine threads : pale gold, no head, no fire. They fade in and out along their own length ---- */
+function comet(R,t){
+  const head=(t-R.t0)/R.dur; if(head<=0||head>=1.55) return null; const u0=Math.max(0,head-0.55), u1=Math.min(1,head); if(u1-u0<0.01) return null;
+  const N=70, A=P(u0,t,R.k), B=P(u1,t,R.k), vis=ss(0,0.10,head)*(1-ss(1.35,1.55,head));
+  const grad=(a)=>{ const gr=g.createLinearGradient(A.x,0,B.x+(B.x===A.x?1:0),0); const h=head>1?0.55:0; // once the front has left, the far end no longer needs to fade
+    gr.addColorStop(0,'rgba(255,232,198,0)'); gr.addColorStop(0.35,`rgba(255,232,198,${a*0.55})`); gr.addColorStop(0.72,`rgba(255,238,212,${a})`); gr.addColorStop(1,`rgba(255,238,212,${a*h})`); return gr; };
+  g.lineCap='round'; g.lineJoin='round';
+  for(let j=0;j<5;j++){ const f=(j/4-0.5)*2, ph=j*1.31+R.k*2.3;
+    g.beginPath(); for(let i=0;i<=N;i++){ const u=u0+(u1-u0)*i/N, q=P(u,t,R.k);
+      const sp=H*(0.003+0.020*Math.pow(Math.sin(Math.PI*clamp(u*1.02)),1.4)*(0.55+0.45*Math.sin(TAU*1.6*u+ph+TAU*4*t/L)));
+      const y=q.y+f*sp+H*0.0035*Math.sin(TAU*6*u+ph*3-TAU*8*t/L); i?g.lineTo(q.x,y):g.moveTo(q.x,y); }
+    g.lineWidth=8; g.strokeStyle=grad(0.022*vis); g.stroke();
+    g.lineWidth=j%2?0.8:1.2; g.strokeStyle=grad((j%2?0.34:0.52)*vis); g.stroke(); }
+  return head<1?P(head,t,R.k):null;
+}
 /* ---- glass wall : three parallax layers of tall, thick glass slabs of uneven width sliding past each other.
         Each slab shifts and bends what is behind it (strength = index of refraction), splits the colours at its bevels,
         and its edges catch the passing lights as vertical streaks. The bending is strong at first and eases so the names read ---- */
@@ -2728,12 +2740,12 @@ void main(){
     float shift=(hash(id+9.1)-0.5)*1.5, cyl=c*0.60*hash(id+3.7);
     U+=vec2(inn*(shift+cyl)+side*bev*1.7, inn*(hash(id+4.4)-0.5)*0.22)*depth;
     float yv=0.50+0.50*sin(p.y*0.0042*(1.0+hash(id))+hash(id+7.0)*6.2831+6.2831853*t/L*(1.0+floor(hash(id+1.0)*3.0)));
-    float edge=inn*smoothstep(2.6,0.3,d);
-    streak+=(edge+bev*bev*0.30)*(0.35+0.65*yv)*(0.17*wake+1.25*litx)*(1.0-0.18*fk);
+    float edge=inn*smoothstep(1.25,0.15,d);
+    streak+=(edge*0.85+bev*bev*0.05)*(0.35+0.65*yv)*(0.17*wake+0.60*litx)*(1.0-0.18*fk);
     float ph=hash(id+8.8)+t/L*(1.0+floor(hash(id+2.2)*2.0))*(hash(id+12.0)>0.5?1.0:-1.0);
     float dy=(fract(p.y/R.y-ph+0.5)-0.5);
     float blob=exp(-dy*dy/(0.16*0.16))*exp(-c*c*1.4)*step(0.40,hash(id+13.0));
-    body+=inn*((0.018+0.085*pow(hash(id+6.6),2.5))*wake+blob*(0.090*wake+0.30*litx)+0.05*litx*hash(id+15.0));
+    body+=inn*((0.018+0.085*pow(hash(id+6.6),2.5))*wake+blob*(0.090*wake+0.14*litx)+0.025*litx*hash(id+15.0));
     dim*=mix(1.0,0.90+0.10*hash(id+20.0),inn);
     cover=max(cover,inn);
   }
@@ -2760,14 +2772,14 @@ void main(){
   return { canvas:c, draw(src,t,fade,wake,heads){ x.texImage2D(x.TEXTURE_2D,0,x.RGB,x.RGB,x.UNSIGNED_BYTE,src);
       x.uniform1f(U('t'),t); x.uniform1f(U('ior'),IOR); x.uniform1f(U('wake'),wake); x.uniform1f(U('fade'),fade);
       const h=[]; for(let i=0;i<6;i++){ const q=heads[i]; h.push(q?q.x:-9999,q?q.y:-9999,q?1:0); } x.uniform3fv(U('HEAD'),h);
-      x.uniform1f(U('env'),0.36+0.64*(1-ss(0.5,5,t))+0.64*ss(55,60,t));
+      x.uniform1f(U('env'),0.36+0.20*(1-ss(0.5,5,t))+0.20*ss(55,60,t));
       x.drawArrays(x.TRIANGLE_STRIP,0,4); } }; })();
 /* ---- frame ----
-   0-2 glass only, low light, the auras start to fly · 2-8 logo large in the centre · 8-10.5 logo travels to its place
+   0-5 the logo in the centre, glass and fine threads of light · 5-7.6 the logo travels to its place
    10.5-28 names fade in softly at random as an aura passes · hold · 31-35.5 they fade out at random
-   35-39 five columns of glass slide in carrying the names · hold · 52-60 everything dims back to the first frame */
+   35-39 five columns of glass slide in carrying the names · hold · 52-57 the columns leave and the logo returns to the centre · loop */
 function frame(t){
-  t=((t%L)+L)%L; const lum=0.30+0.70*ss(1,9,t)*(1-ss(52,59.5,t)), amb=lum*(0.90+0.10*cyc(t,3));
+  t=((t%L)+L)%L; const lum=0.44+0.56*ss(1,9,t)*(1-ss(52,59.5,t)), amb=lum*(0.90+0.10*cyc(t,3));
   // 1) the scene behind the glass
   g.setTransform(1,0,0,1,0,0); g.globalCompositeOperation='source-over'; g.globalAlpha=1; g.filter='none';
   g.fillStyle='#000'; g.fillRect(0,0,W,H);
@@ -2779,14 +2791,14 @@ function frame(t){
     const i=ss(0,it.inD,k), fl=Math.exp(-k/3.0)*ss(0,1.4,k), sx=it.x-it.pad, sy=it.y-it.a.height/2;
     g.globalAlpha=clamp((it.dim+(1-it.dim)*fl*0.6)*i*o); g.drawImage(it.a,sx,sy);
     const gl=clamp(fl*0.85)*o; if(gl>0.01){ g.globalAlpha=gl; g.drawImage(it.b,sx,sy); } }
-  { const la=ss(2.0,3.6,t)*(1-ss(54.5,58.2,t)); if(la>0){ const m=ss(8.0,10.5,t), sB=1.0, sS=350/LOGO_W, sc=sB+(sS-sB)*m, lw=logoSprite.width*sc, lh=logoSprite.height*sc;
-      const xB=W/2-logoSprite.width/2, xS=W*0.055+60-120*sS, x=xB+(xS-xB)*m, y=H*0.47-lh/2;
-      g.globalAlpha=la*(0.93+0.07*cyc(t,6)); g.drawImage(logoSprite,x,y,lw,lh); } }
+  { const m=ss(5.0,7.6,t)*(1-ss(54.0,57.0,t)), sB=0.85, sS=350/LOGO_W, sc=sB+(sS-sB)*m, lw=logoSprite.width*sc, lh=logoSprite.height*sc;   // m : 0 = centre, 1 = its place on the left
+    const xB=W/2-logoSprite.width*sB/2, xS=W*0.055+60-120*sS, x=xB+(xS-xB)*m, y=H*0.47-lh/2;
+    g.globalAlpha=0.93+0.07*cyc(t,6); g.drawImage(logoSprite,x,y,lw,lh); }
   rg_.setTransform(1,0,0,1,0,0); rg_.globalCompositeOperation='source-over'; rg_.clearRect(0,0,W,H); rg_.globalCompositeOperation='lighter';
   const hk=RIB.map(R=>comet(R,t)).filter(Boolean).slice(0,6);
   if(PT){ PT.draw(t,1,lum,hk); rg_.globalAlpha=1; rg_.drawImage(PT.canvas,0,0); }
   g.globalAlpha=1; g.drawImage(RL,0,0);
-  g.filter='blur(26px)'; g.globalAlpha=0.75; g.drawImage(RL,0,0); g.filter='blur(8px)'; g.globalAlpha=0.40; g.drawImage(RL,0,0); g.filter='none';      // the aura's glow
+  g.filter='blur(14px)'; g.globalAlpha=0.45; g.drawImage(RL,0,0); g.filter='none';      // a little glow around the threads
   g.globalAlpha=1; const fg=g.createLinearGradient(0,H,0,H*0.60); const fa=(0.34+0.05*cyc(t,7)+0.03*cyc(t,13,1))*(lum-0.18);
   fg.addColorStop(0,`rgba(255,140,50,${fa})`); fg.addColorStop(0.35,`rgba(255,115,38,${fa*0.30})`); fg.addColorStop(1,'rgba(255,110,30,0)'); g.fillStyle=fg; g.fillRect(0,H*0.60,W,H*0.40);
   g.globalCompositeOperation='source-over'; g.globalAlpha=1;
