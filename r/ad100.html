@@ -6,8 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta property="og:type" content="website">
 <meta property="og:title" content="AD100 × Aroma — Projection Wall Previews">
-<meta property="og:description" content="Live motion previews for the 4.8 × 2.8 m projection wall. Updated 29 Nov 2026, 11:53 GST.">
-<meta property="og:image" content="https://aromahub.studio/r/ad100/preview-202611291153.jpg">
+<meta property="og:description" content="Live motion previews for the 4.8 × 2.8 m projection wall. Updated 29 Nov 2026, 12:22 GST.">
+<meta property="og:image" content="https://aromahub.studio/r/ad100/preview-202611291222.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:url" content="https://aromahub.studio/ad100">
@@ -83,18 +83,18 @@
       <h2>1 · Window Shadows <span class="tag">Loop 2:00</span></h2>
       <div class="sub">Arched and round windows, palm and tree shadows at several depths, sheer curtains, doves landing and taking off</div>
       <div class="view" id="vw"><canvas id="c" width="1920" height="1120"></canvas></div>
-      <div class="ctl"><button id="jump">🕊️ Doves</button><input id="scrub" type="range" min="0" max="120" step="0.1" value="0"><span class="clock" id="clock"></span><button data-fs="vw">⛶ Fullscreen</button></div>
+      <div class="ctl"><button id="jump">🕊️ Doves</button><input id="scrub" type="range" min="0" max="120" step="0.1" value="0"><span class="clock" id="clock"></span><button data-rec="c" data-scrub="scrub" data-dur="120" data-name="AD100_Window_Shadows_loop">⏺ Render</button><button data-fs="vw">⛶ Fullscreen</button></div>
     </section>
     <section class="tile t-cur">
       <h2>2 · Logo Curtain <span class="tag">Loop 0:20</span></h2>
-      <div class="sub">Real cloth simulation; the white logo is printed on the fabric and folds with it</div>
+      <div class="sub">Sheer, light curtain in a gentle breeze; the white logo is printed on the fabric</div>
       <div class="view" id="vk"><canvas id="k_c" width="1920" height="1120"></canvas></div>
-      <div class="ctl"><input id="k_scrub" type="range" min="0" max="20" step="0.05" value="0"><span class="clock" id="k_clock"></span><button data-fs="vk">⛶ Fullscreen</button></div>
+      <div class="ctl"><input id="k_scrub" type="range" min="0" max="20" step="0.05" value="0"><span class="clock" id="k_clock"></span><button data-rec="k_c" data-scrub="k_scrub" data-dur="20" data-name="AD100_Logo_Curtain_loop">⏺ Render</button><button data-fs="vk">⛶ Fullscreen</button></div>
       <div id="k_err" class="note"></div>
     </section>
     <section class="tile t-a"><div class="k">Projection wall</div><div class="big">4.8 × 2.8 <small>m</small></div><div class="note">12:7 ratio · canvas 1920 × 1120 px</div></section>
     <section class="tile t-b"><div class="k">Colours</div><div class="sw"><div style="background:#000;color:#a47c5f">Black #000</div><div style="background:#f6a268;color:#3a1f10">Warm #F6A268</div><div style="background:#fff7ee;color:#3a1f10">Logo</div></div><div class="note">Two colours for the projection, white for the logo</div></section>
-    <section class="tile t-c"><div class="k">Dove timings in the loop</div><ul class="tl"><li><b>0:04 → 0:12</b> flock crosses the wall</li><li><b>0:20 → 0:30</b> doves on a branch, left window</li><li><b>0:40 → 0:52</b> doves land on the middle rail</li><li><b>1:06 → 1:16</b> doves on a branch, right window</li><li><b>1:26 → 1:38</b> doves land on the left rail</li><li><b>1:50 → 1:58</b> flock again</li></ul></section>
+    <section class="tile t-c"><div class="k">Dove timings in the loop</div><ul class="tl"><li><b>0:20 → 0:30</b> doves on a branch, left window</li><li><b>0:40 → 0:52</b> doves land on the middle rail</li><li><b>1:06 → 1:16</b> doves on a branch, right window</li><li><b>1:26 → 1:38</b> doves land on the left rail</li></ul></section>
     <section class="tile t-d"><div class="k">Status</div><ul class="tl"><li>Windows, trees, curtains: preview</li><li>Doves: real footage only (drawn ones removed)</li><li>Logo curtain: preview</li><li>Final MP4: not started</li></ul></section>
   </div>
 </div>
@@ -103,6 +103,23 @@
 window.VIS_W=true; window.VIS_K=true;
 { const io=new IntersectionObserver(es=>{ for(const e of es){ if(e.target.id==='vw') window.VIS_W=e.isIntersecting; else window.VIS_K=e.isIntersecting; } },{threshold:0.02});
   io.observe(document.getElementById('vw')); io.observe(document.getElementById('vk'));
+  /* Render button : records exactly one loop of the canvas (1920x1120) in real time and downloads it */
+  document.querySelectorAll('[data-rec]').forEach(b=>b.onclick=()=>{
+    if(b.dataset.busy) return; const cv=document.getElementById(b.dataset.rec), sc=document.getElementById(b.dataset.scrub), dur=+b.dataset.dur, label=b.textContent;
+    const mime=['video/mp4;codecs=avc1.640028','video/mp4','video/webm;codecs=vp9','video/webm'].find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported(m));
+    if(!mime||!cv.captureStream){ b.textContent='Not supported here'; return; }
+    try{
+      const rec=new MediaRecorder(cv.captureStream(30),{mimeType:mime,videoBitsPerSecond:18000000}), chunks=[];
+      rec.ondataavailable=e=>{ if(e.data.size) chunks.push(e.data); };
+      rec.onstop=()=>{ const blob=new Blob(chunks,{type:mime.split(';')[0]}), a=document.createElement('a');
+        a.href=URL.createObjectURL(blob); a.download=b.dataset.name+(mime.includes('mp4')?'.mp4':'.webm'); document.body.appendChild(a); a.click(); a.remove();
+        b.textContent='Saved ✓'; delete b.dataset.busy; setTimeout(()=>b.textContent=label,4000); };
+      b.dataset.busy=1; sc.value=0; sc.oninput();                      // start from the loop point
+      setTimeout(()=>{ rec.start(1000); const t0=performance.now();
+        const iv=setInterval(()=>{ const left=dur-(performance.now()-t0)/1000; b.textContent='Rendering '+Math.max(0,Math.ceil(left))+'s';
+          if(left<=0){ clearInterval(iv); rec.stop(); } },250); },300);
+    }catch(e){ b.textContent='Render failed'; delete b.dataset.busy; }
+  });
   document.querySelectorAll('[data-fs]').forEach(b=>b.onclick=()=>{ const el=document.getElementById(b.dataset.fs);
     try{ (document.fullscreenElement?document.exitFullscreen():el.requestFullscreen()).catch(()=>{}); }catch(e){} }); }
 </script>
@@ -416,12 +433,10 @@ function drawBirds(t){ return;   // drawn doves removed: only real footage now
 
 /* ============ REAL DOVE FOOTAGE (keyed plates, multiplied in as shadows) ============ */
 const CLIPS=[
-  {src:'doves_flock.mp4', t0:4,  d:8,  x:120,  y:-140,w:1680, h:945,  blur:6, far:0.75},
   {src:'doves_branch.mp4',t0:20, d:10, x:670,  y:300, w:-800, h:450,  blur:1.8, win:0},
   {src:'doves_rail.mp4',  t0:40, d:12, x:450,  y:537, w:900,  h:506,  blur:1.4, win:1},
   {src:'doves_branch.mp4',t0:66, d:10, x:1250, y:120, w:800,  h:450,  blur:1.8, win:2},
   {src:'doves_rail.mp4',  t0:86, d:12, x:740,  y:537, w:-900, h:506,  blur:1.4, win:0},
-  {src:'doves_flock.mp4', t0:110,d:8,  x:1800, y:-170,w:-1680,h:945,  blur:6, far:0.75},
 ];
 for(const c of CLIPS){ const v=document.createElement('video'); v.muted=true; v.playsInline=true; v.preload='auto'; v.src='/r/ad100/'+c.src; v.load(); c.v=v; }
 function drawClips(t){
@@ -529,10 +544,18 @@ void main(){
   vec3 n=normalize(vN); if(n.z<0.0) n=-n;
   vec3 L=normalize(vec3(-0.66,-0.22,0.72));       // warm light from the upper left
   float sh=dot(n,L);
-  float d=smoothstep(0.02,0.90,sh);
-  float lum=0.17+0.83*d;
-  lum*=mix(0.80,1.0,smoothstep(0.0,0.10,vUv.y));  // gathered heading is denser
-  lum=pow(lum,1.2);
+  float d=smoothstep(0.05,0.92,sh);
+  float thin=smoothstep(0.30,0.97,abs(n.z));        // sheer cloth: light passes where it faces us, gathers where it folds
+  float lum=mix(0.44,1.0,thin)*(0.86+0.14*d);
+  lum*=mix(0.86,1.0,smoothstep(0.0,0.10,vUv.y));
+  // woven texture : warp and weft threads plus a few thicker slub threads, like light linen voile
+  float tu=vUv.x*430.0, tv=vUv.y*250.0;
+  float warp=0.5+0.5*sin(tu*6.2832), weft=0.5+0.5*sin(tv*6.2832);
+  float hu=fract(sin(floor(tu)*12.9898)*43758.5453), hv=fract(sin(floor(tv)*78.233)*43758.5453);
+  float slub=0.55*step(0.90,hv)+0.35*step(0.94,hu);
+  float open_=(1.0-warp)*(1.0-weft);                  // tiny gaps between threads let more light through
+  lum*=1.0-0.11*(1.0-warp)-0.11*(1.0-weft)-0.09*slub*(0.6+0.4*weft)+0.10*open_;
+  lum*=0.97+0.06*hv*hu;
   vec3 col=vec3(0.965,0.635,0.408)*lum;
   float a=texture2D(tex,vUv).r;
   vec3 white=vec3(1.0,0.97,0.93)*(0.30+0.70*lum);
@@ -562,7 +585,7 @@ if(gl){
     DATA=new Int16Array(NF*NV*3);
     for(let n=0;n<NF*NV;n++){ const o=n*8; for(let a=0;a<3;a++) DATA[n*3+a]=((d[o+a]<<8)|d[o+4+a])-32768; }
     window.READY=true; };
-  im.onerror=()=>{document.getElementById('k_err').textContent='cloth.png failed to load';}; im.src='/r/ad100/cloth.png';
+  im.onerror=()=>{document.getElementById('k_err').textContent='cloth.png failed to load';}; im.src='/r/ad100/cloth-2.png';
 }
 const SC=[4.0/32767,2.0/32767,2.0/32767], OF=[2.4,1.4,0];
 function frame(t){
