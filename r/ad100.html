@@ -6,8 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta property="og:type" content="website">
 <meta property="og:title" content="AD100 × Aroma — Projection Wall Previews">
-<meta property="og:description" content="Live motion previews for the 4.8 × 2.8 m projection wall. Updated 29 Nov 2026, 20:16 GST.">
-<meta property="og:image" content="https://aromahub.studio/r/ad100/preview-202611292016.jpg">
+<meta property="og:description" content="Live motion previews for the 4.8 × 2.8 m projection wall. Updated 29 Nov 2026, 20:50 GST.">
+<meta property="og:image" content="https://aromahub.studio/r/ad100/preview-202611292050.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:url" content="https://aromahub.studio/ad100">
@@ -2598,6 +2598,65 @@ const logoSprite=(()=>{ const lw=350, sc=lw/2000, k=mk(lw+120,Math.ceil(762*sc)+
   x.translate(60,60); x.scale(sc,sc); const gr=x.createLinearGradient(0,0,0,762); gr.addColorStop(0,'#fff1cf'); gr.addColorStop(0.5,'#f2c98a'); gr.addColorStop(1,'#c98f4c');
   x.shadowColor='rgba(255,170,80,0.9)'; x.shadowBlur=26; x.fillStyle=gr; for(const p of LOGO) x.fill(p,'evenodd'); x.shadowBlur=0; for(const p of LOGO) x.fill(p,'evenodd'); return k; })();
 
+/* ---- particles on the GPU : every position is a pure function of time, so the loop and the Render stay exact ---- */
+const RIBT=[{t0:1.1,dur:18.5},{t0:7,dur:16.5},{t0:13,dur:14.5}];
+const PT=(()=>{ const c=mk(W,H), x=c.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false,preserveDrawingBuffer:true}); if(!x) return null;
+  const VS=`
+attribute vec4 seed; attribute vec4 ref; attribute float kind;
+uniform float t, L, fade, wake; uniform vec2 R; uniform float T0[3]; uniform float DUR[3]; uniform vec3 HEAD[3];
+varying vec3 vCol; varying float vA; varying float vBokeh;
+const float TAU=6.28318530718;
+float X(float u){ return mix(-0.06*R.x,1.06*R.x,u); }
+float ry(float u,float tt,float k){ return R.y*(0.955-(0.84-0.13*k)*pow(max(u,0.0),1.12)+0.045*k)+R.y*0.060*sin(TAU*(1.25*u+0.17*k)+TAU*2.0*tt/L)+R.y*0.026*sin(TAU*2.9*u-TAU*3.0*tt/L+k*1.7); }
+float t0(float k){ return k<0.5?T0[0]:(k<1.5?T0[1]:T0[2]); } float dur(float k){ return k<0.5?DUR[0]:(k<1.5?DUR[1]:DUR[2]); }
+void main(){
+  float tau=t/L, a=0.0, sz=2.0; vec2 p=vec2(-100.0); vBokeh=0.0;
+  vCol=mix(vec3(1.0,0.56,0.20),vec3(1.0,0.93,0.80),pow(seed.w,1.6));
+  if(kind<0.5){
+    float k=ref.x, head=clamp((t-t0(k))/dur(k),0.0,1.0), n=1.0+floor(seed.y*3.0), u=fract(seed.x+n*tau);
+    float lane=(seed.z-0.5)*2.0; lane=sign(lane)*pow(abs(lane),1.7);
+    float sp=R.y*(0.008+0.062*pow(sin(3.14159*clamp(u*1.02,0.0,1.0)),1.5)*(0.55+0.45*sin(TAU*1.6*u+ref.y+TAU*4.0*tau)));
+    p=vec2(X(u)+10.0*sin(TAU*(seed.w*5.0+6.0*tau)), ry(u,t,k)+lane*sp+R.y*0.012*sin(TAU*(5.0*u+seed.w*3.0)-TAU*7.0*tau));
+    float lead=exp(-max(head-u,0.0)/0.13), done=step(0.999,head);
+    a=step(u,head)*mix(0.22+1.0*lead,0.42,done)*(0.5+0.5*sin(TAU*(seed.w*10.0+(3.0+floor(seed.z*8.0))*4.0*tau)))*(1.0-0.55*abs(lane));
+    sz=mix(1.6,5.0,pow(seed.y,3.0))*(1.0+1.2*lead*(1.0-done));
+    if(ref.z>0.5){ vBokeh=1.0; sz=16.0+26.0*seed.x; a*=0.16; }
+  } else if(kind<1.5){
+    float k=ref.x, life=1.6, age=fract(seed.x+t/life), tb=t-age*life, hb=(tb-t0(k))/dur(k);
+    float ang=seed.y*TAU, spd=18.0+170.0*seed.z*seed.z;
+    p=vec2(X(clamp(hb,0.0,1.0)), ry(clamp(hb,0.0,1.0),tb,k))+vec2(cos(ang),sin(ang))*spd*age*life+vec2(-30.0,-42.0)*age;
+    a=step(0.0,hb)*step(hb,1.0)*pow(1.0-age,2.2)*1.25*(0.6+0.4*sin(TAU*(seed.w*9.0+tau*96.0)));
+    sz=mix(1.4,4.2,seed.w)*(1.0-0.5*age);
+  } else if(kind<2.5){
+    float d=seed.z; p=vec2(fract(seed.x+0.035*sin(TAU*(tau+seed.w)))*R.x+18.0*sin(TAU*(3.0*tau+seed.w*4.0)), R.y*(1.0-fract(seed.y+(1.0+floor(d*2.0))*tau)));
+    float lit=0.0; for(int i=0;i<3;i++){ vec2 q=p-HEAD[i].xy; lit+=HEAD[i].z*exp(-dot(q,q)/(300.0*300.0)); }
+    a=(0.09*wake+1.0*lit+0.30*wake*smoothstep(R.y*0.55,R.y,p.y))*(0.45+0.55*sin(TAU*(seed.w*7.0+(2.0+floor(seed.x*5.0))*tau)));
+    sz=(1.0+2.4*seed.w*seed.w)*(0.6+d);
+    if(ref.z>0.5){ vBokeh=1.0; sz=12.0+30.0*seed.x; a*=0.22; }
+  } else {
+    float age=(t-ref.w-seed.w*0.5)/2.8; p=vec2(ref.x+seed.x*ref.z, ref.y+(seed.y-0.5)*16.0)+vec2((seed.z-0.5)*46.0,-62.0*(0.35+seed.w))*age;
+    a=step(0.0,age)*step(age,1.0)*pow(1.0-age,1.5)*1.3*(0.5+0.5*sin(TAU*(seed.z*6.0+tau*140.0)));
+    sz=1.3+2.6*seed.y;
+  }
+  vA=a*fade; gl_PointSize=sz; gl_Position=vec4(p.x/R.x*2.0-1.0,1.0-p.y/R.y*2.0,0.0,1.0);
+}`, FS=`precision mediump float; varying vec3 vCol; varying float vA; varying float vBokeh;
+void main(){ float d=length(gl_PointCoord-0.5)*2.0; float soft=exp(-d*d*3.4), disc=smoothstep(1.0,0.86,d)*(0.5+0.5*smoothstep(0.45,0.95,d));
+  float a=mix(soft,disc,vBokeh)*vA; if(a<0.002) discard; gl_FragColor=vec4(vCol*a,a); }`;
+  const sh=(ty,src)=>{ const o=x.createShader(ty); x.shaderSource(o,src); x.compileShader(o); if(!x.getShaderParameter(o,x.COMPILE_STATUS)) throw new Error(x.getShaderInfoLog(o)); return o; };
+  let pr; try{ pr=x.createProgram(); x.attachShader(pr,sh(x.VERTEX_SHADER,VS)); x.attachShader(pr,sh(x.FRAGMENT_SHADER,FS)); x.linkProgram(pr); if(!x.getProgramParameter(pr,x.LINK_STATUS)) throw new Error(x.getProgramInfoLog(pr)); }catch(e){ console.error(e); window.PT_ERR=String(e); return null; }
+  x.useProgram(pr); const buf=x.createBuffer(); let count=0; const U=n=>x.getUniformLocation(pr,n);
+  function fill(items){ const r=rng(4242), d=[]; const add=(kind,rf)=>{ d.push(r(),r(),r(),r(), rf[0],rf[1],rf[2],rf[3], kind); };
+    for(let k=0;k<3;k++){ const n=[4200,3000,2400][k]; for(let i=0;i<n;i++) add(0,[k,r()*6.283,r()>0.975?1:0,0]); for(let i=0;i<700;i++) add(1,[k,0,0,0]); }
+    for(let i=0;i<2600;i++) add(2,[0,0,r()>0.965?1:0,0]);
+    for(const it of items) for(let i=0;i<9;i++) add(3,[it.x,it.y,it.w,it.rev]);
+    const f=new Float32Array(d); count=f.length/9; x.bindBuffer(x.ARRAY_BUFFER,buf); x.bufferData(x.ARRAY_BUFFER,f,x.STATIC_DRAW);
+    const at=(n,sz,off)=>{ const l=x.getAttribLocation(pr,n); x.enableVertexAttribArray(l); x.vertexAttribPointer(l,sz,x.FLOAT,false,36,off); }; at('seed',4,0); at('ref',4,16); at('kind',1,32); }
+  x.viewport(0,0,W,H); x.enable(x.BLEND); x.blendFunc(x.ONE,x.ONE); x.disable(x.DEPTH_TEST);
+  x.uniform1f(U('L'),L); x.uniform2f(U('R'),W,H);
+  return { canvas:c, fill, draw(t,fade,wake,heads,rib){ x.uniform1f(U('t'),t); x.uniform1f(U('fade'),fade); x.uniform1f(U('wake'),wake);
+      x.uniform1fv(U('T0'),rib.map(r=>r.t0)); x.uniform1fv(U('DUR'),rib.map(r=>r.dur));
+      const h=[]; for(let i=0;i<3;i++){ const q=heads[i]; h.push(q?q.x:-9999,q?q.y:-9999,q?1:0); } x.uniform3fv(U('HEAD'),h);
+      x.clearColor(0,0,0,0); x.clear(x.COLOR_BUFFER_BIT); x.drawArrays(x.POINTS,0,count); } }; })();
 /* ---- names : five columns, small on the left to large on the right (the procession) ---- */
 const COLS=[{x:0.285,size:15,frac:0.30,dim:0.26,blur:1.2},{x:0.362,size:18,frac:0.26,dim:0.32,blur:0.8},{x:0.452,size:22,frac:0.20,dim:0.40,blur:0.4},{x:0.560,size:28,frac:0.15,dim:0.52,blur:0},{x:0.742,size:38,frac:0.09,dim:0.74,blur:0}];
 let ITEMS=[];
@@ -2617,7 +2676,8 @@ function build(){
         if(glow){ x.shadowColor='rgba(255,165,70,1)'; x.shadowBlur=size*0.9; x.fillStyle='#fff6e4'; x.fillText(name,pad,k.height/2); x.shadowBlur=size*0.35; x.fillText(name,pad,k.height/2); }
         else { if(c.blur) x.filter=`blur(${c.blur}px)`; x.fillStyle='#f6d9aa'; x.fillText(name,pad,k.height/2); } return k; };
       const x=W*c.x, y=y0+r*lh;
-      ITEMS.push({x,y,pad,dim:c.dim,a:mkS(false),b:mkS(true),rev:4+17.5*clamp(((x/W-0.28)/0.62)*0.80+(1-y/H)*0.20),pos:(x/W)*0.75+(1-y/H)*0.25});  size=colSize; } }
+      ITEMS.push({x,y,pad,w:tw,dim:c.dim,a:mkS(false),b:mkS(true),rev:4+17.5*clamp(((x/W-0.28)/0.62)*0.80+(1-y/H)*0.20),pos:(x/W)*0.75+(1-y/H)*0.25});  size=colSize; } }
+  if(PT) PT.fill(ITEMS);
 }
 /* ---- ribbons of light ---- */
 const RIB=[{t0:1.1,dur:18.5,k:0,S:13},{t0:7,dur:16.5,k:1,S:10},{t0:13,dur:14.5,k:2,S:9}];
@@ -2631,14 +2691,13 @@ function ribbon(R,t,fade){
     return gr; };
   const path=(off)=>{ g.beginPath(); for(let i=0;i<=N;i++){ const u=head*i/N, x=x0+(x1-x0)*u; const y=ry(u,t,R.k)+off(u); i?g.lineTo(x,y):g.moveTo(x,y); } };
   g.lineCap='round'; g.lineJoin='round';
-  for(const [lw,a] of [[52,0.05],[22,0.10],[9,0.20],[3.5,0.55]]){ g.lineWidth=lw; g.strokeStyle=grad(a*live*fade); path(()=>0); g.stroke(); }
+  for(const [lw,a] of [[70,0.035],[34,0.06],[14,0.10],[5,0.22]]){ g.lineWidth=lw; g.strokeStyle=grad(a*live*fade); path(()=>0); g.stroke(); }
   for(let j=0;j<R.S;j++){ const f=j/(R.S-1)-0.5, ph=j*0.71+R.k*2.3;
-    g.lineWidth=j%4===0?2.2:1.1; g.strokeStyle=grad((j%4===0?0.85:0.40)*live*fade);
+    if(j%3) continue; g.lineWidth=j%2===0?1.6:0.9; g.strokeStyle=grad((j%2===0?0.30:0.14)*live*fade);
     path(u=>{ const sp=H*(0.006+0.052*Math.pow(Math.sin(Math.PI*clamp(u*1.02)),1.5)*(0.55+0.45*Math.sin(TAU*(1.6*u)+ph+TAU*4*t/L))); return f*2*sp+H*0.004*Math.sin(TAU*7*u+ph*3-TAU*9*t/L); }); g.stroke(); }
   if(!done){ const hy=ry(head,t,R.k); const rg=g.createRadialGradient(xh,hy,0,xh,hy,150); rg.addColorStop(0,`rgba(255,235,200,${0.75*fade})`); rg.addColorStop(0.18,`rgba(255,180,95,${0.30*fade})`); rg.addColorStop(1,'rgba(255,150,60,0)');
     g.fillStyle=rg; g.fillRect(xh-150,hy-150,300,300);
-    const r=rng(900+R.k); for(let i=0;i<34;i++){ const back=r()*0.16, u=Math.max(0,head-back), px=x0+(x1-x0)*u+(r()-.5)*40, py=ry(u,t,R.k)+(r()-.5)*90*(0.3+back*5), tw=0.5+0.5*Math.sin(TAU*(t*1.5+r()*7));
-      g.fillStyle=`rgba(255,225,180,${(0.75-back*4)*tw*fade})`; g.beginPath(); g.arc(px,py,0.8+r()*1.8,0,TAU); g.fill(); } }
+  }
   return done?null:{x:xh,y:ry(head,t,R.k)};
 }
 /* ---- glass panes : static front sheet whose seams catch the light and bend what is behind them ---- */
@@ -2666,9 +2725,11 @@ function frame(t){
   wrap(G2, -34*cyc(t,1,0.6), 0.75*amb);                  // middle glass sheet
   // ribbons : drawn once, then bent by every pane, with a faint second reflection inside the glass
   rg_.setTransform(1,0,0,1,0,0); rg_.clearRect(0,0,W,H); rg_.globalCompositeOperation='lighter';
-  const heads=[]; { const keep=g; g=rg_; g.globalAlpha=1; for(const R of RIB){ const h=ribbon(R,t,fade); if(h) heads.push(h); } g=keep; }
+  const heads=[]; const hk=[null,null,null]; { const keep=g; g=rg_; g.globalAlpha=1; RIB.forEach((R,i)=>{ const h=ribbon(R,t,fade); if(h){ heads.push(h); hk[i]=h; } }); g=keep; }
+  if(PT){ PT.draw(t,fade,wake,hk,RIB); rg_.globalAlpha=1; rg_.drawImage(PT.canvas,0,0); }
   for(const pn of PANES){ g.globalAlpha=1; g.drawImage(RL,pn.x,0,pn.w,H,pn.x+pn.dx,pn.dy,pn.w,H);
     g.globalAlpha=0.30; g.drawImage(RL,pn.x,0,pn.w,H,pn.x+pn.dx+9,pn.dy*-0.6-12,pn.w,H); }
+  g.filter='blur(16px)'; g.globalAlpha=0.55; g.drawImage(RL,0,0); g.filter='blur(5px)'; g.globalAlpha=0.35; g.drawImage(RL,0,0); g.filter='none'; g.globalAlpha=1;   // bloom
   // the glass wakes up around the light
   for(const h of heads) for(const [r,a] of [[120,0.16],[170,0.14],[225,0.12],[285,0.10],[350,0.085],[420,0.07],[500,0.055],[590,0.04]]){ g.save(); g.beginPath(); g.arc(h.x,h.y,r,0,TAU); g.clip(); wrap(G2,-34*cyc(t,1,0.6),a); wrap(G1,0,a*0.8); g.restore(); }
   // broad reflections sliding across the panes, broken at every seam
