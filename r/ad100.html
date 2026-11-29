@@ -6,8 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta property="og:type" content="website">
 <meta property="og:title" content="AD100 × Aroma — Projection Wall Previews">
-<meta property="og:description" content="Live motion previews for the 4.8 × 2.8 m projection wall. Updated 29 Nov 2026, 20:10 GST.">
-<meta property="og:image" content="https://aromahub.studio/r/ad100/preview-202611292010.jpg">
+<meta property="og:description" content="Live motion previews for the 4.8 × 2.8 m projection wall. Updated 29 Nov 2026, 20:16 GST.">
+<meta property="og:image" content="https://aromahub.studio/r/ad100/preview-202611292016.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:url" content="https://aromahub.studio/ad100">
@@ -2568,7 +2568,7 @@ requestAnimationFrame(tick);
 {
 /* ================= SCREEN 3 : GLASS WALL OF NAMES ================= */
 const W=1920,H=1120,L=40,TAU=Math.PI*2;
-const cv=document.getElementById('n_c'), g=cv.getContext('2d');
+const cv=document.getElementById('n_c'); let g=cv.getContext('2d');
 const mk=(w,h)=>{const k=document.createElement('canvas');k.width=w;k.height=h;return k};
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), ss=(a,b,x)=>{x=clamp((x-a)/(b-a));return x*x*(3-2*x)};
 const cyc=(t,n,ph=0)=>Math.sin(TAU*n*t/L+ph);
@@ -2620,7 +2620,7 @@ function build(){
       ITEMS.push({x,y,pad,dim:c.dim,a:mkS(false),b:mkS(true),rev:4+17.5*clamp(((x/W-0.28)/0.62)*0.80+(1-y/H)*0.20),pos:(x/W)*0.75+(1-y/H)*0.25});  size=colSize; } }
 }
 /* ---- ribbons of light ---- */
-const RIB=[{t0:0.4,dur:19,k:0,S:13},{t0:6.5,dur:17,k:1,S:10},{t0:12.5,dur:15,k:2,S:9}];
+const RIB=[{t0:1.1,dur:18.5,k:0,S:13},{t0:7,dur:16.5,k:1,S:10},{t0:13,dur:14.5,k:2,S:9}];
 function ry(u,t,k){ return H*(0.955-(0.84-0.13*k)*Math.pow(u,1.12)+0.045*k) + H*0.060*Math.sin(TAU*(1.25*u+0.17*k)+TAU*2*t/L) + H*0.026*Math.sin(TAU*2.9*u-TAU*3*t/L+k*1.7); }
 function ribbon(R,t,fade){
   const head=clamp((t-R.t0)/R.dur); if(head<=0) return null; const done=head>=1, N=110, x0=-0.06*W, x1=1.06*W, xh=x0+(x1-x0)*head;
@@ -2641,33 +2641,59 @@ function ribbon(R,t,fade){
       g.fillStyle=`rgba(255,225,180,${(0.75-back*4)*tw*fade})`; g.beginPath(); g.arc(px,py,0.8+r()*1.8,0,TAU); g.fill(); } }
   return done?null:{x:xh,y:ry(head,t,R.k)};
 }
+/* ---- glass panes : static front sheet whose seams catch the light and bend what is behind them ---- */
+const PANES=(()=>{ const r=rng(77), n=11, xs=[0]; for(let i=1;i<n;i++) xs.push(i*W/n+(r()-.5)*W/n*0.22); xs.push(W);
+  return xs.slice(0,-1).map((x,i)=>({x,w:xs[i+1]-x,dy:(r()-.5)*34,dx:(r()-.5)*14,tint:0.55+0.45*r(),sh:(r()-.5)*150})); })();
+const RL=mk(W,H), rg_=RL.getContext('2d');           // ribbons are drawn here first, then seen through the panes
 /* ---- frame ---- */
 function frame(t){
-  t=((t%L)+L)%L; const fade=1-ss(35.2,39.2,t), intro=ss(0,2.5,t);
+  t=((t%L)+L)%L; const fade=1-ss(35.0,38.8,t), wake=ss(1.2,9,t), amb=(0.10+0.90*wake)*(0.88+0.12*cyc(t,3))*fade;
   g.setTransform(1,0,0,1,0,0); g.globalCompositeOperation='source-over'; g.globalAlpha=1; g.filter='none';
-  const bg=g.createLinearGradient(0,0,0,H); bg.addColorStop(0,'#0b0502'); bg.addColorStop(0.55,'#1c0c04'); bg.addColorStop(1,'#3a1806'); g.fillStyle=bg; g.fillRect(0,0,W,H);
+  g.fillStyle='#000'; g.fillRect(0,0,W,H);                                  // everything starts from black
+  const bg=g.createLinearGradient(0,0,0,H); bg.addColorStop(0,'rgba(14,6,2,1)'); bg.addColorStop(0.55,'rgba(30,13,4,1)'); bg.addColorStop(1,'rgba(58,24,6,1)');
+  g.globalAlpha=0.9*wake*fade; g.fillStyle=bg; g.fillRect(0,0,W,H);
   g.globalCompositeOperation='lighter';
-  const amb=0.55+0.45*intro*(0.85+0.15*cyc(t,3));
   wrap(G3, 26*cyc(t,1), 0.85*amb);                       // far glass sheet
   wrap(P2, -18*cyc(t,1,1.1), 0.80*amb);
-  // names behind the front sheets
+  // names, behind the front sheets
   for(const it of ITEMS){ const k=t-it.rev; if(k<0) continue;
-    const hold=0.42*Math.exp(-Math.pow((((t-22)/11)*1.25-0.12)-it.pos,2)/0.006)*(t>21?1:0);       // a second light walks along the procession
+    const hold=0.42*Math.exp(-Math.pow((((t-22)/11)*1.25-0.12)-it.pos,2)/0.006)*(t>21?1:0);
     const fl=Math.exp(-k/1.5), a=(it.dim+(1-it.dim)*fl*0.6)*ss(0,0.5,k)*fade, sx=it.x-it.pad, sy=it.y-it.a.height/2;
     g.globalAlpha=clamp(a); g.drawImage(it.a,sx,sy);
-    g.globalAlpha=clamp(a*0.22); g.drawImage(it.a,sx+7+3*cyc(t,2,it.pos*9),sy+3);      // faint second image, as seen through layered glass
+    g.globalAlpha=clamp(a*0.22); g.drawImage(it.a,sx+7+3*cyc(t,2,it.pos*9),sy+3);
     const gl=clamp(fl*0.95+hold)*fade; if(gl>0.01){ g.globalAlpha=gl; g.drawImage(it.b,sx,sy); } }
-  // logo
-  const la=ss(2.2,5.5,t)*fade; if(la>0){ g.globalAlpha=la*(0.92+0.08*cyc(t,6)); g.drawImage(logoSprite, W*0.040, H*0.47-logoSprite.height/2); }
+  const la=ss(3.0,6.5,t)*fade; if(la>0){ g.globalAlpha=la*(0.92+0.08*cyc(t,6)); g.drawImage(logoSprite, W*0.040, H*0.47-logoSprite.height/2); }
   wrap(G2, -34*cyc(t,1,0.6), 0.75*amb);                  // middle glass sheet
-  wrap(P1, 14*cyc(t,2,2.0), 0.9*amb);
-  g.globalAlpha=1; for(const R of RIB) ribbon(R,t,fade*intro);
-  wrap(G1, 20*cyc(t,2,0.3), 0.70*amb);                   // front glass sheet
-  // warm floor glow
-  g.globalAlpha=1; const fg=g.createLinearGradient(0,H,0,H*0.60); const fa=(0.50+0.07*cyc(t,7)+0.05*cyc(t,13,1))*(0.6+0.4*intro);
+  // ribbons : drawn once, then bent by every pane, with a faint second reflection inside the glass
+  rg_.setTransform(1,0,0,1,0,0); rg_.clearRect(0,0,W,H); rg_.globalCompositeOperation='lighter';
+  const heads=[]; { const keep=g; g=rg_; g.globalAlpha=1; for(const R of RIB){ const h=ribbon(R,t,fade); if(h) heads.push(h); } g=keep; }
+  for(const pn of PANES){ g.globalAlpha=1; g.drawImage(RL,pn.x,0,pn.w,H,pn.x+pn.dx,pn.dy,pn.w,H);
+    g.globalAlpha=0.30; g.drawImage(RL,pn.x,0,pn.w,H,pn.x+pn.dx+9,pn.dy*-0.6-12,pn.w,H); }
+  // the glass wakes up around the light
+  for(const h of heads) for(const [r,a] of [[120,0.16],[170,0.14],[225,0.12],[285,0.10],[350,0.085],[420,0.07],[500,0.055],[590,0.04]]){ g.save(); g.beginPath(); g.arc(h.x,h.y,r,0,TAU); g.clip(); wrap(G2,-34*cyc(t,1,0.6),a); wrap(G1,0,a*0.8); g.restore(); }
+  // broad reflections sliding across the panes, broken at every seam
+  for(let q=0;q<2;q++){ const xc=-420+(((t/L)*(2+q)+q*0.37)%1)*(W+1300), bw=q?90:230, pa=(q?0.060:0.085)*amb;
+    for(const pn of PANES){ g.save(); g.beginPath(); g.rect(pn.x,0,pn.w,H); g.clip(); g.transform(1,0,-0.42,1,0,0);
+      const cx=xc+pn.sh+0.42*H*0.5, gr=g.createLinearGradient(cx-bw,0,cx+bw,0); gr.addColorStop(0,'rgba(255,190,120,0)'); gr.addColorStop(0.5,`rgba(255,215,165,${pa*pn.tint})`); gr.addColorStop(1,'rgba(255,190,120,0)');
+      g.globalAlpha=1; g.fillStyle=gr; g.fillRect(cx-bw,-50,bw*2+H*0.5,H+100); g.restore(); } }
+  // seams : a bright bevel and a dark one, flaring where the light passes
+  for(const pn of PANES){ if(pn.x<=0) continue; let fl=0, hy=H*0.5; for(const h of heads){ const d=Math.exp(-Math.pow((h.x-pn.x)/150,2)); if(d>fl){ fl=d; hy=h.y; } }
+    const base=0.10*amb*pn.tint; g.globalAlpha=1;
+    const sg=g.createLinearGradient(0,0,0,H); sg.addColorStop(0,`rgba(255,220,170,${base*0.5})`); sg.addColorStop(clamp(hy/H,0.02,0.98),`rgba(255,240,215,${clamp(base+0.85*fl*fade)})`); sg.addColorStop(1,`rgba(255,200,130,${base*1.6})`);
+    g.fillStyle=sg; g.fillRect(pn.x-0.9,0,1.8,H);
+    g.fillStyle=`rgba(255,190,120,${base*0.45+0.16*fl*fade})`; g.fillRect(pn.x+3,0,5,H);            // thickness of the glass edge
+    if(fl>0.05){ const fg2=g.createRadialGradient(pn.x,hy,0,pn.x,hy,170*fl+30); fg2.addColorStop(0,`rgba(255,245,225,${0.85*fl*fade})`); fg2.addColorStop(0.2,`rgba(255,190,110,${0.28*fl*fade})`); fg2.addColorStop(1,'rgba(255,160,70,0)');
+      g.fillStyle=fg2; g.fillRect(pn.x-200,hy-200,400,400);
+      g.fillStyle=`rgba(255,240,215,${0.55*fl*fade})`; g.fillRect(pn.x-150*fl,hy-0.8,300*fl,1.6); } }        // horizontal star streak on the edge
+  g.globalCompositeOperation='source-over';
+  for(const pn of PANES){ if(pn.x<=0) continue; g.globalAlpha=0.35*amb; g.fillStyle='#000'; g.fillRect(pn.x-3.2,0,2,H); }   // dark side of each bevel
+  g.globalCompositeOperation='lighter';
+  wrap(G1, 0, 0.62*amb);                                 // front glass sheet
+  g.globalAlpha=1; const fg=g.createLinearGradient(0,H,0,H*0.60); const fa=(0.50+0.07*cyc(t,7)+0.05*cyc(t,13,1))*ss(1.5,10,t)*fade;
   fg.addColorStop(0,`rgba(255,150,55,${fa})`); fg.addColorStop(0.35,`rgba(255,120,40,${fa*0.30})`); fg.addColorStop(1,'rgba(255,110,30,0)'); g.fillStyle=fg; g.fillRect(0,H*0.60,W,H*0.40);
   g.globalCompositeOperation='source-over'; g.globalAlpha=1;
   const vg=g.createRadialGradient(W/2,H*0.55,H*0.35,W/2,H*0.55,W*0.72); vg.addColorStop(0,'rgba(0,0,0,0)'); vg.addColorStop(1,'rgba(0,0,0,0.55)'); g.fillStyle=vg; g.fillRect(0,0,W,H);
+  const blk=Math.max(1-ss(0.15,1.3,t), ss(38.6,39.8,t)); if(blk>0){ g.globalAlpha=blk; g.fillStyle='#000'; g.fillRect(0,0,W,H); g.globalAlpha=1; }   // first and last frames are pure black
 }
 window.renderNames=frame;
 build(); (document.fonts&&document.fonts.load?document.fonts.load('600 40px "Cormorant Garamond"'):Promise.resolve()).then(()=>{ build(); window.NAMES_READY=true; }).catch(()=>{ window.NAMES_READY=true; });
