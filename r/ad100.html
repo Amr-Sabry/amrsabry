@@ -4,6 +4,13 @@
 <meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AD100 × Aroma — Projection Wall Previews">
+<meta property="og:description" content="Live motion previews for the 4.8 × 2.8 m projection wall. Updated 29 Nov 2026, 11:39 GST.">
+<meta property="og:image" content="https://aromahub.studio/r/ad100/preview.jpg?v=202611291139">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://aromahub.studio/ad100">
+<meta name="twitter:card" content="summary_large_image">
 <title>AD100 × Aroma — Projection Wall Previews</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -86,8 +93,8 @@
     </section>
     <section class="tile t-a"><div class="k">Projection wall</div><div class="big">4.8 × 2.8 <small>m</small></div><div class="note">12:7 ratio · canvas 1920 × 1120 px</div></section>
     <section class="tile t-b"><div class="k">Colours</div><div class="sw"><div style="background:#000;color:#a47c5f">Black #000</div><div style="background:#f6a268;color:#3a1f10">Warm #F6A268</div><div style="background:#fff7ee;color:#3a1f10">Logo</div></div><div class="note">Two colours for the projection, white for the logo</div></section>
-    <section class="tile t-c"><div class="k">Dove timings in the loop</div><ul class="tl"><li><b>0:14 → 0:44</b> on the middle window rail</li><li><b>0:27 → 1:06</b> on the tree branch, right window</li><li><b>1:08 → 1:38</b> two doves on the left rail</li><li><b>1:44 → 1:50</b> distant flock passes</li></ul></section>
-    <section class="tile t-d"><div class="k">Status</div><ul class="tl"><li>Windows, trees, curtains: preview</li><li>Doves: drawn placeholder, real footage pending</li><li>Logo curtain: preview</li><li>Final MP4: not started</li></ul></section>
+    <section class="tile t-c"><div class="k">Dove timings in the loop</div><ul class="tl"><li><b>0:04 → 0:12</b> real flock crosses the wall</li><li><b>0:14 → 0:44</b> dove on the middle rail</li><li><b>0:27 → 1:06</b> dove on the tree branch</li><li><b>0:47 → 0:59</b> real doves land on the middle rail</li><li><b>1:08 → 1:38</b> two doves on the left rail</li><li><b>1:12 → 1:22</b> real doves on a branch, right window</li><li><b>1:52 → 2:00</b> real flock again</li></ul></section>
+    <section class="tile t-d"><div class="k">Status</div><ul class="tl"><li>Windows, trees, curtains: preview</li><li>Doves: real footage added (3 plates) plus drawn ones</li><li>Logo curtain: preview</li><li>Final MP4: not started</li></ul></section>
   </div>
 </div>
 <div hidden><div id="steps"></div><button id="hide"></button><button id="k_hide"></button></div>
@@ -406,6 +413,32 @@ function drawBirds(t){
     bird(gFar,x,y,F.S,Math.sign(F.c[0]-F.a[0]),-0.1,{wing:glide?-0.25:Math.sin(ph),blur:glide?0:0.3,legs:0}); }
 }
 
+/* ============ REAL DOVE FOOTAGE (keyed plates, multiplied in as shadows) ============ */
+const CLIPS=[
+  {src:'doves_flock.mp4', t0:4,  d:8,  x:0,    y:20,  w:1920, h:1080, blur:3},
+  {src:'doves_rail.mp4',  t0:47, d:12, x:450,  y:537, w:900,  h:506,  blur:1.4},
+  {src:'doves_branch.mp4',t0:72, d:10, x:1250, y:120, w:800,  h:450,  blur:1.8},
+  {src:'doves_flock.mp4', t0:112,d:8,  x:1920, y:-60, w:-1920,h:1080, blur:3},
+];
+for(const c of CLIPS){ const v=document.createElement('video'); v.muted=true; v.playsInline=true; v.preload='auto'; v.src='/r/ad100/'+c.src; v.load(); c.v=v; }
+function drawClips(t){
+  for(const c of CLIPS){ const v=c.v, lt=t-c.t0;
+    if(lt>=0 && lt<c.d-0.06){
+      if(v.readyState<1) continue;
+      if(!v.seeking && Math.abs(v.currentTime-lt)>0.6) { try{ v.currentTime=lt; }catch(e){} }
+      if(v.paused && window.FREEZE==null) v.play().catch(()=>{});
+      const a=Math.max(0,Math.min(1,(c.d-0.06-lt)/0.9, lt/0.2));
+      ctx.save();
+      ctx.beginPath(); for(const wn of WINS){ const r=wn.w/2; ctx.moveTo(wn.x,BASE); ctx.lineTo(wn.x,TOP+r); ctx.arc(wn.x+r,TOP+r,r,Math.PI,0,false); ctx.lineTo(wn.x+wn.w,BASE); ctx.closePath(); }
+      for(const o of ROUNDS){ ctx.moveTo(o.x+o.r,o.y); ctx.arc(o.x,o.y,o.r,0,TAU); }
+      ctx.clip();
+      ctx.globalCompositeOperation='multiply'; ctx.globalAlpha=a; ctx.filter='blur('+c.blur+'px)';
+      if(c.w<0){ ctx.translate(c.x,c.y); ctx.scale(-1,1); ctx.drawImage(v,0,0,-c.w,c.h); } else ctx.drawImage(v,c.x,c.y,c.w,c.h);
+      ctx.restore();
+    } else if(!v.paused) v.pause();
+  }
+}
+
 /* ============ FRAME ============ */
 const bloom=mk(480,280), bx=bloom.getContext('2d');
 function frame(t){
@@ -429,6 +462,8 @@ function frame(t){
   ctx.globalAlpha=0.32*breathe; ctx.drawImage(bloom,0,0,W,H);            // warm bloom around the light
   ctx.filter='blur(1.6px)'; ctx.globalAlpha=breathe; ctx.drawImage(light,0,0);
   ctx.filter='none'; ctx.globalAlpha=1;
+  drawClips(t);
+  ctx.globalCompositeOperation='source-over'; ctx.filter='none'; ctx.globalAlpha=1;
 }
 
 /* ============ PLAYBACK ============ */
