@@ -6,8 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta property="og:type" content="website">
 <meta property="og:title" content="AD100 × Aroma — Projection Wall Previews">
-<meta property="og:description" content="Live motion previews for the 4.8 × 2.8 m projection wall. Updated 29 Nov 2026, 21:31 GST.">
-<meta property="og:image" content="https://aromahub.studio/r/ad100/preview-202611292131.jpg">
+<meta property="og:description" content="Live motion previews for the 4.8 × 2.8 m projection wall. Updated 29 Nov 2026, 21:37 GST.">
+<meta property="og:image" content="https://aromahub.studio/r/ad100/preview-202611292137.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:url" content="https://aromahub.studio/ad100">
@@ -2619,7 +2619,7 @@ vec2 P(float u,float tt,float k,vec4 pm){ float uu=pm.z>0.0?u:1.0-u; return vec2
   R.y*(pm.x+(pm.y-pm.x)*pow(max(u,0.0),1.12))+R.y*0.060*sin(TAU*(1.25*u+0.17*k)+TAU*3.0*tt/L)+R.y*0.026*sin(TAU*2.9*u-TAU*4.0*tt/L+k*1.7)); }
 void main(){
   float tau=t/L, a=0.0, sz=2.0; vec2 p=vec2(-100.0); vBokeh=0.0;
-  vCol=mix(vec3(0.95,0.40,0.09),vec3(1.0,0.66,0.30),pow(seed.w,1.3));
+  vCol=mix(vec3(0.92,0.36,0.07),vec3(1.0,0.58,0.22),pow(seed.w,1.3));
   if(kind<1.5){
     float k=ref.x, life=7.5, age=fract(seed.x+t/life), tb=t-age*life, hb=(tb-ref.y)/ref.z, s=age*life;
     float lf=0.40+0.60*seed.z, ang=seed.y*TAU, spd=3.0+24.0*seed.z*seed.w;
@@ -2627,7 +2627,7 @@ void main(){
     vec2 turb=vec2(sin(TAU*(seed.w*3.0+s*0.21)+ang),cos(TAU*(seed.z*3.0+s*0.17)+ang))*(6.0+14.0*seed.y)*smoothstep(0.0,2.0,s);
     p=c+vec2(cos(ang),sin(ang))*(2.0+10.0*seed.w+spd*s)+turb+vec2(0.0,-7.0)*s;
     float e=clamp(age/lf,0.0,1.0);
-    a=step(0.0,hb)*step(hb,1.0)*step(age,lf)*(0.50*pow(1.0-e,1.5)+1.0*exp(-s/0.55))*(0.80+0.20*sin(TAU*(seed.w*9.0+(2.0+floor(seed.y*5.0))*8.0*tau)));
+    a=step(0.0,hb)*step(hb,1.0)*step(age,lf)*(0.50*pow(1.0-e,1.5)+0.45*exp(-s/0.55))*(0.80+0.20*sin(TAU*(seed.w*9.0+(2.0+floor(seed.y*5.0))*8.0*tau)));
     sz=mix(2.4,7.0,pow(seed.y,2.2))*(1.0-0.35*e)*(1.0+0.9*exp(-s/0.5));
     if(ref.w>0.5){ vBokeh=1.0; sz=(14.0+30.0*seed.x)*(1.0+0.5*e); a*=0.30; }
   } else if(kind<2.5){
@@ -2641,17 +2641,16 @@ void main(){
     a=0.6*step(0.0,age)*step(age,1.0)*pow(1.0-age,1.3)*smoothstep(0.0,0.12,age)*(0.85+0.15*sin(TAU*(seed.z*6.0+tau*40.0)));
     sz=2.6+4.2*seed.y;
   }
-  vA=a*fade*(vBokeh>0.5?1.0:0.50); gl_PointSize=sz*(vBokeh>0.5?1.0:1.75); gl_Position=vec4(p.x/R.x*2.0-1.0,1.0-p.y/R.y*2.0,0.0,1.0);
+  vA=a*fade*(vBokeh>0.5?1.0:0.30); gl_PointSize=sz*(vBokeh>0.5?1.0:2.3); gl_Position=vec4(p.x/R.x*2.0-1.0,1.0-p.y/R.y*2.0,0.0,1.0);
 }`, FS=`precision mediump float; varying vec3 vCol; varying float vA; varying float vBokeh;
-void main(){ float d=length(gl_PointCoord-0.5)*2.0; float soft=exp(-d*d*3.0)*(1.0-smoothstep(0.70,1.0,d)), disc=smoothstep(1.0,0.45,d)*0.55;
+void main(){ float d=length(gl_PointCoord-0.5)*2.0; float soft=exp(-d*d*2.2)*(1.0-smoothstep(0.55,1.0,d)), disc=smoothstep(1.0,0.45,d)*0.55;
   float a=mix(soft,disc,vBokeh)*vA; if(a<0.002) discard; gl_FragColor=vec4(vCol*a,a); }`;
   const sh=(ty,src)=>{ const o=x.createShader(ty); x.shaderSource(o,src); x.compileShader(o); if(!x.getShaderParameter(o,x.COMPILE_STATUS)) throw new Error(x.getShaderInfoLog(o)); return o; };
   let pr; try{ pr=x.createProgram(); x.attachShader(pr,sh(x.VERTEX_SHADER,VS)); x.attachShader(pr,sh(x.FRAGMENT_SHADER,FS)); x.linkProgram(pr); if(!x.getProgramParameter(pr,x.LINK_STATUS)) throw new Error(x.getProgramInfoLog(pr)); }catch(e){ console.error(e); window.PT_ERR=String(e); return null; }
   x.useProgram(pr); const buf=x.createBuffer(); let count=0; const U=n=>x.getUniformLocation(pr,n);
   function fill(items){ const r=rng(4242), d=[]; const add=(kind,rf,pm)=>{ d.push(r(),r(),r(),r(), rf[0],rf[1],rf[2],rf[3], pm[0],pm[1],pm[2],pm[3], kind); };
     for(const R of RIB) for(let i=0;i<6500;i++) add(1,[R.k,R.t0,R.dur,r()>0.955?1:0],[R.ya,R.yb,R.dir,0]);
-    for(let i=0;i<1900;i++) add(2,[0,0,0,r()>0.80?1:0],[0,0,0,0]);
-    for(const it of items) for(let i=0;i<9;i++) add(3,[it.x,it.y,it.w,it.rev],[0,0,0,0]);
+    for(let i=0;i<420;i++) add(2,[0,0,0,1],[0,0,0,0]);                 // only soft out-of-focus motes : no sharp bright dots
     const f=new Float32Array(d); count=f.length/13; x.bindBuffer(x.ARRAY_BUFFER,buf); x.bufferData(x.ARRAY_BUFFER,f,x.STATIC_DRAW);
     const at=(n,sz,off)=>{ const l=x.getAttribLocation(pr,n); x.enableVertexAttribArray(l); x.vertexAttribPointer(l,sz,x.FLOAT,false,52,off); }; at('seed',4,0); at('ref',4,16); at('prm',4,32); at('kind',1,48); }
   x.viewport(0,0,W,H); x.enable(x.BLEND); x.blendFunc(x.ONE,x.ONE); x.disable(x.DEPTH_TEST);
@@ -2698,8 +2697,8 @@ function comet(R,t,fade){
   g.lineCap='butt'; g.lineJoin='round';
   const pts=[]; for(let i=0;i<=N;i++){ const u=u0+(head-u0)*i/N; pts.push(P(u,R.t0+u*R.dur,R.k)); }
   for(const [lw,a] of [[40,0.035],[16,0.07],[5,0.18],[2,0.42]]) for(let i=0;i<N;i++){ const f=Math.pow((i+1)/N,2.4);
-    g.strokeStyle=`rgba(255,${(175+60*f)|0},${(95+105*f)|0},${a*f*fade})`; g.lineWidth=lw*(0.3+0.7*f); g.beginPath(); g.moveTo(pts[i].x,pts[i].y); g.lineTo(pts[i+1].x,pts[i+1].y); g.stroke(); }
-  const rg=g.createRadialGradient(hp.x,hp.y,0,hp.x,hp.y,150); rg.addColorStop(0,`rgba(255,235,200,${0.80*fade})`); rg.addColorStop(0.16,`rgba(255,180,95,${0.30*fade})`); rg.addColorStop(1,'rgba(255,150,60,0)');
+    g.strokeStyle=`rgba(255,${(160+45*f)|0},${(70+60*f)|0},${a*f*fade})`; g.lineWidth=lw*(0.3+0.7*f); g.beginPath(); g.moveTo(pts[i].x,pts[i].y); g.lineTo(pts[i+1].x,pts[i+1].y); g.stroke(); }
+  const rg=g.createRadialGradient(hp.x,hp.y,0,hp.x,hp.y,150); rg.addColorStop(0,`rgba(255,205,140,${0.62*fade})`); rg.addColorStop(0.16,`rgba(255,170,85,${0.28*fade})`); rg.addColorStop(1,'rgba(255,150,60,0)');
   g.fillStyle=rg; g.fillRect(hp.x-150,hp.y-150,300,300);
   return hp;
 }
