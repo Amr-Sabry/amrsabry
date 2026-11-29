@@ -6,15 +6,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta property="og:type" content="website">
 <meta property="og:title" content="AD100 × Aroma — Projection Wall Previews">
-<meta property="og:description" content="Live motion previews for the 4.8 × 2.8 m projection wall. Updated 29 Nov 2026, 12:38 GST.">
-<meta property="og:image" content="https://aromahub.studio/r/ad100/preview-202611291238.jpg">
+<meta property="og:description" content="Live motion previews for the 4.8 × 2.8 m projection wall. Updated 29 Nov 2026, 20:10 GST.">
+<meta property="og:image" content="https://aromahub.studio/r/ad100/preview-202611292010.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:url" content="https://aromahub.studio/ad100">
 <meta name="twitter:card" content="summary_large_image">
 <title>AD100 × Aroma — Projection Wall Previews</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{--bg:#0a0705;--tile:#14100c;--line:#2b1d13;--warm:#f6a268;--warm2:#ffd2ae;--dim:#a47c5f;--txt:#f1e4d8}
   *{box-sizing:border-box}
@@ -32,6 +32,9 @@
   .tile{background:var(--tile);border:1px solid var(--line);border-radius:22px;padding:16px;min-width:0;position:relative;overflow:hidden}
   .t-win{grid-column:span 7} .t-cur{grid-column:span 5}
   .t-a{grid-column:span 3} .t-b{grid-column:span 3} .t-c{grid-column:span 3} .t-d{grid-column:span 3}
+  .t-names{grid-column:span 12}
+  #n_text{width:100%;height:260px;margin-top:10px;background:#0c0806;color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:12px;font:13px/1.6 ui-monospace,Menlo,Consolas,monospace;direction:ltr;columns:4;resize:vertical}
+  #n_count{color:var(--warm2)}
   .tile h2{margin:0 0 3px;font-size:16px;font-weight:600}
   .tile .sub{color:var(--dim);font-size:12.5px;margin-bottom:12px}
   .tag{display:inline-block;font-size:11px;color:var(--warm2);border:1px solid #6b3f22;border-radius:99px;padding:2px 9px;margin-inline-start:6px;vertical-align:middle;font-weight:400}
@@ -91,6 +94,18 @@
       <div class="view" id="vk"><canvas id="k_c" width="1920" height="1120"></canvas></div>
       <div class="ctl"><input id="k_scrub" type="range" min="0" max="20" step="0.05" value="0"><span class="clock" id="k_clock"></span><button data-rec="k_c" data-scrub="k_scrub" data-dur="20" data-name="AD100_Logo_Curtain_loop">⏺ Render</button><button data-fs="vk">⛶ Fullscreen</button></div>
       <div id="k_err" class="note"></div>
+    </section>
+
+    <section class="tile t-names">
+      <h2>3 · Glass Wall of Names <span class="tag">Loop 0:40</span></h2>
+      <div class="sub">Layered translucent glass, warm ribbons of light, and 100 names revealed as a procession. Names are editable</div>
+      <div class="view" id="vn"><canvas id="n_c" width="1920" height="1120"></canvas></div>
+      <div class="ctl"><button id="n_edit">✎ Edit names</button><input id="n_scrub" type="range" min="0" max="40" step="0.05" value="0"><span class="clock" id="n_clock"></span><button data-rec="n_c" data-scrub="n_scrub" data-dur="40" data-name="AD100_Glass_Names_loop">⏺ Render</button><button data-fs="vn">⛶ Fullscreen</button></div>
+      <div id="n_panel" hidden>
+        <div class="note">One name per line. The list is split across five columns, small on the left to large on the right. Changes apply to the animation and to Render straight away, and are remembered in this browser.</div>
+        <textarea id="n_text" spellcheck="false"></textarea>
+        <div class="ctl"><span id="n_count"></span><span style="flex:1"></span><button id="n_copy">Copy list</button><button id="n_reset">Reset to default</button><button id="n_apply">Apply</button></div>
+      </div>
     </section>
     <section class="tile t-a"><div class="k">Projection wall</div><div class="big">4.8 × 2.8 <small>m</small></div><div class="note">12:7 ratio · canvas 1920 × 1120 px</div></section>
     <section class="tile t-b"><div class="k">Colours</div><div class="sw"><div style="background:#000;color:#a47c5f">Black #000</div><div style="background:#f6a268;color:#3a1f10">Warm #F6A268</div><div style="background:#fff7ee;color:#3a1f10">Logo</div></div><div class="note">Two colours for the projection, white for the logo</div></section>
@@ -2019,7 +2034,7 @@ window.VIS_W=true; window.VIS_K=true;
           v.addEventListener('seeked',fin); try{ v.currentTime=lt; }catch(e){ fin(); } setTimeout(fin,2000); }); } }
   }
   async function renderOffline(b,from,dur){
-    const cv=document.getElementById(b.dataset.rec), isWin=b.dataset.rec==='c', draw=isWin?window.renderWin:window.renderCur, FPS=30, label=b.dataset.label||(b.dataset.label=b.textContent);
+    const cv=document.getElementById(b.dataset.rec), isWin=b.dataset.rec==='c', draw=({c:window.renderWin,k_c:window.renderCur,n_c:window.renderNames})[b.dataset.rec], FPS=30, label=b.dataset.label||(b.dataset.label=b.textContent);
     from=from||0; dur=dur||+b.dataset.dur; const N=Math.round(dur*FPS);
     if(!window.VideoEncoder||!window.Mp4Muxer){ b.textContent='Use Chrome to render'; return null; }
     let cfg=null; for(const codec of ['avc1.640033','avc1.4d0033','avc1.640032','avc1.42003e']){ const c={codec,width:1920,height:1120,bitrate:18000000,framerate:FPS};
@@ -2547,6 +2562,131 @@ function tick(now){
 }
 requestAnimationFrame(tick);
 
+}
+</script>
+<script>
+{
+/* ================= SCREEN 3 : GLASS WALL OF NAMES ================= */
+const W=1920,H=1120,L=40,TAU=Math.PI*2;
+const cv=document.getElementById('n_c'), g=cv.getContext('2d');
+const mk=(w,h)=>{const k=document.createElement('canvas');k.width=w;k.height=h;return k};
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), ss=(a,b,x)=>{x=clamp((x-a)/(b-a));return x*x*(3-2*x)};
+const cyc=(t,n,ph=0)=>Math.sin(TAU*n*t/L+ph);
+function rng(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const DEFAULT_NAMES=["HODA BAROUDI", "KARIM RASHID", "NABIL GHOLAM", "LINA GHOTMEH", "ABDALLA AL OMAIRI", "RANA SALLOUM", "WAEL EL ALFI", "MAHA BADR", "AHMED KAMEL", "OMAR EL GAYYED", "HANI RASHIDY", "MAYAR EL SAYED", "YARA ELSAYED", "LAILA EL KHAZINDAR", "MOHAMED EL SHERIF", "TARAD BAHMOUD", "TAREK ATIA", "NADER ELSAYED", "GUEST NAME 019", "GUEST NAME 020", "GUEST NAME 021", "GUEST NAME 022", "GUEST NAME 023", "GUEST NAME 024", "GUEST NAME 025", "GUEST NAME 026", "GUEST NAME 027", "GUEST NAME 028", "GUEST NAME 029", "GUEST NAME 030", "GUEST NAME 031", "GUEST NAME 032", "GUEST NAME 033", "GUEST NAME 034", "GUEST NAME 035", "GUEST NAME 036", "GUEST NAME 037", "GUEST NAME 038", "GUEST NAME 039", "GUEST NAME 040", "GUEST NAME 041", "GUEST NAME 042", "GUEST NAME 043", "GUEST NAME 044", "GUEST NAME 045", "GUEST NAME 046", "GUEST NAME 047", "GUEST NAME 048", "GUEST NAME 049", "GUEST NAME 050", "GUEST NAME 051", "GUEST NAME 052", "GUEST NAME 053", "GUEST NAME 054", "GUEST NAME 055", "GUEST NAME 056", "GUEST NAME 057", "GUEST NAME 058", "GUEST NAME 059", "GUEST NAME 060", "GUEST NAME 061", "GUEST NAME 062", "GUEST NAME 063", "GUEST NAME 064", "GUEST NAME 065", "GUEST NAME 066", "GUEST NAME 067", "GUEST NAME 068", "GUEST NAME 069", "GUEST NAME 070", "GUEST NAME 071", "GUEST NAME 072", "GUEST NAME 073", "GUEST NAME 074", "GUEST NAME 075", "GUEST NAME 076", "GUEST NAME 077", "GUEST NAME 078", "GUEST NAME 079", "GUEST NAME 080", "GUEST NAME 081", "GUEST NAME 082", "GUEST NAME 083", "GUEST NAME 084", "GUEST NAME 085", "GUEST NAME 086", "GUEST NAME 087", "GUEST NAME 088", "GUEST NAME 089", "GUEST NAME 090", "GUEST NAME 091", "GUEST NAME 092", "GUEST NAME 093", "GUEST NAME 094", "GUEST NAME 095", "GUEST NAME 096", "GUEST NAME 097", "GUEST NAME 098", "GUEST NAME 099", "GUEST NAME 100"];
+let NAMES=DEFAULT_NAMES.slice();
+try{ const sv=JSON.parse(localStorage.getItem('ad100_names')||'null'); if(Array.isArray(sv)&&sv.length) NAMES=sv; }catch(e){}
+
+/* ---- glass : three sheets of vertical streaks + panel seams, pre-rendered ---- */
+function streaks(seed,minW,maxW,alpha){ const k=mk(W,H), x=k.getContext('2d'), r=rng(seed); let px=0;
+  while(px<W){ const w=minW+r()*(maxW-minW), a=alpha*Math.pow(r(),2.2); const gr=x.createLinearGradient(px,0,px+w,0);
+    gr.addColorStop(0,`rgba(255,190,120,${a})`); gr.addColorStop(0.5,`rgba(255,160,90,${a*0.25})`); gr.addColorStop(1,'rgba(255,160,90,0)');
+    x.fillStyle=gr; x.fillRect(px,0,w,H); px+=w*(0.35+r()*0.9); }
+  x.globalCompositeOperation='destination-in'; const v=x.createLinearGradient(0,0,0,H);
+  v.addColorStop(0,'rgba(0,0,0,0.28)'); v.addColorStop(0.55,'rgba(0,0,0,0.55)'); v.addColorStop(1,'rgba(0,0,0,1)'); x.fillStyle=v; x.fillRect(0,0,W,H); return k; }
+function panels(n,seed){ const k=mk(W,H), x=k.getContext('2d'), r=rng(seed), pw=W/n;
+  for(let i=0;i<n;i++){ const px=i*pw+(r()-.5)*pw*0.15; const gr=x.createLinearGradient(px,0,px+pw,0);
+    gr.addColorStop(0,'rgba(255,205,150,0.16)'); gr.addColorStop(0.03,'rgba(255,170,100,0.05)'); gr.addColorStop(0.6,'rgba(255,170,100,0.012)'); gr.addColorStop(1,'rgba(20,8,2,0.10)');
+    x.fillStyle=gr; x.fillRect(px,0,pw,H); x.fillStyle='rgba(255,225,180,0.20)'; x.fillRect(px,0,1.5,H); }
+  return k; }
+const G1=streaks(11,3,22,0.30), G2=streaks(23,18,90,0.20), G3=streaks(37,60,260,0.13), P1=panels(11,5), P2=panels(7,9);
+function wrap(img,ox,a){ ox=((ox%W)+W)%W; g.globalAlpha=a; g.drawImage(img,ox-W,0); g.drawImage(img,ox,0); }
+
+/* ---- logo ---- */
+const LOGO=["M1090.95 397.861C1090.95 301.641 1067.06 212.335 1024.27 149.836C986.423 94.2527 946.609 65.4769 884.925 49.6263C846.119 39.6797 791.336 33.7225 743.56 33.7225H542.474V41.1691C596.249 56.0623 611.166 76.3808 611.166 140.847V578.388C611.166 669.822 603.575 732.586 578.253 755.085C566.946 741.894 557.072 709.821 542.527 675.034C532.229 650.354 515.454 604.238 510.729 590.356L308.582 0L106.807 574.452C100.861 590.303 89.0233 625.142 88.0678 628.121C77.1323 658.865 66.7277 678.651 55.7922 697.481C37.8495 727.267 22.8796 741.628 0 754.553V762H214.038L213.879 754.766C184.311 752.373 157.025 731.895 151.77 699.555C150.018 688.811 147.841 654.503 148.001 642.482C148.319 614.238 148.638 562.112 161.75 503.55H370.426L401.215 608.175C402.224 612.164 404.241 618.068 406.205 624.025C417.141 661.737 421.122 680.566 421.122 699.449C421.122 732.16 404.188 748.543 366.392 754.5V761.947H812.251C882.907 761.947 932.701 745.086 976.496 706.363C1048.16 643.865 1091 527.751 1091 397.808M368.462 496.741H162.917C176.826 438.232 201.988 346.214 216.958 296.641L226.938 262.918L236.865 230.153L247.8 197.388C247.8 195.42 261.496 159.783 264.522 148.879L368.462 496.741ZM968.533 402.808C965.879 533.762 950.431 593.069 919.536 644.344C871.972 723.331 848.827 751.256 721.742 754.553V41.3286C850.101 40.584 904.247 87.8167 949.635 227.228C962.588 268.875 968.533 320.47 968.533 402.861", "M1460.04 501.252L1563.67 605.062L1667.3 502.315L1563.67 398.505L1460.04 501.252ZM1792.74 501.252L1896.37 605.062L2000 502.315L1896.37 398.505L1792.74 501.252ZM1223 34V762H1333.95L1334.49 34H1223Z"].map(d=>new Path2D(d));
+const logoSprite=(()=>{ const lw=350, sc=lw/2000, k=mk(lw+120,Math.ceil(762*sc)+120), x=k.getContext('2d');
+  x.translate(60,60); x.scale(sc,sc); const gr=x.createLinearGradient(0,0,0,762); gr.addColorStop(0,'#fff1cf'); gr.addColorStop(0.5,'#f2c98a'); gr.addColorStop(1,'#c98f4c');
+  x.shadowColor='rgba(255,170,80,0.9)'; x.shadowBlur=26; x.fillStyle=gr; for(const p of LOGO) x.fill(p,'evenodd'); x.shadowBlur=0; for(const p of LOGO) x.fill(p,'evenodd'); return k; })();
+
+/* ---- names : five columns, small on the left to large on the right (the procession) ---- */
+const COLS=[{x:0.285,size:15,frac:0.30,dim:0.26,blur:1.2},{x:0.362,size:18,frac:0.26,dim:0.32,blur:0.8},{x:0.452,size:22,frac:0.20,dim:0.40,blur:0.4},{x:0.560,size:28,frac:0.15,dim:0.52,blur:0},{x:0.742,size:38,frac:0.09,dim:0.74,blur:0}];
+let ITEMS=[];
+function build(){
+  ITEMS=[]; const n=NAMES.length; let idx=0;
+  // the brightest, largest column takes the first names in the list
+  const counts=COLS.map(c=>Math.round(c.frac*n)); counts[0]+=n-counts.reduce((a,b)=>a+b,0);
+  const order=[4,3,2,1,0];
+  for(const ci of order){ const c=COLS[ci], cnt=Math.max(0,counts[ci]); if(!cnt) continue;
+    const avail=H*0.80, lh=Math.min(c.size*2.05, avail/cnt), y0=H*0.47-(cnt-1)*lh/2, maxW=(ci<4?W*(COLS[ci+1].x-c.x)-22:W*(1-c.x)-44); let size=Math.min(c.size, lh/1.32);
+    for(let r=0;r<cnt && idx<n;r++,idx++){ const name=String(NAMES[idx]).toUpperCase(), colSize=size; let font=`600 ${size}px "Cormorant Garamond", "Times New Roman", serif`;
+      g.font=font; let tw=g.measureText(name).width+size*0.09*name.length;
+      if(tw>maxW){ size=size*maxW/tw; font=`600 ${size}px "Cormorant Garamond", "Times New Roman", serif`; g.font=font; tw=g.measureText(name).width+size*0.09*name.length; }   // only an over-long name shrinks
+      const pad=Math.ceil(size*1.4);
+      const mkS=(glow)=>{ const k=mk(Math.ceil(tw+pad*2),Math.ceil(size*1.5+pad*2)), x=k.getContext('2d'); x.font=font; x.textBaseline='middle';
+        try{ x.letterSpacing=(size*0.09)+'px'; }catch(e){}
+        if(glow){ x.shadowColor='rgba(255,165,70,1)'; x.shadowBlur=size*0.9; x.fillStyle='#fff6e4'; x.fillText(name,pad,k.height/2); x.shadowBlur=size*0.35; x.fillText(name,pad,k.height/2); }
+        else { if(c.blur) x.filter=`blur(${c.blur}px)`; x.fillStyle='#f6d9aa'; x.fillText(name,pad,k.height/2); } return k; };
+      const x=W*c.x, y=y0+r*lh;
+      ITEMS.push({x,y,pad,dim:c.dim,a:mkS(false),b:mkS(true),rev:4+17.5*clamp(((x/W-0.28)/0.62)*0.80+(1-y/H)*0.20),pos:(x/W)*0.75+(1-y/H)*0.25});  size=colSize; } }
+}
+/* ---- ribbons of light ---- */
+const RIB=[{t0:0.4,dur:19,k:0,S:13},{t0:6.5,dur:17,k:1,S:10},{t0:12.5,dur:15,k:2,S:9}];
+function ry(u,t,k){ return H*(0.955-(0.84-0.13*k)*Math.pow(u,1.12)+0.045*k) + H*0.060*Math.sin(TAU*(1.25*u+0.17*k)+TAU*2*t/L) + H*0.026*Math.sin(TAU*2.9*u-TAU*3*t/L+k*1.7); }
+function ribbon(R,t,fade){
+  const head=clamp((t-R.t0)/R.dur); if(head<=0) return null; const done=head>=1, N=110, x0=-0.06*W, x1=1.06*W, xh=x0+(x1-x0)*head;
+  const live=done?0.70+0.12*cyc(t,5,R.k):1;
+  const grad=(a)=>{ const gr=g.createLinearGradient(x0,0,Math.max(xh,x0+1),0);
+    if(done){ gr.addColorStop(0,`rgba(255,150,60,${a*0.10})`); gr.addColorStop(0.5,`rgba(255,185,100,${a*0.55})`); gr.addColorStop(1,`rgba(255,160,70,${a*0.25})`); }
+    else { gr.addColorStop(0,`rgba(255,140,50,${a*0.06})`); gr.addColorStop(0.62,`rgba(255,165,80,${a*0.42})`); gr.addColorStop(0.93,`rgba(255,215,150,${a})`); gr.addColorStop(1,`rgba(255,240,210,${a})`); }
+    return gr; };
+  const path=(off)=>{ g.beginPath(); for(let i=0;i<=N;i++){ const u=head*i/N, x=x0+(x1-x0)*u; const y=ry(u,t,R.k)+off(u); i?g.lineTo(x,y):g.moveTo(x,y); } };
+  g.lineCap='round'; g.lineJoin='round';
+  for(const [lw,a] of [[52,0.05],[22,0.10],[9,0.20],[3.5,0.55]]){ g.lineWidth=lw; g.strokeStyle=grad(a*live*fade); path(()=>0); g.stroke(); }
+  for(let j=0;j<R.S;j++){ const f=j/(R.S-1)-0.5, ph=j*0.71+R.k*2.3;
+    g.lineWidth=j%4===0?2.2:1.1; g.strokeStyle=grad((j%4===0?0.85:0.40)*live*fade);
+    path(u=>{ const sp=H*(0.006+0.052*Math.pow(Math.sin(Math.PI*clamp(u*1.02)),1.5)*(0.55+0.45*Math.sin(TAU*(1.6*u)+ph+TAU*4*t/L))); return f*2*sp+H*0.004*Math.sin(TAU*7*u+ph*3-TAU*9*t/L); }); g.stroke(); }
+  if(!done){ const hy=ry(head,t,R.k); const rg=g.createRadialGradient(xh,hy,0,xh,hy,150); rg.addColorStop(0,`rgba(255,235,200,${0.75*fade})`); rg.addColorStop(0.18,`rgba(255,180,95,${0.30*fade})`); rg.addColorStop(1,'rgba(255,150,60,0)');
+    g.fillStyle=rg; g.fillRect(xh-150,hy-150,300,300);
+    const r=rng(900+R.k); for(let i=0;i<34;i++){ const back=r()*0.16, u=Math.max(0,head-back), px=x0+(x1-x0)*u+(r()-.5)*40, py=ry(u,t,R.k)+(r()-.5)*90*(0.3+back*5), tw=0.5+0.5*Math.sin(TAU*(t*1.5+r()*7));
+      g.fillStyle=`rgba(255,225,180,${(0.75-back*4)*tw*fade})`; g.beginPath(); g.arc(px,py,0.8+r()*1.8,0,TAU); g.fill(); } }
+  return done?null:{x:xh,y:ry(head,t,R.k)};
+}
+/* ---- frame ---- */
+function frame(t){
+  t=((t%L)+L)%L; const fade=1-ss(35.2,39.2,t), intro=ss(0,2.5,t);
+  g.setTransform(1,0,0,1,0,0); g.globalCompositeOperation='source-over'; g.globalAlpha=1; g.filter='none';
+  const bg=g.createLinearGradient(0,0,0,H); bg.addColorStop(0,'#0b0502'); bg.addColorStop(0.55,'#1c0c04'); bg.addColorStop(1,'#3a1806'); g.fillStyle=bg; g.fillRect(0,0,W,H);
+  g.globalCompositeOperation='lighter';
+  const amb=0.55+0.45*intro*(0.85+0.15*cyc(t,3));
+  wrap(G3, 26*cyc(t,1), 0.85*amb);                       // far glass sheet
+  wrap(P2, -18*cyc(t,1,1.1), 0.80*amb);
+  // names behind the front sheets
+  for(const it of ITEMS){ const k=t-it.rev; if(k<0) continue;
+    const hold=0.42*Math.exp(-Math.pow((((t-22)/11)*1.25-0.12)-it.pos,2)/0.006)*(t>21?1:0);       // a second light walks along the procession
+    const fl=Math.exp(-k/1.5), a=(it.dim+(1-it.dim)*fl*0.6)*ss(0,0.5,k)*fade, sx=it.x-it.pad, sy=it.y-it.a.height/2;
+    g.globalAlpha=clamp(a); g.drawImage(it.a,sx,sy);
+    g.globalAlpha=clamp(a*0.22); g.drawImage(it.a,sx+7+3*cyc(t,2,it.pos*9),sy+3);      // faint second image, as seen through layered glass
+    const gl=clamp(fl*0.95+hold)*fade; if(gl>0.01){ g.globalAlpha=gl; g.drawImage(it.b,sx,sy); } }
+  // logo
+  const la=ss(2.2,5.5,t)*fade; if(la>0){ g.globalAlpha=la*(0.92+0.08*cyc(t,6)); g.drawImage(logoSprite, W*0.040, H*0.47-logoSprite.height/2); }
+  wrap(G2, -34*cyc(t,1,0.6), 0.75*amb);                  // middle glass sheet
+  wrap(P1, 14*cyc(t,2,2.0), 0.9*amb);
+  g.globalAlpha=1; for(const R of RIB) ribbon(R,t,fade*intro);
+  wrap(G1, 20*cyc(t,2,0.3), 0.70*amb);                   // front glass sheet
+  // warm floor glow
+  g.globalAlpha=1; const fg=g.createLinearGradient(0,H,0,H*0.60); const fa=(0.50+0.07*cyc(t,7)+0.05*cyc(t,13,1))*(0.6+0.4*intro);
+  fg.addColorStop(0,`rgba(255,150,55,${fa})`); fg.addColorStop(0.35,`rgba(255,120,40,${fa*0.30})`); fg.addColorStop(1,'rgba(255,110,30,0)'); g.fillStyle=fg; g.fillRect(0,H*0.60,W,H*0.40);
+  g.globalCompositeOperation='source-over'; g.globalAlpha=1;
+  const vg=g.createRadialGradient(W/2,H*0.55,H*0.35,W/2,H*0.55,W*0.72); vg.addColorStop(0,'rgba(0,0,0,0)'); vg.addColorStop(1,'rgba(0,0,0,0.55)'); g.fillStyle=vg; g.fillRect(0,0,W,H);
+}
+window.renderNames=frame;
+build(); (document.fonts&&document.fonts.load?document.fonts.load('600 40px "Cormorant Garamond"'):Promise.resolve()).then(()=>{ build(); window.NAMES_READY=true; }).catch(()=>{ window.NAMES_READY=true; });
+/* ---- playback + editing ---- */
+window.VIS_N=true; new IntersectionObserver(es=>{ for(const e of es) window.VIS_N=e.isIntersecting; },{threshold:0.02}).observe(document.getElementById('vn'));
+let OFF=0; const scrub=document.getElementById('n_scrub'), clock=document.getElementById('n_clock');
+scrub.oninput=()=>{OFF=+scrub.value-(performance.now()/1000)}; scrub.onchange=()=>scrub.blur();
+const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+function tick(now){ if(!window.VIS_N){requestAnimationFrame(tick);return;}
+  const t=(window.FREEZE!=null)?window.FREEZE:(((now/1000)+OFF)%L+L)%L; frame(t); if(document.activeElement!==scrub) scrub.value=t; clock.textContent=fmt(t)+' / 0:40'; requestAnimationFrame(tick); }
+requestAnimationFrame(tick);
+const panel=document.getElementById('n_panel'), ta=document.getElementById('n_text'), cnt=document.getElementById('n_count');
+const parse=()=>ta.value.split('\n').map(x=>x.trim()).filter(Boolean), showCount=()=>{ const n=parse().length; cnt.textContent=n+' names'+(n===100?'':' (target 100)'); };
+document.getElementById('n_edit').onclick=()=>{ panel.hidden=!panel.hidden; if(!panel.hidden){ ta.value=NAMES.join('\n'); showCount(); } };
+ta.oninput=showCount;
+const apply=(list)=>{ NAMES=list; build(); try{ localStorage.setItem('ad100_names',JSON.stringify(list)); }catch(e){} OFF=3.5-(performance.now()/1000); };
+document.getElementById('n_apply').onclick=()=>{ const l=parse(); if(l.length) apply(l); showCount(); };
+document.getElementById('n_reset').onclick=()=>{ ta.value=DEFAULT_NAMES.join('\n'); apply(DEFAULT_NAMES.slice()); try{ localStorage.removeItem('ad100_names'); }catch(e){} showCount(); };
+document.getElementById('n_copy').onclick=(e)=>{ try{ navigator.clipboard.writeText(ta.value).then(()=>{ e.target.textContent='Copied ✓'; setTimeout(()=>e.target.textContent='Copy list',2000); }).catch(()=>{ ta.select(); }); }catch(x){ ta.select(); } };
 }
 </script>
 <script>
