@@ -24,6 +24,7 @@ export default function middleware(request) {
     if (path.startsWith('/r/')) return;                       // rooms and their assets
     if (path === '/api/notes') return;                        // comments left on rooms (api/notes.js)
     if (path === '/api/media') return;                        // photos a room's settings page edits online (api/media.js)
+    if (path === '/api/lyrics') return;                       // timed song lines a room's timeline editor saves online (api/lyrics.js)
     const m = path.match(/^\/([a-z0-9][a-z0-9-]{1,40})$/);    // open project pages: /<project> is r/<project>.html
     if (m && Object.prototype.hasOwnProperty.call(SHOW, m[1])) {
       const to = new URL(SHOW[m[1]], request.url);

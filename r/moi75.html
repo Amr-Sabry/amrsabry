@@ -103,6 +103,30 @@ kbd{font:inherit;font-size:12px;border:1px solid var(--line2);border-radius:4px;
 .robtn{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line2);background:#070c26;cursor:pointer;flex:none;white-space:nowrap}
 .robtn[aria-expanded=true]{background:var(--sapph);border-color:transparent;color:#fff}
 @media (max-width:820px){.logos{left:50%;top:auto;bottom:150px;gap:12px;padding:6px 12px}.logos img{height:26px}.logos img.moi{height:34px}.logos img.ao3{height:14px}.ro{inset-inline:8px;bottom:80px}.robtn{padding:0 10px}}
+.lt{position:fixed;bottom:86px;inset-inline-start:328px;inset-inline-end:12px;z-index:5;display:flex;flex-direction:column}
+.lt.off{display:none}
+.lt header{display:flex;align-items:center;gap:8px;padding:7px 12px;border-bottom:1px solid var(--line)}
+.lt h2{margin:0;font-size:14px;white-space:nowrap}.lt header .sp{flex:1}
+.lt header button{min-height:32px;padding:0 12px;border-radius:16px;border:1px solid var(--line2);background:#070c26;cursor:pointer;font-size:13px;white-space:nowrap}
+.lt header button.save{background:var(--amber);color:#1a0c00;border-color:transparent;font-weight:700}
+.lt header button.save.dirty{box-shadow:0 0 0 3px rgba(255,176,74,.3)}
+.lt header button:disabled{opacity:.4;cursor:default}
+.lt #ltMsg{font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ltScroll{overflow-x:auto;overflow-y:hidden;direction:ltr;scrollbar-width:thin}
+.ltInner{position:relative;height:62px;background:repeating-linear-gradient(to right,rgba(130,160,255,.14) 0 1px,transparent 1px var(--s5)),#050920;cursor:text}
+.ltInner .tick{position:absolute;top:1px;font-size:10px;color:var(--mute);transform:translateX(3px);pointer-events:none;font-variant-numeric:tabular-nums}
+.ltb{position:absolute;top:17px;height:38px;border-radius:6px;background:rgba(63,109,255,.32);border:1px solid rgba(127,159,255,.7);color:#fff;font-size:13px;line-height:36px;padding:0 7px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;direction:rtl;text-align:center;cursor:grab;touch-action:none;user-select:none}
+.ltb::before,.ltb::after{content:"";position:absolute;top:0;bottom:0;width:7px;cursor:ew-resize}.ltb::before{left:0}.ltb::after{right:0}
+.ltb.cur{background:rgba(255,176,74,.3);border-color:var(--amber)}
+.ltb.sel{background:rgba(255,255,255,.2);border-color:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+.ltph{position:absolute;top:0;bottom:0;width:2px;background:#fff;box-shadow:0 0 6px #fff;pointer-events:none}
+.ltEd{display:flex;align-items:center;gap:8px;padding:7px 12px;border-top:1px solid var(--line)}
+.ltEd input{background:#0a1030;border:1px solid var(--line2);border-radius:8px;padding:6px 10px;min-height:34px;font-size:15px}
+.ltEd input:focus-visible{outline:2px solid var(--sapph2);outline-offset:1px}
+.ltEd #ltText{flex:1;direction:rtl}.ltEd .num{width:84px;direction:ltr;text-align:center;font-variant-numeric:tabular-nums}
+.ltEd label{font-size:13px;color:var(--mute);display:flex;align-items:center;gap:6px;white-space:nowrap}
+.lt.on~.ro,.ro.up{bottom:262px}
+@media (max-width:820px){.lt{inset-inline:8px;bottom:80px}.ltEd{flex-wrap:wrap}}
 /* hud */
 .hud{position:fixed;top:12px;inset-inline-end:12px;width:260px;padding:12px 14px;z-index:4;pointer-events:none}
 .state{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
@@ -282,6 +306,13 @@ kbd{font:inherit;font-size:12px;border:1px solid var(--line2);border-radius:4px;
 <div class="logos glass" aria-label="وزارة الداخلية، Aroma Studios، AO3">
  <img class="moi" src="/r/moi75/logos/moi.png" alt="وزارة الداخلية"><i></i><img src="/r/moi75/logos/aroma.png" alt="Aroma Studios"><i></i><img class="ao3" src="/r/moi75/logos/ao3.png" alt="AO3">
 </div>
+<section class="lt glass on" id="lt" aria-label="لاير الكلمات">
+ <header><h2>لاير الكلمات</h2><span id="ltTrack" style="color:var(--mute);font-size:13px"></span><span class="sp"></span><span id="ltMsg"></span>
+  <button id="ltAdd">+ جملة</button><button id="ltDel" disabled>حذف</button><button id="ltSave" class="save">Save</button></header>
+ <div class="ltScroll" id="ltScroll"><div class="ltInner" id="ltInner"><div class="ltph" id="ltPh"></div></div></div>
+ <div class="ltEd"><input id="ltText" placeholder="اختار جملة من التايم لاين عشان تعدلها" disabled>
+  <label>من<input class="num" id="ltIn" inputmode="decimal" disabled></label><label>إلى<input class="num" id="ltOut" inputmode="decimal" disabled></label></div>
+</section>
 <section class="ro glass" id="ro" aria-label="Running order">
  <header><h2>Running Order للشاشات</h2><span id="roSum"></span><button class="btn" id="roCopy" style="min-height:34px;padding:0 12px">Copy</button></header>
  <div class="scroll"><table>
@@ -314,6 +345,7 @@ kbd{font:inherit;font-size:12px;border:1px solid var(--line2);border-radius:4px;
   <div class="top"><b id="tName">أوبريت «هأفضل هنا»</b><span id="tTime" dir="ltr">0:00 / 0:00</span></div>
   <div class="strip"><canvas id="strip"></canvas><div class="ph" id="ph"></div><input type="range" id="seek" min="0" max="1000" value="0" aria-label="مكان التشغيل"></div>
  </div>
+ <button class="robtn" id="ltBtn" aria-expanded="true">الكلمات</button>
  <button class="robtn" id="roBtn" aria-expanded="false">Running Order</button>
  <button class="deskbtn" id="deskBtn" aria-expanded="false">التحكم</button>
  <button class="render" id="renderBtn"><span class="dot"></span><span id="renderLbl">Render</span></button>
@@ -897,9 +929,64 @@ $('#fLyr').addEventListener('change',e=>{if(e.target.files[0])loadLyrics(e.targe
 $('#xLyr').addEventListener('click',()=>{LY.tracks=[];LY.name='';LY.last='x';try{localStorage.removeItem('moi75-lyrics-v3');}catch(e){}lyUi();});
 $('#tLyr').addEventListener('click',e=>{LY.show=!LY.show;LY.last='x';e.currentTarget.setAttribute('aria-pressed',LY.show);});
 $('#tTap').addEventListener('click',e=>{LY.tap=!LY.tap;LY.tapTrack=-1;e.currentTarget.setAttribute('aria-pressed',LY.tap);$('#tapHint').style.display=LY.tap?'block':'none';});
+// ---- lyrics layer on the timeline: one block per line, drag to move, drag the edges to trim, edit the text, Save online
+const LT={pps:30,i:-1,sel:-1,dirty:false,sig:'',drag:null};
+const ONLINE=/(^|\.)aromahub\.studio$/.test(location.hostname);
+const ltI=()=>PL.on&&musicSrc==='file'?PL.i:0, ltT=()=>PL.on&&musicSrc==='file'?aud.currentTime:position();
+const ltFmt=t=>{t=Math.max(0,t);const m=Math.floor(t/60);return m+':'+(t-m*60).toFixed(2).padStart(5,'0');};
+const ltParse=v=>{v=String(v).trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));const m=v.match(/^(?:(\d+):)?(\d+(?:\.\d+)?)$/);return m?(+(m[1]||0))*60+ +m[2]:NaN;};
+function ltLines(){const i=ltI();if(!LY.tracks[i])LY.tracks[i]=[];const L=LY.tracks[i];L.forEach((l,j)=>{if(l.e==null||!(l.e>l.t))l.e=Math.min(L[j+1]?L[j+1].t:l.t+3,l.t+6);});return L;}
+function ltDirty(){LT.dirty=true;LY.last='';$('#ltSave').classList.add('dirty');$('#ltMsg').textContent='فيه تعديلات مش محفوظة';try{localStorage.setItem('moi75-lyrics-draft',JSON.stringify({name:LY.name,tracks:LY.tracks}));}catch(e){}}
+function ltRender(){const el=$('#ltInner'),L=ltLines(),d=lyDur(ltI())||60;LT.i=ltI();el.style.width=Math.round(d*LT.pps)+'px';el.style.setProperty('--s5',(5*LT.pps)+'px');
+ [...el.querySelectorAll('.ltb,.tick')].forEach(n=>n.remove());
+ for(let t=0;t<d;t+=5){const k=document.createElement('span');k.className='tick';k.style.left=(t*LT.pps)+'px';k.textContent=fmt(t);el.append(k);}
+ L.forEach((l,j)=>{const b=document.createElement('div');b.className='ltb'+(j===LT.sel?' sel':'');b.dataset.j=j;b.style.left=(l.t*LT.pps)+'px';b.style.width=Math.max(10,(l.e-l.t)*LT.pps)+'px';b.textContent=l.text;b.title=l.text;el.append(b);});
+ $('#ltTrack').textContent=(PL.list[LT.i]?PL.list[LT.i].name:'')+' · '+L.length+' جملة';ltEditor();LT.sig=LT.i+'|'+L.length+'|'+d;}
+function ltEditor(){const L=ltLines(),l=L[LT.sel],on=!!l;['#ltText','#ltIn','#ltOut'].forEach(q=>$(q).disabled=!on);$('#ltDel').disabled=!on;
+ if(document.activeElement!==$('#ltText'))$('#ltText').value=on?l.text:'';if(document.activeElement!==$('#ltIn'))$('#ltIn').value=on?ltFmt(l.t):'';if(document.activeElement!==$('#ltOut'))$('#ltOut').value=on?ltFmt(l.e):'';}
+function ltSelect(j,seekTo){LT.sel=j;[...$('#ltInner').querySelectorAll('.ltb')].forEach(b=>b.classList.toggle('sel',+b.dataset.j===j));ltEditor();if(seekTo&&j>=0)ltSeek(ltLines()[j].t+.01);}
+function ltSeek(t){const d=lyDur(ltI());t=clamp(t,0,Math.max(0,d-.05));if(PL.on&&musicSrc==='file')plGo(PL.i,t,playing);else{const D=duration();if(isFinite(D)&&D>0)seek(t/D);}}
+function ltSort(){const L=ltLines(),cur=L[LT.sel];L.sort((a,b)=>a.t-b.t);LT.sel=cur?L.indexOf(cur):-1;}
+$('#ltInner').addEventListener('pointerdown',e=>{const b=e.target.closest('.ltb'),el=$('#ltInner'),x=e.clientX-el.getBoundingClientRect().left;
+ if(!b){ltSelect(-1);ltSeek(x/LT.pps);return;}
+ const j=+b.dataset.j,l=ltLines()[j],r=b.getBoundingClientRect(),mode=e.clientX-r.left<8?'l':r.right-e.clientX<8?'r':'m';
+ ltSelect(j);LT.drag={j,mode,x0:e.clientX,t0:l.t,e0:l.e,moved:false,b};b.setPointerCapture(e.pointerId);e.preventDefault();});
+$('#ltInner').addEventListener('pointermove',e=>{const g=LT.drag;if(!g)return;const dx=(e.clientX-g.x0)/LT.pps;if(Math.abs(e.clientX-g.x0)<3&&!g.moved)return;g.moved=true;
+ const L=ltLines(),l=L[g.j],d=lyDur(ltI());
+ if(g.mode==='m'){const len=g.e0-g.t0;l.t=clamp(g.t0+dx,0,d-len);l.e=l.t+len;}else if(g.mode==='l')l.t=clamp(g.t0+dx,0,l.e-.2);else l.e=clamp(g.e0+dx,l.t+.2,d);
+ l.t=Math.round(l.t*100)/100;l.e=Math.round(l.e*100)/100;l.fixed=true;g.b.style.left=(l.t*LT.pps)+'px';g.b.style.width=Math.max(10,(l.e-l.t)*LT.pps)+'px';ltEditor();LY.last='';});
+const ltUp=()=>{const g=LT.drag;if(!g)return;LT.drag=null;if(g.moved){ltSort();ltDirty();ltRender();}else ltSeek(ltLines()[g.j].t+.01);};
+$('#ltInner').addEventListener('pointerup',ltUp);$('#ltInner').addEventListener('pointercancel',ltUp);
+$('#ltInner').addEventListener('dblclick',e=>{if(e.target.closest('.ltb')){$('#ltText').focus();$('#ltText').select();}});
+$('#ltText').addEventListener('input',e=>{const l=ltLines()[LT.sel];if(!l)return;l.text=e.target.value;const b=$('#ltInner').querySelector('.ltb[data-j="'+LT.sel+'"]');if(b){b.textContent=l.text;b.title=l.text;}ltDirty();});
+$('#ltText').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')e.target.blur();});
+['#ltIn','#ltOut'].forEach((q,k)=>{$(q).addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')e.target.blur();});
+ $(q).addEventListener('change',e=>{const l=ltLines()[LT.sel],v=ltParse(e.target.value);if(!l||!isFinite(v)){ltEditor();return;}if(k===0){const len=l.e-l.t;l.t=Math.max(0,v);if(l.e<=l.t)l.e=l.t+len;}else l.e=Math.max(l.t+.2,v);l.fixed=true;ltSort();ltDirty();ltRender();});});
+$('#ltAdd').addEventListener('click',()=>{const L=ltLines(),t=Math.round(ltT()*100)/100,nl={t,e:Math.min(t+3,lyDur(ltI())),text:'جملة جديدة',fixed:true};L.push(nl);L.sort((a,b)=>a.t-b.t);LT.sel=L.indexOf(nl);ltDirty();ltRender();$('#ltText').focus();$('#ltText').select();});
+$('#ltDel').addEventListener('click',()=>{const L=ltLines();if(!L[LT.sel])return;L.splice(LT.sel,1);LT.sel=-1;ltDirty();ltRender();});
+$('#ltBtn').addEventListener('click',e=>{const off=$('#lt').classList.toggle('off');$('#lt').classList.toggle('on',!off);e.currentTarget.setAttribute('aria-expanded',!off);});
+$('#ltSave').addEventListener('click',async()=>{const body=JSON.stringify({name:LY.name||'هأفضل هنا',tracks:LY.tracks.map(tr=>(tr||[]).filter(l=>l.text&&l.text.trim()).map(l=>({t:l.t,e:l.e!=null?l.e:l.t+3,text:l.text.trim()})))});
+ const done=m=>{LT.dirty=false;$('#ltSave').classList.remove('dirty');$('#ltMsg').textContent=m;try{localStorage.removeItem('moi75-lyrics-draft');}catch(e){}};
+ if(!ONLINE){try{localStorage.setItem('moi75-lyrics-v3',body);done('اتحفظ على الجهاز ده بس. الحفظ أونلاين شغال من لينك Aroma Hub');}catch(e){$('#ltMsg').textContent='الحفظ فشل';}return;}
+ $('#ltSave').disabled=true;$('#ltMsg').textContent='بيحفظ…';
+ try{const r=await fetch('/api/lyrics?room=moi75',{method:'POST',headers:{'content-type':'application/json'},body});const j=await r.json().catch(()=>({}));
+  if(r.ok&&j.ok)done('اتحفظ أونلاين · '+j.lines+' جملة · '+new Date(j.at).toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'}));else $('#ltMsg').textContent='الحفظ فشل ('+(j.error||r.status)+'). التعديلات لسه عندك، جرّب تاني';}
+ catch(e){$('#ltMsg').textContent='مفيش اتصال. التعديلات لسه عندك، جرّب تاني';}
+ $('#ltSave').disabled=false;});
+addEventListener('beforeunload',e=>{if(LT.dirty){e.preventDefault();e.returnValue='';}});
+function ltTick(){if($('#lt').classList.contains('off'))return;const i=ltI(),L=LY.tracks[i]||[],sig=i+'|'+L.length+'|'+(lyDur(i)||60);if(sig!==LT.sig&&!LT.drag){if(i!==LT.i)LT.sel=-1;ltRender();}
+ const t=ltT(),x=t*LT.pps;$('#ltPh').style.left=x+'px';
+ if(playing&&!LT.drag){const sc=$('#ltScroll');if(x<sc.scrollLeft+40||x>sc.scrollLeft+sc.clientWidth-80)sc.scrollLeft=Math.max(0,x-sc.clientWidth*.3);}
+ let cj=-1;for(let k=0;k<L.length;k++){if(L[k].t<=t&&t<(L[k].e!=null?L[k].e:L[k].t+3))cj=k;}
+ if(cj!==LT.curJ){LT.curJ=cj;[...$('#ltInner').querySelectorAll('.ltb')].forEach(b=>b.classList.toggle('cur',+b.dataset.j===cj));}}
 lyUi();
 // bundled song lines with timings taken from the recordings; a file the viewer loads replaces them
-if(!LY.tracks.some(t=>t.length))fetch('/r/moi75/lyrics.json').then(r=>r.ok?r.json():null).then(v=>{if(!v||!v.tracks||LY.tracks.some(x=>x.length))return;LY.tracks=v.tracks.map(tr=>tr.map(l=>({t:l.t,e:l.e,text:l.text,fixed:true})));LY.name=v.name;LY.last='';lyUi();}).catch(()=>{});
+{const apply=(v,src)=>{if(!v||!v.tracks)return false;LY.tracks=v.tracks.map(tr=>(tr||[]).map(l=>({t:l.t,e:l.e,text:l.text,fixed:true})));LY.name=v.name||'هأفضل هنا';LY.last='';LT.sig='';lyUi();$('#ltMsg').textContent=src;return true;};
+ const bundled=()=>fetch('/r/moi75/lyrics.json').then(r=>r.ok?r.json():null).then(v=>apply(v,'النسخة الأساسية')).catch(()=>{});
+ let draft=null;try{draft=JSON.parse(localStorage.getItem('moi75-lyrics-draft')||'null');}catch(e){}
+ if(draft&&draft.tracks){apply(draft,'رجّعت تعديلاتك اللي ماتحفظتش');LT.dirty=true;$('#ltSave').classList.add('dirty');}
+ else if(ONLINE)fetch('/api/lyrics?room=moi75',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(!(v&&v.ok&&apply(v,'آخر حفظ أونلاين · '+new Date(v.at).toLocaleString('ar-EG',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))))bundled();}).catch(bundled);
+ else if(!LY.tracks.some(t=>t.length))bundled();}
 function clearMusic(){ if(playing)pause(); idb('readwrite',st=>st.delete('operetta')).catch(()=>{}); PL.on=false; aud.removeAttribute('src'); aud.load(); hasMusic=false; musicName=''; $('#xMusic').classList.remove('on'); $('#musicSrc option[value=file]').disabled=true; setMusicSrc(hasVideo?'video':'demo'); }
 function clearContent(){ if(playing&&master()==='vid')pause(); vid.pause(); vid.removeAttribute('src'); vid.load(); hasVideo=false;
  $('#musicSrc option[value=video]').disabled=true; if(musicSrc==='video')setMusicSrc(hasMusic?'file':'demo');
@@ -1221,7 +1308,7 @@ const black=()=>{S.blackout=!S.blackout;$('#eBlack').setAttribute('aria-pressed'
 $('#eFlash').addEventListener('click',flash);$('#eBlack').addEventListener('click',black);$('#eNext').addEventListener('click',newCue);
 $('#deskBtn').addEventListener('click',e=>{const o=$('#desk').classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',o);});
 addEventListener('keydown',e=>{
- if(e.target.matches('input[type=file],select'))return;
+ if(e.target.matches('input[type=file],select,input:not([type=range]),textarea'))return;
  if(e.code==='Space'&&!e.target.matches('button')){e.preventDefault();playing?pause():play();}
  else if(e.key==='Enter'&&LY.tap){e.preventDefault();lyTap();}
  else if(e.key==='f'||e.key==='F')flash(); else if(e.key==='b'||e.key==='B')black(); else if(e.key==='n'||e.key==='N')newCue();
@@ -1307,7 +1394,7 @@ function tick(t){
  if(playing&&hasVideo)syncVideo(false);
  if(!playing&&S.stateEff!==(ui.mood==='auto'?'calm':ui.mood)){S.stateEff=ui.mood==='auto'?'calm':ui.mood;}
  updateFixtures(dt); updateCamera(dt); updateHud(dt); drawStrip();
- lyTick();
+ lyTick(); ltTick();
  composer.render();
 }
 newCue();
