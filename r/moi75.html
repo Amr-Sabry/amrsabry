@@ -248,7 +248,7 @@ kbd{font:inherit;font-size:12px;border:1px solid var(--line2);border-radius:4px;
    <div class="fd"><span>Haze</span><input type="range" id="kHaze" min="0" max="100" value="60"><output>60</output></div>
    <div class="fd"><span>السرعة</span><input type="range" id="kSpeed" min="20" max="200" value="100"><output>100</output></div>
    <div class="fd"><span>حساسية Beat</span><input type="range" id="kSens" min="0" max="100" value="55"><output>55</output></div>
-   <div class="fd"><span>نور الشاشات</span><input type="range" id="kScreen" min="10" max="150" value="90"><output>90</output></div>
+   <div class="fd"><span>نور الشاشات</span><input type="range" id="kScreen" min="10" max="150" value="58"><output>58</output></div>
    <div class="fd"><span>Glow</span><input type="range" id="kGlow" min="0" max="150" value="80"><output>80</output></div>
    <div class="fd"><span>لمعة الأرضية</span><input type="range" id="kFloor" min="0" max="100" value="55"><output>55</output></div>
   </div>
@@ -829,7 +829,10 @@ function afterContent(){
 // default wall: the five approved stills laid out as one pixel map (LO, LI, C, RI, RO)
 const DEF={ready:false,name:'المحتوى الافتراضي (شعار الجمهورية)'};
 function useDefault(){ if(!DEF.ready)return false; Object.assign(content,{kind:'img',el:DEF.img,tex:DEF.tex,aspect:WALL_W/HSPAN,name:DEF.name}); mapMode='span'; $('#mapMode').value='span'; $('#nContent').textContent=DEF.name; $('#xContent').classList.remove('on'); prevSmall=null; computeMapping(); return true; }
-{const im=new Image(); im.onload=()=>{DEF.img=im;DEF.tex=new THREE.Texture(im);DEF.tex.minFilter=THREE.LinearFilter;DEF.tex.needsUpdate=true;DEF.ready=true;if(content.kind==='proc')useDefault();}; im.src='/r/moi75/default-wall.jpg';}
+{const im=new Image(); im.onload=()=>{DEF.img=im;DEF.tex=new THREE.Texture(im);DEF.tex.minFilter=THREE.LinearFilter;DEF.tex.needsUpdate=true;DEF.ready=true;if(content.kind==='proc')useDefault();}; im.src='/r/moi75/default-wall.jpg';
+ const im2=new Image(); im2.onload=()=>{DEF.img2=im2;DEF.tex2=new THREE.Texture(im2);DEF.tex2.minFilter=THREE.LinearFilter;DEF.tex2.needsUpdate=true;}; im2.src='/r/moi75/lyrics-wall.jpg';}
+// while a lyric line is on, the default wall swaps the eagle for the plain steps background
+function lyBg(on){ if(!DEF.ready||!DEF.tex2||content.kind!=='img'||(content.el!==DEF.img&&content.el!==DEF.img2))return; const want=on?DEF.img2:DEF.img; if(content.el===want)return; content.el=want; content.tex=on?DEF.tex2:DEF.tex; computeMapping(); }
 // per-screen content: each screen can carry its own image or video
 const KEYS=['LO','LI','C','RI','RO'];
 function ownClear(i){const s=screens[i],o=s.own;if(!o)return;if(o.kind==='vid'){o.el.pause();o.el.removeAttribute('src');o.el.load();o.el.remove();}o.tex.dispose();s.own=null;$('#scr5').children[i].classList.remove('set');}
@@ -888,10 +891,12 @@ async function loadLyrics(file){const n=file.name.toLowerCase();let text='';
   else text=await file.text();
  }catch(e){toast('مقدرتش أقرا ملف الكلمات ده');return;}
  const secs=lyParse(text);if(!secs.length){toast('ملقتش كلمات في الملف ده');return;}lySet(secs,file.name);}
-function lyTick(){let i=0,t=position();if(PL.on&&musicSrc==='file'){i=PL.i;t=aud.currentTime;}else if(musicSrc==='demo'){lyDraw('','');return;}
- const L=LY.tracks[i];if(!L||!L.length||!LY.show){lyDraw('','');lyMesh.visible=false;return;}
+function lyTick(){let i=0,t=position();if(PL.on&&musicSrc==='file'){i=PL.i;t=aud.currentTime;}else if(musicSrc==='demo'){lyDraw('','');lyBg(false);return;}
+ const L=LY.tracks[i];if(!L||!L.length||!LY.show||!playing){lyDraw('','');lyMesh.visible=false;lyBg(false);return;}
  let j=-1;for(let k=0;k<L.length;k++){if(L[k].t<=t)j=k;else break;}LY.cur=[i,j];
- if(j<0){lyDraw('','');return;}lyDraw(L[j].text,L[j+1]?L[j+1].text:'');}
+ // a line stays up for its reading time; in the gaps (music only) the eagle comes back
+ const on=j>=0&&(!L[j].fixed||(t-L[j].t)<Math.max(3.5,2.5+L[j].text.length*.11));
+ if(!on){lyDraw('','');lyBg(false);return;}lyBg(true);lyDraw(L[j].text,L[j+1]&&(L[j+1].t-t)<6?L[j+1].text:'');}
 function lyTap(){if(!LY.tap||!playing)return;const i=PL.on&&musicSrc==='file'?PL.i:0,t=PL.on&&musicSrc==='file'?aud.currentTime:position(),L=LY.tracks[i];if(!L||!L.length)return;
  let j=L.findIndex(l=>!l.fixed);if(LY.tapTrack!==i){LY.tapTrack=i;L.forEach(l=>l.fixed=false);j=0;}if(j<0)return;L[j].t=t;L[j].fixed=true;
  const rest=L.slice(j+1),d=lyDur(i);let tot=0,a=0;rest.forEach(l=>tot+=Math.max(8,l.text.length));
