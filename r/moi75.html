@@ -851,17 +851,16 @@ const LY={tracks:[],name:'',show:true,tap:false,next:0,last:''};
 const lyC=document.createElement('canvas');lyC.width=2048;lyC.height=300;const lyX=lyC.getContext('2d');
 const lyTex=new THREE.CanvasTexture(lyC);lyTex.minFilter=THREE.LinearFilter;
 const lyMesh=new THREE.Mesh(new THREE.PlaneGeometry(STG.cW*.94,STG.cW*.94*300/2048),new THREE.MeshBasicMaterial({map:lyTex,transparent:true,depthWrite:false}));
-lyMesh.position.set(0,-STG.cH*.33,.03);screens[2].mesh.add(lyMesh);lyMesh.visible=false;
+lyMesh.position.set(0,0,.03);screens[2].mesh.add(lyMesh);lyMesh.visible=false;
 function lyDraw(cur,nxt){const k=cur+'|'+nxt;if(k===LY.last)return;LY.last=k;lyX.clearRect(0,0,2048,300);lyMesh.visible=!!cur&&LY.show;if(!cur)return;
- const g=lyX.createLinearGradient(0,0,0,300);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.25,'rgba(0,0,0,.6)');g.addColorStop(1,'rgba(0,0,0,.72)');lyX.fillStyle=g;lyX.fillRect(0,0,2048,300);
- lyX.direction='rtl';lyX.textAlign='center';lyX.textBaseline='middle';let fs=104;lyX.font='700 '+fs+'px "GESS","GE SS Two","IBM Plex Sans Arabic",sans-serif';
- while(lyX.measureText(cur).width>1960&&fs>44){fs-=6;lyX.font='700 '+fs+'px "GESS","GE SS Two","IBM Plex Sans Arabic",sans-serif';}
- lyX.fillStyle='#fff';lyX.shadowColor='rgba(0,0,0,.9)';lyX.shadowBlur=14;lyX.fillText(cur,1024,nxt?120:150);
- if(nxt){let f2=50;lyX.font='500 '+f2+'px "GESS","GE SS Two","IBM Plex Sans Arabic",sans-serif';while(lyX.measureText(nxt).width>1900&&f2>28){f2-=4;lyX.font='500 '+f2+'px "GESS","GE SS Two","IBM Plex Sans Arabic",sans-serif';}lyX.fillStyle='rgba(255,220,170,.82)';lyX.fillText(nxt,1024,236);}
+ const g=lyX.createRadialGradient(1024,150,40,1024,150,1000);g.addColorStop(0,'rgba(0,0,0,.62)');g.addColorStop(.7,'rgba(0,0,0,.3)');g.addColorStop(1,'rgba(0,0,0,0)');lyX.fillStyle=g;lyX.fillRect(0,0,2048,300);
+ lyX.direction='rtl';lyX.textAlign='center';lyX.textBaseline='middle';let fs=132;lyX.font='700 '+fs+'px "GESS","GE SS Two","IBM Plex Sans Arabic",sans-serif';
+ while(lyX.measureText(cur).width>1900&&fs>48){fs-=6;lyX.font='700 '+fs+'px "GESS","GE SS Two","IBM Plex Sans Arabic",sans-serif';}
+ lyX.fillStyle='#fff';lyX.shadowColor='rgba(0,0,0,.95)';lyX.shadowBlur=18;lyX.fillText(cur,1024,154);
  lyX.shadowBlur=0;lyTex.needsUpdate=true;}
 function lyDur(i){return PL.list[i]?PL.list[i].dur:duration();}
 function lyAuto(i){const L=LY.tracks[i];if(!L||!L.length)return;const d=lyDur(i)||60,lead=Math.min(12,d*.07),span=d*.93-lead;let tot=0;const w=L.map(l=>Math.max(8,l.text.length));w.forEach(x=>tot+=x);let acc=0;L.forEach((l,j)=>{if(!l.fixed)l.t=lead+span*acc/tot;acc+=w[j];});}
-function lySave(){try{localStorage.setItem('moi75-lyrics',JSON.stringify({name:LY.name,tracks:LY.tracks}));}catch(e){}}
+function lySave(){try{localStorage.setItem('moi75-lyrics-v3',JSON.stringify({name:LY.name,tracks:LY.tracks}));}catch(e){}}
 function lySet(sections,name){const n=Math.max(1,PL.list.length);let tr;
  if(sections.length===n)tr=sections;else if(sections.length>n){tr=sections.slice(0,n-1);tr.push([].concat(...sections.slice(n-1)));}
  else{tr=sections.slice();while(tr.length<n)tr.push([]);}
@@ -886,21 +885,21 @@ function lyTick(){let i=0,t=position();if(PL.on&&musicSrc==='file'){i=PL.i;t=aud
  const L=LY.tracks[i];if(!L||!L.length||!LY.show||!playing){lyDraw('','');lyMesh.visible=false;lyBg(false);return;}
  let j=-1;for(let k=0;k<L.length;k++){if(L[k].t<=t)j=k;else break;}LY.cur=[i,j];
  // a line stays up for its reading time; in the gaps (music only) the eagle comes back
- const on=j>=0&&(!L[j].fixed||(t-L[j].t)<Math.max(3.5,2.5+L[j].text.length*.11));
+ const on=j>=0&&(L[j].e!=null?t<L[j].e+.5:(!L[j].fixed||(t-L[j].t)<Math.max(3.5,2.5+L[j].text.length*.11)));
  if(!on){lyDraw('','');lyBg(false);return;}lyBg(true);lyDraw(L[j].text,L[j+1]&&(L[j+1].t-t)<6?L[j+1].text:'');}
 function lyTap(){if(!LY.tap||!playing)return;const i=PL.on&&musicSrc==='file'?PL.i:0,t=PL.on&&musicSrc==='file'?aud.currentTime:position(),L=LY.tracks[i];if(!L||!L.length)return;
- let j=L.findIndex(l=>!l.fixed);if(LY.tapTrack!==i){LY.tapTrack=i;L.forEach(l=>l.fixed=false);j=0;}if(j<0)return;L[j].t=t;L[j].fixed=true;
+ let j=L.findIndex(l=>!l.fixed);if(LY.tapTrack!==i){LY.tapTrack=i;L.forEach(l=>{l.fixed=false;l.e=null;});j=0;}if(j<0)return;L[j].t=t;L[j].e=null;L[j].fixed=true;
  const rest=L.slice(j+1),d=lyDur(i);let tot=0,a=0;rest.forEach(l=>tot+=Math.max(8,l.text.length));
  rest.forEach(l=>{const w=Math.max(8,l.text.length);l.t=t+(d*.97-t)*((a+w*.6)/Math.max(1,tot));a+=w;});
  LY.last='';lySave();}
-try{const v=JSON.parse(localStorage.getItem('moi75-lyrics')||'null');if(v&&v.tracks){LY.tracks=v.tracks;LY.name=v.name;}}catch(e){}
+try{const v=JSON.parse(localStorage.getItem('moi75-lyrics-v3')||'null');if(v&&v.tracks){LY.tracks=v.tracks;LY.name=v.name;}}catch(e){}
 $('#fLyr').addEventListener('change',e=>{if(e.target.files[0])loadLyrics(e.target.files[0]);e.target.value='';});
-$('#xLyr').addEventListener('click',()=>{LY.tracks=[];LY.name='';LY.last='x';try{localStorage.removeItem('moi75-lyrics');}catch(e){}lyUi();});
+$('#xLyr').addEventListener('click',()=>{LY.tracks=[];LY.name='';LY.last='x';try{localStorage.removeItem('moi75-lyrics-v3');}catch(e){}lyUi();});
 $('#tLyr').addEventListener('click',e=>{LY.show=!LY.show;LY.last='x';e.currentTarget.setAttribute('aria-pressed',LY.show);});
 $('#tTap').addEventListener('click',e=>{LY.tap=!LY.tap;LY.tapTrack=-1;e.currentTarget.setAttribute('aria-pressed',LY.tap);$('#tapHint').style.display=LY.tap?'block':'none';});
 lyUi();
-// bundled script text (converted from the operetta PDF); a file the viewer loads replaces it
-if(!LY.tracks.some(t=>t.length))fetch('/r/moi75/lyrics.txt').then(r=>r.ok?r.text():'').then(t=>{if(!t||/^\s*</.test(t))return;const secs=lyParse(t);if(secs.length&&!LY.tracks.some(x=>x.length)){const tt=$('#toast').textContent;lySet(secs,'هأفضل هنا');$('#toast').classList.remove('on');}}).catch(()=>{});
+// bundled song lines with timings taken from the recordings; a file the viewer loads replaces them
+if(!LY.tracks.some(t=>t.length))fetch('/r/moi75/lyrics.json').then(r=>r.ok?r.json():null).then(v=>{if(!v||!v.tracks||LY.tracks.some(x=>x.length))return;LY.tracks=v.tracks.map(tr=>tr.map(l=>({t:l.t,e:l.e,text:l.text,fixed:true})));LY.name=v.name;LY.last='';lyUi();}).catch(()=>{});
 function clearMusic(){ if(playing)pause(); idb('readwrite',st=>st.delete('operetta')).catch(()=>{}); PL.on=false; aud.removeAttribute('src'); aud.load(); hasMusic=false; musicName=''; $('#xMusic').classList.remove('on'); $('#musicSrc option[value=file]').disabled=true; setMusicSrc(hasVideo?'video':'demo'); }
 function clearContent(){ if(playing&&master()==='vid')pause(); vid.pause(); vid.removeAttribute('src'); vid.load(); hasVideo=false;
  $('#musicSrc option[value=video]').disabled=true; if(musicSrc==='video')setMusicSrc(hasMusic?'file':'demo');
