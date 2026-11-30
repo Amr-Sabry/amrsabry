@@ -733,7 +733,7 @@ function plGo(i,t,auto){PL.i=i;const want=PL.list[i].url||PL.list[i].src;if(PL.c
  if(aud.readyState>=1)set(); else aud.addEventListener('loadedmetadata',set,{once:true}); plUi();}
 function enablePlaylist(){PL.on=true;hasMusic=true;musicName=PL.title+' ('+PL.list.length+' تراكات)';PL.cur='';$('#xMusic').classList.remove('on');$('#musicSrc option[value=file]').disabled=false;plGo(0,0,false);setMusicSrc('file');plUi();}
 // keep each track in memory so seeking works everywhere
-PL.list.forEach((t,i)=>fetch('/r/moi75/'+t.src).then(r=>r.ok?r.blob():null).then(b=>{if(!b||!/audio|octet/.test(b.type)){if(i===0)plFallback();return;}if(!PL.bundled)return;t.url=URL.createObjectURL(b);if(PL.on&&PL.i===i&&!playing)plGo(i,aud.currentTime||0,false);}).catch(()=>{if(i===0)plFallback();}));
+PL.list.forEach((t,i)=>fetch('/r/moi75/'+t.src.replace('stage_','amr_shorta_2027_stage_')).then(r=>r.ok&&/audio|octet/.test(r.headers.get('content-type')||'')?r:fetch('/r/moi75/'+t.src)).then(r=>r.ok?r.blob():null).then(b=>{if(!b||!/audio|octet/.test(b.type)){if(i===0)plFallback();return;}if(!PL.bundled)return;t.url=URL.createObjectURL(b);if(PL.on&&PL.i===i&&!playing)plGo(i,aud.currentTime||0,false);}).catch(()=>{if(i===0)plFallback();}));
 plBuild();
 $('#pl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(musicSrc!=='file')setMusicSrc('file');plGo(+b.dataset.i,0,playing);if(!playing)play();});
 function duration(){const m=master();return m==='aud'?(PL.on?PL.total:aud.duration):m==='vid'?vid.duration:DEMO.len;}
