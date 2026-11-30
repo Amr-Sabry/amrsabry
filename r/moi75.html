@@ -146,7 +146,7 @@ kbd{font:inherit;font-size:12px;border:1px solid var(--line2);border-radius:4px;
 <aside class="desk glass" id="desk">
  <div class="desk-head">
   <h1>محاكي مسرح «رسالة أمان»</h1>
-  <p>خمس شاشات، بلاتفورم 3 درجات، وإضاءة بتمشي مع المزيكا والمحتوى</p>
+  <p>خمس شاشات بمقاساتها الحقيقية، وإضاءة بتمشي مع المزيكا والمحتوى</p>
  </div>
  <div class="desk-body">
   <div class="sec">
@@ -191,6 +191,7 @@ kbd{font:inherit;font-size:12px;border:1px solid var(--line2);border-radius:4px;
     <button id="tGod" aria-pressed="true">شعاع من فوق</button>
     <button id="tCrowd" aria-pressed="true">الجمهور</button>
     <button id="tPerf" aria-pressed="false">ممثلين للمقاس</button>
+    <button id="tSize" aria-pressed="true">مقاسات الشاشات</button>
    </div>
   </div>
 
@@ -338,7 +339,8 @@ const FloorShader={
   gl_FragColor=vec4(vec3(.004,.005,.010)+r*uStrength*color*fade,1.0);}`
 };
 /* ---------- stage layout, measured from the approved MOI_75 deck renders (page 41; scale from the performers in page 10) ---------- */
-const STG={backZ:-7.2,scrZ:-7.3,cW:9.2,cH:4.4,cB:1.1};
+const PITCH=.00275;
+const STG={backZ:-7.2,scrZ:-7.3,cW:3584*PITCH,cH:1536*PITCH,cB:1.1};
 let SCREEN_BRIGHT=.9;
 const floor=new THREE.Reflector(new THREE.PlaneGeometry(24,9.2),{clipBias:.003,textureWidth:512,textureHeight:512,color:0xffffff,shader:FloorShader});
 floor.rotation.x=-Math.PI/2; floor.position.set(0,0,-3.6); scene.add(floor);
@@ -354,7 +356,7 @@ portal.position.set(0,5,-7.45); scene.add(portal);
 // U-shaped steps (as in last year's ceremony video): a back run under the centre screen and two side runs
 // along the inner side screens, wrapping a flat open floor. Plain black, no LED.
 const tierBoxes=[],strips=[];
-const STEP={n:4,rise:.2,tread:.4,top:.5,bx:5.3,fx:5.75,fz:-4.9};
+const STEP={n:4,rise:.2,tread:.4,top:.5,bx:4.95,fx:5.55,fz:-5.0};
 for(let k=1;k<=STEP.n;k++){
  const h=STEP.rise*k,d=STEP.top+STEP.tread*(STEP.n-k),B=STG.backZ;
  const sh=new THREE.Shape();
@@ -379,16 +381,17 @@ void main(){vec2 uv=uOff+vUv*uScale;vec3 c=texture2D(map,uv).rgb;
  gl_FragColor=vec4(c*uBright+vec3(.005,.006,.011),1.0);}`;
 // left to right as seen from the audience; side screens: inner edge point + angle toward the audience
 const SCREENS=[
- {k:'LO',w:1.61,h:6.0, b:.05,edge:[-5.75,-4.1],a:60},
- {k:'LI',w:2.62,h:4.8,b:.85,edge:[-4.6,-6.8],a:73},
- {k:'C', w:STG.cW,h:STG.cH,b:STG.cB},
- {k:'RI',w:2.62,h:4.8,b:.85,edge:[4.6,-6.8],a:73},
- {k:'RO',w:1.61,h:6.0, b:.05,edge:[5.75,-4.1],a:60}];
-const HMAX=Math.max(...SCREENS.map(d=>d.b+d.h));
+ {k:'LO',px:[768,1664],w:768*PITCH,h:1664*PITCH,b:1.1-128*PITCH,edge:[-5.95,-4.75],a:60},
+ {k:'LI',px:[768,1536],w:768*PITCH,h:1536*PITCH,b:1.1,edge:[-5.0,-7.0],a:73},
+ {k:'C', px:[3584,1536],w:STG.cW,h:STG.cH,b:STG.cB},
+ {k:'RI',px:[768,1536],w:768*PITCH,h:1536*PITCH,b:1.1,edge:[5.0,-7.0],a:73},
+ {k:'RO',px:[768,1664],w:768*PITCH,h:1664*PITCH,b:1.1-128*PITCH,edge:[5.95,-4.75],a:60}];
+const HMAX=Math.max(...SCREENS.map(d=>d.b+d.h)),BMIN=Math.min(...SCREENS.map(d=>d.b)),HSPAN=HMAX-BMIN;
+const sizeLabels=[];
 const screens=[];
 const cable=(x,y0,z)=>{const c=new THREE.Mesh(new THREE.BoxGeometry(.025,8.5-y0,.025),matTruss);c.position.set(x,(8.5+y0)/2,z);scene.add(c);};
 SCREENS.forEach(def=>{
- const mat=new THREE.ShaderMaterial({uniforms:{map:{value:null},uOff:{value:new THREE.Vector2()},uScale:{value:new THREE.Vector2(1,1)},uBright:{value:.9},uRes:{value:new THREE.Vector2(def.w*96,def.h*96)}},vertexShader:SCREEN_VS,fragmentShader:SCREEN_FS,extensions:{derivatives:true}});
+ const mat=new THREE.ShaderMaterial({uniforms:{map:{value:null},uOff:{value:new THREE.Vector2()},uScale:{value:new THREE.Vector2(1,1)},uBright:{value:.9},uRes:{value:new THREE.Vector2(def.px[0]/8,def.px[1]/8)}},vertexShader:SCREEN_VS,fragmentShader:SCREEN_FS,extensions:{derivatives:true}});
  const m=new THREE.Mesh(new THREE.PlaneGeometry(def.w,def.h),mat);
  if(def.k==='C'){m.position.set(0,def.b+def.h/2,STG.scrZ);}
  else{
@@ -399,16 +402,22 @@ SCREENS.forEach(def=>{
  scene.add(m);
  const cab=new THREE.Mesh(new THREE.BoxGeometry(def.w+.1,def.h+.1,.22),matCab); cab.position.z=-.13; m.add(cab);
  m.updateMatrixWorld(true);
+ {const c=document.createElement('canvas');c.width=768;c.height=200;const x=c.getContext('2d');
+  x.fillStyle='rgba(0,0,0,.62)';x.fillRect(0,0,768,200);x.strokeStyle='rgba(255,255,255,.9)';x.lineWidth=5;x.strokeRect(3,3,762,194);
+  x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';x.font='700 96px Arial,sans-serif';x.fillText(def.px[0]+' × '+def.px[1],384,82);
+  x.font='500 46px Arial,sans-serif';x.fillStyle='#ffcf8a';x.fillText('pixels',384,158);
+  const lw=Math.min(def.w*.86,2.6),lm=new THREE.Mesh(new THREE.PlaneGeometry(lw,lw*200/768),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false,toneMapped:false}));
+  lm.position.set(0,def.k==='C'?-def.h*.32:0,.02);m.add(lm);sizeLabels.push(lm);}
  screens.push({mesh:m,mat,w:def.w,h:def.h,b:def.b,k:def.k});
 });
 const WALL_W=SCREENS.reduce((s,d)=>s+d.w,0);
 
 /* ---------- trusses ---------- */
 const box=(w,h,d,x,y,z,ry=0)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),matTruss);m.position.set(x,y,z);m.rotation.y=ry;scene.add(m);return m;};
-box(10.2,.28,.28,0,6.85,-6.75);                      // main truss over the centre screen
+box(10.8,.28,.28,0,6.85,-6.75);                      // main truss over the centre screen
 [-4.2,0,4.2].forEach(x=>box(.04,2.4,.04,x,8.1,-6.75)); // hanging pipes
 box(16,.3,.3,0,8.1,-1.6);                            // front truss (out of the deck view)
-const uPos=[];for(let i=0;i<14;i++)uPos.push(new V3(-4.55+i*(9.1/13),6.56,-6.75));
+const uPos=[];for(let i=0;i<14;i++)uPos.push(new V3(-4.85+i*(9.7/13),6.56,-6.75));
 
 /* ---------- fixtures ---------- */
 const BEAM_VS=`varying float vY;varying vec3 vN;varying vec3 vV;varying vec3 vW;
@@ -444,7 +453,7 @@ const addFx=(group,pos,angle,opts={})=>{
  if(opts.light){const l=new THREE.SpotLight(0xffffff,0,55,angle*DEG,.55,1.4);l.position.copy(pos);scene.add(l);scene.add(l.target);f.light=l;}
  fixtures.push(f); return f;
 };
-function zoneOfX(x){return x<-5.6?0:x<-4.65?1:x<-1.53?2:x<1.53?3:x<4.65?4:x<5.6?5:6;}
+function zoneOfX(x){return x<-5.9?0:x<-4.95?1:x<-1.64?2:x<1.64?3:x<4.95?4:x<5.9?5:6;}
 uPos.forEach((p,i)=>addFx('U',p,6,{light:i===5||i===8}));
 for(let i=0;i<8;i++){const x=-6.3+i*1.8;addFx('D',new V3(x,7.75,-1.6),16,{light:i===1||i===3||i===4||i===6});}
 [[-3.6,-5.2],[3.6,-5.2],[-7.3,-2.6],[7.3,-2.6],[-1.2,-5.2],[1.2,-5.2]].forEach(([x,z])=>addFx('F',new V3(x,.42,z),5,{up:true}));
@@ -491,12 +500,12 @@ const perf=new THREE.Group(); perf.visible=false; scene.add(perf);
 
 /* ---------- content sources ---------- */
 const aud=$('#aud'), vid=$('#vid');
-const proc=document.createElement('canvas'); proc.width=2048; proc.height=Math.round(2048*HMAX/WALL_W);
+const proc=document.createElement('canvas'); proc.width=2048; proc.height=Math.round(2048*HSPAN/WALL_W);
 const pctx=proc.getContext('2d');
 const procTex=new THREE.CanvasTexture(proc); procTex.minFilter=THREE.LinearFilter;
 const vidTex=new THREE.VideoTexture(vid); vidTex.minFilter=THREE.LinearFilter;
 let imgTex=null;
-const content={kind:'proc',el:proc,tex:procTex,aspect:WALL_W/HMAX,name:'محتوى تجريبي (كريستال كوبالت)'};
+const content={kind:'proc',el:proc,tex:procTex,aspect:WALL_W/HSPAN,name:'محتوى تجريبي (كريستال كوبالت)'};
 const small=document.createElement('canvas'); small.width=64; small.height=16;
 const sctx=small.getContext('2d',{willReadFrequently:true});
 let prevSmall=null;
@@ -506,14 +515,14 @@ let mapMode='span';
 const rects=[];
 function computeMapping(){
  // span/crop: one pixel map, screens unfolded left to right at their real heights (wall = WALL_W x HMAX metres)
- const a=content.aspect, A=WALL_W/HMAX;
+ const a=content.aspect, A=WALL_W/HSPAN;
  rects.length=0;
  if(mapMode==='span'||mapMode==='crop'){
   let u0=0,u1=1,v0=0,v1=1;
   if(mapMode==='crop'){ if(a<A){const h=a/A;v0=(1-h)/2;v1=v0+h;}else{const w=A/a;u0=(1-w)/2;u1=u0+w;} }
   let acc=0;
   screens.forEach(s=>{const x0=u0+(u1-u0)*acc/WALL_W;acc+=s.w;const x1=u0+(u1-u0)*acc/WALL_W;
-   const y0=v0+(v1-v0)*s.b/HMAX,y1=v0+(v1-v0)*(s.b+s.h)/HMAX; rects.push([x0,y0,x1-x0,y1-y0]);});
+   const y0=v0+(v1-v0)*(s.b-BMIN)/HSPAN,y1=v0+(v1-v0)*(s.b-BMIN+s.h)/HSPAN; rects.push([x0,y0,x1-x0,y1-y0]);});
  } else {
   const EXT={0:[0,.14],1:[.14,.28],3:[.72,.86],4:[.86,1]};
   screens.forEach((s,i)=>{
@@ -552,7 +561,7 @@ function drawProc(dt,au){
  const fg=pctx.createLinearGradient(0,H*.8,0,H); fg.addColorStop(0,'rgba(0,0,0,0)'); fg.addColorStop(1,'rgba(0,0,0,.85)');
  pctx.fillStyle=fg; pctx.fillRect(0,H*.8,W,H*.2);
  // faceted diamond
- const cx=W/2, cy=H*(1-(STG.cB+STG.cH*.52)/HMAX), R=H*.2+au.bass*36;
+ const cx=W/2, cy=H*(1-(STG.cB-BMIN+STG.cH*.52)/HSPAN), R=H*.24+au.bass*36;
  const crown=[[-1,0],[-.62,-.42],[-.22,-.52],[.22,-.52],[.62,-.42],[1,0]];
  const tip=[0,1.05];
  const rot=procClock*.6;
@@ -742,7 +751,7 @@ function afterContent(){
 }
 function clearMusic(){ if(playing)pause(); PL.on=false; aud.removeAttribute('src'); aud.load(); hasMusic=false; musicName=''; $('#xMusic').classList.remove('on'); $('#musicSrc option[value=file]').disabled=true; setMusicSrc(hasVideo?'video':'demo'); }
 function clearContent(){ if(playing&&master()==='vid')pause(); vid.pause(); vid.removeAttribute('src'); vid.load(); hasVideo=false;
- Object.assign(content,{kind:'proc',el:proc,tex:procTex,aspect:WALL_W/HMAX,name:'محتوى تجريبي (كريستال كوبالت)'});
+ Object.assign(content,{kind:'proc',el:proc,tex:procTex,aspect:WALL_W/HSPAN,name:'محتوى تجريبي (كريستال كوبالت)'});
  $('#musicSrc option[value=video]').disabled=true; if(musicSrc==='video')setMusicSrc(hasMusic?'file':'demo');
  $('#nContent').textContent=content.name; $('#xContent').classList.remove('on'); prevSmall=null; mapMode='span'; $('#mapMode').value='span'; computeMapping(); }
 function routeFile(f){ if(!f)return; if(f.type.startsWith('audio/'))loadMusic(f); else if(f.type.startsWith('video/')||f.type.startsWith('image/'))loadContent(f); else toast('نوع الملف ده مش مدعوم: '+f.name); }
@@ -1049,6 +1058,7 @@ const tog=(id,key,fn)=>$(id).addEventListener('click',e=>{ui[key]=!ui[key];e.cur
 tog('#tLaser','laser');tog('#tStrobe','strobe');tog('#tCut','cut');tog('#tGod','god');
 tog('#tCrowd','crowd',v=>crowd.visible=v); ui.crowd=true;
 tog('#tPerf','perf',v=>perf.visible=v);
+tog('#tSize','size',v=>sizeLabels.forEach(l=>l.visible=v)); ui.size=true;
 tog('#tAutoCam','autoCam');tog('#tSpin','spin');
 const fader=(id,key,scale,fn)=>{const el=$(id),o=el.nextElementSibling;const set=()=>{const x=+el.value;o.value=x;el.style.setProperty('--p',((x-el.min)/(el.max-el.min)*100)+'%');ui[key]=x*scale;fn&&fn(ui[key]);};el.addEventListener('input',set);set();};
 fader('#kMaster','master',.01);fader('#kHaze','haze',.01,x=>scene.fog.density=.004+x*.012);fader('#kSpeed','speed',.01);fader('#kSens','sens',.01);
