@@ -232,7 +232,6 @@ kbd{font:inherit;font-size:12px;border:1px solid var(--line2);border-radius:4px;
    <div class="row" style="margin-top:10px"><span>ألوان الإضاءة</span>
     <select id="palette"><option value="screens">من الشاشات</option><option value="mix">الشاشات + Amber</option><option value="project">ألوان الأوبريت</option></select></div>
    <div class="tg" style="margin-top:10px">
-    <button id="tLaser" aria-pressed="true">Lasers</button>
     <button id="tStrobe" aria-pressed="true">Strobe</button>
     <button id="tCut" aria-pressed="true">مع قطعات الفيديو</button>
     <button id="tGod" aria-pressed="true">شعاع من فوق</button>
@@ -525,15 +524,7 @@ const blinders=[];
  const face=new THREE.Mesh(new THREE.PlaneGeometry(.6,.28),lm); face.position.z=.115; g.add(face);
  blinders.push(lm);
 });
-/* lasers */
-const LASER_N=9, lasers=[];
-[-2.4,0,2.4].forEach(x=>{
- const pos=new Float32Array(LASER_N*6);
- const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.BufferAttribute(pos,3));
- const m=new THREE.LineBasicMaterial({color:0x00ff66,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false});
- const l=new THREE.LineSegments(g,m); l.frustumCulled=false; scene.add(l);
- lasers.push({o:new V3(x,6.55,-6.6),pos,g,m});
-});
+const LASER_N=0, lasers=[]; // lasers removed from the rig
 /* screen spill */
 const spills=[[0,3,-5.8,3],[-4.4,3,-4.4,1],[4.4,3,-4.4,5]].map(([x,y,z,zn])=>{const l=new THREE.PointLight(0xffffff,0,22,2);l.position.set(x,y,z);scene.add(l);return {l,zn};});
 
@@ -939,7 +930,7 @@ const S={hi:0,bass:0,mid:0,high:0,low:0,e:0,fast:0,slow:0,peakMax:.3,level:0,pul
  cue:{U:'focus',D:'wash',F:'off',scheme:'match'}};
 const fluxH=[];
 let now=0;
-const ui={mood:'auto',palette:'screens',laser:true,strobe:true,cut:true,god:true,master:.85,haze:.6,speed:1,sens:.55,screen:.9,glow:.8,floor:.55,autoCam:false,spin:false};
+const ui={mood:'auto',palette:'screens',laser:false,strobe:true,cut:true,god:true,master:.85,haze:.6,speed:1,sens:.55,screen:.9,glow:.8,floor:.55,autoCam:false,spin:false};
 
 function analyzeAudio(dt){
  if(!actx||!playing){S.bass*=.9;S.mid*=.9;S.high*=.9;S.low*=.9;S.beat=false;S.e*=.95;}
@@ -1132,7 +1123,7 @@ function updateFixtures(dt){
   if(S.blackout)a=0; m.color.copy(ui.palette==='project'?COBALT[2]:S.zones[3]).multiplyScalar(a*1.6*ui.master);
  });
  // lasers
- const lOn=ui.laser&&!S.blackout&&st==='peak'?.55:0;
+ const lOn=0;
  lasers.forEach((L,li)=>{
   L.m.opacity+=((lOn*(.45+.55*S.pulse))-L.m.opacity)*.3;
   L.m.color.copy(ui.palette==='project'?AMBER:S.accent);
@@ -1216,7 +1207,7 @@ $('#sPlay').addEventListener('click',play);
 document.querySelectorAll('#mood button').forEach(b=>b.addEventListener('click',()=>{ui.mood=b.dataset.v;document.querySelectorAll('#mood button').forEach(x=>x.setAttribute('aria-pressed',x===b));S.stateEff=ui.mood==='auto'?S.state:ui.mood;newCue();}));
 $('#palette').addEventListener('change',e=>ui.palette=e.target.value);
 const tog=(id,key,fn)=>$(id).addEventListener('click',e=>{ui[key]=!ui[key];e.currentTarget.setAttribute('aria-pressed',ui[key]);fn&&fn(ui[key]);});
-tog('#tLaser','laser');tog('#tStrobe','strobe');tog('#tCut','cut');tog('#tGod','god');
+tog('#tStrobe','strobe');tog('#tCut','cut');tog('#tGod','god');
 tog('#tCrowd','crowd',v=>crowd.visible=v); ui.crowd=true;
 tog('#tPerf','perf',v=>perf.visible=v);
 tog('#tSize','size',v=>sizeLabels.forEach(l=>l.visible=v)); ui.size=true;
