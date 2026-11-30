@@ -908,6 +908,8 @@ $('#xLyr').addEventListener('click',()=>{LY.tracks=[];LY.name='';LY.last='x';try
 $('#tLyr').addEventListener('click',e=>{LY.show=!LY.show;LY.last='x';e.currentTarget.setAttribute('aria-pressed',LY.show);});
 $('#tTap').addEventListener('click',e=>{LY.tap=!LY.tap;LY.tapTrack=-1;e.currentTarget.setAttribute('aria-pressed',LY.tap);$('#tapHint').style.display=LY.tap?'block':'none';});
 lyUi();
+// bundled script text (converted from the operetta PDF); a file the viewer loads replaces it
+if(!LY.tracks.some(t=>t.length))fetch('/r/moi75/lyrics.txt').then(r=>r.ok?r.text():'').then(t=>{if(!t||/^\s*</.test(t))return;const secs=lyParse(t);if(secs.length&&!LY.tracks.some(x=>x.length)){const tt=$('#toast').textContent;lySet(secs,'هأفضل هنا');$('#toast').classList.remove('on');}}).catch(()=>{});
 function clearMusic(){ if(playing)pause(); idb('readwrite',st=>st.delete('operetta')).catch(()=>{}); PL.on=false; aud.removeAttribute('src'); aud.load(); hasMusic=false; musicName=''; $('#xMusic').classList.remove('on'); $('#musicSrc option[value=file]').disabled=true; setMusicSrc(hasVideo?'video':'demo'); }
 function clearContent(){ if(playing&&master()==='vid')pause(); vid.pause(); vid.removeAttribute('src'); vid.load(); hasVideo=false;
  $('#musicSrc option[value=video]').disabled=true; if(musicSrc==='video')setMusicSrc(hasMusic?'file':'demo');
