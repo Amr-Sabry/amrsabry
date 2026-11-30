@@ -73,6 +73,27 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;bac
 .exe button:active,.exe button.hot{background:#e9eeff;color:#05081c}
 .hint{color:var(--mute);font-size:13px;margin:8px 0 0}
 kbd{font:inherit;font-size:12px;border:1px solid var(--line2);border-radius:4px;padding:0 5px}
+/* logos + running order */
+.logos{position:fixed;top:12px;left:calc(50% - 158px);transform:translateX(-50%);display:flex;align-items:center;gap:22px;padding:8px 20px;z-index:4;direction:ltr;pointer-events:none}
+.logos img{display:block;height:40px;width:auto}.logos img.moi{height:52px}.logos img.ao3{height:22px}
+.logos i{width:1px;height:30px;background:var(--line2)}
+.ro{position:fixed;bottom:86px;inset-inline-start:328px;inset-inline-end:12px;max-height:46vh;display:none;flex-direction:column;z-index:6}
+.ro.on{display:flex}
+.ro header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.ro h2{margin:0;font-size:15px}.ro header span{color:var(--mute);font-size:13px}
+.ro .scroll{overflow:auto}
+.ro table{width:100%;border-collapse:collapse;font-size:13px}
+.ro th{position:sticky;top:0;background:#080d2a;color:var(--sapph2);font-weight:600;text-align:start;padding:7px 10px;white-space:nowrap}
+.ro th small{display:block;color:var(--mute);font-weight:400}
+.ro td{padding:7px 10px;border-top:1px solid var(--line);white-space:nowrap}
+.ro td.n,.ro td.tc{font-variant-numeric:tabular-nums;direction:ltr;text-align:start}
+.ro td.f{direction:ltr;text-align:start;color:#c9d4ff;font-size:12px}
+.ro tbody tr{cursor:pointer}.ro tbody tr:hover{background:rgba(63,109,255,.1)}
+.ro tbody tr.cur{background:rgba(255,176,74,.14)}.ro tbody tr.cur td:first-child{box-shadow:inset -3px 0 0 var(--amber)}
+.ro tfoot td{color:var(--mute);border-top:1px solid var(--line2)}
+.robtn{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line2);background:#070c26;cursor:pointer;flex:none;white-space:nowrap}
+.robtn[aria-expanded=true]{background:var(--sapph);border-color:transparent;color:#fff}
+@media (max-width:820px){.logos{left:50%;top:auto;bottom:150px;gap:12px;padding:6px 12px}.logos img{height:26px}.logos img.moi{height:34px}.logos img.ao3{height:14px}.ro{inset-inline:8px;bottom:80px}.robtn{padding:0 10px}}
 /* hud */
 .hud{position:fixed;top:12px;inset-inline-end:12px;width:260px;padding:12px 14px;z-index:4;pointer-events:none}
 .state{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
@@ -233,6 +254,17 @@ kbd{font:inherit;font-size:12px;border:1px solid var(--line2);border-radius:4px;
  </div>
 </aside>
 
+<div class="logos glass" aria-label="وزارة الداخلية، Aroma Studios، AO3">
+ <img class="moi" src="/r/moi75/logos/moi.png" alt="وزارة الداخلية"><i></i><img src="/r/moi75/logos/aroma.png" alt="Aroma Studios"><i></i><img class="ao3" src="/r/moi75/logos/ao3.png" alt="AO3">
+</div>
+<section class="ro glass" id="ro" aria-label="Running order">
+ <header><h2>Running Order للشاشات</h2><span id="roSum"></span><button class="btn" id="roCopy" style="min-height:34px;padding:0 12px">Copy</button></header>
+ <div class="scroll"><table>
+  <thead><tr><th>#</th><th>الفقرة</th><th>TC In</th><th>TC Out</th><th>المدة</th>
+   <th>الوسط<small dir="ltr">3584 × 1536</small></th><th>جنب الوسط ×2<small dir="ltr">768 × 1536</small></th><th>الأطراف ×2<small dir="ltr">768 × 1664</small></th></tr></thead>
+  <tbody id="roBody"></tbody><tfoot><tr><td colspan="4">الإجمالي</td><td class="tc" id="roTot"></td><td colspan="3" id="roFiles"></td></tr></tfoot>
+ </table></div>
+</section>
 <header class="hud glass" aria-live="off">
  <div class="state"><b id="hState">جاهز</b><small id="hBpm">— BPM</small></div>
  <div class="meters">
@@ -257,6 +289,7 @@ kbd{font:inherit;font-size:12px;border:1px solid var(--line2);border-radius:4px;
   <div class="top"><b id="tName">فقرة الشرطة 2027</b><span id="tTime" dir="ltr">0:00 / 0:00</span></div>
   <div class="strip"><canvas id="strip"></canvas><div class="ph" id="ph"></div><input type="range" id="seek" min="0" max="1000" value="0" aria-label="مكان التشغيل"></div>
  </div>
+ <button class="robtn" id="roBtn" aria-expanded="false">Running Order</button>
  <button class="deskbtn" id="deskBtn" aria-expanded="false">التحكم</button>
  <button class="render" id="renderBtn"><span class="dot"></span><span id="renderLbl">Render</span></button>
 </footer>
@@ -657,7 +690,18 @@ const master=()=>musicSrc==='file'?'aud':musicSrc==='video'?'vid':'demo';
 const PL={on:false,i:0,cur:'',title:'فقرة الشرطة 2027',list:[130.395,116.427,110.619,90.363,112.011,149.187].map((d,i)=>({name:'Stage '+(i+1),src:'audio/stage_'+(i+1)+'.mp3',dur:d}))};
 PL.bundled=true;
 function plBuild(){let o=0;PL.list.forEach(t=>{t.off=o;o+=t.dur;});PL.total=o;const el=$('#pl');el.textContent='';
+ roRender();
  PL.list.forEach((t,i)=>{const li=document.createElement('li'),b=document.createElement('button'),n=document.createElement('b'),d=document.createElement('span');b.dataset.i=i;n.textContent=t.name;d.dir='ltr';d.textContent=fmt(t.dur);b.append(n,d);li.append(b);el.append(li);});}
+const fmt2=s=>{s=Math.max(0,s);const m=Math.floor(s/60),x=s-m*60;return String(m).padStart(2,'0')+':'+x.toFixed(1).padStart(4,'0');};
+function roRender(){const tb=$('#roBody');tb.textContent='';
+ PL.list.forEach((t,i)=>{const n=String(i+1).padStart(2,'0'),tr=document.createElement('tr');tr.dataset.i=i;
+  const cells=[[String(i+1),'n'],[t.name,''],[fmt2(t.off),'tc'],[fmt2(t.off+t.dur),'tc'],[fmt2(t.dur),'tc'],['S'+n+'_C_3584x1536','f'],['S'+n+'_LI_768x1536  ·  S'+n+'_RI_768x1536','f'],['S'+n+'_LO_768x1664  ·  S'+n+'_RO_768x1664','f']];
+  cells.forEach(([v,c])=>{const td=document.createElement('td');td.textContent=v;if(c)td.className=c;tr.append(td);});tb.append(tr);});
+ $('#roTot').textContent=fmt2(PL.total);$('#roSum').textContent=PL.list.length+' فقرات';$('#roFiles').textContent=(PL.list.length*5)+' ملف (5 لكل فقرة)';}
+function roText(){return ['#\tSegment\tTC In\tTC Out\tDuration\tCentre 3584x1536\tInner L 768x1536\tInner R 768x1536\tOuter L 768x1664\tOuter R 768x1664'].concat(PL.list.map((t,i)=>{const n=String(i+1).padStart(2,'0');return [i+1,t.name,fmt2(t.off),fmt2(t.off+t.dur),fmt2(t.dur),'S'+n+'_C_3584x1536','S'+n+'_LI_768x1536','S'+n+'_RI_768x1536','S'+n+'_LO_768x1664','S'+n+'_RO_768x1664'].join('\t');})).join('\n');}
+$('#roBtn').addEventListener('click',e=>{const o=$('#ro').classList.toggle('on');e.currentTarget.setAttribute('aria-expanded',o);});
+$('#roBody').addEventListener('click',e=>{const tr=e.target.closest('tr');if(!tr)return;const i=+tr.dataset.i;if(!PL.on){toast('ارمي تراكات الفقرة على المسرح الأول عشان أروح للفقرة دي');return;}if(musicSrc!=='file')setMusicSrc('file');plGo(i,0,playing);if(!playing)play();});
+$('#roCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(roText());toast('الـ Running Order اتنسخ، الصقه في Sheets أو Excel');}catch(e){toast('النسخ مش متاح هنا');}});
 function plFallback(){if(!PL.bundled||!PL.on)return;PL.on=false;hasMusic=false;musicName='';$('#musicSrc option[value=file]').disabled=true;setMusicSrc('demo');
  $('#start p').textContent='ارمي الست تراكات مع بعض على المسرح وهيتحطوا ورا بعض كـ Playlist. الملفات بتفضل على جهازك.';$('#sPlay').textContent='شغّل الشو التجريبي';}
 async function loadPlaylist(files){
@@ -1038,6 +1082,7 @@ function updateHud(dt){
  $('#hBpm').textContent=(S.bpm?Math.round(S.bpm):'—')+' BPM';
  [['#mBass',S.bass],['#mMid',S.mid],['#mHigh',S.high],['#mLvl',S.level]].forEach(([id,x])=>$(id).style.setProperty('--v',clamp(x,0,1).toFixed(3)));
  const sw=$('#sw').children; S.zones.forEach((c,i)=>sw[i].style.background='#'+c.getHexString());
+ {const cur=PL.on&&musicSrc==='file'?PL.i:-1;[...$('#roBody').children].forEach((r,i)=>r.classList.toggle('cur',i===cur));}
  $('#cU').textContent=NAMES[S.cue.U];$('#cD').textContent=NAMES[S.cue.D];$('#cF').textContent=NAMES[S.cue.F];$('#cS').textContent=NAMES[S.cue.scheme];
  const d=duration(),p=position();
  $('#tTime').textContent=fmt(p)+' / '+fmt(d);
