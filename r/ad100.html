@@ -6,8 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta property="og:type" content="website">
 <meta property="og:title" content="AD100 × Aroma — Projection Wall Previews">
-<meta property="og:description" content="Live motion previews for the 4.8 × 2.8 m projection wall. Updated 30 Nov 2026, 00:43 GST.">
-<meta property="og:image" content="https://aromahub.studio/r/ad100/preview-202611300043.jpg">
+<meta property="og:description" content="Live motion previews for the 4.8 × 2.8 m projection wall. Updated 03 Dec 2026, 16:25 GST.">
+<meta property="og:image" content="https://aromahub.studio/r/ad100/preview-202612031625.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:url" content="https://aromahub.studio/ad100">
@@ -98,11 +98,11 @@
 
     <section class="tile t-names">
       <h2>3 · Glass Wall of Names <span class="tag">Loop 1:00</span></h2>
-      <div class="sub">The logo in the centre behind glass, with a soft light drifting past · it moves aside · 100 editable names fade in softly at random, hold, fade away · columns of glass slide in carrying the names · the logo returns to the centre and the loop restarts (IOR slider sets how much the glass bends)</div>
+      <div class="sub">The logo in the centre behind glass, with a soft aura drifting behind it · it moves aside · 100 editable names fade in softly at random and stay for 30 seconds, then fade away · the logo returns to the centre and the loop restarts (IOR slider sets how much the glass bends)</div>
       <div class="view" id="vn"><canvas id="n_c" width="1920" height="1120"></canvas></div>
       <div class="ctl"><button id="n_edit">✎ Edit names</button><label style="display:flex;align-items:center;gap:6px;color:var(--dim)">IOR <input id="n_ior" type="range" min="1" max="2" step="0.01" style="width:110px;flex:none"><span id="n_iorv" class="clock" style="min-width:38px"></span></label><input id="n_scrub" type="range" min="0" max="60" step="0.05" value="0"><span class="clock" id="n_clock"></span><button data-rec="n_c" data-scrub="n_scrub" data-dur="60" data-name="AD100_Glass_Names_loop">⏺ Render</button><button data-fs="vn">⛶ Fullscreen</button></div>
       <div id="n_panel" hidden>
-        <div class="note">One name per line. Every name is the same size: first scattered freely across the wall, then listed in order on five columns of glass. Changes apply to the animation and to Render straight away, and are remembered in this browser.</div>
+        <div class="note">One name per line. Every name is the same size, scattered freely across the wall. Changes apply to the animation and to Render straight away, and are remembered in this browser.</div>
         <textarea id="n_text" spellcheck="false"></textarea>
         <div class="ctl"><span id="n_count"></span><span style="flex:1"></span><button id="n_copy">Copy list</button><button id="n_reset">Reset to default</button><button id="n_apply">Apply</button></div>
       </div>
@@ -2684,22 +2684,11 @@ function build(){
       if(glow){ c.shadowColor='rgba(255,160,70,1)'; c.shadowBlur=s*0.95; c.fillStyle='#fff3dc'; c.fillText(name,pad,k.height/2); c.shadowBlur=s*0.35; c.fillText(name,pad,k.height/2); }
       else { c.fillStyle='#f3d3a2'; c.fillText(name,pad,k.height/2); } return k; };
     const cx=x+tw/2; let rev=null, best=1e9, bt=30;
-    for(let tt=10.6; tt<26.5 && rev===null; tt+=0.08) for(let k=0;k<NR;k++){ const h=headAt(k,tt); if(!h) continue; const d=Math.hypot(h.x-cx,(h.y-y)*1.15); if(d<best){ best=d; bt=tt; } if(d<165){ rev=tt; break; } }
+    for(let tt=8.6; tt<15.6 && rev===null; tt+=0.08) for(let k=0;k<NR;k++){ const h=headAt(k,tt); if(!h) continue; const d=Math.hypot(h.x-cx,(h.y-y)*1.15); if(d<best){ best=d; bt=tt; } if(d<165){ rev=tt; break; } }
     if(rev===null) rev=bt+0.5+best/300;
-    rev=clamp(rev+rnd()*2.2,10.6,27.2);
-    ITEMS.push({x,y,pad,w:tw,dim:0.52+0.16*rnd(),a:mkS(false),b:mkS(true),rev,inD:1.8+1.6*rnd(),out:31+3.0*rnd(),outD:1.4+1.2*rnd()}); }
-  // the columns : every name again, in order, carried by five panes of glass
-  COLS=[]; { const nc=5, rows=Math.ceil(n/nc), X0=W*0.262, X1=W*0.978, gap=18, pw=(X1-X0-gap*(nc-1))/nc, ph=H, NY0=H*0.085, NY1=H*0.915, pitch=Math.min(46,(NY1-NY0-64)/Math.max(1,rows)), cs=Math.min(19,pitch/1.7);
-    for(let c=0;c<nc;c++){ const k=mk(Math.ceil(pw)+40,H), x=k.getContext('2d'); x.translate(20,0);
-      // a pane of glass running the full height of the wall : no top or bottom edge, only its two long sides
-      let gr=x.createLinearGradient(0,0,0,ph); gr.addColorStop(0,'rgba(255,190,120,0.20)'); gr.addColorStop(0.20,'rgba(255,160,90,0.060)'); gr.addColorStop(0.75,'rgba(255,150,70,0.060)'); gr.addColorStop(1,'rgba(255,150,70,0.12)'); x.fillStyle=gr; x.fillRect(0,0,pw,ph);
-      gr=x.createLinearGradient(0,0,pw,0); gr.addColorStop(0,'rgba(255,220,170,0.16)'); gr.addColorStop(0.07,'rgba(255,200,140,0)'); gr.addColorStop(0.93,'rgba(255,200,140,0)'); gr.addColorStop(1,'rgba(255,220,170,0.11)'); x.fillStyle=gr; x.fillRect(0,0,pw,ph);
-      x.shadowColor='rgba(255,170,80,0.9)'; x.shadowBlur=10; x.fillStyle='rgba(255,215,160,0.60)'; x.fillRect(0,-20,1.4,ph+40); x.fillStyle='rgba(255,215,160,0.45)'; x.fillRect(pw-1.4,-20,1.4,ph+40); x.shadowBlur=0;
-      x.textAlign='center'; x.textBaseline='middle'; x.fillStyle='#f6dcb2';
-      for(let r=0;r<rows;r++){ const idx=c*rows+r; if(idx>=n) break; const name=String(NAMES[idx]).toUpperCase(); let fs=cs; x.font=FONT(fs); let tw=x.measureText(name).width+fs*0.09*name.length;
-        if(tw>pw-30){ fs=fs*(pw-30)/tw; x.font=FONT(fs); } try{ x.letterSpacing=(fs*0.09)+'px'; }catch(e){}
-        x.fillText(name,pw/2,(ph-(rows-1)*pitch)/2+r*pitch); }
-      COLS.push({k,x:X0+c*(pw+gap)-20,y:0}); } }
+    rev=Math.min(16.2,Math.max(8.6,rev+rnd()*1.6));
+    ITEMS.push({x,y,pad,w:tw,dim:0.52+0.16*rnd(),a:mkS(false),b:mkS(true),rev,inD:1.6+1.2*rnd(),out:49+2.6*rnd(),outD:1.4+1.2*rnd()}); }
+  COLS=[];                                   // the name lists on glass columns were dropped : the scattered names carry the whole piece
   if(PT) PT.fill(ITEMS);
 }
 /* ---- each light is only a soft glow travelling behind the glass : no lines, no particles, no head.
@@ -2767,10 +2756,13 @@ void main(){
       const h=[]; for(let i=0;i<6;i++){ const q=heads[i]; h.push(q?q.x:-9999,q?q.y:-9999,q?1:0); } x.uniform3fv(U('HEAD'),h);
       x.uniform1f(U('env'),0.36+0.20*(1-ss(0.5,5,t))+0.20*ss(55,60,t));
       x.drawArrays(x.TRIANGLE_STRIP,0,4); } }; })();
+const AURA=[{x:.22,y:.70,ax:.10,ay:.08,nx:1,ny:2,nb:3,p:0.4,r:560,a:.115,g:176,b:104},{x:.52,y:.34,ax:.14,ay:.10,nx:1,ny:1,nb:2,p:2.2,r:640,a:.085,g:196,b:134},
+            {x:.80,y:.62,ax:.09,ay:.12,nx:2,ny:1,nb:3,p:4.1,r:520,a:.110,g:170,b:96},{x:.38,y:.18,ax:.12,ay:.06,nx:1,ny:2,nb:2,p:5.3,r:460,a:.075,g:204,b:150},
+            {x:.66,y:.86,ax:.16,ay:.05,nx:1,ny:1,nb:4,p:1.3,r:500,a:.100,g:164,b:88},{x:.08,y:.30,ax:.06,ay:.12,nx:2,ny:1,nb:3,p:3.0,r:420,a:.070,g:188,b:120}];
 /* ---- frame ----
    0-5 the logo in the centre, glass and a soft travelling light · 5-7.6 the logo travels to its place
-   10.5-28 names fade in softly at random as an aura passes · hold · 31-35.5 they fade out at random
-   35-39 five columns of glass slide in carrying the names · hold · 52-57 the columns leave and the logo returns to the centre · loop */
+   8.6-19 names fade in softly at random as a light passes · 19-49 they stay (30 seconds) · 49-53 they fade out at random
+   54-57 the logo returns to the centre · loop */
 function frame(t){
   t=((t%L)+L)%L; const lum=0.44+0.56*ss(1,9,t)*(1-ss(52,59.5,t)), amb=lum*(0.90+0.10*cyc(t,3));
   // 1) the scene behind the glass
@@ -2789,7 +2781,11 @@ function frame(t){
     g.globalAlpha=0.93+0.07*cyc(t,6); g.drawImage(logoSprite,x,y,lw,lh); }
   rg_.setTransform(1,0,0,1,0,0); rg_.globalCompositeOperation='source-over'; rg_.clearRect(0,0,W,H); rg_.globalCompositeOperation='lighter';
   const hk=RIB.map(R=>comet(R,t)).filter(Boolean).slice(0,6);
-  if(PT){ PT.draw(t,1,lum,hk); rg_.globalAlpha=1; rg_.drawImage(PT.canvas,0,0); }
+  // a soft aura in place of the bokeh : a few very large, slow, warm glows drifting and breathing behind the glass
+  for(let i=0;i<AURA.length;i++){ const a=AURA[i], x=W*(a.x+a.ax*Math.sin(TAU*a.nx*t/L+a.p)), y=H*(a.y+a.ay*Math.sin(TAU*a.ny*t/L+a.p*1.7+1)), r=a.r*(1+0.12*Math.sin(TAU*2*t/L+a.p*2.1));
+    const al=a.a*lum*(0.72+0.28*Math.sin(TAU*a.nb*t/L+a.p*3.3)), rg=rg_.createRadialGradient(x,y,0,x,y,r);
+    rg.addColorStop(0,`rgba(255,${a.g},${a.b},${al})`); rg.addColorStop(0.45,`rgba(255,${a.g-14},${a.b-22},${al*0.42})`); rg.addColorStop(1,`rgba(255,${a.g-24},${a.b-40},0)`);
+    rg_.fillStyle=rg; rg_.fillRect(x-r,y-r,r*2,r*2); }
   g.globalAlpha=1; g.drawImage(RL,0,0);
   
   g.globalAlpha=1; const fg=g.createLinearGradient(0,H,0,H*0.60); const fa=(0.34+0.05*cyc(t,7)+0.03*cyc(t,13,1))*(lum-0.18);
