@@ -6,8 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta property="og:type" content="website">
 <meta property="og:title" content="AD100 × Aroma — Projection Wall Previews">
-<meta property="og:description" content="Live motion previews for the 4.8 × 2.8 m projection wall. Updated 03 Dec 2026, 16:27 GST.">
-<meta property="og:image" content="https://aromahub.studio/r/ad100/preview-202612031627.jpg">
+<meta property="og:description" content="Live motion previews for the 4.8 × 2.8 m projection wall. Updated 03 Dec 2026, 19:24 GST.">
+<meta property="og:image" content="https://aromahub.studio/r/ad100/preview-202612031924.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:url" content="https://aromahub.studio/ad100">
@@ -86,7 +86,7 @@
       <h2>1 · Window Shadows <span class="tag">Loop 2:00</span></h2>
       <div class="sub">Arched and round windows, palm and tree shadows at several depths, sheer curtains, doves landing and taking off</div>
       <div class="view" id="vw"><canvas id="c" width="1920" height="1120"></canvas></div>
-      <div class="ctl"><button id="jump">🕊️ Doves</button><input id="scrub" type="range" min="0" max="120" step="0.1" value="0"><span class="clock" id="clock"></span><button data-rec="c" data-scrub="scrub" data-dur="120" data-name="AD100_Window_Shadows_loop">⏺ Render</button><button data-fs="vw">⛶ Fullscreen</button></div>
+      <div class="ctl"><button id="w_optA" title="Three straight arched windows with round windows and doves">A · Three windows</button><button id="w_optB" title="A slanted window, a curtain with palms, dappled leaf light and a straight window">B · Slanted + straight</button><button id="jump">🕊️ Doves</button><input id="scrub" type="range" min="0" max="120" step="0.1" value="0"><span class="clock" id="clock"></span><button data-rec="c" data-scrub="scrub" data-dur="120" data-name="AD100_Window_Shadows_loop">⏺ Render</button><button data-fs="vw">⛶ Fullscreen</button></div>
     </section>
     <section class="tile t-cur">
       <h2>2 · Logo Curtain <span class="tag">Loop 0:20</span></h2>
@@ -2265,6 +2265,64 @@ function drawCurtains(t){
   curtain(gCur, WINS[2].x+WW+6,-1, 100, t, 1.2);
 }
 
+/* ============ OPTION B : one slanted window, a curtain with palms, dappled leaf light, one straight window ============ */
+let WOPT='A'; try{ if(localStorage.getItem('ad100_wopt')==='B') WOPT='B'; }catch(e){}
+function archPath(g,x,base,w,h){ const r=w/2, top=base-h; g.beginPath(); g.moveTo(x,base); g.lineTo(x,top+r); g.arc(x+r,top+r,r,Math.PI,0,false); g.lineTo(x+w,base); g.closePath(); }
+function archWindow(g,x,base,w,h,rail){
+  const r=w/2, cy=base-h+r, rows=4, rh=(base-cy)/rows;
+  g.fillStyle=WARM; archPath(g,x,base,w,h); g.fill();
+  g.globalCompositeOperation='destination-out'; g.strokeStyle='#000'; g.lineCap='butt';
+  g.lineWidth=15; archPath(g,x,base,w,h); g.stroke();
+  g.lineWidth=16; g.beginPath(); g.moveTo(x+r,cy); g.lineTo(x+r,base); g.stroke();                      // the heavy middle post
+  g.lineWidth=8;  for(const f of [0.25,0.75]){ g.beginPath(); g.moveTo(x+w*f,cy); g.lineTo(x+w*f,base); g.stroke(); }
+  g.lineWidth=12; g.beginPath(); g.moveTo(x,cy); g.lineTo(x+w,cy); g.stroke();
+  g.lineWidth=8;  for(let k=1;k<rows;k++){ g.beginPath(); g.moveTo(x,cy+rh*k); g.lineTo(x+w,cy+rh*k); g.stroke(); }
+  g.lineWidth=7;  for(const f of [0.34,0.67]){ g.beginPath(); g.arc(x+r,cy,r*f,Math.PI,0); g.stroke(); }  // fanlight : two rings and spokes
+  for(let k=1;k<8;k++){ const a=Math.PI+k*Math.PI/8; g.beginPath(); g.moveTo(x+r+Math.cos(a)*r*0.34,cy+Math.sin(a)*r*0.34); g.lineTo(x+r+Math.cos(a)*r,cy+Math.sin(a)*r); g.stroke(); }
+  if(rail){ const ry=base-rh*0.95, n=8, sw=w/n; g.lineWidth=7; g.beginPath(); g.moveTo(x,ry); g.lineTo(x+w,ry); g.stroke();
+    for(let k=0;k<n;k++){ const cx=x+sw*(k+.5), mid=(ry+base)/2, rr=sw*0.34; g.lineWidth=4.5;
+      g.beginPath(); g.arc(cx,mid-rr*.9,rr,0,TAU); g.stroke(); g.beginPath(); g.arc(cx,mid+rr*.9,rr,0,TAU); g.stroke(); g.beginPath(); g.moveTo(x+sw*k,ry); g.lineTo(x+sw*k,base); g.stroke(); } }
+  g.globalCompositeOperation='source-over';
+}
+const SLANT=[1,-0.13,-0.30,1], PANEL=[1,-0.07,-0.15,1];
+const PATCHES=[[700,500,250,330],[640,940,240,300],[1110,640,210,400],[1000,930,170,230]];   // x, base, width, height : all thrown at the same angle as the window
+function drawWindowsB(g,t){
+  g.save();
+  // the slanted window, with its balcony rail
+  g.save(); g.transform(SLANT[0],SLANT[1],SLANT[2],SLANT[3],80,1066); archWindow(g,0,0,350,760,true); g.restore();
+  // small soft pieces of light between the two windows : each one feathered, each at its own height and angle
+  g.fillStyle=WARM; g.filter='blur(17px)';
+  for(const q of PATCHES){ g.save(); g.transform(SLANT[0],SLANT[1],SLANT[2],SLANT[3],q[0],q[1]); g.fillRect(0,-q[3],q[2],q[3]); g.restore(); }
+  g.filter='none';
+  // the straight window
+  archWindow(g,1492,1020,372,840,false);
+  g.restore();
+}
+function drawFoliageB(t){
+  for(const g of [gVF,gFar,gNear,gCl,gCur]){ g.setTransform(1,0,0,1,0,0); g.clearRect(0,0,W,H); g.fillStyle='#000'; g.strokeStyle='#000'; g.globalAlpha=1; }
+  gVF.setTransform(.25,0,0,.25,0,0);
+  palm(gVF, 330,-170, 700, t, 21, 0.6, 2.5, 5, 0.10);
+  // far
+  palm(gFar, 60,-40, 520, t, 3, 0.3, 2.2, 4, 0.16);                        // over the slanted window
+  drawBranch(gFar,TREE_B, 1130,700,-0.50, t,4,4,0.8);                     // through the dappled light, from the left
+  drawBranch(gFar,TREE_F, 1960,300, Math.PI*0.90, t,3,3,0.8);              // a light sprig into the straight window from the right
+  // near
+  drawBranch(gNear,TREE_A, -80,640,-0.20, t,4,4,1.0);                      // leafy branch across the slanted window
+  drawBranch(gNear,TREE_C, 1470,70, Math.PI*0.72, t,3,3,1.05);             // down into the dappled light
+  drawBranch(gNear,TREE_C, 1476,1040,-Math.PI/2+0.16, t,3,3,0.95);         // a climber up the left of the straight window
+  palm(gNear, 1190,120, 420, t, 8, 1.75, 3.25, 4, 0.20);                   // palm leaning into the curtain opening
+  // very close : banana leaves inside the curtain opening
+  frond(gCl, 930,1120,-1.18, 640, 0.42, t, 31.3, 0.22);
+  frond(gCl, 1090,900,-2.25, 470, -0.35, t, 12.7, 0.24);
+}
+function drawCurtainsB(t){
+  gCur.fillStyle='#000'; gCur.strokeStyle='#000';
+  gCur.save(); gCur.transform(PANEL[0],PANEL[1],PANEL[2],PANEL[3],662,1070); gCur.translate(-662,-1070);   // the sheers lean with their opening
+  curtain(gCur, 656, 1, 150, t, 0.4);                                      // a sheer brushing the left pieces
+  gCur.restore();
+  curtain(gCur, 1486, 1, 70, t, 4.6);
+}
+
 /* ============ DOVES ============ */
 // drawn facing +x, feet at (0,0).  wing: null = folded, else -1 (up) .. 1 (down)
 function wingShape(g,a,L,ox){
@@ -2401,17 +2459,20 @@ function drawClips(t){
 
 /* ============ FRAME ============ */
 const bloom=mk(480,280), bx=bloom.getContext('2d');
+const auraC=mk(480,280), ax_=auraC.getContext('2d');
+const WAURA=[{x:.16,y:.60,ax:.16,ay:.20,nx:3,ny:4,nb:7,p:0.4,r:165,a:.95},{x:.44,y:.40,ax:.20,ay:.24,nx:4,ny:3,nb:6,p:2.2,r:185,a:.90},
+             {x:.70,y:.36,ax:.15,ay:.20,nx:3,ny:5,nb:8,p:4.1,r:150,a:.90},{x:.86,y:.58,ax:.12,ay:.24,nx:4,ny:3,nb:7,p:5.3,r:175,a:.95},{x:.52,y:.80,ax:.28,ay:.10,nx:2,ny:5,nb:9,p:1.3,r:160,a:.85}];
 function frame(t){
   lx.setTransform(1,0,0,1,0,0); lx.globalCompositeOperation='source-over'; lx.globalAlpha=1; lx.filter='none';
   lx.clearRect(0,0,W,H);
-  drawWindows(lx,t);
-  drawFoliage(t); drawCurtains(t); drawBirds(t);
+  if(WOPT==='B'){ drawWindowsB(lx,t); drawFoliageB(t); drawCurtainsB(t); } else { drawWindows(lx,t); drawFoliage(t); drawCurtains(t); drawBirds(t); }
   lx.globalCompositeOperation='destination-out';
-  lx.filter='blur(16px)';  lx.globalAlpha=0.60; lx.drawImage(shVF,0,0,W,H);
-  lx.filter='blur(7px)';   lx.globalAlpha=1;    lx.drawImage(shFar,0,0);
-  lx.filter='blur(4px)';   lx.globalAlpha=1;    lx.drawImage(shCur,0,0);
-  lx.filter='blur(2.4px)'; lx.drawImage(shNear,0,0);
-  lx.filter='blur(1.1px)'; lx.drawImage(shCl,0,0);
+  const SB=WOPT==='B'?[24,15,11,10,8]:[16,7,4,2.4,1.1];        // option B : everything out of focus, no hard edges
+  lx.filter=`blur(${SB[0]}px)`; lx.globalAlpha=0.60; lx.drawImage(shVF,0,0,W,H);
+  lx.filter=`blur(${SB[1]}px)`; lx.globalAlpha=1;    lx.drawImage(shFar,0,0);
+  lx.filter=`blur(${SB[2]}px)`; lx.globalAlpha=1;    lx.drawImage(shCur,0,0);
+  lx.filter=`blur(${SB[3]}px)`; lx.drawImage(shNear,0,0);
+  lx.filter=`blur(${SB[4]}px)`; lx.drawImage(shCl,0,0);
   lx.filter='none'; lx.globalCompositeOperation='source-over';
 
   // compose : black + warm only
@@ -2420,13 +2481,27 @@ function frame(t){
   const breathe=0.93+0.07*cyc(t,3)*cyc(t,1,1.3);
   bx.clearRect(0,0,480,280); bx.filter='blur(9px)'; bx.drawImage(light,0,0,480,280); bx.filter='none';
   ctx.globalAlpha=0.32*breathe; ctx.drawImage(bloom,0,0,W,H);            // warm bloom around the light
-  ctx.filter='blur(1.6px)'; ctx.globalAlpha=breathe; ctx.drawImage(light,0,0);
+  ctx.filter=WOPT==='B'?'blur(6px)':'blur(1.6px)'; ctx.globalAlpha=breathe; ctx.drawImage(light,0,0);
   ctx.filter='none'; ctx.globalAlpha=1;
-  drawClips(t);
+  if(WOPT==='B'){                                  // an aura of light : slow pools that raise and lower the level of the light across the wall
+    ax_.globalCompositeOperation='source-over'; ax_.globalAlpha=1; ax_.fillStyle='rgb(74,74,74)'; ax_.fillRect(0,0,480,280); ax_.globalCompositeOperation='lighter';
+    for(const a of WAURA){ const x=480*(a.x+a.ax*Math.sin(TAU*a.nx*t/LOOP+a.p)), y=280*(a.y+a.ay*Math.sin(TAU*a.ny*t/LOOP+a.p*1.7+1)), r=a.r*(1+0.15*Math.sin(TAU*3*t/LOOP+a.p*2.1));
+      const al=a.a*(0.60+0.40*Math.sin(TAU*a.nb*t/LOOP+a.p*3.3)), rg=ax_.createRadialGradient(x,y,0,x,y,r); rg.addColorStop(0,`rgba(255,255,255,${al})`); rg.addColorStop(0.5,`rgba(255,255,255,${al*0.45})`); rg.addColorStop(1,'rgba(255,255,255,0)');
+      ax_.fillStyle=rg; ax_.fillRect(x-r,y-r,r*2,r*2); }
+    ctx.globalCompositeOperation='multiply'; ctx.drawImage(auraC,0,0,W,H);
+    ctx.globalCompositeOperation='lighter';                                   // and a faint warm glow that travels with each pool, felt even on the dark wall
+    for(const a of WAURA){ const x=W*(a.x+a.ax*Math.sin(TAU*a.nx*t/LOOP+a.p)), y=H*(a.y+a.ay*Math.sin(TAU*a.ny*t/LOOP+a.p*1.7+1)), r=a.r*4*1.25*(1+0.15*Math.sin(TAU*3*t/LOOP+a.p*2.1));
+      const al=0.085*(0.60+0.40*Math.sin(TAU*a.nb*t/LOOP+a.p*3.3)), rg=ctx.createRadialGradient(x,y,0,x,y,r); rg.addColorStop(0,`rgba(246,162,104,${al})`); rg.addColorStop(0.5,`rgba(246,162,104,${al*0.4})`); rg.addColorStop(1,'rgba(246,162,104,0)');
+      ctx.fillStyle=rg; ctx.fillRect(x-r,y-r,r*2,r*2); }
+    ctx.globalCompositeOperation='source-over'; }
+  if(WOPT!=='B') drawClips(t);                 // the dove footage is fitted to the three windows of option A
   ctx.globalCompositeOperation='source-over'; ctx.filter='none'; ctx.globalAlpha=1;
 }
 
 /* ============ PLAYBACK ============ */
+{ const a=document.getElementById('w_optA'), b=document.getElementById('w_optB'), j=document.getElementById('jump');
+  const set=o=>{ WOPT=o==='B'?'B':'A'; try{ localStorage.setItem('ad100_wopt',WOPT); }catch(e){} for(const [k,on] of [[a,WOPT==='A'],[b,WOPT==='B']]){ k.style.borderColor=on?'#F6A268':''; k.style.color=on?'#F6A268':''; k.style.opacity=on?'1':'0.6'; } if(j) j.style.display=WOPT==='B'?'none':''; };
+  a.onclick=()=>set('A'); b.onclick=()=>set('B'); window.setWOpt=set; set(WOPT); }
 const clock=document.getElementById('clock');
 const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 let OFF=0; const scrub=document.getElementById('scrub');
