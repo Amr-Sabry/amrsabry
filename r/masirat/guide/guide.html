@@ -39,9 +39,9 @@ html.embed body{background:transparent}html.embed .top,html.embed .msg,html.embe
 .msg{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px);min-height:1.4em;font-size:14px;color:var(--mute)}
 </style>
 <header class="top">
-  <div><h1>إضافة مجسم جديد إلى الخريطة</h1><p>دليل في دقيقة: من صورة المبنى ورابط موقعه إلى مجسم ثلاثي الأبعاد على خريطة «مسيرة التنمية»، باستخدام سكيل <span class="en">masirat-model-builder</span> مع <span class="en">Claude</span>.</p></div>
+  <div><h1>إضافة مجسم جديد إلى الخريطة</h1><p>دليل في دقيقة: من صورة المبنى ورابط موقعه إلى مجسم ثلاثي الأبعاد على خريطة «مسيرة التنمية»، باستخدام Skill <span class="en">masirat-model-builder</span> مع <span class="en">Claude</span>.</p></div>
   <div class="acts">
-    <button class="btn pri" type="button" id="bSkill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>تحميل السكيل <span class="en">(ZIP)</span></button>
+    <button class="btn pri" type="button" id="bSkill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>تحميل Skill <span class="en">(ZIP)</span></button>
     <button class="btn" type="button" id="bRender"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg><span class="en">Render</span> · تحميل الفيديو <span class="en">MP4</span></button>
   </div>
 </header>
@@ -84,7 +84,7 @@ html.embed body{background:transparent}html.embed .top,html.embed .msg,html.embe
         <h1 class="k1" style="margin:30px 0 22px;font-size:106px;line-height:1.5;font-weight:800">إضافة مجسم جديد<br>إلى الخريطة</h1>
         <p class="k2" style="margin:0 auto;font-size:38px;line-height:1.65;color:#3d5368;max-width:1300px">من صورة المبنى ورابط موقعه إلى مجسم ثلاثي الأبعاد — بمساعدة <span class="en">Claude</span></p>
         <div class="k3" style="margin-top:56px;display:flex;justify-content:center;gap:18px;flex-wrap:wrap">
-          <span class="chip0">١ · أضِف السكيل</span><span class="chip0">٢ · اطلب المجسم</span><span class="chip0">٣ · <span class="en">Claude</span> يبنيه</span><span class="chip0">٤ · ارفعه للخريطة</span>
+          <span class="chip0">١ · أضِف Skill</span><span class="chip0">٢ · اطلب المجسم</span><span class="chip0">٣ · <span class="en">Claude</span> يبنيه</span><span class="chip0">٤ · ارفعه للخريطة</span>
         </div>
       </div>
     </div>
@@ -93,7 +93,7 @@ html.embed body{background:transparent}html.embed .top,html.embed .msg,html.embe
 
   <!-- S1 add the skill -->
   <section class="sc" id="s1">
-    <div class="rt"><div class="n">1</div><h2>أضِف السكيل إلى <span class="en">Claude</span></h2><p>حمّل ملف السكيل من هذه الصفحة، ثم ارفعه مرة واحدة في حسابك على <span class="en">Claude</span>.</p>
+    <div class="rt"><div class="n">1</div><h2>أضِف Skill إلى <span class="en">Claude</span></h2><p>حمّل ملف Skill من هذه الصفحة، ثم ارفعه مرة واحدة في حسابك على <span class="en">Claude</span>.</p>
       <div class="path"><span>Customize</span><i>›</i><span>Skills</span><i>›</i><span>+</span><i>›</i><span>Upload a skill</span></div></div>
     <div class="vis">
       <div class="gl" id="cset" style="position:absolute;inset:0 0 150px 0;direction:ltr;font-family:'Inter',sans-serif;padding:36px 44px">
@@ -109,11 +109,11 @@ html.embed body{background:transparent}html.embed .top,html.embed .msg,html.embe
           <div style="width:64px;height:64px;border-radius:16px;background:linear-gradient(135deg,#83adb4,#4e779e);display:grid;place-items:center;flex:none"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></svg></div>
           <div style="flex:1"><div style="font:700 30px Inter">masirat-model-builder</div><div style="font:400 22px Inter;color:#5d7286">Prepares a 3D model of a project for the Masirat Al-Tanmia map</div></div>
           <div id="tog" style="width:86px;height:48px;border-radius:999px;background:#c9d3dc;position:relative;flex:none"><i id="togk" style="position:absolute;top:5px;left:5px;width:38px;height:38px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25)"></i></div></div>
-        <div id="ok1" style="position:absolute;left:44px;top:440px;font:600 26px var(--f);direction:rtl;color:#2a8a5c;opacity:0">✓ السكيل مُفعّل وجاهز</div>
+        <div id="ok1" style="position:absolute;left:44px;top:440px;font:600 26px var(--f);direction:rtl;color:#2a8a5c;opacity:0">✓ Skill مُفعّل وجاهز</div>
       </div>
       <div id="zip" style="position:absolute;left:300px;top:610px;width:420px;padding:22px 26px;border-radius:22px;background:#fff;box-shadow:0 26px 50px -20px rgba(29,50,72,.55);display:flex;align-items:center;gap:18px;direction:ltr;font-family:Inter">
         <div style="width:70px;height:84px;border-radius:12px;background:linear-gradient(160deg,#f2a14f,#d9711f);display:grid;place-items:end center;padding-bottom:10px;color:#fff;font:700 20px Inter;flex:none">ZIP</div>
-        <div><div style="font:700 25px Inter">masirat-model-builder.zip</div><div style="font:400 20px Inter;color:#5d7286">Skill · 30 KB</div></div></div>
+        <div><div style="font:700 25px Inter">masirat-model-builder.zip</div><div style="font:400 20px Inter;color:#5d7286">Skill · 33 KB</div></div></div>
       <div id="cur" style="position:absolute;left:0;top:0;width:38px;height:38px;opacity:0"><svg viewBox="0 0 24 24" width="38" height="38"><path d="M5 3l14 8-6 1.5L10 19z" fill="#1d3248" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
     </div>
   </section>
@@ -195,7 +195,7 @@ html.embed body{background:transparent}html.embed .top,html.embed .msg,html.embe
   <section class="sc" id="s6">
     <div style="position:absolute;inset:0;display:grid;place-items:center">
       <div class="gl" style="width:1340px;padding:64px 70px;text-align:center">
-        <div style="font:700 70px/1.5 var(--f)">حمّل السكيل وابدأ</div>
+        <div style="font:700 70px/1.5 var(--f)">حمّل Skill وابدأ</div>
         <div style="margin-top:10px;font:400 32px/1.7 var(--f);color:#3d5368">أي مشروع جديد: صورة + رابط الموقع ← مجسم جاهز للخريطة.</div>
         <div style="margin-top:50px;display:flex;align-items:center;justify-content:center;gap:56px"><img src="a/cabinet.webp" alt="رئاسة مجلس الوزراء" style="height:96px"><i class="sep6"></i><img src="a/idsc.webp" alt="مركز المعلومات ودعم اتخاذ القرار" style="height:104px"><i class="sep6"></i><img src="a/aroma.webp" alt="Aroma Studios" style="height:66px"></div>
         <div style="margin-top:36px;font:400 24px/1.7 var(--f);color:#5d7286">تم التطوير بواسطة أروما بالتعاون مع مركز المعلومات ودعم اتخاذ القرار — رئاسة مجلس الوزراء</div>
@@ -205,7 +205,7 @@ html.embed body{background:transparent}html.embed .top,html.embed .msg,html.embe
   <style>.sep6{width:2px;height:90px;background:rgba(78,119,158,.25);display:block}</style>
 
   <div class="brand" id="brand"><img src="a/aroma.webp" alt="">مسيرة التنمية · دليل المجسمات</div>
-  <div class="rail" id="rail"><b data-r="1"><em>1</em>السكيل</b><b data-r="2"><em>2</em>الطلب</b><b data-r="3"><em>3</em>البناء</b><b data-r="4"><em>4</em>الرفع</b></div>
+  <div class="rail" id="rail"><b data-r="1"><em>1</em>Skill</b><b data-r="2"><em>2</em>الطلب</b><b data-r="3"><em>3</em>البناء</b><b data-r="4"><em>4</em>الرفع</b></div>
   <div class="cap" id="cap"></div>
 </div></div></div>
 
@@ -239,14 +239,14 @@ html.embed body{background:transparent}html.embed .top,html.embed .msg,html.embe
 @media(max-width:600px){.top h1{font-size:1.4rem}.btn{width:100%;justify-content:center}}
 </style>
 <section class="steps" aria-label="الخطوات">
-  <div class="st"><b>1 · أضِف السكيل</b><p>حمّل ملف السكيل من أعلى الصفحة. في <span class="en">Claude</span>: <span class="en">Customize › Skills</span>، ثم <span class="en">+</span> ← <span class="en">Create skill</span> ← <span class="en">Upload a skill</span>، واختر الملف. يلزم تفعيل إنشاء الملفات وتشغيل الأكواد من <span class="en">Settings › Capabilities</span>.</p></div>
+  <div class="st"><b>1 · أضِف Skill</b><p>حمّل ملف Skill من أعلى الصفحة. في <span class="en">Claude</span>: <span class="en">Customize › Skills</span>، ثم <span class="en">+</span> ← <span class="en">Create skill</span> ← <span class="en">Upload a skill</span>، واختر الملف. يلزم تفعيل إنشاء الملفات وتشغيل الأكواد من <span class="en">Settings › Capabilities</span>.</p></div>
   <div class="st"><b>2 · اطلب المجسم</b><p>اكتب اسم المشروع، وأرفق صورًا للمبنى، والصق رابط موقعه من جوجل ماب. إن وُجدت أرقام معروفة (الأدوار، الارتفاع، المساحة) فاذكرها.</p></div>
   <div class="st"><b>3 · استلم الملف</b><p>يسلّمك <span class="en">Claude</span> ملف <span class="en">GLB</span> بمقاييس الخريطة، وصورة معاينة، وكارتًا يذكر مصادر كل رقم وما هو تقديري.</p></div>
   <div class="st"><b>4 · ارفعه للخريطة</b><p>في <span class="en">settings.html</span>: «إضافة مشروع» أو افتح المشروع، الصق رابط الموقع، ثم «＋ إضافة ملف مجسم» (المقياس 1 والدوران 0)، واضغط حفظ.</p></div>
   <div class="prompt"><b style="font-weight:700">نص الطلب المستخدم في المثال</b>
     <div class="q" id="pq">اعمل مجسم لمبنى هيئة قناة السويس ببورسعيد (مبنى القبة) للخريطة. مرفق صورة المبنى ورابط موقعه: https://www.google.com/maps?q=31.257152,32.308501</div>
     <button class="btn" type="button" id="bCopy">نسخ النص</button></div>
-  <p class="note">المثال مُنفّذ فعليًا بالسكيل على نسخة تجربة من الخريطة: حدود المبنى من <span class="en">OpenStreetMap</span> (2,230 م²، مطابقة للمساحة المنشورة)، والأدوار والقباب من المصادر المنشورة، والارتفاعات تقديرية من صورة تاريخية ومذكورة في كارت المجسم. الصورة المرجعية: <span class="en">Imperial War Museums</span>. المجسم نسخة للمعاينة وليس قياسًا هندسيًا.</p>
+  <p class="note">المثال مُنفّذ فعليًا بـ Skill على نسخة تجربة من الخريطة: حدود المبنى من <span class="en">OpenStreetMap</span> (2,230 م²، مطابقة للمساحة المنشورة)، والأدوار والقباب من المصادر المنشورة، والارتفاعات تقديرية من صورة تاريخية ومذكورة في كارت المجسم. الصورة المرجعية: <span class="en">Imperial War Museums</span>. المجسم نسخة للمعاينة وليس قياسًا هندسيًا.</p>
 </section>
 
 <script src="a/gsap.min.js"></script>
@@ -285,7 +285,7 @@ try {
 function draw3(t){ if (!R || !mdl) return; const a = -0.9 + t * 0.42; cam.position.set(Math.sin(a) * 175, 92, Math.cos(a) * 175); cam.lookAt(0, 6, 0); R.render(scn, cam); }
 
 /* captions */
-const CAP = [[0,"في أقل من دقيقة: كيف تُنشئ مجسمًا لأي مشروع وتضيفه إلى الخريطة."],[5,"حمّل ملف السكيل، ثم ارفعه من <span class='en'>Customize › Skills › + › Upload a skill</span>."],[14,"اطلب من <span class='en'>Claude</span> المجسم، وأرفق صورة المبنى ورابط موقعه على جوجل ماب."],[23,"يقرأ <span class='en'>Claude</span> الموقع، ويجمع الأرقام المنشورة، ويبني المجسم ويفحصه، ثم يسلّمك ملف <span class='en'>GLB</span>."],[36,"في صفحة الإعدادات: الصق رابط الموقع، وأضف ملف المجسم، ثم اضغط «إضافة المشروع وحفظه»."],[48,"يظهر المجسم في موقعه على الخريطة، وفي معاينة المشروع."],[56.5,"مثال مُنفّذ فعليًا: مبنى هيئة قناة السويس ببورسعيد (مبنى القبة)."]];
+const CAP = [[0,"في أقل من دقيقة: كيف تُنشئ مجسمًا لأي مشروع وتضيفه إلى الخريطة."],[5,"حمّل ملف Skill، ثم ارفعه من <span class='en'>Customize › Skills › + › Upload a skill</span>."],[14,"اطلب من <span class='en'>Claude</span> المجسم، وأرفق صورة المبنى ورابط موقعه على جوجل ماب."],[23,"يقرأ <span class='en'>Claude</span> الموقع، ويجمع الأرقام المنشورة، ويبني المجسم ويفحصه، ثم يسلّمك ملف <span class='en'>GLB</span>."],[36,"في صفحة الإعدادات: الصق رابط الموقع، وأضف ملف المجسم، ثم اضغط «إضافة المشروع وحفظه»."],[48,"يظهر المجسم في موقعه على الخريطة، وفي معاينة المشروع."],[56.5,"مثال مُنفّذ فعليًا: مبنى هيئة قناة السويس ببورسعيد (مبنى القبة)."]];
 const STEP = [[0,0],[5,1],[14,2],[23,3],[36,4],[48,5]];
 let capI = -1, stI = -1;
 function chrome(t){
@@ -328,7 +328,7 @@ sw("#i3", "#i4", 45.4); tl.to("#scrIn", {scale: 1.8, x: -794, y: -446, duration:
 
 /* player */
 const seekEl = $("#seek"), tm = $("#tm"), fmt = s => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
-const CH = [["البداية",0],["١ السكيل",5],["٢ الطلب",14],["٣ البناء",23],["٤ الرفع",36],["النتيجة",48]];
+const CH = [["البداية",0],["١ Skill",5],["٢ الطلب",14],["٣ البناء",23],["٤ الرفع",36],["النتيجة",48]];
 $("#chs").innerHTML = CH.map((c, i) => `<button type="button" data-t="${c[1]}">${c[0]}</button>`).join("");
 let playing = false, last = 0;
 const setT = t => { tl.time(Math.min(DUR, Math.max(0, t))); seekEl.value = tl.time(); tm.textContent = fmt(tl.time()) + " / 1:00"; document.querySelectorAll("#chs button").forEach((b, i) => b.classList.toggle("on", tl.time() >= CH[i][1] && (i === CH.length - 1 || tl.time() < CH[i + 1][1]))); };
