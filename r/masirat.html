@@ -4,342 +4,449 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Masirat Al-Tanmia — Interactive Development Map of Egypt · Download</title>
-<meta name="description" content="Download the offline interactive map of Egypt's key development projects. Developed by Aroma Studios in collaboration with the Information and Decision Support Center (IDSC), The Egyptian Cabinet.">
+<meta name="description" content="Download the offline interactive map of Egypt's key development projects, with its control panel and a guide to adding new 3D models with Claude. Developed by Aroma Studios in collaboration with the Information and Decision Support Center (IDSC), The Egyptian Cabinet.">
 <meta name="robots" content="noindex">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Aroma Hub">
 <meta property="og:url" content="https://aromahub.studio/masirat">
 <meta property="og:title" content="Masirat Al-Tanmia — Interactive Development Map of Egypt">
-<meta property="og:description" content="Download the offline map and control panel. Developed by Aroma Studios in collaboration with IDSC, The Egyptian Cabinet.">
-<meta property="og:image" content="https://aromahub.studio/r/masirat/og.jpg?v=1">
-<meta property="og:image:secure_url" content="https://aromahub.studio/r/masirat/og.jpg?v=1">
+<meta property="og:description" content="Download the offline map for Windows and macOS, with its control panel and a one-minute guide to adding 3D models. Developed by Aroma Studios with IDSC, The Egyptian Cabinet.">
+<meta property="og:image" content="https://aromahub.studio/r/masirat/og.jpg?v=2">
+<meta property="og:image:secure_url" content="https://aromahub.studio/r/masirat/og.jpg?v=2">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Masirat Al-Tanmia interactive map — The Egyptian Cabinet, IDSC and Aroma Studios">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Masirat Al-Tanmia — Interactive Development Map of Egypt">
-<meta name="twitter:description" content="Download the offline map and control panel. Developed by Aroma Studios in collaboration with IDSC, The Egyptian Cabinet.">
-<meta name="twitter:image" content="https://aromahub.studio/r/masirat/og.jpg?v=1">
+<meta name="twitter:description" content="Download the offline map for Windows and macOS, with its control panel and a one-minute guide to adding 3D models.">
+<meta name="twitter:image" content="https://aromahub.studio/r/masirat/og.jpg?v=2">
 <meta name="theme-color" content="#eef3f6">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M4 8h56v48H22L4 38z' fill='%23f04a23'/%3E%3C/svg%3E">
 <link rel="preload" href="/r/masirat/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+/* VOICE: a confident software download page for a government client — calm, exact, generous.
+   IDEA: the map's own frosted-glass control room; every block reads like an infographic panel from the map.
+   PICTURE: the map on a laptop, real figures from the map as charts, real screens, the 3D-model guide film.
+   COLOUR/TYPE: map palette #4e779e #83adb4 #e3c49c #edd7c0, orange accent #e8892f; Inter + Oxanium figures + Alexandria for Arabic.
+   LAYOUT: hero with platforms → credits → numbers → map → control panel → 3D models guide → gallery → start → download. */
 @font-face{font-family:'Inter';font-style:normal;font-weight:300 700;font-display:swap;src:url(/r/masirat/fonts/inter.woff2) format('woff2')}
 @font-face{font-family:'Oxanium';font-style:normal;font-weight:400 700;font-display:swap;src:url(/r/masirat/fonts/oxanium.woff2) format('woff2')}
 @font-face{font-family:'Alexandria';font-style:normal;font-weight:400 800;font-display:swap;src:url(/r/masirat/fonts/alexandria-ar.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
 :root{
-  --blue:#4e779e;--teal:#83adb4;--sand:#e3c49c;--cream:#edd7c0;--orange:#e8892f;--orange-2:#f2a14f;--ink:#1d3248;--ink-2:#3d5368;--mute:#6f8193;
-  --glass:rgba(255,255,255,.62);--glass-2:rgba(255,255,255,.78);--line:rgba(78,119,158,.18);--line-2:rgba(78,119,158,.28);
-  --r:22px;--sh:0 1px 0 rgba(255,255,255,.7) inset,0 18px 50px -24px rgba(29,50,72,.35);
+  --blue:#4e779e;--teal:#83adb4;--sand:#e3c49c;--cream:#edd7c0;--orange:#e8892f;--ink:#1d3248;--ink-2:#3d5368;--mute:#6f8193;
+  --glass:rgba(255,255,255,.62);--glass-2:rgba(255,255,255,.8);--line:rgba(78,119,158,.18);--line-2:rgba(78,119,158,.28);
+  --r:24px;--sh:0 1px 0 rgba(255,255,255,.7) inset,0 18px 50px -24px rgba(29,50,72,.35);
   --f:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;--f-num:'Oxanium','Inter',system-ui,sans-serif;--f-ar:'Alexandria','Inter',system-ui,sans-serif;
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:80px}
 body{margin:0;font:400 16px/1.6 var(--f);color:var(--ink);background:#eef3f6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-body::before{content:"";position:fixed;inset:0;z-index:-2;background:
-  radial-gradient(60vw 50vw at 8% -10%,rgba(131,173,180,.42),transparent 60%),
-  radial-gradient(55vw 45vw at 100% 8%,rgba(227,196,156,.5),transparent 62%),
-  radial-gradient(70vw 50vw at 50% 110%,rgba(78,119,158,.22),transparent 60%),
-  linear-gradient(180deg,#eef3f6,#f5efe8 60%,#eef3f6)}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(60vw 50vw at 8% -10%,rgba(131,173,180,.42),transparent 60%),radial-gradient(55vw 45vw at 100% 8%,rgba(227,196,156,.5),transparent 62%),radial-gradient(70vw 50vw at 50% 110%,rgba(78,119,158,.22),transparent 60%),linear-gradient(180deg,#eef3f6,#f5efe8 60%,#eef3f6)}
 body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;background-image:linear-gradient(rgba(78,119,158,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(78,119,158,.07) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(120% 80% at 50% 0,#000 30%,transparent 80%)}
-a{color:inherit}
-img{display:block;max-width:100%}
-.wrap{width:min(1180px,100% - 40px);margin:0 auto}
-.ar{font-family:var(--f-ar);direction:rtl;unicode-bidi:isolate}
+a{color:inherit}img{display:block;max-width:100%}
+.wrap{width:min(1200px,100% - 40px);margin:0 auto}
+.ar{font-family:var(--f-ar);direction:rtl;unicode-bidi:isolate;line-height:1.7}
 .eyebrow{font:600 .78rem/1 var(--f-num);letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
 .glass{background:var(--glass);border:1px solid rgba(255,255,255,.75);box-shadow:var(--sh);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);border-radius:var(--r)}
-
-/* nav */
-.nav{position:sticky;top:0;z-index:20;padding:12px 0;transition:background .25s,box-shadow .25s}
-.nav.solid{background:rgba(238,243,246,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
-.nav .wrap{display:flex;align-items:center;gap:18px}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-width:0}
-.brand img{height:30px;width:auto}
-.brand b{font-weight:700;letter-spacing:-.01em;white-space:nowrap}
-.brand span{color:var(--mute);font-size:.86rem;white-space:nowrap}
-.nav nav{margin-left:auto;display:flex;align-items:center;gap:6px}
-.nav nav a{text-decoration:none;font-size:.92rem;color:var(--ink-2);padding:8px 12px;border-radius:10px}
-.nav nav a:hover{background:rgba(255,255,255,.6)}
-.nav .mini{background:var(--ink);color:#fff !important;font-weight:600}
-.nav .mini:hover{background:#0f2133 !important}
-
-/* hero */
-.hero{padding:56px 0 26px;text-align:center}
-.hero .eyebrow{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.8)}
-.hero .eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 4px rgba(232,137,47,.18)}
-.hero h1{margin:22px 0 6px;font-size:clamp(2.4rem,6.2vw,4.6rem);line-height:1.02;letter-spacing:-.035em;font-weight:700}
-.hero h1 .ar{display:block;margin-top:12px;font-size:.52em;font-weight:700;letter-spacing:0;background:linear-gradient(90deg,var(--blue),var(--teal) 55%,#b98b55);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p.lead{max-width:760px;margin:18px auto 0;font-size:clamp(1.02rem,1.6vw,1.2rem);color:var(--ink-2)}
-.cta{margin:32px auto 0;display:flex;flex-direction:column;align-items:center;gap:12px}
-.dl{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:16px;min-width:min(440px,100%);padding:20px 30px 20px 24px;border:0;border-radius:18px;cursor:pointer;font:inherit;color:#fff;text-align:left;
-  background:linear-gradient(135deg,#f0a04e,#e8892f 45%,#d9711f);box-shadow:0 1px 0 rgba(255,255,255,.45) inset,0 22px 44px -16px rgba(217,113,31,.6),0 6px 14px -6px rgba(217,113,31,.5);transition:transform .2s,box-shadow .2s}
-.dl:hover{transform:translateY(-2px);box-shadow:0 1px 0 rgba(255,255,255,.45) inset,0 28px 54px -16px rgba(217,113,31,.65),0 8px 18px -6px rgba(217,113,31,.5)}
-.dl:active{transform:translateY(0)}
-.dl:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
-.dl .ico{flex:none;display:grid;place-items:center;width:54px;height:54px;border-radius:14px;background:rgba(255,255,255,.2)}
-.dl .ico svg{width:28px;height:28px}
-.dl .t{display:flex;flex-direction:column;gap:2px;min-width:0}
-.dl .t b{font-size:1.32rem;font-weight:700;letter-spacing:-.01em;line-height:1.15}
-.dl .t small{font:500 .86rem var(--f-num);letter-spacing:.02em;opacity:.92}
-.dl .bar{position:absolute;left:0;bottom:0;height:5px;width:0;background:rgba(255,255,255,.9);transition:width .2s}
-.dl.busy{cursor:progress}
-.dl.done{background:linear-gradient(135deg,#3aa673,#2a8a5c)}
-.dl.err{background:linear-gradient(135deg,#d0533f,#b3261e)}
-.cta .note{font-size:.88rem;color:var(--mute);display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px}
-.cta .note span{display:inline-flex;align-items:center;gap:6px}
-.cta .note svg{width:15px;height:15px;color:var(--blue)}
-.cta .status{min-height:1.4em;font-size:.92rem;color:var(--ink-2)}
-.cta .status.bad{color:#b3261e}
-.cta .status a{font-weight:600}
-.mobile-note{display:none;max-width:420px;font-size:.86rem;color:var(--ink-2);background:rgba(255,255,255,.7);border:1px solid var(--line);padding:10px 14px;border-radius:12px}
-
-/* hero shot */
-.shot{position:relative;margin:48px auto 0;max-width:1100px;padding:12px;border-radius:28px}
-.shot .frame{border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.9);box-shadow:0 30px 80px -30px rgba(29,50,72,.45);aspect-ratio:16/9;background:#dfe7ec}
-.shot img{width:100%;height:100%;object-fit:cover}
-.chip{position:absolute;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:var(--glass-2);border:1px solid rgba(255,255,255,.9);box-shadow:0 14px 34px -16px rgba(29,50,72,.45);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);text-align:left}
-.chip b{font:700 1.5rem/1 var(--f-num);color:var(--ink)}
-.chip span{font-size:.78rem;line-height:1.25;color:var(--ink-2)}
-.chip i{width:10px;height:34px;border-radius:6px}
-.chip.c1{left:-26px;top:18%}.chip.c1 i{background:linear-gradient(var(--orange),#f3c27b)}
-.chip.c2{right:-26px;top:34%}.chip.c2 i{background:linear-gradient(var(--blue),var(--teal))}
-.chip.c3{left:6%;bottom:-22px}.chip.c3 i{background:linear-gradient(#8a5fe0,#c4a9f2)}
-
-/* partners */
-.partners{margin-top:72px;padding:30px 34px;display:grid;grid-template-columns:1.1fr 2fr;gap:28px;align-items:center}
-.partners h2{margin:8px 0 0;font-size:1.25rem;line-height:1.35;font-weight:600;letter-spacing:-.01em}
-.partners h2 em{font-style:normal;color:var(--blue)}
-.logos{display:flex;align-items:center;justify-content:space-around;gap:26px;flex-wrap:wrap}
-.logos figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
-.logos img{height:86px;width:auto}
-.logos .cab img{height:78px}
-.logos .aro img{height:58px}
-.logos figcaption{font-size:.74rem;line-height:1.3;color:var(--mute);max-width:200px}
-.logos .sep{width:1px;align-self:stretch;background:var(--line-2)}
-
-/* stats */
-.stats{margin-top:26px;display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
-.stat{padding:22px 20px;text-align:left}
-.stat b{display:block;font:700 clamp(1.8rem,3.4vw,2.5rem)/1 var(--f-num);letter-spacing:-.01em}
-.stat span{display:block;margin-top:8px;font-size:.88rem;color:var(--ink-2);line-height:1.35}
-.stat:nth-child(1) b{color:var(--orange)}.stat:nth-child(2) b{color:var(--blue)}.stat:nth-child(3) b{color:#3d8f88}.stat:nth-child(4) b{color:#b0814a}.stat:nth-child(5) b{color:#6a57b8}
-
-/* sections */
-section.block{padding:96px 0 0}
-.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 40px;margin-bottom:30px}
-.head h2{margin:10px 0 0;font-size:clamp(1.9rem,3.6vw,2.8rem);line-height:1.08;letter-spacing:-.03em;font-weight:700}
-.head p{margin:0;max-width:470px;color:var(--ink-2)}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.card{position:relative;padding:24px 22px 22px;transition:transform .25s,box-shadow .25s}
-.card:hover{transform:translateY(-3px);box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 26px 60px -26px rgba(29,50,72,.45)}
-.card .ic{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;margin-bottom:18px;color:#fff;background:var(--c,var(--blue));box-shadow:0 10px 22px -10px var(--c,var(--blue))}
-.card .ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.card h3{margin:0 0 6px;font-size:1.04rem;font-weight:650;letter-spacing:-.01em}
-.card p{margin:0;font-size:.9rem;line-height:1.5;color:var(--ink-2)}
-
-/* split (control panel) */
-.split{display:grid;grid-template-columns:1.05fr 1fr;gap:26px;align-items:start}
-.split .cards{grid-template-columns:repeat(2,1fr)}
-.viewer{padding:12px;position:sticky;top:84px}
-.viewer .frame{border-radius:14px;overflow:hidden;aspect-ratio:16/9;background:#e9eef2;border:1px solid rgba(255,255,255,.9)}
-.viewer .frame img{width:100%;height:100%;object-fit:cover;object-position:top right;transition:opacity .3s}
-.tabs{display:flex;flex-wrap:wrap;gap:6px;padding:12px 4px 4px}
-.tabs button{font:500 .84rem var(--f);padding:8px 12px;border-radius:10px;border:1px solid var(--line-2);background:rgba(255,255,255,.7);color:var(--ink-2);cursor:pointer}
-.tabs button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
-.viewer p{margin:8px 6px 4px;font-size:.86rem;color:var(--mute)}
-
-/* gallery */
-.gallery{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.gallery figure{margin:0;padding:10px}
-.gallery figure:first-child{grid-column:1/-1}
-.gallery .frame{border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.9);aspect-ratio:16/9;background:#e9eef2}
-.gallery img{width:100%;height:100%;object-fit:cover}
-.gallery figcaption{padding:10px 6px 2px;font-size:.88rem;color:var(--ink-2)}
-
-/* start */
-.start{display:grid;grid-template-columns:1.25fr 1fr;gap:18px}
-.steps{padding:30px;counter-reset:s}
-.steps ol{list-style:none;margin:0;padding:0;display:grid;gap:22px}
-.steps li{display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start}
-.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:12px;font:700 1.1rem var(--f-num);color:#fff;background:linear-gradient(135deg,var(--blue),var(--teal))}
-.steps h3{margin:2px 0 4px;font-size:1.04rem}
-.steps p{margin:0;color:var(--ink-2);font-size:.93rem}
-.steps code{font:600 .86em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding:2px 6px;border-radius:6px;background:rgba(78,119,158,.12);color:var(--ink)}
-.req{padding:30px}
-.req h3{margin:0 0 14px;font-size:1.04rem}
-.req dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:12px 18px;font-size:.92rem}
-.req dt{color:var(--mute)}
-.req dd{margin:0;font-weight:500}
-.req .hash{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font-size:.8rem;color:var(--mute)}
-.req .hash code{font:500 .78rem ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink-2);word-break:break-all}
-
-/* final */
-.final{margin:96px 0 0;padding:56px 30px;text-align:center;position:relative;overflow:hidden}
-.final::before{content:"";position:absolute;inset:-40% -10% auto;height:120%;background:radial-gradient(closest-side,rgba(232,137,47,.16),transparent);pointer-events:none}
-.final h2{position:relative;margin:10px 0 8px;font-size:clamp(1.8rem,3.4vw,2.6rem);letter-spacing:-.03em}
-.final p{position:relative;margin:0 auto;max-width:620px;color:var(--ink-2)}
-.final .cta{position:relative}
-footer{padding:56px 0 46px;color:var(--mute);font-size:.84rem}
-footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px}
-footer .flogos{display:flex;align-items:center;gap:22px}
-footer .flogos img{height:34px;width:auto;opacity:.9}
-footer .flogos .cab{height:36px}
-
-/* reveal */
-.rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
-.rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
-
-@media (max-width:1100px){.cards{grid-template-columns:repeat(2,1fr)}.split{grid-template-columns:1fr}.viewer{position:relative;top:0}.stats{grid-template-columns:repeat(3,1fr)}.chip.c1{left:-8px}.chip.c2{right:-8px}}
-@media (max-width:820px){.partners{grid-template-columns:1fr}.logos .sep{display:none}.start{grid-template-columns:1fr}.gallery{grid-template-columns:1fr}.nav nav a:not(.mini){display:none}.brand span{display:none}}
-@media (max-width:600px){.cards,.split .cards{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.stat:last-child{grid-column:span 2}.chip{display:none}.dl{padding:16px 18px;gap:12px}.dl .t b{font-size:1.1rem}.dl .ico{width:44px;height:44px}.logos img{height:64px}.logos .cab img{height:58px}.logos .aro img{height:44px}.mobile-note{display:block}.hero{padding-top:34px}.partners{padding:24px 20px}.steps,.req{padding:22px}}
+/* big icon tile used across the page */
+.it{--c:var(--blue);flex:none;display:grid;place-items:center;width:68px;height:68px;border-radius:20px;color:#fff;background:linear-gradient(150deg,color-mix(in srgb,var(--c) 62%,#fff),var(--c) 55%,color-mix(in srgb,var(--c) 82%,#000));box-shadow:0 1px 0 rgba(255,255,255,.55) inset,0 16px 30px -14px var(--c)}
+.it svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.it.lg{width:84px;height:84px;border-radius:24px}.it.lg svg{width:42px;height:42px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
-<header class="nav" id="nav">
-  <div class="wrap">
-    <a class="brand" href="#top" aria-label="Masirat Al-Tanmia"><img src="/r/masirat/img/aroma.webp" alt="Aroma Studios" width="66" height="30"><b>Masirat Al-Tanmia</b><span>Interactive Development Map</span></a>
-    <nav aria-label="Sections"><a href="#map">The map</a><a href="#control">Control panel</a><a href="#start">Get started</a><a class="mini" href="#download">Download</a></nav>
-  </div>
-</header>
+<style>
+.nav{position:sticky;top:0;z-index:20;padding:12px 0;transition:background .25s,box-shadow .25s}
+.nav.solid{background:rgba(238,243,246,.84);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:18px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{height:30px;width:auto}.brand b{font-weight:700;white-space:nowrap}.brand span{color:var(--mute);font-size:.86rem;white-space:nowrap}
+.nav nav{margin-left:auto;display:flex;align-items:center;gap:4px}
+.nav nav a{text-decoration:none;font-size:.9rem;color:var(--ink-2);padding:8px 11px;border-radius:10px;white-space:nowrap}
+.nav nav a:hover{background:rgba(255,255,255,.6)}
+.nav .mini{background:var(--ink);color:#fff!important;font-weight:600}
+@media (max-width:1020px){.nav nav a:not(.mini){display:none}.brand span{display:none}}
+</style>
+<header class="nav" id="nav"><div class="wrap">
+  <a class="brand" href="#top" aria-label="Masirat Al-Tanmia"><img src="/r/masirat/img/aroma.webp" alt="Aroma Studios" width="66" height="30"><b>Masirat Al-Tanmia</b><span>Interactive Development Map</span></a>
+  <nav aria-label="Sections"><a href="#numbers">Numbers</a><a href="#map">The map</a><a href="#control">Control panel</a><a href="#models">3D models</a><a href="#start">Get started</a><a class="mini" href="#download">Download</a></nav>
+</div></header>
 
 <main id="top">
-  <section class="hero wrap" id="download">
-    <span class="eyebrow rv"><i></i>Interactive development map of Egypt · 2014 → 2030</span>
-    <h1 class="rv">Masirat Al-Tanmia<span class="ar" lang="ar">مسيرة التنمية</span></h1>
-    <p class="lead rv">Explore a selection of Egypt's key development projects on a 3D interactive map — by axis, governorate, ministry and year — with a full control panel to keep it up to date. Everything runs offline.</p>
-    <div class="cta rv">
-      <button class="dl" type="button" data-dl><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span><span class="t"><b data-l>Download for Windows &amp; macOS</b><small data-s>Offline package · 222 MB · Version 2026.12</small></span><span class="bar" data-b></span></button>
-      <div class="status" role="status" aria-live="polite" data-st></div>
-      <div class="note"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>No installation</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>No internet needed</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Opens in Google Chrome or Microsoft Edge</span></div>
-      <div class="mobile-note">The map runs on a Windows or macOS computer. Open this page on your computer to download it.</div>
+<style>
+.hero{padding:52px 0 0;text-align:center}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.8)}
+.hero .eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 4px rgba(232,137,47,.18)}
+.hero h1{margin:22px 0 4px;font-size:clamp(2.4rem,6.2vw,4.6rem);line-height:1.04;letter-spacing:-.035em;font-weight:700}
+.hero h1 .ar{display:block;margin-top:14px;font-size:.5em;line-height:1.5;font-weight:700;letter-spacing:0;background:linear-gradient(90deg,var(--blue),var(--teal) 55%,#b98b55);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{max-width:760px;margin:14px auto 0;font-size:clamp(1.02rem,1.6vw,1.2rem);color:var(--ink-2)}
+.cta{margin:30px auto 0;display:flex;flex-direction:column;align-items:center;gap:14px}
+.dl{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:16px;min-width:min(460px,100%);padding:20px 30px 20px 22px;border:0;border-radius:20px;cursor:pointer;font:inherit;color:#fff;text-align:left;background:linear-gradient(135deg,#f0a04e,#e8892f 45%,#d9711f);box-shadow:0 1px 0 rgba(255,255,255,.45) inset,0 22px 44px -16px rgba(217,113,31,.6),0 6px 14px -6px rgba(217,113,31,.5);transition:transform .2s,box-shadow .2s}
+.dl:hover{transform:translateY(-2px)}.dl:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.dl .ico{flex:none;display:grid;place-items:center;width:56px;height:56px;border-radius:15px;background:rgba(255,255,255,.2)}.dl .ico svg{width:30px;height:30px}
+.dl .t{display:flex;flex-direction:column;gap:2px}.dl .t b{font-size:1.34rem;font-weight:700;letter-spacing:-.01em;line-height:1.2}.dl .t small{font:500 .86rem var(--f-num);letter-spacing:.02em;opacity:.92}
+.dl .bar{position:absolute;left:0;bottom:0;height:5px;width:0;background:rgba(255,255,255,.9);transition:width .2s}
+.dl.busy{cursor:progress}.dl.done{background:linear-gradient(135deg,#3aa673,#2a8a5c)}.dl.err{background:linear-gradient(135deg,#d0533f,#b3261e)}
+.cta .status{min-height:1.4em;font-size:.92rem;color:var(--ink-2)}.cta .status.bad{color:#b3261e}.cta .status a{font-weight:600}
+.plat{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.plat>div{display:flex;align-items:center;gap:14px;padding:12px 22px 12px 14px;border-radius:18px;background:rgba(255,255,255,.74);border:1px solid rgba(255,255,255,.92);box-shadow:0 12px 26px -18px rgba(29,50,72,.5);text-align:left}
+.plat svg{width:60px;height:50px;flex:none}
+.plat b{display:block;font-size:1.05rem;line-height:1.25}.plat span{display:block;font-size:.8rem;color:var(--mute);line-height:1.35}
+.mobile-note{display:none;max-width:420px;font-size:.86rem;color:var(--ink-2);background:rgba(255,255,255,.7);border:1px solid var(--line);padding:10px 14px;border-radius:12px}
+/* laptop with the map */
+.lap{position:relative;max-width:1060px;margin:56px auto 0}
+.lap .lid{padding:16px 16px 22px;border-radius:26px 26px 10px 10px;background:linear-gradient(160deg,#2a3746,#141d27);box-shadow:0 40px 80px -36px rgba(29,50,72,.65)}
+.lap .lid img{border-radius:10px;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.lap .base{position:relative;height:22px;margin:0 -5.5%;border-radius:0 0 30px 30px/0 0 20px 20px;background:linear-gradient(180deg,#eef2f5,#c3ced8 70%,#a9b6c2)}
+.lap .base::before{content:"";position:absolute;left:50%;top:0;width:15%;height:8px;transform:translateX(-50%);border-radius:0 0 10px 10px;background:#aeb9c4}
+.fcs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;max-width:1060px;margin:26px auto 0}
+.fc{position:relative;display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:16px;background:var(--glass-2);border:1px solid rgba(255,255,255,.95);box-shadow:0 18px 38px -18px rgba(29,50,72,.5);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);text-align:left}
+.fc b{display:block;font:700 1.6rem/1.05 var(--f-num)}.fc span{display:block;font-size:.78rem;line-height:1.3;color:var(--ink-2)}
+.fc svg{width:46px;height:46px;flex:none}
+@media (max-width:900px){.fcs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){.lap .lid{padding:8px 8px 12px;border-radius:16px 16px 8px 8px}.fc{padding:10px 12px}.fc svg{width:36px;height:36px}.fc b{font-size:1.25rem}}
+@media (max-width:600px){.mobile-note{display:block}.dl{padding:16px 18px;gap:12px}.dl .t b{font-size:1.1rem}.dl .ico{width:46px;height:46px}.hero{padding-top:30px}}
+</style>
+<section class="hero wrap" id="download">
+  <span class="eyebrow rv"><i></i>Interactive development map of Egypt · 2014 → 2030</span>
+  <h1 class="rv">Masirat Al-Tanmia<span class="ar" lang="ar">مسيرة التنمية</span></h1>
+  <p class="lead rv">Explore a selection of Egypt's key development projects on a 3D interactive map — by axis, governorate, ministry and year — with a full control panel to keep it up to date. Everything runs offline.</p>
+  <div class="cta rv">
+    <button class="dl" type="button" data-dl><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span><span class="t"><b data-l>Download for Windows &amp; macOS</b><small data-s>Offline package · 222 MB · Version 2026.12</small></span><span class="bar" data-b></span></button>
+    <div class="status" role="status" aria-live="polite" data-st></div>
+    <div class="plat" aria-label="Runs on">
+      <div><svg viewBox="0 0 44 36" aria-hidden="true"><rect x="3" y="2" width="38" height="25" rx="3" fill="#1d3248"/><rect x="6" y="5" width="32" height="19" rx="1.5" fill="#83adb4"/><path d="M8 20l7-6 5 4 6-7 10 9z" fill="#4e779e" opacity=".8"/><path d="M18 27h8l1.5 5h-11z" fill="#9aa9b7"/><rect x="12" y="31.5" width="20" height="3" rx="1.5" fill="#c3ced8"/></svg><div><b>Windows</b><span>Chrome or Edge</span></div></div>
+      <div><svg viewBox="0 0 44 36" aria-hidden="true"><rect x="7" y="4" width="30" height="21" rx="2.5" fill="#1d3248"/><rect x="9.5" y="6.5" width="25" height="16" rx="1" fill="#e3c49c"/><path d="M11 20l6-5 4 3 5-6 7 8z" fill="#b98b55" opacity=".8"/><path d="M2 27h40l-2 4H4z" fill="#c3ced8"/><rect x="18" y="27" width="8" height="1.6" rx=".8" fill="#9aa9b7"/></svg><div><b>macOS</b><span>Chrome or Edge</span></div></div>
+      <div><svg viewBox="0 0 44 36" aria-hidden="true"><path d="M7 15a21 21 0 0 1 30 0" fill="none" stroke="#4e779e" stroke-width="3" stroke-linecap="round"/><path d="M12.5 20.5a13 13 0 0 1 19 0" fill="none" stroke="#4e779e" stroke-width="3" stroke-linecap="round"/><circle cx="22" cy="27" r="3" fill="#4e779e"/><path d="M8 4l28 28" stroke="#e8892f" stroke-width="3.2" stroke-linecap="round"/></svg><div><b>Fully offline</b><span>No installation, no internet</span></div></div>
     </div>
+    <div class="mobile-note">The map runs on a Windows or macOS computer. Open this page on your computer to download it.</div>
+  </div>
+  <div class="lap rv">
+    <div class="lid"><img src="/r/masirat/img/shot-map.webp" alt="The interactive map: Egypt in 3D with project counts per governorate, the six axes and the 2014–2030 timeline" width="1600" height="900" fetchpriority="high"></div>
+    <div class="base"></div>
+  </div>
+  <div class="fcs rv">
+    <div class="fc f1"><svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="18" fill="none" stroke="#e3e9ee" stroke-width="7"/><circle cx="23" cy="23" r="18" fill="none" stroke="#e8892f" stroke-width="7" stroke-dasharray="86.5 113.1" transform="rotate(-90 23 23)" stroke-linecap="round"/></svg><div><b>447</b><span>Key projects<br>on the map</span></div></div>
+    <div class="fc f2"><svg viewBox="0 0 46 46" aria-hidden="true"><rect x="4" y="18" width="38" height="10" rx="5" fill="#e3e9ee"/><rect x="4" y="18" width="29" height="10" rx="5" fill="#3aa673"/></svg><div><b>342</b><span>Completed<br>or operating</span></div></div>
+    <div class="fc f3"><svg viewBox="0 0 46 46" aria-hidden="true"><path d="M5 34h36" stroke="#4e779e" stroke-width="2.5" stroke-linecap="round"/><rect x="8" y="22" width="5" height="12" rx="1.5" fill="#83adb4"/><rect x="16" y="16" width="5" height="18" rx="1.5" fill="#83adb4"/><rect x="24" y="8" width="5" height="26" rx="1.5" fill="#e8892f"/><rect x="32" y="26" width="5" height="8" rx="1.5" fill="#83adb4"/></svg><div><b>2014 → 2030</b><span>Year-by-year timeline</span></div></div>
+    <div class="fc f4"><svg viewBox="0 0 46 46" aria-hidden="true"><path d="M23 5 39 14v18L23 41 7 32V14z" fill="#8a5fe0" opacity=".9"/><path d="M7 14l16 9 16-9M23 23v18" fill="none" stroke="#fff" stroke-width="2"/></svg><div><b>3D</b><span>A model on<br>every project</span></div></div>
+  </div>
+</section>
 
-    <div class="shot glass rv">
-      <div class="frame"><img src="/r/masirat/img/shot-map.webp" alt="The interactive map: Egypt in 3D with project counts per governorate, the six axes and the 2014–2030 timeline" width="1600" height="900" fetchpriority="high"></div>
-    </div>
-  </section>
+<style>
+.partners{margin-top:70px;padding:30px 34px;display:grid;grid-template-columns:1.1fr 2fr;gap:28px;align-items:center}
+.partners h2{margin:10px 0 0;font-size:1.25rem;line-height:1.4;font-weight:600}.partners h2 em{font-style:normal;color:var(--blue)}
+.logos{display:flex;align-items:center;justify-content:space-around;gap:26px;flex-wrap:wrap}
+.logos figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.logos img{height:86px;width:auto}.logos .cab img{height:78px}.logos .aro img{height:58px}
+.logos figcaption{font-size:.74rem;line-height:1.35;color:var(--mute)}
+.logos .sep{width:1px;align-self:stretch;background:var(--line-2)}
+@media (max-width:820px){.partners{grid-template-columns:1fr}.logos .sep{display:none}}
+@media (max-width:600px){.partners{padding:24px 20px}.logos img{height:64px}.logos .cab img{height:58px}.logos .aro img{height:44px}}
+</style>
+<div class="wrap"><div class="partners glass rv">
+  <div><span class="eyebrow">Credits</span><h2>Developed by <em>Aroma Studios</em> in collaboration with the <em>Information and Decision Support Center (IDSC)</em>, The Egyptian Cabinet.</h2></div>
+  <div class="logos">
+    <figure class="cab"><img src="/r/masirat/img/cabinet.webp" alt="Arab Republic of Egypt — The Cabinet" width="700" height="273"><figcaption>Arab Republic of Egypt<br>The Cabinet</figcaption></figure><span class="sep" aria-hidden="true"></span>
+    <figure><img src="/r/masirat/img/idsc.webp" alt="Information and Decision Support Center (IDSC)" width="396" height="316"><figcaption>Information and Decision<br>Support Center</figcaption></figure><span class="sep" aria-hidden="true"></span>
+    <figure class="aro"><img src="/r/masirat/img/aroma.webp" alt="Aroma Studios" width="400" height="182"><figcaption>Design &amp; development</figcaption></figure>
+  </div>
+</div></div>
 
-  <div class="wrap">
-    <div class="partners glass rv">
-      <div><span class="eyebrow">Credits</span><h2>Developed by <em>Aroma Studios</em> in collaboration with the <em>Information and Decision Support Center (IDSC)</em>, The Egyptian Cabinet.</h2></div>
-      <div class="logos">
-        <figure class="cab"><img src="/r/masirat/img/cabinet.webp" alt="Arab Republic of Egypt — The Cabinet" width="700" height="273"><figcaption>Arab Republic of Egypt<br>The Cabinet</figcaption></figure>
-        <span class="sep" aria-hidden="true"></span>
-        <figure><img src="/r/masirat/img/idsc.webp" alt="Information and Decision Support Center (IDSC)" width="396" height="316"><figcaption>Information and Decision<br>Support Center</figcaption></figure>
-        <span class="sep" aria-hidden="true"></span>
-        <figure class="aro"><img src="/r/masirat/img/aroma.webp" alt="Aroma Studios" width="400" height="182"><figcaption>Design &amp; development</figcaption></figure>
+<style>
+section.block{padding:100px 0 0}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 40px;margin-bottom:30px}
+.head h2{margin:10px 0 0;font-size:clamp(1.9rem,3.6vw,2.8rem);line-height:1.1;letter-spacing:-.03em;font-weight:700}
+.head p{margin:0;max-width:480px;color:var(--ink-2)}
+/* numbers */
+.nums{display:grid;grid-template-columns:400px 1fr;gap:18px}
+.donut{padding:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.donut svg{width:300px;height:300px;max-width:100%}
+.donut .c b{font:700 4rem/1 var(--f-num);display:block}.donut .c span{color:var(--ink-2);font-size:.92rem}
+.donut p{margin:14px 0 0;font-size:.84rem;color:var(--mute)}
+.axes{padding:16px 24px}
+.ax{display:grid;grid-template-columns:52px 1fr auto;gap:16px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}
+.ax:last-child{border-bottom:0}
+.ax .it{width:52px;height:52px;border-radius:16px}.ax .it svg{width:26px;height:26px}
+.ax h3{margin:0;font-size:1rem;font-weight:650;line-height:1.3}.ax h3 .ar{font-size:.84rem;font-weight:500;color:var(--mute);margin-left:8px}
+.ax .tr{margin-top:8px;height:10px;border-radius:999px;background:#e3e9ee;display:flex;overflow:hidden}
+.ax .tr i{display:block;height:100%}.ax .tr i+i{opacity:.38}
+.ax .sub{margin-top:5px;font-size:.78rem;color:var(--mute)}
+.ax .n{font:700 2rem/1 var(--f-num);text-align:right;min-width:72px}
+.st3{margin-top:18px;padding:24px 26px}
+.st3 h3,.yr h3{margin:0 0 14px;font-size:1rem;font-weight:650}
+.sbar{display:flex;height:44px;border-radius:14px;overflow:hidden;gap:3px}
+.sbar div{display:flex;align-items:center;justify-content:center;color:#fff;font:700 1.05rem var(--f-num);min-width:44px}
+.leg{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:12px;font-size:.86rem;color:var(--ink-2)}
+.leg span{display:inline-flex;align-items:center;gap:8px}.leg i{width:12px;height:12px;border-radius:4px}
+.tri{margin-top:18px;display:grid;grid-template-columns:1fr 1fr 1fr 1.6fr;gap:18px}
+.tile{padding:22px;display:flex;align-items:center;gap:16px}
+.tile b{display:block;font:700 2.2rem/1 var(--f-num)}.tile span:not(.it){display:block;margin-top:6px;font-size:.86rem;color:var(--ink-2);line-height:1.35}
+.yr{padding:22px 24px 16px}
+.yr .bars{display:flex;align-items:flex-end;gap:4px;height:96px}
+.yr .bars i{flex:1;border-radius:4px 4px 2px 2px;background:linear-gradient(180deg,var(--teal),var(--blue))}
+.yr .bars i.pk{background:linear-gradient(180deg,#f2a14f,var(--orange))}
+.yr .lb{display:flex;justify-content:space-between;margin-top:6px;font:500 .74rem var(--f-num);color:var(--mute)}
+.yr p{margin:8px 0 0;font-size:.76rem;color:var(--mute)}
+@media (max-width:1060px){.nums{grid-template-columns:1fr}.tri{grid-template-columns:1fr 1fr 1fr}.tri .yr{grid-column:1/-1}}
+@media (max-width:640px){.tri{grid-template-columns:1fr}.ax{grid-template-columns:44px 1fr auto;gap:12px}.ax .it{width:44px;height:44px}.ax h3 .ar{display:block;margin:2px 0 0}.ax .n{font-size:1.6rem;min-width:52px}}
+</style>
+<section class="block wrap" id="numbers">
+  <div class="head rv"><div><span class="eyebrow">The map in numbers</span><h2>447 key projects,<br>six national axes.</h2></div><p>The figures below are the ones the map itself shows, for the selection of key projects it presents.</p></div>
+  <div class="nums">
+    <div class="donut glass rv"><div style="position:relative"><svg viewBox="0 0 300 300" id="dn" role="img" aria-label="Projects by axis"></svg><div class="c" style="position:absolute;inset:0;display:grid;place-content:center"><b>447</b><span>key projects</span></div></div><p>Share of projects by national axis</p></div>
+    <div class="axes glass rv" id="axes"></div>
+  </div>
+  <div class="st3 glass rv"><h3>Project status</h3><div class="sbar" id="sbar"></div><div class="leg" id="sleg"></div></div>
+  <div class="tri">
+    <div class="tile glass rv"><span class="it" style="--c:#4e779e"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><div><b data-count="27">27</b><span>Governorates</span></div></div>
+    <div class="tile glass rv"><span class="it" style="--c:#b0814a"><svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/></svg></span><div><b data-count="34">34</b><span>Ministries &amp; entities</span></div></div>
+    <div class="tile glass rv"><span class="it" style="--c:#14a596"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m21 15-5-5-8 9"/></svg></span><div><b data-count="1475">1,475</b><span>Project photographs</span></div></div>
+    <div class="yr glass rv"><h3>Projects by year of completion or operation</h3><div class="bars" id="yb" role="img" aria-label="Projects by year, 2014 to 2030; the highest is 2026 with 113"></div><div class="lb"><span>2014</span><span>2018</span><span>2022</span><span>2026 · 113</span><span>2030</span></div><p>As shown on the map's timeline.</p></div>
+  </div>
+</section>
+
+<style>
+.bento{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.bx{position:relative;padding:26px 24px 24px;display:flex;flex-direction:column;gap:16px;transition:transform .25s}
+.bx:hover{transform:translateY(-3px)}
+.bx h3{margin:0;font-size:1.12rem;font-weight:650;line-height:1.3}.bx p{margin:6px 0 0;font-size:.92rem;line-height:1.55;color:var(--ink-2)}
+.bx.w2{grid-column:span 2}
+.bx.row{flex-direction:row;align-items:center;gap:24px}
+.bx .pic{flex:1.1;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.9);aspect-ratio:16/10}
+.bx .pic img{width:100%;height:100%;object-fit:cover;object-position:62% 40%}
+.seg{display:flex;gap:3px;height:14px;border-radius:8px;overflow:hidden;margin-top:auto}
+.seg i{display:block}
+.mini{display:flex;align-items:flex-end;gap:3px;height:56px;margin-top:auto}
+.mini i{flex:1;border-radius:3px;background:linear-gradient(180deg,var(--teal),var(--blue))}.mini i.pk{background:linear-gradient(180deg,#f2a14f,var(--orange))}
+.figs{display:flex;gap:20px;margin-top:auto;flex-wrap:wrap}
+.figs div{flex:1;min-width:90px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.9)}
+.figs b{display:block;font:700 1.6rem/1.05 var(--f-num)}.figs span{font-size:.78rem;color:var(--mute)}
+.dots{display:flex;align-items:center;gap:8px;margin-top:auto}
+.dots i{width:14px;height:14px;border-radius:50%;background:#cfd9e1}.dots i.on{background:var(--orange);box-shadow:0 0 0 5px rgba(232,137,47,.18)}
+.dots em{flex:1;height:3px;background:linear-gradient(90deg,var(--orange),#cfd9e1);border-radius:2px}
+@media (max-width:1060px){.bento{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.bento{grid-template-columns:1fr}.bx.w2{grid-column:auto}.bx.row{flex-direction:column;align-items:stretch}}
+</style>
+<section class="block wrap" id="map">
+  <div class="head rv"><div><span class="eyebrow">The map</span><h2>A decade of development,<br>one interactive map.</h2></div><p>Built for presentations on a large screen: clear, light and fast, with every number and place one touch away.</p></div>
+  <div class="bento">
+    <article class="bx glass w2 row rv"><div style="flex:1"><span class="it lg" style="--c:#4e779e"><svg viewBox="0 0 24 24"><path d="M3 7l6-3 6 3 6-3v13l-6 3-6-3-6 3z"/><path d="M9 4v13M15 7v13"/></svg></span><h3 style="margin-top:18px">Egypt in 3D</h3><p>Fly over every governorate with terrain, cities, the Nile and the coasts. Mouse or joystick control.</p></div><div class="pic"><img src="/r/masirat/img/shot-map.webp" alt="" loading="lazy"></div></article>
+    <article class="bx glass rv"><span class="it" style="--c:#e0524f"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 13 9 5 9-5"/><path d="m3 17.5 9 5 9-5" opacity=".55"/></svg></span><div><h3>Six national axes</h3><p>Colour-coded axes with live counts. One touch filters the whole map.</p></div><div class="seg" id="seg" aria-hidden="true"></div></article>
+    <article class="bx glass rv"><span class="it" style="--c:#14a596"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h10M7 13h6"/><path d="M15 16h2"/></svg></span><div><h3>Project cards</h3><p>Cost, dates, location, entity and description as clean infographics.</p></div></article>
+    <article class="bx glass w2 rv"><div style="display:flex;gap:18px;align-items:center"><span class="it" style="--c:#e8892f"><svg viewBox="0 0 24 24"><path d="M3 12h18"/><circle cx="7" cy="12" r="2"/><circle cx="17" cy="12" r="2"/><path d="M7 6v2M12 5v4M17 6v2M7 16v2M12 15v4M17 16v2"/></svg></span><div><h3>Year by year</h3><p>A 2014 → 2030 timeline that plays the journey and reveals each year's highlights.</p></div></div><div class="mini" id="mini" aria-hidden="true"></div></article>
+    <article class="bx glass rv"><span class="it" style="--c:#8a5fe0"><svg viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></svg></span><div><h3>3D models &amp; showroom</h3><p>A model on every project, and real photographs in a rotating showroom.</p></div></article>
+    <article class="bx glass rv"><span class="it" style="--c:#2f7fe0"><svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/></svg></span><div><h3>Governorates &amp; entities</h3><p>Browse by governorate or by ministry and entity, with their official logos.</p></div></article>
+    <article class="bx glass w2 rv"><div style="display:flex;gap:18px;align-items:center"><span class="it" style="--c:#d4920f"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><path d="m10 8 4 2-4 2z"/></svg></span><div><h3>Show mode</h3><p>A guided tour of the projects for presentations, in the order and pace you set — speed up, slow down, pause, step back or forward.</p></div></div><div class="dots" aria-hidden="true"><i class="on"></i><em></em><i class="on"></i><em></em><i></i><em style="background:#cfd9e1"></em><i></i><em style="background:#cfd9e1"></em><i></i></div></article>
+    <article class="bx glass w2 rv"><div style="display:flex;gap:18px;align-items:center"><span class="it" style="--c:#22a35c"><svg viewBox="0 0 24 24"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1.2"/><path d="M4 4l16 16"/></svg></span><div><h3>Fully offline</h3><p>No server and no internet. Smooth on a 4 GB computer, made for 16:9 screens.</p></div></div><div class="figs"><div><b>0</b><span>internet needed</span></div><div><b>4 GB</b><span>RAM is enough</span></div><div><b>16:9</b><span>screens, 1920 × 1080</span></div></div></article>
+  </div>
+</section>
+
+<style>
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:18px;counter-reset:f}
+.fs{position:relative;padding:24px 22px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
+.fs::before{counter-increment:f;content:counter(f);position:absolute;top:14px;left:16px;font:700 .8rem var(--f-num);color:var(--mute)}
+.fs:not(:last-child)::after{content:"";position:absolute;right:-14px;top:58px;width:12px;height:12px;border-top:3px solid var(--orange);border-right:3px solid var(--orange);transform:rotate(45deg);z-index:2}
+.fs h3{margin:0;font-size:1.02rem;font-weight:650;line-height:1.3}.fs p{margin:0;font-size:.86rem;line-height:1.5;color:var(--ink-2)}
+.fs .tags{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.fs .tags span{font:600 .74rem var(--f);padding:4px 9px;border-radius:999px}
+.split{display:grid;grid-template-columns:1.05fr 1fr;gap:18px;align-items:start}
+.viewer{padding:12px;position:sticky;top:86px}
+.viewer .frame{border-radius:14px;overflow:hidden;aspect-ratio:16/9;background:#e9eef2;border:1px solid rgba(255,255,255,.9)}
+.viewer .frame img{width:100%;height:100%;object-fit:cover;object-position:top right;transition:opacity .3s}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;padding:12px 4px 4px}
+.tabs button{font:500 .84rem var(--f);min-height:38px;padding:8px 12px;border-radius:10px;border:1px solid var(--line-2);background:rgba(255,255,255,.7);color:var(--ink-2);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.viewer p{margin:8px 6px 4px;font-size:.86rem;color:var(--mute)}
+.cp{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cpc{padding:22px 20px;display:flex;flex-direction:column;gap:14px}
+.cpc h3{margin:0;font-size:1.02rem;font-weight:650;line-height:1.3}.cpc p{margin:4px 0 0;font-size:.88rem;line-height:1.5;color:var(--ink-2)}
+.strip{margin-top:14px;padding:18px 22px;display:flex;align-items:center;gap:18px}
+.strip p{margin:0;color:var(--ink-2)}.strip b{color:var(--ink)}
+@media (max-width:1060px){.flow{grid-template-columns:1fr 1fr}.fs:nth-child(2)::after{display:none}.split{grid-template-columns:1fr}.viewer{position:relative;top:0}}
+@media (max-width:560px){.flow{grid-template-columns:1fr}.fs::after{display:none}.cp{grid-template-columns:1fr}}
+</style>
+<section class="block wrap" id="control">
+  <div class="head rv"><div><span class="eyebrow">The control panel</span><h2>Keep the map current,<br>without writing code.</h2></div><p>A separate settings page, behind a sign-in, where your team edits everything on the map. Changes are saved inside the package.</p></div>
+  <div class="flow">
+    <div class="fs glass rv"><span class="it lg" style="--c:#22a35c"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M12 12v6M9 15l3 3 3-3"/></svg></span><h3>Download the template</h3><p>An Excel sheet with ready lists for axis, entity, governorate and status.</p></div>
+    <div class="fs glass rv"><span class="it lg" style="--c:#4e779e"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 4v16"/></svg></span><h3>Fill in the projects</h3><p>One row per project, as many as you need, with a Google Maps link for the place.</p></div>
+    <div class="fs glass rv"><span class="it lg" style="--c:#e8892f"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 8 5-5 5 5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span><h3>Upload &amp; check</h3><div class="tags"><span style="background:#dff3e8;color:#227a4f">✓ Complete</span><span style="background:#fde4e1;color:#b3261e">✗ Needs fixing</span><span style="background:#fdf0dd;color:#9a5a12">Already exists</span></div><p>Fix any flagged cell in place.</p></div>
+    <div class="fs glass rv"><span class="it lg" style="--c:#8a5fe0"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><path d="M12 6.5v6M9 9.5h6"/></svg></span><h3>Add them to the map</h3><p>One click adds every project, once all rows are complete.</p></div>
+  </div>
+  <div class="split">
+    <div class="viewer glass rv">
+      <div class="frame"><img data-view src="/r/masirat/img/shot-excel.webp" alt="Control panel: projects imported from an Excel file, checked row by row" width="1600" height="900" loading="lazy"></div>
+      <div class="tabs" role="tablist" aria-label="Control panel screens">
+        <button type="button" role="tab" aria-selected="true" data-img="shot-excel.webp" data-cap="Projects imported from Excel are checked row by row before they are added.">Excel import</button>
+        <button type="button" role="tab" aria-selected="false" data-img="shot-lists.webp" data-cap="Axes, ministries, entities and governorates: names, colours, emblems and logos.">Axes &amp; entities</button>
+        <button type="button" role="tab" aria-selected="false" data-img="shot-model.webp" data-cap="Attach a 3D model to a project and check it in a live preview.">3D models</button>
+        <button type="button" role="tab" aria-selected="false" data-img="shot-logos.webp" data-cap="The logos of the ministries and entities, ready to replace with official files.">Logos</button>
       </div>
+      <p data-cap>Projects imported from Excel are checked row by row before they are added.</p>
     </div>
-
-    <div class="stats">
-      <div class="stat glass rv"><b data-count="483">483</b><span>Key projects on the map</span></div>
-      <div class="stat glass rv"><b data-count="6">6</b><span>National axes</span></div>
-      <div class="stat glass rv"><b data-count="27">27</b><span>Governorates</span></div>
-      <div class="stat glass rv"><b data-count="34">34</b><span>Ministries &amp; entities</span></div>
-      <div class="stat glass rv"><b data-count="1475">1,475</b><span>Project photographs</span></div>
+    <div>
+      <div class="cp">
+        <article class="cpc glass rv"><span class="it" style="--c:#1d3248"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><div><h3>Secure sign-in</h3><p>The control panel opens on its own page, behind a username and password.</p></div></article>
+        <article class="cpc glass rv"><span class="it" style="--c:#4e779e"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg></span><div><h3>Add &amp; edit projects</h3><p>Every field, with a character count. Paste a Google Maps link to set the location.</p></div></article>
+        <article class="cpc glass rv"><span class="it" style="--c:#e0524f"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></span><div><h3>No duplicates</h3><p>A project, ministry, entity, axis or governorate that already exists is flagged.</p></div></article>
+        <article class="cpc glass rv"><span class="it" style="--c:#e8892f"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.3"/><circle cx="12" cy="7.5" r="1.3"/><circle cx="15.5" cy="10" r="1.3"/><path d="M12 21a2.5 2.5 0 0 1 0-5h1.5a2.5 2.5 0 0 0 0-5"/></svg></span><div><h3>Axes, entities &amp; governorates</h3><p>Rename, recolour, add or remove, with emblems and logos.</p></div></article>
+        <article class="cpc glass rv"><span class="it" style="--c:#8a5fe0"><svg viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 8v8M8.5 11.5 12 8l3.5 3.5"/></svg></span><div><h3>3D models</h3><p>Attach a GLB model to any project and check it in a live preview.</p></div></article>
+        <article class="cpc glass rv"><span class="it" style="--c:#14a596"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m21 15-5-5-8 9"/></svg></span><div><h3>Photos &amp; show scenario</h3><p>Manage each project's photographs and design the presentation tour.</p></div></article>
+      </div>
+      <div class="strip glass rv"><span class="it" style="--c:#b0814a"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 10v6M9 13l3 3 3-3"/></svg></span><p><b>Saved with the package.</b> Every change is written to the package's own data folder, with backups.</p></div>
     </div>
   </div>
+</section>
 
-  <section class="block wrap" id="map">
-    <div class="head rv"><div><span class="eyebrow">The map</span><h2>A decade of development,<br>one interactive map.</h2></div><p>Built for presentations on a large screen: clear, light and fast, with every number and place one touch away.</p></div>
-    <div class="cards">
-      <article class="card glass rv" style="--c:#4e779e"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 7l6-3 6 3 6-3v13l-6 3-6-3-6 3z"/><path d="M9 4v13M15 7v13"/></svg></span><h3>Egypt in 3D</h3><p>Fly over every governorate with terrain, cities, the Nile and the coasts. Mouse or joystick control.</p></article>
-      <article class="card glass rv" style="--c:#e0524f"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 13 9 5 9-5"/><path d="m3 17.5 9 5 9-5" opacity=".55"/></svg></span><h3>Six national axes</h3><p>Colour-coded axes with live counts. One touch filters the whole map to an axis.</p></article>
-      <article class="card glass rv" style="--c:#e8892f"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 12h18"/><circle cx="7" cy="12" r="2"/><circle cx="17" cy="12" r="2"/><path d="M7 6v2M12 5v4M17 6v2M7 16v2M12 15v4M17 16v2"/></svg></span><h3>Year by year</h3><p>A 2014 → 2030 timeline that plays the journey and reveals each year's highlights.</p></article>
-      <article class="card glass rv" style="--c:#14a596"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h10M7 13h6"/><path d="M15 16h2"/></svg></span><h3>Project cards</h3><p>Cost, dates, location, entity and description, presented as clean infographics.</p></article>
-      <article class="card glass rv" style="--c:#8a5fe0"><span class="ic"><svg viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></svg></span><h3>3D models &amp; showroom</h3><p>A model on every project, and real photographs in a rotating showroom.</p></article>
-      <article class="card glass rv" style="--c:#2f7fe0"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/></svg></span><h3>Governorates &amp; entities</h3><p>Browse by governorate or by ministry and entity, with their official logos.</p></article>
-      <article class="card glass rv" style="--c:#d4920f"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><path d="m10 8 4 2-4 2z"/></svg></span><h3>Show mode</h3><p>A guided tour of the projects for presentations, in the order and pace you set.</p></article>
-      <article class="card glass rv" style="--c:#22a35c"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 7v5l3 2"/><path d="M17 3l4 4M21 3l-4 4"/></svg></span><h3>Fully offline</h3><p>No server and no internet. Smooth on a 4 GB computer, made for 16:9 screens.</p></article>
+<style>
+.guide{display:grid;grid-template-columns:1.6fr 1fr;gap:18px;align-items:start}
+.player{padding:10px;border-radius:26px}
+.player .fr{position:relative;width:100%;padding-bottom:calc(56.25% + 64px);border-radius:18px;overflow:hidden;background:#eaf0f3}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.gside{display:flex;flex-direction:column;gap:14px}
+.gs{padding:18px 20px;display:flex;align-items:center;gap:16px}
+.gs .it{width:58px;height:58px;border-radius:18px}.gs .it svg{width:28px;height:28px}
+.gs h3{margin:0;font-size:1rem;font-weight:650;line-height:1.3}.gs p{margin:3px 0 0;font-size:.86rem;line-height:1.5;color:var(--ink-2)}
+.gs .k{font:700 .74rem var(--f-num);color:var(--mute);letter-spacing:.08em}
+.gbtn{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.ab{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:10px 18px;border-radius:14px;text-decoration:none;font-weight:600;font-size:.95rem;border:1px solid var(--line-2);background:rgba(255,255,255,.75);color:var(--ink)}
+.ab svg{width:20px;height:20px}
+.ab.pri{background:linear-gradient(135deg,#f0a04e,#e8892f 50%,#d9711f);border-color:transparent;color:#fff;box-shadow:0 14px 30px -14px rgba(217,113,31,.7)}
+.ab small{font:500 .78rem var(--f-num);opacity:.85}
+.gnote{font-size:.8rem;color:var(--mute);margin:2px 2px 0}
+@media (max-width:1060px){.guide{grid-template-columns:1fr}}
+@media (max-width:700px){.player .fr{padding-bottom:calc(56.25% + 108px)}}
+</style>
+<section class="block wrap" id="models">
+  <div class="head rv"><div><span class="eyebrow">New · 3D model guide</span><h2>Add a new 3D model,<br>with Claude.</h2></div><p>A one-minute guide, made from a real test: a photo and a Google Maps link go in, a map-ready GLB model comes out, and the control panel puts it on the map.<span class="ar" lang="ar" style="display:block;margin-top:6px;color:var(--blue);font-weight:600">دليل إضافة مجسم جديد إلى الخريطة</span></p></div>
+  <div class="guide">
+    <div class="player glass rv"><div class="fr"><iframe src="/r/masirat/guide/guide.html#embed" title="Guide: add a new 3D model to the map (Arabic, one minute)" loading="lazy" allow="fullscreen"></iframe></div></div>
+    <div class="gside">
+      <div class="gs glass rv"><span class="it" style="--c:#e8892f"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span><div><span class="k">STEP 1</span><h3>Add the skill to Claude</h3><p>Customize › Skills › + › Upload a skill.</p></div></div>
+      <div class="gs glass rv"><span class="it" style="--c:#4e779e"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m21 15-5-5-8 9"/></svg></span><div><span class="k">STEP 2</span><h3>Send a photo and the location</h3><p>The project's name, photos and its Google Maps link.</p></div></div>
+      <div class="gs glass rv"><span class="it" style="--c:#8a5fe0"><svg viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></svg></span><div><span class="k">STEP 3</span><h3>Claude builds the model</h3><p>A GLB at the map's scale, a preview and a card of sources and estimates.</p></div></div>
+      <div class="gs glass rv"><span class="it" style="--c:#22a35c"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><path d="m9.5 9.5 2 2 3.5-3.5"/></svg></span><div><span class="k">STEP 4</span><h3>Upload it in the control panel</h3><p>Paste the link, add the model file, save.</p></div></div>
+      <div class="gbtn rv"><a class="ab pri" href="/r/masirat/guide/masirat-model-builder.zip" download="masirat-model-builder.zip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Download the skill <small>ZIP · 30 KB</small></a><a class="ab" href="/r/masirat/guide/masirat-model-guide.mp4" download="masirat-model-guide.mp4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg>Video <small>MP4 · 6 MB</small></a></div>
+      <p class="gnote">Example shown: the Suez Canal Authority building in Port Said, built on a test copy of the map. Heights are estimates and are marked as such on the model's card.</p>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="block wrap" id="control">
-    <div class="head rv"><div><span class="eyebrow">The control panel</span><h2>Keep the map current,<br>without writing code.</h2></div><p>A separate settings page, behind a sign-in, where your team edits everything on the map. Changes are saved inside the package.</p></div>
-    <div class="split">
-      <div class="viewer glass rv">
-        <div class="frame"><img data-view src="/r/masirat/img/shot-excel.webp" alt="Control panel: projects imported from an Excel file, checked row by row" width="1600" height="900" loading="lazy"></div>
-        <div class="tabs" role="tablist" aria-label="Control panel screens">
-          <button type="button" role="tab" aria-selected="true" data-img="shot-excel.webp" data-cap="Projects imported from Excel are checked row by row before they are added.">Excel import</button>
-          <button type="button" role="tab" aria-selected="false" data-img="shot-lists.webp" data-cap="Axes, ministries, entities and governorates: names, colours, emblems and logos.">Axes &amp; entities</button>
-          <button type="button" role="tab" aria-selected="false" data-img="shot-model.webp" data-cap="Attach a 3D model to a project and check it in a live preview.">3D models</button>
-          <button type="button" role="tab" aria-selected="false" data-img="shot-logos.webp" data-cap="The logos of the ministries and entities, ready to replace with official files.">Logos</button>
-        </div>
-        <p data-cap>Projects imported from Excel are checked row by row before they are added.</p>
-      </div>
-      <div class="cards">
-        <article class="card glass rv" style="--c:#1d3248"><span class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><h3>Secure sign-in</h3><p>The control panel opens on its own page, behind a username and password.</p></article>
-        <article class="card glass rv" style="--c:#4e779e"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg></span><h3>Add &amp; edit projects</h3><p>Every field, with a character count. Paste a Google Maps link to set the location.</p></article>
-        <article class="card glass rv" style="--c:#22a35c"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 4v16"/></svg></span><h3>Bulk import from Excel</h3><p>Fill in the template, upload it, fix any flagged cell in place, then add every project at once.</p></article>
-        <article class="card glass rv" style="--c:#e0524f"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></span><h3>No duplicates</h3><p>A project, ministry, entity, axis or governorate that already exists is flagged before it can be added.</p></article>
-        <article class="card glass rv" style="--c:#e8892f"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.3"/><circle cx="12" cy="7.5" r="1.3"/><circle cx="15.5" cy="10" r="1.3"/><path d="M12 21a2.5 2.5 0 0 1 0-5h1.5a2.5 2.5 0 0 0 0-5"/></svg></span><h3>Axes, entities &amp; governorates</h3><p>Rename, recolour, add or remove. Upload emblems and logos for each.</p></article>
-        <article class="card glass rv" style="--c:#8a5fe0"><span class="ic"><svg viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 8v8M8.5 11.5 12 8l3.5 3.5"/></svg></span><h3>3D models</h3><p>Attach a GLB model to any project with a live preview. A model-building skill for Claude is included.</p></article>
-        <article class="card glass rv" style="--c:#14a596"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m21 15-5-5-8 9"/></svg></span><h3>Photos &amp; show scenario</h3><p>Manage each project's photographs and design the presentation tour step by step.</p></article>
-        <article class="card glass rv" style="--c:#b0814a"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 10v6M9 13l3 3 3-3"/></svg></span><h3>Saved with the package</h3><p>Every change is written to the package's own data folder, with backups.</p></article>
-      </div>
-    </div>
-  </section>
+<style>
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.gallery figure{margin:0;padding:10px}.gallery figure:first-child{grid-column:1/-1}
+.gallery .frame{border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.9);aspect-ratio:16/9;background:#e9eef2}
+.gallery img{width:100%;height:100%;object-fit:cover}
+.gallery figcaption{padding:10px 6px 2px;font-size:.88rem;color:var(--ink-2)}
+@media (max-width:820px){.gallery{grid-template-columns:1fr}}
+</style>
+<section class="block wrap" id="gallery">
+  <div class="head rv"><div><span class="eyebrow">Inside</span><h2>See it in action.</h2></div><p>Screens from the package you download, as they look on a 16:9 display.</p></div>
+  <div class="gallery">
+    <figure class="glass rv"><div class="frame"><img src="/r/masirat/img/shot-year.webp" alt="The year view: the year's highlights, totals per axis and project cards over the map" width="1600" height="900" loading="lazy"></div><figcaption>Reveal the year: every year's highlights, with totals per axis.</figcaption></figure>
+    <figure class="glass rv"><div class="frame"><img src="/r/masirat/img/shot-lists.webp" alt="Control panel: managing the six axes" width="1600" height="900" loading="lazy"></div><figcaption>Manage the axes, ministries, entities and governorates.</figcaption></figure>
+    <figure class="glass rv"><div class="frame"><img src="/r/masirat/img/shot-model.webp" alt="Control panel: a 3D model in the live preview" width="1600" height="900" loading="lazy"></div><figcaption>Add a 3D model and preview it before saving.</figcaption></figure>
+  </div>
+</section>
 
-  <section class="block wrap" id="gallery">
-    <div class="head rv"><div><span class="eyebrow">Inside</span><h2>See it in action.</h2></div><p>Screens from the package you download, as they look on a 16:9 display.</p></div>
-    <div class="gallery">
-      <figure class="glass rv"><div class="frame"><img src="/r/masirat/img/shot-year.webp" alt="The year view: the year's highlights, totals per axis and project cards over the map" width="1600" height="900" loading="lazy"></div><figcaption>Reveal the year: every year's highlights, with totals per axis.</figcaption></figure>
-      <figure class="glass rv"><div class="frame"><img src="/r/masirat/img/shot-lists.webp" alt="Control panel: managing the six axes" width="1600" height="900" loading="lazy"></div><figcaption>Manage the axes, ministries, entities and governorates.</figcaption></figure>
-      <figure class="glass rv"><div class="frame"><img src="/r/masirat/img/shot-model.webp" alt="Control panel: a 3D model in the live preview" width="1600" height="900" loading="lazy"></div><figcaption>Add a 3D model and preview it before saving.</figcaption></figure>
+<style>
+.go{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:g}
+.gst{position:relative;padding:26px 24px;display:flex;flex-direction:column;gap:14px}
+.gst .num{position:absolute;top:18px;right:22px;font:700 2.6rem/1 var(--f-num);color:rgba(78,119,158,.16)}
+.gst h3{margin:0;font-size:1.08rem;font-weight:650}.gst p{margin:4px 0 0;font-size:.92rem;line-height:1.55;color:var(--ink-2)}
+.gst code,.rq code{font:600 .86em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding:2px 6px;border-radius:6px;background:rgba(78,119,158,.12);color:var(--ink)}
+.req{margin-top:18px;padding:26px}
+.req h3{margin:0 0 16px;font-size:1.05rem}
+.rqs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.rq{display:flex;align-items:center;gap:14px;padding:14px;border-radius:16px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.9)}
+.rq .it{width:50px;height:50px;border-radius:15px}.rq .it svg{width:25px;height:25px}
+.rq b{display:block;font-size:.95rem;line-height:1.3}.rq span:not(.it){display:block;font-size:.8rem;color:var(--mute);line-height:1.35}
+.hash{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-size:.8rem;color:var(--mute)}
+.hash code{font:500 .78rem ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink-2);word-break:break-all}
+@media (max-width:1060px){.rqs{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.go{grid-template-columns:1fr}}
+@media (max-width:520px){.rqs{grid-template-columns:1fr}.req{padding:20px}}
+</style>
+<section class="block wrap" id="start">
+  <div class="head rv"><div><span class="eyebrow">Get started</span><h2>Up and running in a minute.</h2></div><p>Nothing to install. Unzip the package anywhere, even on a USB drive, and open it in the browser.</p></div>
+  <div class="go">
+    <div class="gst glass rv"><span class="num">1</span><span class="it lg" style="--c:#e8892f"><svg viewBox="0 0 24 24"><path d="M21 8v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8"/><path d="M1 3h22v5H1z"/><path d="M10 12h4"/></svg></span><div><h3>Download and unzip</h3><p>Save the package (222 MB) and extract it. The folder is about 360 MB.</p></div></div>
+    <div class="gst glass rv"><span class="num">2</span><span class="it lg" style="--c:#4e779e"><svg viewBox="0 0 24 24"><path d="M3 7l6-3 6 3 6-3v13l-6 3-6-3-6 3z"/><path d="M9 4v13M15 7v13"/></svg></span><div><h3>Open the map</h3><p>Open <code>index.html</code> in Google Chrome or Microsoft Edge.</p></div></div>
+    <div class="gst glass rv"><span class="num">3</span><span class="it lg" style="--c:#1d3248"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span><div><h3>Open the control panel</h3><p>Open <code>settings.html</code> and sign in with the details provided by Aroma Studios. When asked, choose the package's <code>data</code> folder so your changes are saved.</p></div></div>
+  </div>
+  <div class="req glass rv">
+    <h3>System requirements</h3>
+    <div class="rqs">
+      <div class="rq"><span class="it" style="--c:#4e779e"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="13" height="10" rx="1.5"/><path d="M6 18h5M8.5 14v4"/><rect x="17" y="7" width="5" height="11" rx="1"/></svg></span><div><b>Windows or macOS</b><span>System</span></div></div>
+      <div class="rq"><span class="it" style="--c:#2f7fe0"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><circle cx="6" cy="6.5" r=".6"/><circle cx="8.5" cy="6.5" r=".6"/></svg></span><div><b>Chrome or Edge</b><span>Latest version</span></div></div>
+      <div class="rq"><span class="it" style="--c:#14a596"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></span><div><b>4 GB RAM</b><span>Memory, or more</span></div></div>
+      <div class="rq"><span class="it" style="--c:#8a5fe0"><svg viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></svg></span><div><b>WebGL graphics</b><span>Graphics</span></div></div>
+      <div class="rq"><span class="it" style="--c:#e8892f"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><div><b>16:9 display</b><span>1920 × 1080 recommended</span></div></div>
+      <div class="rq"><span class="it" style="--c:#b0814a"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><div><b>About 400 MB</b><span>Disk space</span></div></div>
+      <div class="rq"><span class="it" style="--c:#22a35c"><svg viewBox="0 0 24 24"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1.2"/><path d="M4 4l16 16"/></svg></span><div><b>Not required</b><span>Internet</span></div></div>
+      <div class="rq"><span class="it" style="--c:#1d3248"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></span><div><b>No installation</b><span>Runs from the folder</span></div></div>
     </div>
-  </section>
+    <div class="hash">Package <b>Masirat-Al-Tanmia-Map-offline.zip</b> · 222,346,215 bytes · updated 6 December 2026<br>SHA-256 <code>a248a51d8c826417febf0bb4341e15c08c6cba4c83d7d8098cf5d0b6782907fd</code></div>
+  </div>
+</section>
 
-  <section class="block wrap" id="start">
-    <div class="head rv"><div><span class="eyebrow">Get started</span><h2>Up and running in a minute.</h2></div><p>Nothing to install. Unzip the package anywhere, even on a USB drive, and open it in the browser.</p></div>
-    <div class="start">
-      <div class="steps glass rv"><ol>
-        <li><div><h3>Download and unzip</h3><p>Save the package (222 MB) and extract it. The folder is about 360 MB.</p></div></li>
-        <li><div><h3>Open the map</h3><p>Open <code>index.html</code> in Google Chrome or Microsoft Edge.</p></div></li>
-        <li><div><h3>Open the control panel</h3><p>Open <code>settings.html</code> and sign in with the details provided by Aroma Studios. When asked, choose the package's <code>data</code> folder so your changes are saved.</p></div></li>
-      </ol></div>
-      <div class="req glass rv">
-        <h3>System requirements</h3>
-        <dl>
-          <dt>System</dt><dd>Windows or macOS</dd>
-          <dt>Browser</dt><dd>Google Chrome or Microsoft Edge, latest version</dd>
-          <dt>Memory</dt><dd>4 GB RAM or more</dd>
-          <dt>Graphics</dt><dd>WebGL-capable graphics</dd>
-          <dt>Display</dt><dd>16:9, 1920 × 1080 recommended</dd>
-          <dt>Disk space</dt><dd>About 400 MB</dd>
-          <dt>Internet</dt><dd>Not required</dd>
-        </dl>
-        <div class="hash">Package <b>Masirat-Al-Tanmia-Map-offline.zip</b> · 222,346,215 bytes · updated 6 December 2026<br>SHA-256 <code>a248a51d8c826417febf0bb4341e15c08c6cba4c83d7d8098cf5d0b6782907fd</code></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="wrap">
-    <div class="final glass rv">
-      <span class="eyebrow">Masirat Al-Tanmia · <span class="ar" lang="ar">مسيرة التنمية</span></span>
-      <h2>Take the map with you.</h2>
-      <p>The complete map and its control panel in one offline package, with the latest updates.</p>
-      <div class="cta"><button class="dl" type="button" data-dl><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span><span class="t"><b data-l>Download for Windows &amp; macOS</b><small data-s>Offline package · 222 MB · Version 2026.12</small></span><span class="bar" data-b></span></button><div class="status" role="status" aria-live="polite" data-st></div></div>
-    </div>
-  </section>
+<style>
+.final{margin:100px 0 0;padding:56px 30px;text-align:center;position:relative;overflow:hidden}
+.final::before{content:"";position:absolute;inset:-40% -10% auto;height:120%;background:radial-gradient(closest-side,rgba(232,137,47,.16),transparent);pointer-events:none}
+.final h2{position:relative;margin:12px 0 8px;font-size:clamp(1.8rem,3.4vw,2.6rem);line-height:1.15;letter-spacing:-.03em}
+.final p{position:relative;margin:0 auto;max-width:620px;color:var(--ink-2)}
+.final .cta{position:relative}
+footer{padding:56px 0 46px;color:var(--mute);font-size:.84rem}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px}
+footer .flogos{display:flex;align-items:center;gap:22px}footer .flogos img{height:34px;width:auto;opacity:.9}footer .flogos .cab{height:36px}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
+</style>
+<section class="wrap"><div class="final glass rv">
+  <span class="eyebrow">Masirat Al-Tanmia · <span class="ar" lang="ar">مسيرة التنمية</span></span>
+  <h2>Take the map with you.</h2>
+  <p>The complete map and its control panel in one offline package, with the latest updates.</p>
+  <div class="cta"><button class="dl" type="button" data-dl><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span><span class="t"><b data-l>Download for Windows &amp; macOS</b><small data-s>Offline package · 222 MB · Version 2026.12</small></span><span class="bar" data-b></span></button><div class="status" role="status" aria-live="polite" data-st></div></div>
+</div></section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <div>© 2026 Aroma Studios. The map presents a selection of Egypt's key development projects.</div>
-    <div class="flogos"><img class="cab" src="/r/masirat/img/cabinet.webp" alt="The Egyptian Cabinet" width="700" height="273" loading="lazy"><img src="/r/masirat/img/idsc-mark.webp" alt="IDSC" width="256" height="247" loading="lazy"><img src="/r/masirat/img/aroma.webp" alt="Aroma Studios" width="400" height="182" loading="lazy"></div>
-  </div>
-</footer>
+<footer><div class="wrap">
+  <div>© 2026 Aroma Studios. The map presents a selection of Egypt's key development projects.</div>
+  <div class="flogos"><img class="cab" src="/r/masirat/img/cabinet.webp" alt="The Egyptian Cabinet" width="700" height="273" loading="lazy"><img src="/r/masirat/img/idsc-mark.webp" alt="IDSC" width="256" height="247" loading="lazy"><img src="/r/masirat/img/aroma.webp" alt="Aroma Studios" width="400" height="182" loading="lazy"></div>
+</div></footer>
 
 <script>
 (() => {
   "use strict";
+  /* figures as the map shows them */
+  const AX = [
+    {en: "Economic Development", ar: "التنمية الاقتصادية", n: 130, d: 111, o: 19, c: "#e0524f", ic: '<path d="M3 21h18"/><path d="M5 21V11l5 3V11l5 3V8l4-2v15"/>'},
+    {en: "Energy Security", ar: "أمن الطاقة", n: 30, d: 24, o: 6, c: "#d99a12", ic: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>'},
+    {en: "Water & Food Security", ar: "الأمن المائي والغذائي", n: 35, d: 22, o: 13, c: "#22a35c", ic: '<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>'},
+    {en: "Human Development", ar: "بناء الإنسان", n: 150, d: 110, o: 40, c: "#8a5fe0", ic: '<circle cx="12" cy="7" r="3.5"/><path d="M5 21a7 7 0 0 1 14 0"/>'},
+    {en: "Infrastructure & Urban Development", ar: "البنية التحتية والعمران", n: 79, d: 54, o: 25, c: "#2f7fe0", ic: '<path d="M3 21h18"/><path d="M5 21V9h5v12M10 21V4h9v17"/><path d="M13 8h3M13 12h3M13 16h3"/>'},
+    {en: "Security & Rule of Law", ar: "الأمن وسيادة القانون", n: 23, d: 21, o: 2, c: "#14a596", ic: '<path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/>'}];
+  const ST = [["Completed or operating", 342, "#3aa673"], ["Ongoing", 74, "#4e779e"], ["Under construction or planned", 31, "#e8892f"]];
+  const YR = [26, 6, 9, 14, 28, 26, 35, 48, 39, 24, 25, 54, 113, 17, 7, 4, 8];
+  const TOT = 447, $ = s => document.querySelector(s);
+  /* donut */
+  { const R = 118, C = 2 * Math.PI * R, gap = 3; let off = 0; let s = `<circle cx="150" cy="150" r="${R}" fill="none" stroke="#e3e9ee" stroke-width="34"/>`;
+    AX.forEach(a => { const L = a.n / TOT * C; s += `<circle cx="150" cy="150" r="${R}" fill="none" stroke="${a.c}" stroke-width="34" stroke-dasharray="${Math.max(0, L - gap).toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 150 150)"><title>${a.en}: ${a.n}</title></circle>`; off += L; });
+    $("#dn").innerHTML = s; }
+  $("#axes").innerHTML = AX.map(a => `<div class="ax"><span class="it" style="--c:${a.c}"><svg viewBox="0 0 24 24">${a.ic}</svg></span><div><h3>${a.en}<span class="ar" lang="ar">${a.ar}</span></h3><div class="tr" title="${a.d} completed · ${a.o} under way"><i style="width:${a.d / 150 * 100}%;background:${a.c}"></i><i style="width:${a.o / 150 * 100}%;background:${a.c}"></i></div><div class="sub">${a.d} completed or operating · ${a.o} under way</div></div><div class="n" data-count="${a.n}">${a.n}</div></div>`).join("");
+  $("#sbar").innerHTML = ST.map(s => `<div style="flex:${s[1]};background:${s[2]}" title="${s[0]}: ${s[1]}">${s[1]}</div>`).join("");
+  $("#sleg").innerHTML = ST.map(s => `<span><i style="background:${s[2]}"></i>${s[0]} · ${Math.round(s[1] / TOT * 100)}%</span>`).join("");
+  const mx = Math.max(...YR); const bars = YR.map((v, i) => `<i class="${i === 12 ? "pk" : ""}" style="height:${Math.max(4, v / mx * 100)}%" title="${2014 + i}: ${v}"></i>`).join("");
+  $("#yb").innerHTML = bars; $("#mini").innerHTML = bars;
+  $("#seg").innerHTML = AX.map(a => `<i style="flex:${a.n};background:${a.c}" title="${a.en}: ${a.n}"></i>`).join("");
+
   /* the package is kept in three parts (the host serves files up to 100 MB); the button joins them into one zip in the browser */
   const PARTS = ["/r/masirat/dl/masirat-map.zip.001", "/r/masirat/dl/masirat-map.zip.002", "/r/masirat/dl/masirat-map.zip.003"];
-  const TOTAL = 222346215, NAME = "Masirat-Al-Tanmia-Map-offline.zip";
-  const MB = n => (n / 1048576).toFixed(0);
+  const TOTAL = 222346215, NAME = "Masirat-Al-Tanmia-Map-offline.zip", MB = n => (n / 1048576).toFixed(0);
   let busy = false, saved = null;
   const btns = [...document.querySelectorAll("[data-dl]")];
   const ui = (cls, label, sub, pct, msg, bad) => btns.forEach(b => {
@@ -351,8 +458,7 @@ footer .flogos .cab{height:36px}
     for (let t = 0; t < 3; t++) {
       try { const r = await fetch(url, {cache: "no-store"}); if (!r.ok) throw new Error("HTTP " + r.status);
         if (!r.body || !r.body.getReader) { const b = await r.arrayBuffer(); onBytes(b.byteLength); return [new Uint8Array(b)]; }
-        const rd = r.body.getReader(), chunks = []; let n = 0;
-        for (;;) { const {done, value} = await rd.read(); if (done) break; chunks.push(value); n += value.byteLength; onBytes(value.byteLength); }
+        const rd = r.body.getReader(), chunks = []; for (;;) { const {done, value} = await rd.read(); if (done) break; chunks.push(value); onBytes(value.byteLength); }
         return chunks; }
       catch (e) { if (t === 2) throw e; await new Promise(ok => setTimeout(ok, 1500 * (t + 1))); }
     }
@@ -365,8 +471,7 @@ footer .flogos .cab{height:36px}
     ui("busy", "Starting download…", "Offline package · 222 MB", 0, "");
     try {
       const all = []; for (const u of PARTS) { const got0 = got; try { all.push(...await getPart(u, tick)); } catch (e) { got = got0; throw e; } }
-      const blob = new Blob(all, {type: "application/zip"});
-      if (blob.size !== TOTAL) throw new Error("size " + blob.size);
+      const blob = new Blob(all, {type: "application/zip"}); if (blob.size !== TOTAL) throw new Error("size " + blob.size);
       saved = blob; save(blob);
       ui("done", "Downloaded — check your Downloads folder", "Unzip it, then open index.html", 100, 'Saved as <b>' + NAME + '</b>. <a href="#" data-again>Save it again</a>');
       document.querySelectorAll("[data-again]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); save(saved); }));
@@ -387,8 +492,8 @@ footer .flogos .cab{height:36px}
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const count = el => { const n = +el.dataset.count, t0 = performance.now(), d = 1300; const f = t => { const k = Math.min(1, (t - t0) / d), v = Math.round(n * (1 - Math.pow(1 - k, 3))); el.textContent = v.toLocaleString("en-US"); if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); };
   if ("IntersectionObserver" in window && !reduce) {
-    const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; e.target.classList.add("in"); const c = e.target.querySelector("[data-count]"); if (c) count(c); io.unobserve(e.target); }), {rootMargin: "0px 0px -8% 0px"});
-    document.querySelectorAll(".rv").forEach((el, i) => { el.style.transitionDelay = (el.closest(".cards,.stats") ? (i % 4) * 70 : 0) + "ms"; io.observe(el); });
+    const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; e.target.classList.add("in"); e.target.querySelectorAll("[data-count]").forEach(count); io.unobserve(e.target); }), {rootMargin: "0px 0px -8% 0px"});
+    document.querySelectorAll(".rv").forEach((el, i) => { el.style.transitionDelay = (el.closest(".bento,.flow,.cp,.tri,.go,.gside") ? (i % 4) * 70 : 0) + "ms"; io.observe(el); });
   } else document.querySelectorAll(".rv").forEach(el => el.classList.add("in"));
 })();
 </script>

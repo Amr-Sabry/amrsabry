@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دليل إضافة مجسم جديد إلى الخريطة</title>
+<meta name="robots" content="noindex">
+<style>
+/* VOICE: calm, official how-to for the PM office's map team — clear steps, no noise.
+   IDEA: the map's own frosted-glass control room; each step is a real screen from the test with Claude.
+   PICTURE: a 16:9 motion stage (the film) that plays, pauses, scrubs and renders to MP4.
+   COLOUR and TYPE: the map palette #4e779e · #83adb4 · #e3c49c · #edd7c0, orange accent #e8892f; Alexandria + Inter.
+   LAYOUT: stage first, controls and downloads under it, then the four steps as text with the prompt to copy. */
+@font-face{font-family:'Alexandria';font-weight:400 800;font-display:swap;src:url(a/alexandria-ar.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-weight:300 700;font-display:swap;src:url(a/inter.woff2) format('woff2')}
+@font-face{font-family:'Oxanium';font-weight:400 700;font-display:swap;src:url(a/oxanium.woff2) format('woff2')}
+:root{color-scheme:light dark;--bg:light-dark(#eef3f6,#0e1a26);--ink:light-dark(#1d3248,#e6eef5);--mute:light-dark(#5d7286,#9fb2c4);--card:light-dark(rgba(255,255,255,.72),rgba(20,36,52,.78));--line:light-dark(rgba(78,119,158,.22),rgba(131,173,180,.25));--blue:#4e779e;--teal:#83adb4;--sand:#e3c49c;--cream:#edd7c0;--or:#e8892f;--f:'Alexandria','Inter',system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--f);overflow-x:clip}
+.en{font-family:'Inter',system-ui,sans-serif;direction:ltr;unicode-bidi:isolate}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+html.embed body{background:transparent}html.embed .top,html.embed .msg,html.embed .steps{display:none}html.embed .wrapS{margin:0;padding:0;max-width:none}html.embed .box{border-radius:14px;box-shadow:none}html.embed .ctl{margin:8px 0 0;padding:0 6px;max-width:none}
+@media(max-width:700px){html.embed .chs{display:none}}
+.top{max-width:1240px;margin:0 auto;padding:22px max(4vw,16px) 8px;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px 28px}
+.top h1{margin:0;font-size:clamp(1.5rem,3vw,2.2rem);line-height:1.5;font-weight:700;text-wrap:balance}
+.top p{margin:6px 0 0;color:var(--mute);max-width:640px}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:10px 18px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px var(--f);cursor:pointer;text-decoration:none}
+.btn svg{width:20px;height:20px;flex:none}
+.btn.pri{background:linear-gradient(135deg,#f0a04e,#e8892f 50%,#d9711f);border-color:transparent;color:#fff;box-shadow:0 14px 30px -14px rgba(217,113,31,.7)}
+.btn:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.btn[disabled]{opacity:.55;cursor:progress}
+.msg{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px);min-height:1.4em;font-size:14px;color:var(--mute)}
+</style>
+<header class="top">
+  <div><h1>إضافة مجسم جديد إلى الخريطة</h1><p>دليل في دقيقة: من صورة المبنى ورابط موقعه إلى مجسم ثلاثي الأبعاد على خريطة «مسيرة التنمية»، باستخدام سكيل <span class="en">masirat-model-builder</span> مع <span class="en">Claude</span>.</p></div>
+  <div class="acts">
+    <button class="btn pri" type="button" id="bSkill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>تحميل السكيل <span class="en">(ZIP)</span></button>
+    <button class="btn" type="button" id="bRender"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg><span class="en">Render</span> · تحميل الفيديو <span class="en">MP4</span></button>
+  </div>
+</header>
+<div class="msg" id="msg" role="status" aria-live="polite"></div>
+
+<style>
+.wrapS{max-width:1240px;margin:10px auto 0;padding:0 max(4vw,16px)}
+.box{position:relative;width:100%;aspect-ratio:16/9;border-radius:22px;overflow:hidden;box-shadow:0 30px 70px -30px rgba(29,50,72,.55);background:#eaf0f3}
+#stage{position:absolute;top:0;left:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;direction:rtl;font-family:var(--f);color:#1d3248;
+  background:radial-gradient(1200px 700px at 8% -10%,rgba(131,173,180,.55),transparent 60%),radial-gradient(1100px 700px at 100% 10%,rgba(227,196,156,.6),transparent 62%),radial-gradient(1300px 800px at 50% 115%,rgba(78,119,158,.3),transparent 60%),linear-gradient(180deg,#eef3f6,#f5efe8 60%,#eef3f6)}
+#stage::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(78,119,158,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(78,119,158,.07) 1px,transparent 1px);background-size:64px 64px;opacity:.6}
+.sc{position:absolute;inset:0;opacity:0;visibility:hidden}
+.gl{background:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.9);border-radius:28px;box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 30px 60px -30px rgba(29,50,72,.45);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.rt{position:absolute;top:170px;right:110px;width:640px}
+.rt .n{font:700 150px/1 'Oxanium',sans-serif;color:transparent;-webkit-text-stroke:3px #e8892f;opacity:.9}
+.rt h2{margin:10px 0 22px;font-size:62px;line-height:1.5;font-weight:700}
+.rt p{margin:0;font-size:30px;line-height:1.75;color:#3d5368}
+.rt .path{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px;direction:ltr;justify-content:flex-end}
+.rt .path span{font:600 24px 'Inter',sans-serif;padding:8px 16px;border-radius:12px;background:#fff;border:1px solid rgba(78,119,158,.25);color:#1d3248}
+.rt .path i{font-style:normal;font:600 24px 'Inter';color:#e8892f;align-self:center}
+.vis{position:absolute;left:100px;top:140px;width:1020px;height:730px}
+/* steps rail + caption */
+.rail{position:absolute;top:44px;left:100px;display:flex;gap:12px;direction:rtl;opacity:0}
+.rail b{display:flex;align-items:center;gap:10px;padding:10px 20px 10px 16px;border-radius:999px;background:rgba(255,255,255,.65);border:1px solid rgba(255,255,255,.9);font:600 22px var(--f);color:#5d7286;transition:none}
+.rail b em{font:700 20px 'Oxanium';font-style:normal;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#e3e9ee;color:#5d7286}
+.rail b.on{background:#1d3248;color:#fff;border-color:#1d3248}.rail b.on em{background:#e8892f;color:#fff}
+.rail b.ok em{background:#3aa673;color:#fff}
+.brand{position:absolute;top:44px;right:110px;display:flex;align-items:center;gap:16px;font:600 24px var(--f);color:#3d5368}
+.brand img{height:34px}
+.cap{position:absolute;left:50%;bottom:40px;transform:translateX(-50%);min-width:900px;max-width:1720px;padding:16px 36px;border-radius:22px;background:rgba(29,50,72,.9);color:#fff;font:500 31px/1.7 var(--f);text-align:center;box-shadow:0 20px 40px -20px rgba(0,0,0,.5)}
+.cap .en{font-weight:600;color:#f5c48c}
+</style>
+<div class="wrapS"><div class="box" id="box"><div id="stage">
+
+  <!-- S0 title -->
+  <section class="sc" id="s0">
+    <div style="position:absolute;inset:0;display:grid;place-items:center">
+      <div style="text-align:center;width:1500px">
+        <div class="k0" style="display:inline-flex;gap:14px;align-items:center;padding:12px 26px;border-radius:999px;background:rgba(255,255,255,.7);font:600 26px var(--f);color:#4e779e"><i style="width:12px;height:12px;border-radius:50%;background:#e8892f"></i>دليل سريع · خريطة مسيرة التنمية</div>
+        <h1 class="k1" style="margin:30px 0 22px;font-size:106px;line-height:1.5;font-weight:800">إضافة مجسم جديد<br>إلى الخريطة</h1>
+        <p class="k2" style="margin:0 auto;font-size:38px;line-height:1.65;color:#3d5368;max-width:1300px">من صورة المبنى ورابط موقعه إلى مجسم ثلاثي الأبعاد — بمساعدة <span class="en">Claude</span></p>
+        <div class="k3" style="margin-top:56px;display:flex;justify-content:center;gap:18px;flex-wrap:wrap">
+          <span class="chip0">١ · أضِف السكيل</span><span class="chip0">٢ · اطلب المجسم</span><span class="chip0">٣ · <span class="en">Claude</span> يبنيه</span><span class="chip0">٤ · ارفعه للخريطة</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <style>.chip0{font:600 30px var(--f);padding:16px 28px;border-radius:18px;background:#fff;border:1px solid rgba(78,119,158,.2);box-shadow:0 14px 30px -20px rgba(29,50,72,.5)}</style>
+
+  <!-- S1 add the skill -->
+  <section class="sc" id="s1">
+    <div class="rt"><div class="n">1</div><h2>أضِف السكيل إلى <span class="en">Claude</span></h2><p>حمّل ملف السكيل من هذه الصفحة، ثم ارفعه مرة واحدة في حسابك على <span class="en">Claude</span>.</p>
+      <div class="path"><span>Customize</span><i>›</i><span>Skills</span><i>›</i><span>+</span><i>›</i><span>Upload a skill</span></div></div>
+    <div class="vis">
+      <div class="gl" id="cset" style="position:absolute;inset:0 0 150px 0;direction:ltr;font-family:'Inter',sans-serif;padding:36px 44px">
+        <div style="display:flex;align-items:center;justify-content:space-between"><div style="font:700 40px Inter">Customize</div><div style="font:600 24px Inter;color:#5d7286">Claude</div></div>
+        <div style="margin-top:26px;display:flex;gap:10px;font:600 24px Inter"><span style="padding:10px 20px;border-radius:12px;color:#5d7286">Connectors</span><span style="padding:10px 20px;border-radius:12px;background:#1d3248;color:#fff">Skills</span><span style="padding:10px 20px;border-radius:12px;color:#5d7286">Plugins</span></div>
+        <div style="margin-top:28px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(78,119,158,.2);padding-top:26px"><div style="font:600 30px Inter">Your skills</div>
+          <div id="plus" style="width:64px;height:64px;border-radius:18px;background:#fff;border:2px solid rgba(78,119,158,.3);display:grid;place-items:center;font:500 44px Inter;color:#1d3248">+</div></div>
+        <div id="menu" style="position:absolute;right:44px;top:284px;width:360px;padding:10px;border-radius:18px;background:#fff;box-shadow:0 24px 50px -20px rgba(29,50,72,.5);opacity:0">
+          <div id="m1" style="padding:16px 18px;border-radius:12px;font:600 25px Inter">＋ Create skill</div>
+          <div id="m2" style="padding:16px 18px;border-radius:12px;font:600 25px Inter">⤒ Upload a skill</div></div>
+        <div id="drop" style="position:absolute;left:44px;right:44px;top:282px;height:240px;border:3px dashed rgba(78,119,158,.45);border-radius:22px;display:grid;place-items:center;font:600 28px Inter;color:#5d7286;opacity:0"><span id="dropT">Drop a .zip file with your skill</span></div>
+        <div id="row" style="position:absolute;left:44px;right:44px;top:282px;padding:24px 28px;border-radius:20px;background:#fff;border:1px solid rgba(78,119,158,.2);display:flex;align-items:center;gap:22px;opacity:0">
+          <div style="width:64px;height:64px;border-radius:16px;background:linear-gradient(135deg,#83adb4,#4e779e);display:grid;place-items:center;flex:none"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></svg></div>
+          <div style="flex:1"><div style="font:700 30px Inter">masirat-model-builder</div><div style="font:400 22px Inter;color:#5d7286">Prepares a 3D model of a project for the Masirat Al-Tanmia map</div></div>
+          <div id="tog" style="width:86px;height:48px;border-radius:999px;background:#c9d3dc;position:relative;flex:none"><i id="togk" style="position:absolute;top:5px;left:5px;width:38px;height:38px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25)"></i></div></div>
+        <div id="ok1" style="position:absolute;left:44px;top:440px;font:600 26px var(--f);direction:rtl;color:#2a8a5c;opacity:0">✓ السكيل مُفعّل وجاهز</div>
+      </div>
+      <div id="zip" style="position:absolute;left:300px;top:610px;width:420px;padding:22px 26px;border-radius:22px;background:#fff;box-shadow:0 26px 50px -20px rgba(29,50,72,.55);display:flex;align-items:center;gap:18px;direction:ltr;font-family:Inter">
+        <div style="width:70px;height:84px;border-radius:12px;background:linear-gradient(160deg,#f2a14f,#d9711f);display:grid;place-items:end center;padding-bottom:10px;color:#fff;font:700 20px Inter;flex:none">ZIP</div>
+        <div><div style="font:700 25px Inter">masirat-model-builder.zip</div><div style="font:400 20px Inter;color:#5d7286">Skill · 30 KB</div></div></div>
+      <div id="cur" style="position:absolute;left:0;top:0;width:38px;height:38px;opacity:0"><svg viewBox="0 0 24 24" width="38" height="38"><path d="M5 3l14 8-6 1.5L10 19z" fill="#1d3248" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
+    </div>
+  </section>
+
+  <!-- S2 ask Claude -->
+  <section class="sc" id="s2">
+    <div class="rt"><div class="n">2</div><h2>اطلب المجسم</h2><p>اكتب اسم المشروع، وأرفق صورة للمبنى، والصق رابط موقعه من جوجل ماب — نقطة في منتصف المبنى.</p></div>
+    <div class="vis"><div class="gl" style="position:absolute;inset:0;padding:34px 40px">
+      <div style="display:flex;justify-content:space-between;align-items:center;direction:ltr"><div style="font:700 32px Inter">Claude</div><div style="font:500 22px Inter;color:#5d7286">masirat-model-builder ✓</div></div>
+      <div id="sent" style="position:absolute;right:40px;top:120px;width:760px;padding:24px 28px;border-radius:24px 24px 6px 24px;background:#1d3248;color:#fff;font:500 29px/1.75 var(--f);opacity:0">
+        <div style="display:flex;gap:16px;margin-bottom:16px;direction:ltr;justify-content:flex-end"><img src="a/ref-photo.webp" alt="" style="height:120px;border-radius:12px"><div style="align-self:end;font:500 20px Inter;color:#cfe0ec;background:rgba(255,255,255,.12);padding:8px 14px;border-radius:10px">google.com/maps?q=31.257152,32.308501</div></div>
+        اعمل مجسم لمبنى هيئة قناة السويس ببورسعيد (مبنى القبة) للخريطة. مرفق صورة المبنى ورابط موقعه.</div>
+      <div id="comp" style="position:absolute;left:40px;right:40px;bottom:34px;padding:22px 26px;border-radius:24px;background:#fff;border:1px solid rgba(78,119,158,.25)">
+        <div id="att" style="display:flex;gap:16px;align-items:center;direction:ltr;justify-content:flex-end;margin-bottom:16px">
+          <div id="a2" style="display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:14px;background:#eef3f6;font:500 21px Inter;opacity:0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e8892f" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>google.com/maps?q=31.257152,32.308501</div>
+          <div id="a1" style="position:relative;opacity:0"><img src="a/ref-photo.webp" alt="صورة مرجعية لمبنى هيئة قناة السويس" style="height:110px;border-radius:14px;display:block"></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:18px"><div id="typed" style="flex:1;min-height:100px;font:500 29px/1.75 var(--f);color:#1d3248"></div>
+          <div id="send" style="width:66px;height:66px;border-radius:18px;background:#e8892f;display:grid;place-items:center;flex:none"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></div></div>
+      </div>
+      <div style="position:absolute;left:40px;top:84px;font:400 16px Inter;color:#7d8fa0;direction:ltr" id="credit2">Reference photo: Imperial War Museums (CC BY-NC-SA)</div>
+    </div></div>
+  </section>
+
+  <!-- S3 Claude builds -->
+  <section class="sc" id="s3">
+    <div class="rt"><div class="n">3</div><h2><span class="en">Claude</span> يبني المجسم</h2><p>يقرأ الموقع، ويجمع الأرقام المنشورة، ويبني المجسم بمقاييس الخريطة ويفحصه، ثم يسلّمك ملف <span class="en">GLB</span> مع كارت يوضّح المقيس والمُقدَّر.</p></div>
+    <div class="vis"><div class="gl" style="position:absolute;inset:0;padding:30px 34px">
+      <div style="display:flex;justify-content:space-between;align-items:center;direction:ltr"><div style="font:700 30px Inter">Claude</div><div style="font:500 21px Inter;color:#5d7286">using masirat-model-builder</div></div>
+      <div id="chk" style="position:absolute;right:34px;top:90px;width:470px;display:grid;gap:10px"></div>
+      <div style="position:absolute;left:30px;top:90px;width:470px;height:470px;border-radius:24px;background:radial-gradient(circle at 50% 40%,#fff,#e6eef2);overflow:hidden"><canvas id="g3" width="940" height="940" style="width:470px;height:470px;display:block"></canvas>
+        <div style="position:absolute;left:16px;top:12px;font:500 18px Inter;color:#5d7286;direction:ltr">1,814 triangles · 0.15 MB · ready for the map</div></div>
+      <div id="files" style="position:absolute;left:30px;right:34px;bottom:30px;display:flex;gap:14px;direction:ltr;flex-wrap:wrap"></div>
+    </div></div>
+  </section>
+  <style>
+  .ck{display:flex;gap:14px;align-items:flex-start;padding:10px 16px;border-radius:18px;background:#fff;border:1px solid rgba(78,119,158,.18);opacity:0}
+  .ck i{flex:none;width:36px;height:36px;border-radius:50%;background:#3aa673;color:#fff;display:grid;place-items:center;font:700 20px Inter;font-style:normal}
+  .ck b{display:block;font:600 23px/1.55 var(--f)}.ck span{display:block;font:400 19px/1.65 var(--f);color:#3d5368}.ck span .en,.ck span.en{display:inline;font:400 19px/1.65 Inter,sans-serif}
+  .fl{display:flex;align-items:center;gap:12px;padding:12px 18px;border-radius:16px;background:#1d3248;color:#fff;font:600 21px Inter;opacity:0}
+  .fl em{font-style:normal;font:700 15px Inter;padding:4px 8px;border-radius:8px;background:#e8892f}
+  </style>
+
+  <!-- S4 upload in settings -->
+  <section class="sc" id="s4">
+    <div class="rt"><div class="n">4</div><h2>ارفعه في لوحة التحكم</h2><p>من صفحة الإعدادات ← «إضافة مشروع» (أو افتح مشروعًا قائمًا): الصق رابط الموقع، واضغط «إضافة ملف مجسم» واختر الملف، ثم احفظ.</p></div>
+    <div class="vis" style="top:200px;height:640px">
+      <div class="gl" style="position:absolute;inset:0;padding:14px;border-radius:24px">
+        <div style="display:flex;gap:8px;padding:2px 6px 12px;direction:ltr"><i class="dt"></i><i class="dt"></i><i class="dt"></i><span style="margin-left:14px;font:500 17px Inter;color:#5d7286">settings.html</span></div>
+        <div id="scr" style="position:relative;width:992px;height:558px;border-radius:14px;overflow:hidden;background:#f4f7f9">
+          <div id="scrIn" style="position:absolute;left:0;top:0;width:992px;height:558px;transform-origin:0 0">
+            <img class="ss" id="i0" src="a/set-form.webp" alt=""><img class="ss" id="i1" src="a/set-loc0.webp" alt=""><img class="ss" id="i2" src="a/set-loc1.webp" alt=""><img class="ss" id="i3" src="a/set-model.webp" alt=""><img class="ss" id="i4" src="a/set-save.webp" alt="">
+            <div class="hl" id="h1"></div><div class="hl" id="h2"></div><div class="hl" id="h3"></div><div class="hl" id="h4"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <style>
+  .dt{width:13px;height:13px;border-radius:50%;background:#c9d3dc;display:block}
+  .ss{position:absolute;left:0;top:0;width:992px;height:558px;opacity:0}
+  .hl{position:absolute;border:3px solid #e8892f;border-radius:8px;box-shadow:0 0 0 9999px rgba(29,50,72,.16),0 0 22px rgba(232,137,47,.6);opacity:0}
+  </style>
+
+  <!-- S5 result on the map -->
+  <section class="sc" id="s5">
+    <div id="mapz" style="position:absolute;inset:0;transform-origin:1630px 510px">
+      <img src="a/map-wheel.webp" alt="" id="mw" style="position:absolute;inset:0;width:1920px;height:1080px">
+      <img src="a/map-prev-full.webp" alt="" id="mf" style="position:absolute;inset:0;width:1920px;height:1080px;opacity:0">
+      <div id="flip" style="position:absolute;left:1340px;top:200px;width:580px;height:620px;opacity:0"></div>
+    </div>
+    <div id="tag5" class="gl" style="position:absolute;left:110px;top:150px;width:720px;padding:34px 40px;opacity:0">
+      <div style="font:700 52px/1.5 var(--f)">المجسم على الخريطة</div>
+      <div style="margin-top:12px;font:400 28px/1.75 var(--f);color:#3d5368">يظهر في موقعه ببورسعيد مع القائمة المدارية للمشروع، ويدور على قاعدته في «معاينة المجسم».</div>
+    </div>
+  </section>
+
+  <!-- S6 end -->
+  <section class="sc" id="s6">
+    <div style="position:absolute;inset:0;display:grid;place-items:center">
+      <div class="gl" style="width:1340px;padding:64px 70px;text-align:center">
+        <div style="font:700 70px/1.5 var(--f)">حمّل السكيل وابدأ</div>
+        <div style="margin-top:10px;font:400 32px/1.7 var(--f);color:#3d5368">أي مشروع جديد: صورة + رابط الموقع ← مجسم جاهز للخريطة.</div>
+        <div style="margin-top:50px;display:flex;align-items:center;justify-content:center;gap:56px"><img src="a/cabinet.webp" alt="رئاسة مجلس الوزراء" style="height:96px"><i class="sep6"></i><img src="a/idsc.webp" alt="مركز المعلومات ودعم اتخاذ القرار" style="height:104px"><i class="sep6"></i><img src="a/aroma.webp" alt="Aroma Studios" style="height:66px"></div>
+        <div style="margin-top:36px;font:400 24px/1.7 var(--f);color:#5d7286">تم التطوير بواسطة أروما بالتعاون مع مركز المعلومات ودعم اتخاذ القرار — رئاسة مجلس الوزراء</div>
+      </div>
+    </div>
+  </section>
+  <style>.sep6{width:2px;height:90px;background:rgba(78,119,158,.25);display:block}</style>
+
+  <div class="brand" id="brand"><img src="a/aroma.webp" alt="">مسيرة التنمية · دليل المجسمات</div>
+  <div class="rail" id="rail"><b data-r="1"><em>1</em>السكيل</b><b data-r="2"><em>2</em>الطلب</b><b data-r="3"><em>3</em>البناء</b><b data-r="4"><em>4</em>الرفع</b></div>
+  <div class="cap" id="cap"></div>
+</div></div></div>
+
+<style>
+.ctl{max-width:1240px;margin:12px auto 0;padding:0 max(4vw,16px);display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.ctl .pp{width:48px;height:48px;border-radius:50%;border:0;background:#1d3248;color:#fff;display:grid;place-items:center;cursor:pointer}
+.ctl .pp svg{width:22px;height:22px}
+.ctl .t{font:500 14px 'Inter';color:var(--mute);direction:ltr;min-width:84px;text-align:center}
+.bar{flex:1 1 320px;position:relative;height:44px;display:flex;align-items:center;direction:ltr}
+.bar input{width:100%;accent-color:#e8892f;height:44px;margin:0}
+.chs{display:flex;flex-wrap:wrap;gap:8px}
+.chs button{min-height:40px;padding:6px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 14px var(--f);cursor:pointer}
+.chs button.on{background:#e8892f;border-color:#e8892f;color:#fff}
+</style>
+<div class="ctl">
+  <button class="pp" type="button" id="bPlay" aria-label="تشغيل أو إيقاف"><svg id="icP" viewBox="0 0 24 24" fill="#fff"><path d="M7 5v14l12-7z"/></svg></button>
+  <div class="bar"><input type="range" id="seek" min="0" max="60" step="0.04" value="0" aria-label="الوقت"></div>
+  <div class="t" id="tm">0:00 / 1:00</div>
+  <div class="chs" id="chs"></div>
+</div>
+
+<style>
+.steps{max-width:1240px;margin:34px auto 0;padding:0 max(4vw,16px) 56px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.st{padding:22px 22px 20px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.st b{display:block;font:700 18px/1.6 var(--f);margin-bottom:6px}
+.st p{margin:0;color:var(--mute);font-size:15px;line-height:1.8}
+.st code,.st .en{font-family:'Inter',sans-serif}
+.prompt{grid-column:1/-1;padding:22px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.prompt .q{margin:10px 0 12px;padding:14px 16px;border-radius:14px;background:light-dark(#f4f7f9,#132232);font-size:16px}
+.note{grid-column:1/-1;color:var(--mute);font-size:13px}
+@media(max-width:600px){.top h1{font-size:1.4rem}.btn{width:100%;justify-content:center}}
+</style>
+<section class="steps" aria-label="الخطوات">
+  <div class="st"><b>1 · أضِف السكيل</b><p>حمّل ملف السكيل من أعلى الصفحة. في <span class="en">Claude</span>: <span class="en">Customize › Skills</span>، ثم <span class="en">+</span> ← <span class="en">Create skill</span> ← <span class="en">Upload a skill</span>، واختر الملف. يلزم تفعيل إنشاء الملفات وتشغيل الأكواد من <span class="en">Settings › Capabilities</span>.</p></div>
+  <div class="st"><b>2 · اطلب المجسم</b><p>اكتب اسم المشروع، وأرفق صورًا للمبنى، والصق رابط موقعه من جوجل ماب. إن وُجدت أرقام معروفة (الأدوار، الارتفاع، المساحة) فاذكرها.</p></div>
+  <div class="st"><b>3 · استلم الملف</b><p>يسلّمك <span class="en">Claude</span> ملف <span class="en">GLB</span> بمقاييس الخريطة، وصورة معاينة، وكارتًا يذكر مصادر كل رقم وما هو تقديري.</p></div>
+  <div class="st"><b>4 · ارفعه للخريطة</b><p>في <span class="en">settings.html</span>: «إضافة مشروع» أو افتح المشروع، الصق رابط الموقع، ثم «＋ إضافة ملف مجسم» (المقياس 1 والدوران 0)، واضغط حفظ.</p></div>
+  <div class="prompt"><b style="font-weight:700">نص الطلب المستخدم في المثال</b>
+    <div class="q" id="pq">اعمل مجسم لمبنى هيئة قناة السويس ببورسعيد (مبنى القبة) للخريطة. مرفق صورة المبنى ورابط موقعه: https://www.google.com/maps?q=31.257152,32.308501</div>
+    <button class="btn" type="button" id="bCopy">نسخ النص</button></div>
+  <p class="note">المثال مُنفّذ فعليًا بالسكيل على نسخة تجربة من الخريطة: حدود المبنى من <span class="en">OpenStreetMap</span> (2,230 م²، مطابقة للمساحة المنشورة)، والأدوار والقباب من المصادر المنشورة، والارتفاعات تقديرية من صورة تاريخية ومذكورة في كارت المجسم. الصورة المرجعية: <span class="en">Imperial War Museums</span>. المجسم نسخة للمعاينة وليس قياسًا هندسيًا.</p>
+</section>
+
+<script src="a/gsap.min.js"></script>
+<script src="a/three.min.js"></script>
+<script src="a/GLTFLoader.js"></script>
+<script src="a/suez-canal-house.glb.js"></script>
+<script>
+{
+const DUR = 60, RENDER = /render/.test(location.hash) || /render/.test(location.search), EMBED = /embed/.test(location.hash);
+if (EMBED) document.documentElement.classList.add("embed");
+const $ = s => document.querySelector(s), stage = $("#stage"), box = $("#box");
+const fit = () => { const w = box.clientWidth; stage.style.transform = "scale(" + (w / 1920) + ")"; };
+if (RENDER) { document.body.style.margin = "0"; for (const el of document.querySelectorAll("body > :not(.wrapS):not(script)")) el.style.display = "none"; const w = $(".wrapS"); w.style.cssText = "margin:0;padding:0;max-width:none"; box.style.cssText = "width:1920px;height:1080px;border-radius:0;box-shadow:none;aspect-ratio:auto"; }
+fit(); new ResizeObserver(fit).observe(box);
+
+/* data for scene 3 (all from the real run) */
+const CK = [["قراءة الموقع من الرابط","<span class='en'>31.257152, 32.308501</span> · داخل حدود الخريطة"],["جمع الأرقام المنشورة","2,230 م² · ثلاثة أدوار فوق بدروم · ثلاث قباب"],["تتبّع حدود المبنى","من <span class='en'>OpenStreetMap</span>، مطابقة للمساحة المنشورة"],["البناء والفحص","بالمتر ومتجه للشمال ← جاهز للخريطة"]];
+$("#chk").innerHTML = CK.map(c => `<div class="ck"><i>✓</i><div><b>${c[0]}</b><span>${c[1]}</span></div></div>`).join("");
+$("#files").innerHTML = [["GLB","suez-canal-house.glb · 153 KB"],["JSON","suez-canal-house.card.json"],["PNG","preview.png"]].map(f => `<div class="fl"><em>${f[0]}</em>${f[1]}</div>`).join("");
+$("#flip").innerHTML = [0,1,2,3,4,5,6,7].map(i => `<img src="a/map-prev${i}.webp" alt="" style="position:absolute;inset:0;width:580px;height:620px;opacity:${i ? 0 : 1}">`).join("");
+/* highlight boxes, in screenshot pixels (1920 wide) */
+const K = 992 / 1920, HB = {h1: [34, 636, 1852, 46], h2: [34, 474, 920, 44], h3: [34, 420, 1852, 425], h4: [1680, 958, 210, 46]};
+for (const id in HB) { const [x, y, w, h] = HB[id], e = $("#" + id); Object.assign(e.style, {left: x * K + "px", top: y * K + "px", width: w * K + "px", height: h * K + "px"}); }
+
+/* 3D model (the real GLB from the test) */
+const cv = $("#g3"); let R = null, cam, scn, mdl = null, ready3 = false;
+try {
+  R = new THREE.WebGLRenderer({canvas: cv, antialias: true, alpha: true, preserveDrawingBuffer: true}); R.setPixelRatio(1); R.setSize(940, 940, false);
+  R.outputEncoding = THREE.sRGBEncoding; scn = new THREE.Scene(); cam = new THREE.PerspectiveCamera(30, 1, 1, 2000);
+  scn.add(new THREE.HemisphereLight(0xffffff, 0xb9c6cf, 0.95)); const sun = new THREE.DirectionalLight(0xffffff, 0.85); sun.position.set(-60, 120, 80); scn.add(sun);
+  const disc = new THREE.Mesh(new THREE.CylinderGeometry(70, 70, 3, 96), new THREE.MeshStandardMaterial({color: 0x0f4a57, roughness: .9})); disc.position.y = -1.5; scn.add(disc);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(70.5, .5, 8, 120), new THREE.MeshBasicMaterial({color: 0x83adb4})); ring.rotation.x = Math.PI / 2; scn.add(ring);
+  const b64 = window.GLB_B64 || "", bin = Uint8Array.from(atob(b64), c => c.charCodeAt(0)).buffer;
+  new THREE.GLTFLoader().parse(bin, "", g => { mdl = g.scene; const b = new THREE.Box3().setFromObject(mdl), c = b.getCenter(new THREE.Vector3()); mdl.position.set(-c.x, -b.min.y, -c.z); const grp = new THREE.Group(); grp.add(mdl); scn.add(grp); mdl = grp; ready3 = true; draw3(0); }, () => { ready3 = true; });
+} catch (e) { ready3 = true; }
+function draw3(t){ if (!R || !mdl) return; const a = -0.9 + t * 0.42; cam.position.set(Math.sin(a) * 175, 92, Math.cos(a) * 175); cam.lookAt(0, 6, 0); R.render(scn, cam); }
+
+/* captions */
+const CAP = [[0,"في أقل من دقيقة: كيف تُنشئ مجسمًا لأي مشروع وتضيفه إلى الخريطة."],[5,"حمّل ملف السكيل، ثم ارفعه من <span class='en'>Customize › Skills › + › Upload a skill</span>."],[14,"اطلب من <span class='en'>Claude</span> المجسم، وأرفق صورة المبنى ورابط موقعه على جوجل ماب."],[23,"يقرأ <span class='en'>Claude</span> الموقع، ويجمع الأرقام المنشورة، ويبني المجسم ويفحصه، ثم يسلّمك ملف <span class='en'>GLB</span>."],[36,"في صفحة الإعدادات: الصق رابط الموقع، وأضف ملف المجسم، ثم اضغط «إضافة المشروع وحفظه»."],[48,"يظهر المجسم في موقعه على الخريطة، وفي معاينة المشروع."],[56.5,"مثال مُنفّذ فعليًا: مبنى هيئة قناة السويس ببورسعيد (مبنى القبة)."]];
+const STEP = [[0,0],[5,1],[14,2],[23,3],[36,4],[48,5]];
+let capI = -1, stI = -1;
+function chrome(t){
+  let i = 0; CAP.forEach((c, k) => { if (t >= c[0]) i = k; }); if (i !== capI) { capI = i; $("#cap").innerHTML = CAP[i][1]; }
+  let s = 0; STEP.forEach(c => { if (t >= c[0]) s = c[1]; }); if (s !== stI) { stI = s; document.querySelectorAll("#rail b").forEach(b => { const r = +b.dataset.r; b.classList.toggle("on", r === s); b.classList.toggle("ok", r < s); }); }
+  const fi = Math.floor(Math.max(0, t - 50.2) / 0.75) % 8; document.querySelectorAll("#flip img").forEach((im, k) => im.style.opacity = k === fi ? 1 : 0);
+  draw3(Math.max(0, t - 23));
+  const typed = "اعمل مجسم لمبنى هيئة قناة السويس ببورسعيد (مبنى القبة) للخريطة. مرفق صورة المبنى ورابط موقعه.", n = Math.round(Math.min(1, Math.max(0, (t - 17.2) / 3.2)) * typed.length);
+  $("#typed").textContent = t < 21.4 ? typed.slice(0, n) : "";
+}
+
+/* the timeline */
+const tl = gsap.timeline({paused: true, onUpdate: () => chrome(tl.time())});
+const show = (id, a, b) => { tl.set(id, {visibility: "visible"}, a).fromTo(id, {opacity: 0}, {opacity: 1, duration: .6, ease: "power2.out"}, a).to(id, {opacity: 0, duration: .5, ease: "power2.in"}, b - .5).set(id, {visibility: "hidden"}, b); };
+show("#s0", 0, 5); show("#s1", 5, 14); show("#s2", 14, 23); show("#s3", 23, 36); show("#s4", 36, 48); show("#s5", 48, 56.5); tl.set("#s6", {visibility: "visible"}, 56.5).fromTo("#s6", {opacity: 0}, {opacity: 1, duration: .7}, 56.5);
+tl.fromTo("#rail", {opacity: 0, y: -10}, {opacity: 1, y: 0, duration: .5}, 5).to("#rail", {opacity: 0, duration: .4}, 47.6).to("#brand", {opacity: 0, duration: .4}, 47.6).to("#brand", {opacity: 1, duration: .4}, 56.5);
+/* S0 */ tl.from("#s0 .k0", {y: 20, opacity: 0, duration: .6}, .2).from("#s0 .k1", {y: 40, opacity: 0, duration: .8, ease: "power3.out"}, .45).from("#s0 .k2", {y: 20, opacity: 0, duration: .6}, 1).from("#s0 .chip0", {y: 24, opacity: 0, duration: .5, stagger: .18}, 1.6);
+/* S1 */ tl.from("#s1 .rt > *", {x: -30, opacity: 0, duration: .6, stagger: .12}, 5.2).from("#cset", {y: 30, opacity: 0, duration: .6}, 5.3)
+  .set("#cur", {opacity: 1, x: 560, y: 520}, 6.4).to("#cur", {x: 960, y: 205, duration: .9, ease: "power2.inOut"}, 6.4).to("#plus", {scale: .9, duration: .12, yoyo: true, repeat: 1}, 7.3)
+  .to("#menu", {opacity: 1, duration: .3}, 7.45).to("#cur", {x: 900, y: 385, duration: .5}, 7.8).to("#m2", {backgroundColor: "#eef3f6", duration: .2}, 8.25).to("#menu", {opacity: 0, duration: .25}, 8.6)
+  .to("#drop", {opacity: 1, duration: .3}, 8.7).to("#cur", {opacity: 0, duration: .2}, 8.7)
+  .to("#zip", {x: -40, y: -225, scale: .86, duration: 1.1, ease: "power2.inOut"}, 9.0).to("#dropT", {opacity: 0, duration: .3}, 9.35).to("#zip", {opacity: 0, scale: .6, duration: .35}, 10.15).to("#drop", {opacity: 0, duration: .3}, 10.3)
+  .to("#row", {opacity: 1, duration: .45}, 10.45).from("#row", {y: 20, duration: .45}, 10.45)
+  .to("#tog", {backgroundColor: "#3aa673", duration: .3}, 11.3).to("#togk", {x: 38, duration: .3}, 11.3).to("#ok1", {opacity: 1, duration: .4}, 11.6);
+/* S2 */ tl.from("#s2 .rt > *", {x: -30, opacity: 0, duration: .6, stagger: .12}, 14.2).from("#comp", {y: 30, opacity: 0, duration: .5}, 14.4)
+  .to("#a1", {opacity: 1, duration: .4}, 15.3).from("#a1", {scale: .7, duration: .4, ease: "back.out(1.6)"}, 15.3).to("#a2", {opacity: 1, duration: .4}, 16.3).from("#a2", {y: 14, duration: .4}, 16.3)
+  .to("#send", {scale: .88, duration: .12, yoyo: true, repeat: 1}, 21.0).to("#att", {opacity: 0, duration: .25}, 21.3).to("#sent", {opacity: 1, duration: .5}, 21.4).from("#sent", {y: 40, duration: .5}, 21.4);
+/* S3 */ tl.from("#s3 .rt > *", {x: -30, opacity: 0, duration: .6, stagger: .12}, 23.2).to("#chk .ck", {opacity: 1, duration: .45, stagger: 1.7}, 24.2).from("#chk .ck", {x: -24, duration: .45, stagger: 1.7}, 24.2)
+  .from("#g3", {opacity: 0, scale: .85, duration: .8}, 30.4).to(".fl", {opacity: 1, duration: .4, stagger: .35}, 32.2);
+/* S4 */ const sw = (a, b, t) => tl.to(a, {opacity: 0, duration: .45}, t).to(b, {opacity: 1, duration: .45}, t);
+tl.from("#s4 .rt > *", {x: -30, opacity: 0, duration: .6, stagger: .12}, 36.2).set("#i0", {opacity: 1}, 36)
+  .fromTo("#scrIn", {scale: 1, x: 0, y: 0}, {scale: 1.0, duration: .1}, 36);
+sw("#i0", "#i1", 38.2); tl.to("#scrIn", {scale: 1.7, x: -14, y: -231, duration: 1, ease: "power2.inOut"}, 38.4).to("#h1", {opacity: 1, duration: .3}, 39.3);
+sw("#i1", "#i2", 40.3); tl.to("#h1", {opacity: 0, duration: .3}, 40.7).to("#h2", {opacity: 1, duration: .3}, 40.8).to("#h2", {opacity: 0, duration: .3}, 42.3)
+  .to("#scrIn", {scale: 1, x: 0, y: 0, duration: .8, ease: "power2.inOut"}, 42.4); sw("#i2", "#i3", 42.6); tl.to("#h3", {opacity: 1, duration: .3}, 43.2).to("#scrIn", {scale: 1.9, x: -446, y: -388, duration: .9, ease: "power2.inOut"}, 43.6).to("#h3", {opacity: 0, duration: .3}, 45.2).to("#scrIn", {scale: 1, x: 0, y: 0, duration: .5}, 45.2);
+sw("#i3", "#i4", 45.4); tl.to("#scrIn", {scale: 1.8, x: -794, y: -446, duration: .9, ease: "power2.inOut"}, 45.6).to("#h4", {opacity: 1, duration: .3}, 46.4).to("#h4", {scale: .94, duration: .15, yoyo: true, repeat: 1}, 47.0);
+/* S5 */ tl.fromTo("#mapz", {scale: 1.06}, {scale: 1, duration: 2.2, ease: "power2.out"}, 48).to("#mf", {opacity: 1, duration: .6}, 50).to("#flip", {opacity: 1, duration: .3}, 50.4)
+  .to("#mapz", {scale: 1.45, duration: 1.4, ease: "power2.inOut"}, 51.2).to("#tag5", {opacity: 1, duration: .5}, 51.8).from("#tag5", {x: -30, duration: .5}, 51.8);
+/* S6 */ tl.from("#s6 .gl > *", {y: 24, opacity: 0, duration: .5, stagger: .15}, 56.7).set({}, {}, DUR);
+
+/* player */
+const seekEl = $("#seek"), tm = $("#tm"), fmt = s => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
+const CH = [["البداية",0],["١ السكيل",5],["٢ الطلب",14],["٣ البناء",23],["٤ الرفع",36],["النتيجة",48]];
+$("#chs").innerHTML = CH.map((c, i) => `<button type="button" data-t="${c[1]}">${c[0]}</button>`).join("");
+let playing = false, last = 0;
+const setT = t => { tl.time(Math.min(DUR, Math.max(0, t))); seekEl.value = tl.time(); tm.textContent = fmt(tl.time()) + " / 1:00"; document.querySelectorAll("#chs button").forEach((b, i) => b.classList.toggle("on", tl.time() >= CH[i][1] && (i === CH.length - 1 || tl.time() < CH[i + 1][1]))); };
+const icon = () => { $("#icP").innerHTML = playing ? '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>' : '<path d="M7 5v14l12-7z"/>'; };
+const loop = now => { if (!playing) return; const dt = Math.min(.1, (now - last) / 1000); last = now; setT(tl.time() + dt); if (tl.time() >= DUR) { playing = false; icon(); } else requestAnimationFrame(loop); };
+const play = () => { if (tl.time() >= DUR) setT(0); playing = true; icon(); last = performance.now(); requestAnimationFrame(loop); };
+$("#bPlay").addEventListener("click", () => { playing ? (playing = false, icon()) : play(); });
+box.addEventListener("click", () => { if (!RENDER) { playing ? (playing = false, icon()) : play(); } });
+seekEl.addEventListener("input", () => { setT(+seekEl.value); });
+$("#chs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { setT(+b.dataset.t + .01); if (!playing) play(); } });
+addEventListener("keydown", e => { if (e.target.closest("input,textarea")) return; if (e.key === " ") { e.preventDefault(); $("#bPlay").click(); } if (e.key === "ArrowLeft") setT(tl.time() + 5); if (e.key === "ArrowRight") setT(tl.time() - 5); });
+window.__seek = t => { setT(t); return ready3; }; window.__ready = () => ready3 && [...document.images].every(i => i.complete);
+setT(0);
+if (!RENDER && !EMBED) { const go = () => { if (window.__ready()) play(); else setTimeout(go, 200); }; setTimeout(go, 400); }
+if (EMBED) setT(3.6);
+if (EMBED && "IntersectionObserver" in window) { let seen = false; new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !seen && window.__ready()) { seen = true; setT(0); play(); } else if (!e.isIntersecting && playing) { playing = false; icon(); } }), {threshold: .45}).observe(box); }
+
+/* downloads: through the page capability when it is there, a plain link otherwise */
+const msg = $("#msg"); let dl = null; (async () => { try { if (window.claude && claude.use) dl = await claude.use("downloads"); } catch (e) {} })();
+async function save(url, name, btn, b64){
+  btn.disabled = true; msg.textContent = "جارٍ التجهيز…";
+  try { const r = await fetch(url); if (!r.ok) throw new Error("HTTP " + r.status);
+    const blob = b64 ? new Blob([Uint8Array.from(atob((await r.text()).trim()), c => c.charCodeAt(0))], {type: "application/zip"}) : await r.blob();
+    if (dl) { await dl.save({filename: name, data: blob}); msg.textContent = "تم: " + name; }
+    else { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); msg.textContent = "تم: " + name; } }
+  catch (e) { msg.textContent = "لم يكتمل التحميل — حاول مرة أخرى."; } finally { btn.disabled = false; }
+}
+$("#bSkill").addEventListener("click", e => save("skill.b64.txt", "masirat-model-builder.zip", e.currentTarget, true));
+$("#bRender").addEventListener("click", e => save("masirat-model-guide.mp4", "دليل-إضافة-مجسم-للخريطة.mp4", e.currentTarget));
+$("#bCopy").addEventListener("click", async () => { try { await navigator.clipboard.writeText($("#pq").textContent); msg.textContent = "تم نسخ النص."; } catch (e) { msg.textContent = "حدّد النص وانسخه يدويًا."; } });
+}
+</script>
+</body>
+</html>
