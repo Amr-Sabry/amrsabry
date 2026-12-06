@@ -6,8 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta property="og:type" content="website">
 <meta property="og:title" content="AD100 × Aroma — Projection Wall Previews">
-<meta property="og:description" content="Live motion previews for the 4.8 × 2.8 m projection wall. Updated 06 Dec 2026, 01:04 GST.">
-<meta property="og:image" content="https://aromahub.studio/r/ad100/preview-202612060104.jpg">
+<meta property="og:description" content="Live motion previews for the 4.8 × 2.8 m projection wall. Updated 06 Dec 2026, 17:45 GST.">
+<meta property="og:image" content="https://aromahub.studio/r/ad100/preview-202612061745.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:url" content="https://aromahub.studio/ad100">
@@ -3285,8 +3285,8 @@ function build(){
     const cx=x+tw/2; let rev=null, best=1e9, bt=30;
     for(let tt=11; tt<17.4 && rev===null; tt+=0.08) for(let k=0;k<NR;k++){ const h=headAt(k,tt); if(!h) continue; const d=Math.hypot(h.x-cx,(h.y-y)*1.15); if(d<best){ best=d; bt=tt; } if(d<165){ rev=tt; break; } }
     if(rev===null) rev=bt+0.5+best/300;
-    rev=Math.min(18,Math.max(11,rev+rnd()*1.6));
-    ITEMS.push({x,y,pad,w:tw,dim:0.52+0.16*rnd(),a:mkS(false),b:mkS(true),rev,pd:4.2+2.3*rnd(),inD:1.6+1.2*rnd(),out:51+2.4*rnd(),outD:1.4+1.2*rnd(),
+    rev=10+8.5*rnd();                       // pure chance : the order has nothing to do with where a name sits, so they come up all over the wall at once
+    ITEMS.push({x,y,pad,w:tw,dim:0.52+0.16*rnd(),a:mkS(false),b:mkS(true),rev,pd:4.2+2.3*rnd(),inD:2.4+1.0*rnd(),out:52+3.0*rnd(),outD:2.2+0.8*rnd(),
       fx:5+5*rnd(),fy:3+3*rnd(),n1:4+Math.floor(rnd()*4),n2:5+Math.floor(rnd()*5),n3:9+Math.floor(rnd()*6),p1:rnd()*TAU,p2:rnd()*TAU,   // how it floats
       tn:5+Math.floor(rnd()*6),tm:11+Math.floor(rnd()*8),tp:rnd()*TAU}); }                                                          // how it glows and dims
   COLS=[];                                   // the name lists on glass columns were dropped : the scattered names carry the whole piece
@@ -3362,8 +3362,8 @@ const AURA=[{x:.22,y:.70,ax:.10,ay:.08,nx:1,ny:2,nb:3,p:0.4,r:560,a:.115,g:176,b
             {x:.66,y:.86,ax:.16,ay:.05,nx:1,ny:1,nb:4,p:1.3,r:500,a:.100,g:164,b:88},{x:.08,y:.30,ax:.06,ay:.12,nx:2,ny:1,nb:3,p:3.0,r:420,a:.070,g:188,b:120}];
 /* ---- frame ----
    0-5 the logo in the centre, glass and a soft travelling light · 5-7.6 the logo travels to its place
-   from ~5.5 each name flickers faintly, trying to catch · 11-21 they settle in at random as a light passes · 21-51 they stay (30 seconds), hovering and pulsing
-   51-56 they fade out at random · 56-59 the logo returns to the centre · loop */
+   10-22 names come up at random all over the wall, slowly · 22-52 they stand still, steady (30 seconds) while the glass and aura move
+   52-58 they fade out at random, slowly · 57-59.6 the logo returns to the centre · loop */
 function frame(t){
   t=((t%L)+L)%L; const lum=0.44+0.56*ss(1,9,t)*(1-ss(52,59.5,t)), amb=lum*(0.90+0.10*cyc(t,3));
   // 1) the scene behind the glass
@@ -3374,15 +3374,13 @@ function frame(t){
   g.globalCompositeOperation='lighter';
   wrap(G3, 26*cyc(t,1), 0.42*amb); wrap(G2, -34*cyc(t,1,0.6), 0.24*amb);
   for(const it of ITEMS){ const k=t-it.rev; if(k<-it.pd) continue; const o=1-ss(it.out,it.out+it.outD,t); if(o<=0) continue;
-    // never still : each name hovers around its own spot, and its light swells and sinks without ever going out
-    const dx=it.fx*(Math.sin(TAU*it.n1*t/L+it.p1)+0.35*Math.sin(TAU*it.n3*t/L+it.p2)), dy=it.fy*(Math.sin(TAU*it.n2*t/L+it.p2)+0.35*Math.sin(TAU*(it.n3+2)*t/L+it.p1));
-    const tw=0.5+0.5*Math.sin(TAU*it.tn*t/L+it.tp), tw2=0.5+0.5*Math.sin(TAU*it.tm*t/L+it.tp*2.3), pulse=Math.pow(tw,1.6)*(0.75+0.25*tw2);
-    // before it settles, each name is already there for a few seconds : faint, slowly swelling and sinking (no flicker), a little stronger each time
-    const kk=Math.max(0,k), i=ss(0,it.inD,kk), fl=Math.exp(-kk/3.0)*ss(0,1.4,kk), sx=it.x-it.pad+dx, sy=it.y-it.a.height/2+dy;
-    const u=clamp((k+it.pd)/it.pd), F=0.5-0.5*Math.cos(TAU*0.30*(k+it.pd)), pre=Math.pow(u,1.2)*(0.22+0.78*F)*(1-i);
-    g.globalAlpha=clamp((it.dim*0.80*pre+(it.dim*(0.62+0.52*pulse)+(1-it.dim)*fl*0.6)*i)*o); g.drawImage(it.a,sx,sy);
-    const gl=clamp(fl*0.85+0.42*pulse*i+0.16*pre*F)*o; if(gl>0.01){ g.globalAlpha=gl; g.drawImage(it.b,sx,sy); } }
-  { const m=OPT==='B'?0:ss(5.0,7.6,t)*(1-ss(56.2,58.8,t)), sB=0.85, sS=350/LOGO_W, sc=sB+(sS-sB)*m, lw=logoSprite.width*sc, lh=logoSprite.height*sc;   // m : 0 = centre, 1 = its place on the left
+    // a name drifts a little only while it is arriving ; once it has settled it stands perfectly still and its light is steady (the glass and the aura keep moving around it)
+    const fa=1-ss(it.rev+it.inD*0.2,it.rev+it.inD+0.2,t), dx=fa*it.fx*(Math.sin(TAU*it.n1*t/L+it.p1)+0.35*Math.sin(TAU*it.n3*t/L+it.p2)), dy=fa*it.fy*(Math.sin(TAU*it.n2*t/L+it.p2)+0.35*Math.sin(TAU*(it.n3+2)*t/L+it.p1));
+    const kk=Math.max(0,k), i=ss(0,it.inD,kk), fl=Math.exp(-kk/3.4)*ss(0,1.8,kk), sx=it.x-it.pad+dx, sy=it.y-it.a.height/2+dy;
+    const u=clamp((k+it.pd)/it.pd), F=0.5-0.5*Math.cos(TAU*0.30*(k+it.pd)), pre=Math.pow(u,1.2)*(0.22+0.78*F)*(1-i)*(OPT==='B'?1:ss(7.6,9.2,t));
+    g.globalAlpha=clamp((it.dim*0.80*pre+(it.dim*1.18+(1-it.dim)*fl*0.45)*i)*o); g.drawImage(it.a,sx,sy);
+    const gl=clamp(fl*0.55+0.16*i+0.16*pre*F)*o; if(gl>0.01){ g.globalAlpha=gl; g.drawImage(it.b,sx,sy); } }
+  { const m=OPT==='B'?0:ss(5.0,7.6,t)*(1-ss(57.0,59.6,t)), sB=0.85, sS=350/LOGO_W, sc=sB+(sS-sB)*m, lw=logoSprite.width*sc, lh=logoSprite.height*sc;   // m : 0 = centre, 1 = its place on the left
     const xB=W/2-logoSprite.width*sB/2, xS=W*0.055+60-120*sS, x=xB+(xS-xB)*m, y=H*0.47-lh/2;
     g.globalAlpha=0.93+0.07*cyc(t,6); g.drawImage(logoSprite,x,y,lw,lh); }
   rg_.setTransform(1,0,0,1,0,0); rg_.globalCompositeOperation='source-over'; rg_.clearRect(0,0,W,H); rg_.globalCompositeOperation='lighter';
