@@ -344,7 +344,9 @@ window.__seek = t => { setT(t); return ready3; }; window.__ready = () => ready3 
 setT(0);
 if (!RENDER && !EMBED) { const go = () => { if (window.__ready()) play(); else setTimeout(go, 200); }; setTimeout(go, 400); }
 if (EMBED) setT(3.6);
-if (EMBED && "IntersectionObserver" in window) { let seen = false; new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !seen && window.__ready()) { seen = true; setT(0); play(); } else if (!e.isIntersecting && playing) { playing = false; icon(); } }), {threshold: .45}).observe(box); }
+if (EMBED && "IntersectionObserver" in window) { let seen = false, inView = false;
+  const tryStart = () => { if (seen || !inView) return; if (!window.__ready()) { setTimeout(tryStart, 250); return; } seen = true; setT(0); play(); };
+  new IntersectionObserver(es => es.forEach(e => { inView = e.isIntersecting; if (inView) tryStart(); else if (playing) { playing = false; icon(); } }), {threshold: .45}).observe(box); }
 
 /* downloads: through the page capability when it is there, a plain link otherwise */
 const msg = $("#msg"); let dl = null; (async () => { try { if (window.claude && claude.use) dl = await claude.use("downloads"); } catch (e) {} })();
