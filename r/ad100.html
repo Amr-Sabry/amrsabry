@@ -7,7 +7,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="AD100 × Aroma — Projection Wall Previews">
 <meta property="og:description" content="Live motion previews for the 4.8 × 2.8 m projection wall. Updated 06 Dec 2026, 18:25 GST.">
-<meta property="og:image" content="https://aromahub.studio/r/ad100/preview-202612061825.jpg">
+<meta property="og:image" content="https://aromahub.studio/r/ad100/preview-202612062230.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:url" content="https://aromahub.studio/ad100">
@@ -107,7 +107,7 @@
       <h2>3 · Glass Wall of Names <span class="tag">Loop 1:15</span></h2>
       <div class="sub">Two options (A / B): the logo opens in the centre and moves aside, or stays in the centre with the names around it · glass with a soft aura behind · 100 editable names come up at random all over the wall, stand still for 36 seconds, then fade away slowly at random · the logo returns to the centre and the loop restarts (IOR slider sets how much the glass bends)</div>
       <div class="view" id="vn"><canvas id="n_c" width="1920" height="1120"></canvas></div>
-      <div class="ctl"><button id="n_optA" title="The logo opens in the centre, then moves to the left">A · Logo moves aside</button><button id="n_optB" title="The logo stays in the centre, names appear around it">B · Logo stays centred</button><button id="n_fly" title="While they arrive, the names travel up and down the whole wall, then settle">↕ Names travel</button><button id="n_edit">✎ Edit names</button><label style="display:flex;align-items:center;gap:6px;color:var(--dim)">IOR <input id="n_ior" type="range" min="1" max="2" step="0.01" style="width:110px;flex:none"><span id="n_iorv" class="clock" style="min-width:38px"></span></label><input id="n_scrub" type="range" min="0" max="75" step="0.05" value="0"><span class="clock" id="n_clock"></span><button data-rec="n_c" data-scrub="n_scrub" data-dur="75" data-name="AD100_Glass_Names_loop">⏺ Render</button><button data-fs="vn">⛶ Fullscreen</button></div>
+      <div class="ctl"><button id="n_optA" title="The logo opens in the centre, then moves to the left">A · Logo moves aside</button><button id="n_optB" title="The logo stays in the centre, names appear around it">B · Logo stays centred</button><button id="n_fly" title="While they arrive, the names wander across the whole wall in every direction, then settle">↕ Names travel</button><button id="n_edit">✎ Edit names</button><label style="display:flex;align-items:center;gap:6px;color:var(--dim)">IOR <input id="n_ior" type="range" min="1" max="2" step="0.01" style="width:110px;flex:none"><span id="n_iorv" class="clock" style="min-width:38px"></span></label><input id="n_scrub" type="range" min="0" max="75" step="0.05" value="0"><span class="clock" id="n_clock"></span><button data-rec="n_c" data-scrub="n_scrub" data-dur="75" data-name="AD100_Glass_Names_loop">⏺ Render</button><button data-fs="vn">⛶ Fullscreen</button></div>
       <div id="n_panel" hidden>
         <div class="note">One name per line. Every name is the same size, scattered freely across the wall. Changes apply to the animation and to Render straight away, and are remembered in this browser.</div>
         <textarea id="n_text" spellcheck="false"></textarea>
@@ -3293,8 +3293,12 @@ function build(){
     ITEMS.push({x,y,pad,w:tw,dim:0.52+0.16*rnd(),a:mkS(false),b:mkS(true),rev,pd:4.2+2.3*rnd(),inD:2.4+1.0*rnd(),out:58+7.0*rnd(),outD:4.0+2.0*rnd(),
       fx:5+5*rnd(),fy:3+3*rnd(),n1:4+Math.floor(rnd()*4),n2:5+Math.floor(rnd()*5),n3:9+Math.floor(rnd()*6),p1:rnd()*TAU,p2:rnd()*TAU,   // how it floats
       tn:5+Math.floor(rnd()*6),tm:11+Math.floor(rnd()*8),tp:rnd()*TAU,
-      ...(()=>{ const K=OPT==='B'?NAME.keepB:NAME.keep, col=(x+tw+60>K[0]&&x-60<K[2]), d=520+520*rnd(), r2=rnd(), r3=rnd();   // the trip : up or down the wall ; a name in the logo's column comes from its own side, so it never crosses the logo
-        const sgn=col?(y<(K[1]+K[3])/2?-1:1):(r2<0.5?-1:1); return {ty:sgn*d, tx:col?0:(r3*2-1)*38}; })()}); }                                                          // how it glows and dims
+      ...(()=>{ const K=OPT==='B'?NAME.keepB:NAME.keep;   // the trip : any direction, on a curved wandering path that never crosses the logo
+        const clear=(a,cu,d,m)=>{ for(let s=1;s<=28;s++){ const e=s/28, px=x+e*d*Math.cos(a+cu*e), py=y+e*d*Math.sin(a+cu*e); if(px+tw+m>K[0]&&px-m<K[2]&&py+16+m>K[1]&&py-16-m<K[3]) return false; } return true; };
+        let wa=55+55*rnd(), a=0, cu=0, d=0, ok=false;
+        for(let c=0;c<40&&!ok;c++){ a=rnd()*TAU; cu=(rnd()*2-1)*1.5; d=380+560*rnd(); ok=clear(a,cu,d,wa*1.5+26); }
+        if(!ok){ a=Math.atan2(y-(K[1]+K[3])/2, x+tw/2-(K[0]+K[2])/2); cu=0; d=520; wa=0; }
+        return {va:a,vc:cu,vd:d,wa}; })()}); }                                                          // how it glows and dims
   COLS=[];                                   // the name lists on glass columns were dropped : the scattered names carry the whole piece
   if(PT) PT.fill(ITEMS);
 }
@@ -3382,7 +3386,7 @@ function frame(t){
   for(const it of ITEMS){ const k=t-it.rev; if(k<-it.pd) continue; const o=1-ss(it.out,it.out+it.outD,t); if(o<=0) continue;
     // a name drifts a little only while it is arriving ; once it has settled it stands perfectly still and its light is steady (the glass and the aura keep moving around it)
     const fa=1-ss(it.rev+it.inD*0.2,it.rev+it.inD+0.2,t), dx=fa*it.fx*(Math.sin(TAU*it.n1*t/L+it.p1)+0.35*Math.sin(TAU*it.n3*t/L+it.p2)), dy=fa*it.fy*(Math.sin(TAU*it.n2*t/L+it.p2)+0.35*Math.sin(TAU*(it.n3+2)*t/L+it.p1));
-    const kk=Math.max(0,k), i=ss(0,it.inD,kk), fl=Math.exp(-kk/3.4)*ss(0,1.8,kk), tu=clamp((t-(it.rev-it.pd))/(it.pd+it.inD)), te=FLY?Math.pow(1-tu,2.2):0, sx=it.x-it.pad+dx+te*it.tx*Math.sin(TAU*it.n1*t/L+it.p1), sy=it.y-it.a.height/2+dy+te*it.ty;
+    const kk=Math.max(0,k), i=ss(0,it.inD,kk), fl=Math.exp(-kk/3.4)*ss(0,1.8,kk), tu=clamp((t-(it.rev-it.pd))/(it.pd+it.inD)), te=FLY?Math.pow(1-tu,2.2):0, sx=it.x-it.pad+dx+te*(it.vd*Math.cos(it.va+it.vc*te)+it.wa*(Math.sin(TAU*it.n3*t/L+it.p1)+0.5*Math.sin(TAU*it.n2*2*t/L+it.p2))), sy=it.y-it.a.height/2+dy+te*(it.vd*Math.sin(it.va+it.vc*te)+it.wa*(Math.sin(TAU*(it.n3+1)*t/L+it.p2)+0.5*Math.sin(TAU*it.n1*3*t/L+it.p1)));
     const u=clamp((k+it.pd)/it.pd), F=0.5-0.5*Math.cos(TAU*0.30*(k+it.pd)), pre=(FLY?Math.pow(u,0.45)*(0.50+0.50*F):Math.pow(u,1.2)*(0.22+0.78*F))*(1-i)*(OPT==='B'?1:ss(7.6,9.2,t));
     g.globalAlpha=clamp((it.dim*0.80*pre+(it.dim*1.18+(1-it.dim)*fl*0.45)*i)*o); g.drawImage(it.a,sx,sy);
     const gl=clamp(fl*0.55+0.16*i+0.16*pre*F)*o; if(gl>0.01){ g.globalAlpha=gl; g.drawImage(it.b,sx,sy); } }
