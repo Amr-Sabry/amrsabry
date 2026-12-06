@@ -6,8 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta property="og:type" content="website">
 <meta property="og:title" content="AD100 × Aroma — Projection Wall Previews">
-<meta property="og:description" content="Live motion previews for the 4.8 × 2.8 m projection wall. Updated 06 Dec 2026, 17:45 GST.">
-<meta property="og:image" content="https://aromahub.studio/r/ad100/preview-202612061745.jpg">
+<meta property="og:description" content="Live motion previews for the 4.8 × 2.8 m projection wall. Updated 06 Dec 2026, 18:00 GST.">
+<meta property="og:image" content="https://aromahub.studio/r/ad100/preview-202612061800.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:url" content="https://aromahub.studio/ad100">
@@ -104,10 +104,10 @@
     </section>
 
     <section class="tile t-names">
-      <h2>3 · Glass Wall of Names <span class="tag">Loop 1:00</span></h2>
-      <div class="sub">Two options (A / B): the logo opens in the centre and moves aside, or stays in the centre with the names around it · glass with a soft aura behind · 100 editable names fade in softly at random and stay for 30 seconds, then fade away · the logo returns to the centre and the loop restarts (IOR slider sets how much the glass bends)</div>
+      <h2>3 · Glass Wall of Names <span class="tag">Loop 1:15</span></h2>
+      <div class="sub">Two options (A / B): the logo opens in the centre and moves aside, or stays in the centre with the names around it · glass with a soft aura behind · 100 editable names come up at random all over the wall, stand still for 36 seconds, then fade away slowly at random · the logo returns to the centre and the loop restarts (IOR slider sets how much the glass bends)</div>
       <div class="view" id="vn"><canvas id="n_c" width="1920" height="1120"></canvas></div>
-      <div class="ctl"><button id="n_optA" title="The logo opens in the centre, then moves to the left">A · Logo moves aside</button><button id="n_optB" title="The logo stays in the centre, names appear around it">B · Logo stays centred</button><button id="n_edit">✎ Edit names</button><label style="display:flex;align-items:center;gap:6px;color:var(--dim)">IOR <input id="n_ior" type="range" min="1" max="2" step="0.01" style="width:110px;flex:none"><span id="n_iorv" class="clock" style="min-width:38px"></span></label><input id="n_scrub" type="range" min="0" max="60" step="0.05" value="0"><span class="clock" id="n_clock"></span><button data-rec="n_c" data-scrub="n_scrub" data-dur="60" data-name="AD100_Glass_Names_loop">⏺ Render</button><button data-fs="vn">⛶ Fullscreen</button></div>
+      <div class="ctl"><button id="n_optA" title="The logo opens in the centre, then moves to the left">A · Logo moves aside</button><button id="n_optB" title="The logo stays in the centre, names appear around it">B · Logo stays centred</button><button id="n_edit">✎ Edit names</button><label style="display:flex;align-items:center;gap:6px;color:var(--dim)">IOR <input id="n_ior" type="range" min="1" max="2" step="0.01" style="width:110px;flex:none"><span id="n_iorv" class="clock" style="min-width:38px"></span></label><input id="n_scrub" type="range" min="0" max="75" step="0.05" value="0"><span class="clock" id="n_clock"></span><button data-rec="n_c" data-scrub="n_scrub" data-dur="75" data-name="AD100_Glass_Names_loop">⏺ Render</button><button data-fs="vn">⛶ Fullscreen</button></div>
       <div id="n_panel" hidden>
         <div class="note">One name per line. Every name is the same size, scattered freely across the wall. Changes apply to the animation and to Render straight away, and are remembered in this browser.</div>
         <textarea id="n_text" spellcheck="false"></textarea>
@@ -3001,6 +3001,9 @@ function frame(t){
   lx.filter=`blur(${SB[3]}px)`; lx.drawImage(shNear,0,0);
   lx.filter=`blur(${SB[4]}px)`; lx.drawImage(shCl,0,0);
   lx.filter='none'; lx.globalCompositeOperation='source-over';
+  // the curtain is the top layer : nothing casts a shadow on it. It is laid back over the leaf shadows, keeping only its own folds
+  lx.fillStyle=WARM; lx.filter='blur(3px)'; lx.globalAlpha=0.86; curtainBody(lx,t); lx.fill(); lx.globalAlpha=1;
+  lx.globalCompositeOperation='destination-out'; lx.filter='blur(3.2px)'; lx.drawImage(shCur,0,0); lx.filter='none'; lx.globalCompositeOperation='source-over';
 
   // compose : black + warm only
   ctx.setTransform(1,0,0,1,0,0); ctx.globalAlpha=1; ctx.filter='none';
@@ -3165,7 +3168,7 @@ requestAnimationFrame(tick);
 <script>
 {
 /* ================= SCREEN 3 : GLASS WALL OF NAMES ================= */
-const W=1920,H=1120,L=60,TAU=Math.PI*2;
+const W=1920,H=1120,L=75,TAU=Math.PI*2;
 const cv=document.getElementById('n_c'), out=cv.getContext('2d');
 const SC_=document.createElement('canvas'); SC_.width=1920; SC_.height=1120; let g=SC_.getContext('2d');
 const mk=(w,h)=>{const k=document.createElement('canvas');k.width=w;k.height=h;return k};
@@ -3199,7 +3202,7 @@ const LOGO_W=720, logoSprite=(()=>{ const lw=LOGO_W, sc=lw/2000, k=mk(lw+240,Mat
 
 /* ---- comets of light : six passes, each on its own path ---- */
 const RIB=[{t0:0.4,dur:13,ya:.94,yb:.14,dir:1},{t0:6,dur:13,ya:.10,yb:.86,dir:-1},{t0:12,dur:13,ya:.98,yb:.50,dir:1},{t0:18,dur:13,ya:.52,yb:.06,dir:-1},
-           {t0:24,dur:13,ya:.30,yb:.92,dir:1},{t0:30,dur:13,ya:.90,yb:.30,dir:-1},{t0:36,dur:13,ya:.16,yb:.70,dir:1}].map((r,k)=>({...r,k}));
+           {t0:24,dur:13,ya:.30,yb:.92,dir:1},{t0:30,dur:13,ya:.90,yb:.30,dir:-1},{t0:36,dur:13,ya:.16,yb:.70,dir:1},{t0:45,dur:13,ya:.82,yb:.22,dir:-1},{t0:54,dur:13,ya:.20,yb:.76,dir:1}].map((r,k)=>({...r,k}));
 const NR=RIB.length;
 function P(u,t,k){ const R=RIB[k], uu=R.dir>0?u:1-u; return {x:W*(-0.06+1.12*uu),
   y:H*(R.ya+(R.yb-R.ya)*Math.pow(Math.max(u,0),1.12))+H*0.060*Math.sin(TAU*(1.25*u+0.17*k)+TAU*3*t/L)+H*0.026*Math.sin(TAU*2.9*u-TAU*4*t/L+k*1.7)}; }
@@ -3286,7 +3289,7 @@ function build(){
     for(let tt=11; tt<17.4 && rev===null; tt+=0.08) for(let k=0;k<NR;k++){ const h=headAt(k,tt); if(!h) continue; const d=Math.hypot(h.x-cx,(h.y-y)*1.15); if(d<best){ best=d; bt=tt; } if(d<165){ rev=tt; break; } }
     if(rev===null) rev=bt+0.5+best/300;
     rev=10+8.5*rnd();                       // pure chance : the order has nothing to do with where a name sits, so they come up all over the wall at once
-    ITEMS.push({x,y,pad,w:tw,dim:0.52+0.16*rnd(),a:mkS(false),b:mkS(true),rev,pd:4.2+2.3*rnd(),inD:2.4+1.0*rnd(),out:52+3.0*rnd(),outD:2.2+0.8*rnd(),
+    ITEMS.push({x,y,pad,w:tw,dim:0.52+0.16*rnd(),a:mkS(false),b:mkS(true),rev,pd:4.2+2.3*rnd(),inD:2.4+1.0*rnd(),out:58+7.0*rnd(),outD:4.0+2.0*rnd(),
       fx:5+5*rnd(),fy:3+3*rnd(),n1:4+Math.floor(rnd()*4),n2:5+Math.floor(rnd()*5),n3:9+Math.floor(rnd()*6),p1:rnd()*TAU,p2:rnd()*TAU,   // how it floats
       tn:5+Math.floor(rnd()*6),tm:11+Math.floor(rnd()*8),tp:rnd()*TAU}); }                                                          // how it glows and dims
   COLS=[];                                   // the name lists on glass columns were dropped : the scattered names carry the whole piece
@@ -3355,17 +3358,17 @@ void main(){
   return { canvas:c, draw(src,t,fade,wake,heads){ x.texImage2D(x.TEXTURE_2D,0,x.RGB,x.RGB,x.UNSIGNED_BYTE,src);
       x.uniform1f(U('t'),t); x.uniform1f(U('ior'),IOR); x.uniform1f(U('wake'),wake); x.uniform1f(U('fade'),fade);
       const h=[]; for(let i=0;i<6;i++){ const q=heads[i]; h.push(q?q.x:-9999,q?q.y:-9999,q?1:0); } x.uniform3fv(U('HEAD'),h);
-      x.uniform1f(U('env'),0.36+0.20*(1-ss(0.5,5,t))+0.20*ss(55,60,t));
+      x.uniform1f(U('env'),0.36+0.20*(1-ss(0.5,5,t))+0.20*ss(70,75,t));
       x.drawArrays(x.TRIANGLE_STRIP,0,4); } }; })();
 const AURA=[{x:.22,y:.70,ax:.10,ay:.08,nx:1,ny:2,nb:3,p:0.4,r:560,a:.115,g:176,b:104},{x:.52,y:.34,ax:.14,ay:.10,nx:1,ny:1,nb:2,p:2.2,r:640,a:.085,g:196,b:134},
             {x:.80,y:.62,ax:.09,ay:.12,nx:2,ny:1,nb:3,p:4.1,r:520,a:.110,g:170,b:96},{x:.38,y:.18,ax:.12,ay:.06,nx:1,ny:2,nb:2,p:5.3,r:460,a:.075,g:204,b:150},
             {x:.66,y:.86,ax:.16,ay:.05,nx:1,ny:1,nb:4,p:1.3,r:500,a:.100,g:164,b:88},{x:.08,y:.30,ax:.06,ay:.12,nx:2,ny:1,nb:3,p:3.0,r:420,a:.070,g:188,b:120}];
 /* ---- frame ----
    0-5 the logo in the centre, glass and a soft travelling light · 5-7.6 the logo travels to its place
-   10-22 names come up at random all over the wall, slowly · 22-52 they stand still, steady (30 seconds) while the glass and aura move
-   52-58 they fade out at random, slowly · 57-59.6 the logo returns to the centre · loop */
+   10-22 names come up at random all over the wall, slowly · 22-58 they stand still, steady (36 seconds) while the glass and aura move
+   58-71 they fade out at random, each over 4-6 seconds · 71-74 the logo returns to the centre · loop (1:15) */
 function frame(t){
-  t=((t%L)+L)%L; const lum=0.44+0.56*ss(1,9,t)*(1-ss(52,59.5,t)), amb=lum*(0.90+0.10*cyc(t,3));
+  t=((t%L)+L)%L; const lum=0.44+0.56*ss(1,9,t)*(1-ss(66,74.5,t)), amb=lum*(0.90+0.10*cyc(t,3));
   // 1) the scene behind the glass
   g.setTransform(1,0,0,1,0,0); g.globalCompositeOperation='source-over'; g.globalAlpha=1; g.filter='none';
   g.fillStyle='#000'; g.fillRect(0,0,W,H);
@@ -3380,7 +3383,7 @@ function frame(t){
     const u=clamp((k+it.pd)/it.pd), F=0.5-0.5*Math.cos(TAU*0.30*(k+it.pd)), pre=Math.pow(u,1.2)*(0.22+0.78*F)*(1-i)*(OPT==='B'?1:ss(7.6,9.2,t));
     g.globalAlpha=clamp((it.dim*0.80*pre+(it.dim*1.18+(1-it.dim)*fl*0.45)*i)*o); g.drawImage(it.a,sx,sy);
     const gl=clamp(fl*0.55+0.16*i+0.16*pre*F)*o; if(gl>0.01){ g.globalAlpha=gl; g.drawImage(it.b,sx,sy); } }
-  { const m=OPT==='B'?0:ss(5.0,7.6,t)*(1-ss(57.0,59.6,t)), sB=0.85, sS=350/LOGO_W, sc=sB+(sS-sB)*m, lw=logoSprite.width*sc, lh=logoSprite.height*sc;   // m : 0 = centre, 1 = its place on the left
+  { const m=OPT==='B'?0:ss(5.0,7.6,t)*(1-ss(71.0,74.2,t)), sB=0.85, sS=350/LOGO_W, sc=sB+(sS-sB)*m, lw=logoSprite.width*sc, lh=logoSprite.height*sc;   // m : 0 = centre, 1 = its place on the left
     const xB=W/2-logoSprite.width*sB/2, xS=W*0.055+60-120*sS, x=xB+(xS-xB)*m, y=H*0.47-lh/2;
     g.globalAlpha=0.93+0.07*cyc(t,6); g.drawImage(logoSprite,x,y,lw,lh); }
   rg_.setTransform(1,0,0,1,0,0); rg_.globalCompositeOperation='source-over'; rg_.clearRect(0,0,W,H); rg_.globalCompositeOperation='lighter';
@@ -3413,7 +3416,7 @@ let OFF=0; const scrub=document.getElementById('n_scrub'), clock=document.getEle
 scrub.oninput=()=>{OFF=+scrub.value-(performance.now()/1000)}; scrub.onchange=()=>scrub.blur();
 const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 function tick(now){ if(!window.VIS_N){requestAnimationFrame(tick);return;}
-  const t=(window.FREEZE!=null)?window.FREEZE:(((now/1000)+OFF)%L+L)%L; frame(t); if(document.activeElement!==scrub) scrub.value=t; clock.textContent=fmt(t)+' / 1:00'; requestAnimationFrame(tick); }
+  const t=(window.FREEZE!=null)?window.FREEZE:(((now/1000)+OFF)%L+L)%L; frame(t); if(document.activeElement!==scrub) scrub.value=t; clock.textContent=fmt(t)+' / 1:15'; requestAnimationFrame(tick); }
 requestAnimationFrame(tick);
 const optA=document.getElementById('n_optA'), optB=document.getElementById('n_optB');
 function setOpt(o){ OPT=o==='B'?'B':'A'; try{ localStorage.setItem('ad100_opt',OPT); }catch(e){} for(const [b,on] of [[optA,OPT==='A'],[optB,OPT==='B']]){ b.style.borderColor=on?'#F6A268':''; b.style.color=on?'#F6A268':''; b.style.opacity=on?'1':'0.6'; } build(); }
