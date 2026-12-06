@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>أدلة خريطة مسيرة التنمية</title>
+<style>
+/* VOICE: calm how-to films for the map team — one point at a time, nothing crowded.
+   IDEA: the real screen in a frame, a numbered list beside it; each point lights its spot on the screen.
+   PICTURE: 16:9 stage, real screenshots with camera moves and numbered highlights.
+   COLOUR/TYPE: map palette, orange accent; Alexandria with roomy line-height (its marks run tall and deep), Inter, Oxanium.
+   LAYOUT: rail top-left, brand top-right, screen left, points right, caption bottom — no layer covers another's text. */
+@font-face{font-family:'Alexandria';font-weight:400 800;font-display:swap;src:url(a/alexandria-ar.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-weight:300 700;font-display:swap;src:url(a/inter.woff2) format('woff2')}
+@font-face{font-family:'Oxanium';font-weight:400 700;font-display:swap;src:url(a/oxanium.woff2) format('woff2')}
+:root{--f:'Alexandria','Inter',system-ui,sans-serif;--ink:#1d3248;--mute:#5d7286;--or:#e8892f}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:transparent}
+body{font:16px/1.7 var(--f);color:var(--ink)}
+.en{font-family:'Inter',system-ui,sans-serif;direction:ltr;unicode-bidi:isolate}
+.box{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#eaf0f3}
+#stage{position:absolute;top:0;left:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;direction:rtl;font-family:var(--f);color:var(--ink);
+  background:radial-gradient(1200px 700px at 8% -10%,rgba(131,173,180,.55),transparent 60%),radial-gradient(1100px 700px at 100% 10%,rgba(227,196,156,.6),transparent 62%),radial-gradient(1300px 800px at 50% 115%,rgba(78,119,158,.3),transparent 60%),linear-gradient(180deg,#eef3f6,#f5efe8 60%,#eef3f6)}
+#stage::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(78,119,158,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(78,119,158,.07) 1px,transparent 1px);background-size:64px 64px;opacity:.6}
+.sc{position:absolute;inset:0;opacity:0;visibility:hidden}
+.gl{background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.92);border-radius:28px;box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 30px 60px -30px rgba(29,50,72,.45)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* chrome */
+.brand{position:absolute;top:40px;right:110px;display:flex;align-items:center;gap:16px;font:600 24px/1.6 var(--f);color:#3d5368;z-index:5}
+.brand img{height:34px}
+.rail{position:absolute;top:40px;left:100px;display:flex;gap:10px;opacity:0;z-index:5}
+.rail b{display:flex;align-items:center;gap:10px;padding:8px 18px 8px 14px;border-radius:999px;background:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.9);font:600 21px/1.5 var(--f);color:#5d7286}
+.rail b em{font:700 18px 'Oxanium';font-style:normal;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#e3e9ee;color:#5d7286}
+.rail b.on{background:#1d3248;color:#fff;border-color:#1d3248}.rail b.on em{background:var(--or);color:#fff}.rail b.ok em{background:#3aa673;color:#fff}
+.cap{position:absolute;left:50%;bottom:36px;transform:translateX(-50%);min-width:900px;max-width:1720px;padding:14px 36px;border-radius:22px;background:rgba(29,50,72,.92);color:#fff;font:500 30px/1.7 var(--f);text-align:center;z-index:5}
+.cap .en{color:#f5c48c;font-weight:600}
+/* screen frame */
+#frame{position:absolute;left:100px;top:126px;width:1272px;height:756px;padding:12px;border-radius:24px;opacity:0}
+#frame .bar{height:30px;display:flex;align-items:center;gap:8px;padding:0 6px;direction:ltr}
+#frame .bar i{width:12px;height:12px;border-radius:50%;background:#c9d3dc;display:block}
+#frame .bar span{margin-left:12px;font:500 16px Inter;color:#5d7286}
+#scr{position:relative;width:1248px;height:702px;border-radius:14px;overflow:hidden;background:#eef3f6}
+#cam{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+#cam img{position:absolute;inset:0;width:1920px;height:1080px;opacity:0}
+#dim{position:absolute;inset:0;pointer-events:none}
+#hl{position:absolute;border:4px solid var(--or);border-radius:10px;box-shadow:0 0 0 9999px rgba(29,50,72,.22),0 0 26px rgba(232,137,47,.65);opacity:0}
+#hlN{position:absolute;width:46px;height:46px;border-radius:50%;background:var(--or);color:#fff;display:grid;place-items:center;font:700 22px 'Oxanium';box-shadow:0 8px 18px -6px rgba(217,113,31,.8);opacity:0}
+/* points column */
+.pc{position:absolute;top:126px;right:100px;width:400px;height:756px;display:flex;flex-direction:column;opacity:0;visibility:hidden}
+.pc .hd{display:flex;align-items:flex-start;gap:16px}
+.pc .hd .n{flex:none;font:700 86px/1 'Oxanium';color:transparent;-webkit-text-stroke:2.5px var(--or)}
+.pc h2{margin:4px 0 0;font-size:46px;line-height:1.5;font-weight:700}
+.pc .ls{margin-top:22px;display:grid;gap:12px}
+.pt{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.85);opacity:.42}
+.pt.on{opacity:1;background:#fff;box-shadow:0 18px 34px -22px rgba(29,50,72,.55)}
+.pt.done{opacity:.75}
+.pt em{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:700 19px 'Oxanium';font-style:normal;background:#e3e9ee;color:#5d7286}
+.pt.on em{background:var(--or);color:#fff}.pt.done em{background:#3aa673;color:#fff}
+.pt b{display:block;font:600 23px/1.55 var(--f)}
+.pt span{display:block;font:400 19px/1.7 var(--f);color:#3d5368}
+/* title & end */
+.k0{display:inline-flex;gap:14px;align-items:center;padding:10px 26px;border-radius:999px;background:rgba(255,255,255,.75);font:600 26px/1.6 var(--f);color:#4e779e}
+.k0 i{width:12px;height:12px;border-radius:50%;background:var(--or)}
+.t1{margin:28px 0 18px;font-size:104px;line-height:1.5;font-weight:800}
+.t2{margin:0 auto;font-size:36px;line-height:1.7;color:#3d5368;max-width:1300px}
+.chips{margin-top:46px;display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
+.chips span{font:600 28px/1.5 var(--f);padding:14px 26px;border-radius:18px;background:#fff;border:1px solid rgba(78,119,158,.2);box-shadow:0 14px 30px -20px rgba(29,50,72,.5)}
+.sep6{width:2px;height:90px;background:rgba(78,119,158,.25);display:block}
+/* page chrome (outside the stage) */
+.ctl{margin:8px 0 0;padding:0 6px;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.ctl .pp{width:46px;height:46px;border-radius:50%;border:0;background:#1d3248;color:#fff;display:grid;place-items:center;cursor:pointer}
+.ctl .pp svg{width:22px;height:22px}
+.ctl .t{font:500 14px 'Inter';color:#5d7286;direction:ltr;min-width:84px;text-align:center}
+.bar2{flex:1 1 300px;display:flex;align-items:center;direction:ltr}
+.bar2 input{width:100%;accent-color:#e8892f;height:44px;margin:0}
+html.render .ctl{display:none}html.render .box{border-radius:0;width:1920px;height:1080px;aspect-ratio:auto}
+</style>
+</head>
+<body>
+<div class="box" id="box"><div id="stage">
+  <section class="sc" id="sT"><div style="position:absolute;inset:0;display:grid;place-items:center"><div style="text-align:center;width:1600px">
+    <div class="k0" id="tK"><i></i><span></span></div><h1 class="t1" id="tH"></h1><p class="t2" id="tS"></p><div class="chips" id="tC"></div></div></div></section>
+
+  <div class="gl" id="frame"><div class="bar"><i></i><i></i><i></i><span id="fName"></span></div>
+    <div id="scr"><div id="cam"></div><div id="hl"></div><div id="hlN"></div></div></div>
+  <div id="cols"></div>
+
+  <section class="sc" id="sE"><div style="position:absolute;inset:0;display:grid;place-items:center">
+    <div class="gl" style="width:1340px;padding:60px 70px;text-align:center">
+      <div style="font:700 66px/1.5 var(--f)" id="eH"></div>
+      <div style="margin-top:8px;font:400 31px/1.7 var(--f);color:#3d5368" id="eS"></div>
+      <div style="margin-top:44px;display:flex;align-items:center;justify-content:center;gap:56px"><img src="a/cabinet.webp" alt="رئاسة مجلس الوزراء" style="height:96px"><i class="sep6"></i><img src="a/idsc.webp" alt="مركز المعلومات ودعم اتخاذ القرار" style="height:104px"><i class="sep6"></i><img src="a/aroma.webp" alt="Aroma Studios" style="height:66px"></div>
+      <div style="margin-top:34px;font:400 24px/1.7 var(--f);color:#5d7286">تم التطوير بواسطة أروما بالتعاون مع مركز المعلومات ودعم اتخاذ القرار — رئاسة مجلس الوزراء</div>
+    </div></div></section>
+
+  <div class="brand" id="brand"><img src="a/aroma.webp" alt=""><span id="bName"></span></div>
+  <div class="rail" id="rail"></div>
+  <div class="cap" id="cap"></div>
+</div></div>
+<div class="ctl" id="ctl">
+  <button class="pp" type="button" id="bPlay" aria-label="تشغيل أو إيقاف"><svg id="icP" viewBox="0 0 24 24" fill="#fff"><path d="M7 5v14l12-7z"/></svg></button>
+  <div class="bar2"><input type="range" id="seek" min="0" max="60" step="0.04" value="0" aria-label="الوقت"></div>
+  <div class="t" id="tm">0:00</div>
+</div>
+
+<script src="a/gsap.min.js"></script>
+<script>
+{
+/* ------------------------------------------------------------------ films
+   Screenshot boxes are in screenshot pixels (1920 × 1080). z = [zoom, focusX, focusY]. */
+const FILMS = {
+map: {
+  name: "مسيرة التنمية · دليل الخريطة", file: "index.html", dur: 60,
+  title: {k: "دليل سريع · خريطة مسيرة التنمية", h: "واجهة الخريطة", s: "جولة في دقيقة: كيف تستكشف المشروعات على الخريطة", chips: ["الشاشة الرئيسية", "التحكم", "المحاور", "السنين", "المشروع", "وضع العرض"]},
+  end: {h: "حمّل الخريطة وجرّبها", s: "نسخة كاملة تعمل دون إنترنت على Windows وmacOS."},
+  rail: ["الرئيسية", "التحكم", "المحاور", "السنين", "المشروع", "العرض"],
+  scenes: [
+    {t0: 4.5, t1: 15, n: 1, h: "الشاشة الرئيسية", pts: [
+      ["أبرز المشروعات المعروضة", "العدد، والمحافظات، والجهات، والحالة."],
+      ["المحاور الستة", "اضغط أي محور لعرض مشروعاته."],
+      ["شريط السنين", "من 2014 إلى 2030، مع زر التشغيل."],
+      ["التنقل", "بحث، والرئيسية، والرجوع."]],
+     beats: [
+      {t: 5.6, img: "map-home", z: [1, 960, 540]},
+      {t: 6.3, z: [1.55, 300, 300], hl: [16, 84, 328, 406], p: 0},
+      {t: 8.6, z: [1.55, 300, 720], hl: [16, 500, 328, 402], p: 1},
+      {t: 10.9, z: [1.5, 1150, 900], hl: [682, 962, 962, 100], p: 2},
+      {t: 13.0, z: [1.6, 600, 900], hl: [360, 956, 308, 106], p: 3}]},
+    {t0: 15, t1: 24, n: 2, h: "التحكم في الخريطة", pts: [
+      ["الماوس أو الجويستيك", "سحب للتدوير، وزر يمين للتحريك، والعجلة للتقريب."],
+      ["طبقات العرض", "السطح، أو الكثافة، أو الطبقات."],
+      ["حجم الخط والشاشة", "كبّر الخط أو صغّره، أو املأ الشاشة."],
+      ["البحث", "اكتب اسم المشروع أو المكان أو الجهة."]],
+     beats: [
+      {t: 15.6, img: "map-home", z: [1.8, 1650, 860], hl: [1660, 845, 202, 112], p: 0},
+      {t: 17.8, z: [1.6, 1650, 260], hl: [1625, 100, 280, 50], p: 1},
+      {t: 19.8, z: [1.6, 300, 240], hl: [60, 11, 150, 44], p: 2},
+      {t: 21.8, img: "map-search", z: [1.25, 900, 760], hl: [376, 660, 1260, 276], p: 3}]},
+    {t0: 24, t1: 33, n: 3, h: "المحاور", pts: [
+      ["اختر محورًا", "مثلًا: «بناء الإنسان»."],
+      ["بطاقة المحور", "عدد مشروعاته وتوزيعها على السنين."],
+      ["قائمة مشروعاته", "اضغط أي مشروع للانتقال إليه."]],
+     beats: [
+      {t: 24.6, img: "map-home", z: [1.7, 300, 760], hl: [234, 752, 96, 146], p: 0},
+      {t: 26.8, img: "map-axis", z: [1.4, 960, 420], hl: [636, 246, 668, 238], p: 1},
+      {t: 29.6, z: [1.45, 330, 640], hl: [16, 190, 360, 870], p: 2}]},
+    {t0: 33, t1: 41, n: 4, h: "السنين", pts: [
+      ["اكشف السنة", "يفتح لوحة السنة المختارة."],
+      ["أبرز مشروعات السنة", "مع إجمالي كل محور في هذه السنة."]],
+     beats: [
+      {t: 33.6, img: "map-home", z: [1.8, 760, 960], hl: [696, 986, 114, 52], p: 0},
+      {t: 35.8, img: "map-year", z: [1.12, 1000, 750], hl: [360, 556, 1284, 384], p: 1}]},
+    {t0: 41, t1: 50, n: 5, h: "المشروع", pts: [
+      ["القائمة المدارية", "معلومات المشروع حوله في دائرة."],
+      ["بطاقة المشروع", "الصور، والجهة، والسنة، والتكلفة، والوصف."],
+      ["معاينة المجسم", "المجسم يدور على قاعدته."]],
+     beats: [
+      {t: 41.6, img: "map-project", z: [1.25, 1150, 600], hl: [890, 380, 530, 450], p: 0},
+      {t: 44.2, z: [1.45, 330, 620], hl: [16, 190, 360, 870], p: 1},
+      {t: 46.8, z: [1.7, 300, 450], hl: [28, 432, 336, 46], p: 2}]},
+    {t0: 50, t1: 56.5, n: 6, h: "وضع العرض", pts: [
+      ["تشغيل العرض", "جولة تلقائية في المشروعات."],
+      ["التحكم في العرض", "إيقاف، وتقديم، ورجوع، وسرعة حتى 4×."],
+      ["العدادات تتحرك", "مع كل سنة تمر."]],
+     beats: [
+      {t: 50.6, img: "map-home", z: [1.8, 330, 200], hl: [255, 11, 140, 44], p: 0},
+      {t: 52.4, img: "map-show0", flip: ["map-show0", "map-show1", "map-show2"], z: [1.4, 1500, 330], hl: [1624, 160, 276, 220], p: 1},
+      {t: 54.6, z: [1.45, 330, 330], hl: [16, 90, 328, 400], p: 2}]}],
+  caps: [[0, "جولة سريعة في واجهة خريطة مسيرة التنمية."], [4.5, "الشاشة الرئيسية: الأرقام، والمحاور، والسنين، والتنقل."], [15, "تحكّم في الخريطة بالماوس أو الجويستيك، وغيّر الطبقات وحجم الخط، وابحث بالاسم."], [24, "اختر محورًا لتعرض مشروعاته فقط، مع بطاقة تلخّص أرقامه."], [33, "«اكشف السنة» يعرض أبرز مشروعات كل سنة."], [41, "اضغط أي مشروع: بطاقة كاملة، وقائمة مدارية، ومعاينة للمجسم."], [50, "وضع العرض: جولة تلقائية تتحكم في سرعتها."], [56.5, "خريطة مسيرة التنمية — بعضٌ من أبرز مشروعات مسيرة التنمية."]]
+}
+};
+/* ------------------------------------------------------------------ engine */
+const ID = (location.hash.match(/[a-z0-9]+/g) || []).find(k => FILMS[k]) || "map", F = FILMS[ID];
+const RENDER = /render/.test(location.hash), EMBED = /embed/.test(location.hash);
+if (RENDER) document.documentElement.classList.add("render");
+const $ = s => document.querySelector(s), stage = $("#stage"), box = $("#box"), DUR = F.dur;
+const fit = () => { stage.style.transform = "scale(" + (box.clientWidth / 1920) + ")"; }; fit(); new ResizeObserver(fit).observe(box);
+$("#bName").textContent = F.name; $("#fName").textContent = F.file;
+$("#tK span").textContent = F.title.k; $("#tH").textContent = F.title.h; $("#tS").textContent = F.title.s;
+$("#tC").innerHTML = F.title.chips.map((c, i) => `<span>${i + 1} · ${c}</span>`).join("");
+$("#eH").textContent = F.end.h; $("#eS").textContent = F.end.s;
+$("#rail").innerHTML = F.rail.map((r, i) => `<b data-r="${i + 1}"><em>${i + 1}</em>${r}</b>`).join("");
+const IM = [...new Set(F.scenes.flatMap(s => s.beats.flatMap(b => [b.img].concat(b.flip || [])).filter(Boolean)))];
+$("#cam").innerHTML = IM.map(k => `<img data-k="${k}" src="a/${k}.webp" alt="">`).join("");
+$("#cols").innerHTML = F.scenes.map((s, i) => `<section class="pc" id="pc${i}"><div class="hd"><div class="n">${s.n}</div><h2>${s.h}</h2></div><div class="ls">${s.pts.map((p, j) => `<div class="pt" data-j="${j}"><em>${j + 1}</em><div><b>${p[0]}</b><span>${p[1]}</span></div></div>`).join("")}</div></section>`).join("");
+/* flatten beats with their scene and end time */
+const BEATS = []; F.scenes.forEach((s, si) => s.beats.forEach((b, bi) => { BEATS.push(Object.assign({si, end: bi + 1 < s.beats.length ? s.beats[bi + 1].t : s.t1}, b)); }));
+let curImg = null; BEATS.forEach(b => { if (b.img) curImg = b.img; b.im = curImg; if (b.flip) curImg = b.flip[b.flip.length - 1]; });
+const lastOf = b => b.flip ? b.flip[b.flip.length - 1] : b.im;
+function imgAt(t){ let cur = null; for (const b of BEATS) if (t >= b.t) cur = b; if (!cur) return [BEATS[0].im, null, 1]; const i = BEATS.indexOf(cur);
+  if (cur.flip) { const n = cur.flip.length, f = Math.min(n - 1, Math.floor((t - cur.t) / 1.4)); return [cur.flip[f], f > 0 ? cur.flip[f - 1] : (i > 0 ? lastOf(BEATS[i - 1]) : null), Math.min(1, (t - cur.t - f * 1.4) / .45)]; }
+  return [cur.im, i > 0 ? lastOf(BEATS[i - 1]) : null, Math.min(1, (t - cur.t) / .45)]; }
+/* camera: zoom s around focus (cx, cy), clamped so the screenshot always fills the screen */
+const SW = 1248, SH = 702, K0 = SW / 1920;
+const camT = z => { const k = K0 * z[0]; let tx = SW / 2 - z[1] * k, ty = SH / 2 - z[2] * k; tx = Math.min(0, Math.max(SW - 1920 * k, tx)); ty = Math.min(0, Math.max(SH - 1080 * k, ty)); return {k, tx, ty}; };
+const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+function camAt(t){ let prev = [1, 960, 540], cur = null; for (const b of BEATS) { if (t >= b.t) { cur = b; } } if (!cur) return prev;
+  const i = BEATS.indexOf(cur), from = i > 0 && BEATS[i - 1].si === cur.si ? BEATS[i - 1].z : (i > 0 ? BEATS[i - 1].z : prev);
+  const u = Math.min(1, Math.max(0, (t - cur.t) / .9)), e = ease(u); return cur.z.map((v, j) => from[j] + (v - from[j]) * e); }
+const imgs = {}; document.querySelectorAll("#cam img").forEach(im => imgs[im.dataset.k] = im);
+const hl = $("#hl"), hlN = $("#hlN");
+function frameAt(t){
+  const z = camAt(t), c = camT(z); $("#cam").style.transform = `translate(${c.tx}px,${c.ty}px) scale(${c.k})`;
+  let cur = null; for (const b of BEATS) if (t >= b.t) cur = b;
+  /* images: crossfade over .45 s; flipbook every 1.4 s */
+  const [want, prv, fu] = imgAt(t);
+  for (const k in imgs) { const im = imgs[k]; if (k === want) { im.style.zIndex = 2; im.style.opacity = (prv && prv !== want) ? fu : 1; } else if (k === prv && prv !== want && fu < 1) { im.style.zIndex = 1; im.style.opacity = 1; } else { im.style.zIndex = 0; im.style.opacity = 0; } }
+  /* highlight */
+  if (cur && cur.hl && t > cur.t + .85 && t < cur.end - .15) { const [x, y, w, h] = cur.hl, o = Math.min(1, (t - cur.t - .85) / .3) * Math.min(1, (cur.end - .15 - t) / .2);
+    Object.assign(hl.style, {left: (c.tx + x * c.k) + "px", top: (c.ty + y * c.k) + "px", width: (w * c.k) + "px", height: (h * c.k) + "px", opacity: o});
+    const nx = Math.min(SW - 50, Math.max(4, c.tx + (x + w) * c.k - 23)), ny = Math.min(SH - 50, Math.max(4, c.ty + y * c.k - 23));
+    Object.assign(hlN.style, {left: nx + "px", top: ny + "px", opacity: o}); hlN.textContent = cur.p + 1; }
+  else { hl.style.opacity = 0; hlN.style.opacity = 0; }
+  /* points list */
+  F.scenes.forEach((s, si) => { const on = t >= s.t0 && t < s.t1; document.querySelectorAll(`#pc${si} .pt`).forEach((el, j) => { const act = cur && cur.si === si && cur.p === j; let done = false; BEATS.forEach(b => { if (b.si === si && b.p === j && t >= b.end) done = true; }); el.classList.toggle("on", act); el.classList.toggle("done", !act && done); }); });
+  /* rail + caption */
+  let si = -1; F.scenes.forEach((s, i) => { if (t >= s.t0 && t < s.t1) si = i; });
+  document.querySelectorAll("#rail b").forEach((b, i) => { b.classList.toggle("on", i === si); b.classList.toggle("ok", si > i || t >= F.scenes[F.scenes.length - 1].t1); });
+  let ci = 0; F.caps.forEach((c, i) => { if (t >= c[0]) ci = i; }); if ($("#cap").dataset.i != ci) { $("#cap").dataset.i = ci; $("#cap").innerHTML = F.caps[ci][1]; }
+}
+/* scene visibility timeline */
+const tl = gsap.timeline({paused: true, onUpdate: () => frameAt(tl.time())});
+const show = (id, a, b) => { tl.set(id, {visibility: "visible"}, a).fromTo(id, {opacity: 0}, {opacity: 1, duration: .6, ease: "power2.out"}, a).to(id, {opacity: 0, duration: .5}, b - .5).set(id, {visibility: "hidden"}, b); };
+const T0 = F.scenes[0].t0, T1 = F.scenes[F.scenes.length - 1].t1;
+show("#sT", 0, T0); tl.from("#sT .k0", {y: 20, opacity: 0, duration: .6}, .2).from("#sT .t1", {y: 40, opacity: 0, duration: .8, ease: "power3.out"}, .45).from("#sT .t2", {y: 20, opacity: 0, duration: .6}, 1).from("#sT .chips span", {y: 24, opacity: 0, duration: .45, stagger: .14}, 1.5);
+tl.fromTo("#frame", {opacity: 0, y: 24}, {opacity: 1, y: 0, duration: .6}, T0).to("#frame", {opacity: 0, duration: .5}, T1 - .5);
+tl.fromTo("#rail", {opacity: 0}, {opacity: 1, duration: .5}, T0).to("#rail", {opacity: 0, duration: .4}, T1 - .4);
+F.scenes.forEach((s, i) => { show("#pc" + i, s.t0, s.t1); tl.from(`#pc${i} .hd > *`, {x: -24, opacity: 0, duration: .5, stagger: .1}, s.t0 + .1); });
+tl.set("#sE", {visibility: "visible"}, T1).fromTo("#sE", {opacity: 0}, {opacity: 1, duration: .7}, T1).from("#sE .gl > *", {y: 24, opacity: 0, duration: .5, stagger: .15}, T1 + .2).set({}, {}, DUR);
+/* player */
+const seekEl = $("#seek"), tm = $("#tm"); seekEl.max = DUR; const fmt = s => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
+let playing = false, last = 0;
+const setT = t => { tl.time(Math.min(DUR, Math.max(0, t))); frameAt(tl.time()); seekEl.value = tl.time(); tm.textContent = fmt(tl.time()) + " / " + fmt(DUR); };
+const icon = () => { $("#icP").innerHTML = playing ? '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>' : '<path d="M7 5v14l12-7z"/>'; };
+const loop = now => { if (!playing) return; const dt = Math.min(.1, (now - last) / 1000); last = now; setT(tl.time() + dt); if (tl.time() >= DUR) { playing = false; icon(); } else requestAnimationFrame(loop); };
+const play = () => { if (tl.time() >= DUR) setT(0); playing = true; icon(); last = performance.now(); requestAnimationFrame(loop); };
+$("#bPlay").addEventListener("click", () => { playing ? (playing = false, icon()) : play(); });
+box.addEventListener("click", () => { if (!RENDER) { playing ? (playing = false, icon()) : play(); } });
+seekEl.addEventListener("input", () => setT(+seekEl.value));
+addEventListener("keydown", e => { if (e.key === " ") { e.preventDefault(); $("#bPlay").click(); } });
+window.__seek = t => { setT(t); return true; }; window.__ready = () => [...document.images].every(i => i.complete) && document.fonts.status === "loaded";
+setT(EMBED ? 3.4 : 0);
+if (EMBED && "IntersectionObserver" in window) { let seen = false, inView = false;
+  const tryStart = () => { if (seen || !inView) return; if (!window.__ready()) { setTimeout(tryStart, 250); return; } seen = true; setT(0); play(); };
+  new IntersectionObserver(es => es.forEach(e => { inView = e.isIntersecting; if (inView) tryStart(); else if (playing) { playing = false; icon(); } }), {threshold: .45}).observe(box); }
+else if (!RENDER) { const go = () => { if (window.__ready()) play(); else setTimeout(go, 200); }; setTimeout(go, 400); }
+}
+</script>
+</body>
+</html>

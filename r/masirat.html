@@ -227,6 +227,10 @@ section.block{padding:100px 0 0}
 .figs b{display:block;font:700 1.6rem/1.05 var(--f-num)}.figs span{font-size:.78rem;color:var(--mute)}
 .dots{display:flex;align-items:center;gap:8px;margin-top:auto}
 .dots i{width:14px;height:14px;border-radius:50%;background:#cfd9e1}.dots i.on{background:var(--orange);box-shadow:0 0 0 5px rgba(232,137,47,.18)}
+.mg{margin-top:18px}
+.chs{padding:18px 20px;display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
+.chs span{display:flex;align-items:center;gap:10px;font-weight:600;font-size:.92rem;line-height:1.3}
+.chs em{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 .8rem var(--f-num);font-style:normal;background:var(--orange);color:#fff}
 .dots em{flex:1;height:3px;background:linear-gradient(90deg,var(--orange),#cfd9e1);border-radius:2px}
 @media (max-width:1060px){.bento{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){.bento{grid-template-columns:1fr}.bx.w2{grid-column:auto}.bx.row{flex-direction:column;align-items:stretch}}
@@ -242,6 +246,14 @@ section.block{padding:100px 0 0}
     <article class="bx glass rv"><span class="it" style="--c:#2f7fe0"><svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/></svg></span><div><h3>Governorates &amp; entities</h3><p>Browse by governorate or by ministry and entity, with their official logos.</p></div></article>
     <article class="bx glass w2 rv"><div style="display:flex;gap:18px;align-items:center"><span class="it" style="--c:#d4920f"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><path d="m10 8 4 2-4 2z"/></svg></span><div><h3>Show mode</h3><p>A guided tour of the projects for presentations, in the order and pace you set — speed up, slow down, pause, step back or forward.</p></div></div><div class="dots" aria-hidden="true"><i class="on"></i><em></em><i class="on"></i><em></em><i></i><em style="background:#cfd9e1"></em><i></i><em style="background:#cfd9e1"></em><i></i></div></article>
     <article class="bx glass w2 rv"><div style="display:flex;gap:18px;align-items:center"><span class="it" style="--c:#22a35c"><svg viewBox="0 0 24 24"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1.2"/><path d="M4 4l16 16"/></svg></span><div><h3>Fully offline</h3><p>No server and no internet. Smooth on a 4 GB computer, made for 16:9 screens.</p></div></div><div class="figs"><div><b>0</b><span>internet needed</span></div><div><b>4 GB</b><span>RAM is enough</span></div><div><b>16:9</b><span>screens, 1920 × 1080</span></div></div></article>
+  </div>
+  <div class="guide mg">
+    <div class="player glass rv"><div class="fr"><iframe src="/r/masirat/guide/film.html#map-embed" title="Guide: the map interface (Arabic, one minute)" loading="lazy" allow="fullscreen"></iframe></div></div>
+    <div class="gside">
+      <div class="gs glass rv"><span class="it" style="--c:#4e779e"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></span><div><span class="k">ONE-MINUTE GUIDE</span><h3>The map interface</h3><p>Six short parts, filmed on the real screens.<span class="ar" lang="ar" style="display:block;margin-top:4px;color:var(--blue);font-weight:600">دليل واجهة الخريطة</span></p></div></div>
+      <div class="chs glass rv" aria-label="Parts of the guide"><span><em>1</em>Home screen</span><span><em>2</em>Controls</span><span><em>3</em>Axes</span><span><em>4</em>Years</span><span><em>5</em>Project card</span><span><em>6</em>Show mode</span></div>
+      <div class="gbtn rv"><a class="ab" href="/r/masirat/guide/masirat-map-guide.mp4" download="masirat-map-guide.mp4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg>Video <small>MP4 · 13 MB</small></a></div>
+    </div>
   </div>
 </section>
 
