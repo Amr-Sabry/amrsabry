@@ -140,7 +140,7 @@ html.embed body{background:transparent}html.embed .top,html.embed .msg,html.embe
 
   <!-- S3 Claude builds -->
   <section class="sc" id="s3">
-    <div class="rt"><div class="n">3</div><h2><span class="en">Claude</span> يبني المجسم</h2><p>يقرأ الموقع، ويجمع الأرقام المنشورة، ويبني المجسم بمقاييس الخريطة ويفحصه، ثم يسلّمك ملف <span class="en">GLB</span> مع كارت يوضّح المقيس والمُقدَّر.</p></div>
+    <div class="rt"><div class="n">3</div><h2><span class="en">Claude</span> يبني المجسم</h2><p>يقرأ الموقع، ويجمع الأرقام المنشورة، ويبني المجسم بمقاييس الخريطة ويفحصه، ثم يسلّمك ملف <span class="en">GLB</span> مع بطاقة توضّح المقيس والمُقدَّر.</p></div>
     <div class="vis"><div class="gl" style="position:absolute;inset:0;padding:30px 34px">
       <div style="display:flex;justify-content:space-between;align-items:center;direction:ltr"><div style="font:700 30px Inter">Claude</div><div style="font:500 21px Inter;color:#5d7286">using masirat-model-builder</div></div>
       <div id="chk" style="position:absolute;right:34px;top:90px;width:470px;display:grid;gap:10px"></div>
@@ -241,12 +241,12 @@ html.embed body{background:transparent}html.embed .top,html.embed .msg,html.embe
 <section class="steps" aria-label="الخطوات">
   <div class="st"><b>1 · أضِف Skill</b><p>حمّل ملف Skill من أعلى الصفحة. في <span class="en">Claude</span>: <span class="en">Customize › Skills</span>، ثم <span class="en">+</span> ← <span class="en">Create skill</span> ← <span class="en">Upload a skill</span>، واختر الملف. يلزم تفعيل إنشاء الملفات وتشغيل الأكواد من <span class="en">Settings › Capabilities</span>.</p></div>
   <div class="st"><b>2 · اطلب المجسم</b><p>اكتب اسم المشروع، وأرفق صورًا للمبنى، والصق رابط موقعه من جوجل ماب. إن وُجدت أرقام معروفة (الأدوار، الارتفاع، المساحة) فاذكرها.</p></div>
-  <div class="st"><b>3 · استلم الملف</b><p>يسلّمك <span class="en">Claude</span> ملف <span class="en">GLB</span> بمقاييس الخريطة، وصورة معاينة، وكارتًا يذكر مصادر كل رقم وما هو تقديري.</p></div>
+  <div class="st"><b>3 · استلم الملف</b><p>يسلّمك <span class="en">Claude</span> ملف <span class="en">GLB</span> بمقاييس الخريطة، وصورة معاينة، وبطاقةً تذكر مصادر كل رقم وما هو تقديري.</p></div>
   <div class="st"><b>4 · ارفعه للخريطة</b><p>في <span class="en">settings.html</span>: «إضافة مشروع» أو افتح المشروع، الصق رابط الموقع، ثم «＋ إضافة ملف مجسم» (المقياس 1 والدوران 0)، واضغط حفظ.</p></div>
   <div class="prompt"><b style="font-weight:700">نص الطلب المستخدم في المثال</b>
     <div class="q" id="pq">اعمل مجسم لمبنى هيئة قناة السويس ببورسعيد (مبنى القبة) للخريطة. مرفق صورة المبنى ورابط موقعه: https://www.google.com/maps?q=31.257152,32.308501</div>
     <button class="btn" type="button" id="bCopy">نسخ النص</button></div>
-  <p class="note">المثال مُنفّذ فعليًا بـ Skill على نسخة تجربة من الخريطة: حدود المبنى من <span class="en">OpenStreetMap</span> (2,230 م²، مطابقة للمساحة المنشورة)، والأدوار والقباب من المصادر المنشورة، والارتفاعات تقديرية من صورة تاريخية ومذكورة في كارت المجسم. الصورة المرجعية: <span class="en">Imperial War Museums</span>. المجسم نسخة للمعاينة وليس قياسًا هندسيًا.</p>
+  <p class="note">المثال مُنفّذ فعليًا بـ Skill على نسخة تجربة من الخريطة: حدود المبنى من <span class="en">OpenStreetMap</span> (2,230 م²، مطابقة للمساحة المنشورة)، والأدوار والقباب من المصادر المنشورة، والارتفاعات تقديرية من صورة تاريخية ومذكورة في بطاقة المجسم. الصورة المرجعية: <span class="en">Imperial War Museums</span>. المجسم نسخة للمعاينة وليس قياسًا هندسيًا.</p>
 </section>
 
 <script src="a/gsap.min.js"></script>
