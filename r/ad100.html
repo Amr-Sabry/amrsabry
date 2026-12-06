@@ -6,8 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta property="og:type" content="website">
 <meta property="og:title" content="AD100 × Aroma — Projection Wall Previews">
-<meta property="og:description" content="Live motion previews for the 4.8 × 2.8 m projection wall. Updated 06 Dec 2026, 18:00 GST.">
-<meta property="og:image" content="https://aromahub.studio/r/ad100/preview-202612061800.jpg">
+<meta property="og:description" content="Live motion previews for the 4.8 × 2.8 m projection wall. Updated 06 Dec 2026, 18:25 GST.">
+<meta property="og:image" content="https://aromahub.studio/r/ad100/preview-202612061825.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:url" content="https://aromahub.studio/ad100">
@@ -107,7 +107,7 @@
       <h2>3 · Glass Wall of Names <span class="tag">Loop 1:15</span></h2>
       <div class="sub">Two options (A / B): the logo opens in the centre and moves aside, or stays in the centre with the names around it · glass with a soft aura behind · 100 editable names come up at random all over the wall, stand still for 36 seconds, then fade away slowly at random · the logo returns to the centre and the loop restarts (IOR slider sets how much the glass bends)</div>
       <div class="view" id="vn"><canvas id="n_c" width="1920" height="1120"></canvas></div>
-      <div class="ctl"><button id="n_optA" title="The logo opens in the centre, then moves to the left">A · Logo moves aside</button><button id="n_optB" title="The logo stays in the centre, names appear around it">B · Logo stays centred</button><button id="n_edit">✎ Edit names</button><label style="display:flex;align-items:center;gap:6px;color:var(--dim)">IOR <input id="n_ior" type="range" min="1" max="2" step="0.01" style="width:110px;flex:none"><span id="n_iorv" class="clock" style="min-width:38px"></span></label><input id="n_scrub" type="range" min="0" max="75" step="0.05" value="0"><span class="clock" id="n_clock"></span><button data-rec="n_c" data-scrub="n_scrub" data-dur="75" data-name="AD100_Glass_Names_loop">⏺ Render</button><button data-fs="vn">⛶ Fullscreen</button></div>
+      <div class="ctl"><button id="n_optA" title="The logo opens in the centre, then moves to the left">A · Logo moves aside</button><button id="n_optB" title="The logo stays in the centre, names appear around it">B · Logo stays centred</button><button id="n_fly" title="While they arrive, the names travel up and down the whole wall, then settle">↕ Names travel</button><button id="n_edit">✎ Edit names</button><label style="display:flex;align-items:center;gap:6px;color:var(--dim)">IOR <input id="n_ior" type="range" min="1" max="2" step="0.01" style="width:110px;flex:none"><span id="n_iorv" class="clock" style="min-width:38px"></span></label><input id="n_scrub" type="range" min="0" max="75" step="0.05" value="0"><span class="clock" id="n_clock"></span><button data-rec="n_c" data-scrub="n_scrub" data-dur="75" data-name="AD100_Glass_Names_loop">⏺ Render</button><button data-fs="vn">⛶ Fullscreen</button></div>
       <div id="n_panel" hidden>
         <div class="note">One name per line. Every name is the same size, scattered freely across the wall. Changes apply to the animation and to Render straight away, and are remembered in this browser.</div>
         <textarea id="n_text" spellcheck="false"></textarea>
@@ -3263,6 +3263,7 @@ void main(){ float d=length(gl_PointCoord-0.5)*2.0; float soft=exp(-d*d*2.2)*(1.
         Each one lights up when a light passes near it ---- */
 const NAME={size:21,x0:0.035,x1:0.968,y0:0.075,y1:0.905,gx:24,gy:15, keep:[125,425,570,630], keepB:[612,380,1308,672]};   // keep = the logo's area (A : on the left · B : in the centre)
 let OPT='A'; try{ if(localStorage.getItem('ad100_opt')==='B') OPT='B'; }catch(e){}
+let FLY=true; try{ if(localStorage.getItem('ad100_fly')==='0') FLY=false; }catch(e){}   // names travel across the wall while they arrive
 let ITEMS=[], COLS=[];
 function build(){
   ITEMS=[]; const n=NAMES.length, size=NAME.size, FONT=s=>`500 ${s}px "Geograph Brand", "IBM Plex Sans", sans-serif`, maxW=W*0.44, LS=0.035;   // the client's typeface ; names keep the spelling and capitals they were given
@@ -3291,7 +3292,9 @@ function build(){
     rev=10+8.5*rnd();                       // pure chance : the order has nothing to do with where a name sits, so they come up all over the wall at once
     ITEMS.push({x,y,pad,w:tw,dim:0.52+0.16*rnd(),a:mkS(false),b:mkS(true),rev,pd:4.2+2.3*rnd(),inD:2.4+1.0*rnd(),out:58+7.0*rnd(),outD:4.0+2.0*rnd(),
       fx:5+5*rnd(),fy:3+3*rnd(),n1:4+Math.floor(rnd()*4),n2:5+Math.floor(rnd()*5),n3:9+Math.floor(rnd()*6),p1:rnd()*TAU,p2:rnd()*TAU,   // how it floats
-      tn:5+Math.floor(rnd()*6),tm:11+Math.floor(rnd()*8),tp:rnd()*TAU}); }                                                          // how it glows and dims
+      tn:5+Math.floor(rnd()*6),tm:11+Math.floor(rnd()*8),tp:rnd()*TAU,
+      ...(()=>{ const K=OPT==='B'?NAME.keepB:NAME.keep, col=(x+tw+60>K[0]&&x-60<K[2]), d=520+520*rnd(), r2=rnd(), r3=rnd();   // the trip : up or down the wall ; a name in the logo's column comes from its own side, so it never crosses the logo
+        const sgn=col?(y<(K[1]+K[3])/2?-1:1):(r2<0.5?-1:1); return {ty:sgn*d, tx:col?0:(r3*2-1)*38}; })()}); }                                                          // how it glows and dims
   COLS=[];                                   // the name lists on glass columns were dropped : the scattered names carry the whole piece
   if(PT) PT.fill(ITEMS);
 }
@@ -3379,8 +3382,8 @@ function frame(t){
   for(const it of ITEMS){ const k=t-it.rev; if(k<-it.pd) continue; const o=1-ss(it.out,it.out+it.outD,t); if(o<=0) continue;
     // a name drifts a little only while it is arriving ; once it has settled it stands perfectly still and its light is steady (the glass and the aura keep moving around it)
     const fa=1-ss(it.rev+it.inD*0.2,it.rev+it.inD+0.2,t), dx=fa*it.fx*(Math.sin(TAU*it.n1*t/L+it.p1)+0.35*Math.sin(TAU*it.n3*t/L+it.p2)), dy=fa*it.fy*(Math.sin(TAU*it.n2*t/L+it.p2)+0.35*Math.sin(TAU*(it.n3+2)*t/L+it.p1));
-    const kk=Math.max(0,k), i=ss(0,it.inD,kk), fl=Math.exp(-kk/3.4)*ss(0,1.8,kk), sx=it.x-it.pad+dx, sy=it.y-it.a.height/2+dy;
-    const u=clamp((k+it.pd)/it.pd), F=0.5-0.5*Math.cos(TAU*0.30*(k+it.pd)), pre=Math.pow(u,1.2)*(0.22+0.78*F)*(1-i)*(OPT==='B'?1:ss(7.6,9.2,t));
+    const kk=Math.max(0,k), i=ss(0,it.inD,kk), fl=Math.exp(-kk/3.4)*ss(0,1.8,kk), tu=clamp((t-(it.rev-it.pd))/(it.pd+it.inD)), te=FLY?Math.pow(1-tu,2.2):0, sx=it.x-it.pad+dx+te*it.tx*Math.sin(TAU*it.n1*t/L+it.p1), sy=it.y-it.a.height/2+dy+te*it.ty;
+    const u=clamp((k+it.pd)/it.pd), F=0.5-0.5*Math.cos(TAU*0.30*(k+it.pd)), pre=(FLY?Math.pow(u,0.45)*(0.50+0.50*F):Math.pow(u,1.2)*(0.22+0.78*F))*(1-i)*(OPT==='B'?1:ss(7.6,9.2,t));
     g.globalAlpha=clamp((it.dim*0.80*pre+(it.dim*1.18+(1-it.dim)*fl*0.45)*i)*o); g.drawImage(it.a,sx,sy);
     const gl=clamp(fl*0.55+0.16*i+0.16*pre*F)*o; if(gl>0.01){ g.globalAlpha=gl; g.drawImage(it.b,sx,sy); } }
   { const m=OPT==='B'?0:ss(5.0,7.6,t)*(1-ss(71.0,74.2,t)), sB=0.85, sS=350/LOGO_W, sc=sB+(sS-sB)*m, lw=logoSprite.width*sc, lh=logoSprite.height*sc;   // m : 0 = centre, 1 = its place on the left
@@ -3421,6 +3424,7 @@ requestAnimationFrame(tick);
 const optA=document.getElementById('n_optA'), optB=document.getElementById('n_optB');
 function setOpt(o){ OPT=o==='B'?'B':'A'; try{ localStorage.setItem('ad100_opt',OPT); }catch(e){} for(const [b,on] of [[optA,OPT==='A'],[optB,OPT==='B']]){ b.style.borderColor=on?'#F6A268':''; b.style.color=on?'#F6A268':''; b.style.opacity=on?'1':'0.6'; } build(); }
 optA.onclick=()=>setOpt('A'); optB.onclick=()=>setOpt('B'); window.setOpt=setOpt; setOpt(OPT);
+{ const fb=document.getElementById('n_fly'); const setFly=v=>{ FLY=!!v; try{ localStorage.setItem('ad100_fly',FLY?'1':'0'); }catch(e){} fb.style.borderColor=FLY?'#F6A268':''; fb.style.color=FLY?'#F6A268':''; fb.style.opacity=FLY?'1':'0.6'; fb.textContent='↕ Names travel: '+(FLY?'ON':'OFF'); }; fb.onclick=()=>setFly(!FLY); window.setFly=setFly; setFly(FLY); }
 const iorS=document.getElementById('n_ior'), iorV=document.getElementById('n_iorv'); iorS.value=IOR; iorV.textContent=IOR.toFixed(2);
 iorS.oninput=()=>{ IOR=+iorS.value; iorV.textContent=IOR.toFixed(2); try{ localStorage.setItem('ad100_ior',String(IOR)); }catch(e){} };
 const panel=document.getElementById('n_panel'), ta=document.getElementById('n_text'), cnt=document.getElementById('n_count');
