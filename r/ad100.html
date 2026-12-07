@@ -7,7 +7,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="AD100 × Aroma — Projection Wall Previews">
 <meta property="og:description" content="Live motion previews for the 4.8 × 2.8 m projection wall. Updated 06 Dec 2026, 18:25 GST.">
-<meta property="og:image" content="https://aromahub.studio/r/ad100/preview-202612080230.jpg">
+<meta property="og:image" content="https://aromahub.studio/r/ad100/preview-202612080240.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:url" content="https://aromahub.studio/ad100">
@@ -2579,8 +2579,8 @@ const FS=`precision highp float; varying vec2 q; uniform sampler2D T; uniform sa
 const float TAU=6.28318530718;
 float spot(vec2 p,float i,float ph){                                                          // light thrown back by a mirror : a bright, sharp-edged patch that darts about the wall
   vec2 c=vec2(1.94+1.70*sin(TAU*(3.+i)*ph+i*2.1)+0.22*sin(TAU*(13.+2.*i)*ph+i),0.50+0.33*sin(TAU*(4.+i)*ph+i*1.3)+0.07*sin(TAU*(19.+i)*ph));
-  float a=0.5+0.7*sin(TAU*(2.+i)*ph+i); vec2 d=p-c; d=vec2(d.x*cos(a)+d.y*sin(a),-d.x*sin(a)+d.y*cos(a));
-  vec2 s=vec2(0.17+0.06*sin(i*3.),0.060+0.022*cos(i*2.)); vec2 e=abs(d)/s; float qq=pow(pow(e.x,3.5)+pow(e.y,3.5),1.0/3.5); float m=(1.0-smoothstep(0.62,1.0,qq))*(0.72+0.45*smoothstep(0.35,0.9,qq));   // rounded, a little brighter towards its rim
+  float a=0.10+0.22*sin(TAU*(2.+i)*ph+i); vec2 d=p-c; d=vec2(d.x*cos(a)+d.y*sin(a),-d.x*sin(a)+d.y*cos(a));
+  vec2 s=vec2(0.17+0.06*sin(i*3.),0.060+0.022*cos(i*2.)); vec2 e=abs(d)/s; float qq=pow(pow(e.x,3.5)+pow(e.y,3.5),1.0/3.5); float r2=dot(d,d); float m=1.25*exp(-r2/0.0016)+0.55*exp(-r2/0.012)+0.22*exp(-r2/0.09)+0.85*exp(-abs(d.y)/0.007)*exp(-d.x*d.x/0.16)+0.25*exp(-abs(d.x)/0.006)*exp(-d.y*d.y/0.02);   // a flare : hot core, soft halo, a long thin streak and a short cross-streak
   float on=smoothstep(0.0,0.45,sin(TAU*(5.+i)*ph+i*4.)); float rip=0.86+0.14*sin(d.x*16.+d.y*9.+TAU*(23.+i)*ph);
   return m*on*rip; }
 vec3 lit(vec3 c, vec2 q, float ph){ vec2 p=vec2(q.x*3.887,q.y);                        // the light itself keeps changing
@@ -2590,7 +2590,7 @@ vec3 lit(vec3 c, vec2 q, float ph){ vec2 p=vec2(q.x*3.887,q.y);                 
   float s=p.x*0.86+p.y*0.5; float b=pow(0.5+0.5*sin(s*7.0-TAU*16.*ph),3.0)*(0.5+0.5*sin(s*2.3-TAU*5.*ph+1.0));                       // slanted shafts of light drift across
   b*=0.55+0.45*sin(p.x*17.+p.y*29.+TAU*13.*ph)*sin(p.x*-11.+p.y*23.+TAU*9.*ph+1.3);                                                // broken up, as if through leaves
   vec3 o=c*lv*cl*mix(vec3(0.90,0.94,1.04),vec3(1.10,1.0,0.88),sw);                                                               // cooler in shade, warmer in sun
-  o+=c*c*sw*cl*0.55; o+=vec3(1.0,0.60,0.24)*0.62*cl*(spot(p,0.,ph)+spot(p,1.,ph)+spot(p,2.,ph)+spot(p,3.,ph)+spot(p,4.,ph)+spot(p,5.,ph));                                                                                                             // sunlit parts flare
+  o+=c*c*sw*cl*0.55; o+=vec3(1.0,0.70,0.34)*0.62*cl*(spot(p,0.,ph)+spot(p,1.,ph)+spot(p,2.,ph)+spot(p,3.,ph)+spot(p,4.,ph)+spot(p,5.,ph));                                                                                                             // sunlit parts flare
   return o+vec3(1.0,0.56,0.22)*b*cl*(0.16+0.50*sw)*(0.55+1.6*dot(c,vec3(0.333))); }
 vec4 S(float delay){ return texture2D(Wt,vec2(fract(ph-delay),0.5)); }            // r : wind strength · g,b,a : how slow, medium and quick things answer it
 void main(){
@@ -2621,8 +2621,8 @@ const VC='attribute vec2 ip; attribute vec2 iuv; attribute float sh; uniform vec
 const FC=`precision highp float; varying vec2 uv; varying float s; uniform sampler2D Tc; uniform float ph; const float TAU=6.28318530718;
 float spot(vec2 p,float i,float ph){                                                          // light thrown back by a mirror : a bright, sharp-edged patch that darts about the wall
   vec2 c=vec2(1.94+1.70*sin(TAU*(3.+i)*ph+i*2.1)+0.22*sin(TAU*(13.+2.*i)*ph+i),0.50+0.33*sin(TAU*(4.+i)*ph+i*1.3)+0.07*sin(TAU*(19.+i)*ph));
-  float a=0.5+0.7*sin(TAU*(2.+i)*ph+i); vec2 d=p-c; d=vec2(d.x*cos(a)+d.y*sin(a),-d.x*sin(a)+d.y*cos(a));
-  vec2 s=vec2(0.17+0.06*sin(i*3.),0.060+0.022*cos(i*2.)); vec2 e=abs(d)/s; float qq=pow(pow(e.x,3.5)+pow(e.y,3.5),1.0/3.5); float m=(1.0-smoothstep(0.62,1.0,qq))*(0.72+0.45*smoothstep(0.35,0.9,qq));   // rounded, a little brighter towards its rim
+  float a=0.10+0.22*sin(TAU*(2.+i)*ph+i); vec2 d=p-c; d=vec2(d.x*cos(a)+d.y*sin(a),-d.x*sin(a)+d.y*cos(a));
+  vec2 s=vec2(0.17+0.06*sin(i*3.),0.060+0.022*cos(i*2.)); vec2 e=abs(d)/s; float qq=pow(pow(e.x,3.5)+pow(e.y,3.5),1.0/3.5); float r2=dot(d,d); float m=1.25*exp(-r2/0.0016)+0.55*exp(-r2/0.012)+0.22*exp(-r2/0.09)+0.85*exp(-abs(d.y)/0.007)*exp(-d.x*d.x/0.16)+0.25*exp(-abs(d.x)/0.006)*exp(-d.y*d.y/0.02);   // a flare : hot core, soft halo, a long thin streak and a short cross-streak
   float on=smoothstep(0.0,0.45,sin(TAU*(5.+i)*ph+i*4.)); float rip=0.86+0.14*sin(d.x*16.+d.y*9.+TAU*(23.+i)*ph);
   return m*on*rip; }
 vec3 lit(vec3 c, vec2 q, float ph){ vec2 p=vec2(q.x*3.887,q.y);                        // the light itself keeps changing
@@ -2632,7 +2632,7 @@ vec3 lit(vec3 c, vec2 q, float ph){ vec2 p=vec2(q.x*3.887,q.y);                 
   float s=p.x*0.86+p.y*0.5; float b=pow(0.5+0.5*sin(s*7.0-TAU*16.*ph),3.0)*(0.5+0.5*sin(s*2.3-TAU*5.*ph+1.0));                       // slanted shafts of light drift across
   b*=0.55+0.45*sin(p.x*17.+p.y*29.+TAU*13.*ph)*sin(p.x*-11.+p.y*23.+TAU*9.*ph+1.3);                                                // broken up, as if through leaves
   vec3 o=c*lv*cl*mix(vec3(0.90,0.94,1.04),vec3(1.10,1.0,0.88),sw);                                                               // cooler in shade, warmer in sun
-  o+=c*c*sw*cl*0.55; o+=vec3(1.0,0.60,0.24)*0.62*cl*(spot(p,0.,ph)+spot(p,1.,ph)+spot(p,2.,ph)+spot(p,3.,ph)+spot(p,4.,ph)+spot(p,5.,ph));                                                                                                             // sunlit parts flare
+  o+=c*c*sw*cl*0.55; o+=vec3(1.0,0.70,0.34)*0.62*cl*(spot(p,0.,ph)+spot(p,1.,ph)+spot(p,2.,ph)+spot(p,3.,ph)+spot(p,4.,ph)+spot(p,5.,ph));                                                                                                             // sunlit parts flare
   return o+vec3(1.0,0.56,0.22)*b*cl*(0.16+0.50*sw)*(0.55+1.6*dot(c,vec3(0.333))); }
 void main(){ vec4 c=texture2D(Tc,uv); vec2 q=vec2(gl_FragCoord.x/3840.0,1.0-gl_FragCoord.y/988.0); gl_FragColor=vec4(lit(c.rgb*clamp(1.0+1.25*s,0.35,1.9),q,ph),c.a); }`;
 const mkP=(v,f)=>{ const sh=(t,s)=>{ const o=gl.createShader(t); gl.shaderSource(o,s); gl.compileShader(o); if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)) window.WD_ERR=gl.getShaderInfoLog(o); return o; };
