@@ -7,7 +7,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="AD100 × Aroma — Projection Wall Previews">
 <meta property="og:description" content="Live motion previews for the 4.8 × 2.8 m projection wall. Updated 06 Dec 2026, 18:25 GST.">
-<meta property="og:image" content="https://aromahub.studio/r/ad100/preview-202612071930.jpg">
+<meta property="og:image" content="https://aromahub.studio/r/ad100/preview-202612071945.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:url" content="https://aromahub.studio/ad100">
@@ -2812,7 +2812,7 @@ let FLY=true; try{ if(localStorage.getItem('ad100_fly')==='0') FLY=false; }catch
 let ITEMS=[], COLS=[];
 function build(){
   ITEMS=[]; const n=NAMES.length, size=NAME.size, FONT=s=>`500 ${s}px "Geograph Brand", "IBM Plex Sans", sans-serif`, maxW=W*0.44, LS=0.035;   // the client's typeface ; names keep the spelling and capitals they were given
-  const list=NAMES.map((raw,i)=>{ const name=String(raw).trim(), star=NAME.star.test(name); let s=star?size*1.5:size; g.font=FONT(s); let tw=g.measureText(name).width+s*LS*name.length;
+  const list=NAMES.map((raw,i)=>{ const name=String(raw).trim(), star=NAME.star.test(name); let s=size; g.font=FONT(s); let tw=g.measureText(name).width+s*LS*name.length;
     if(tw>maxW){ s=s*maxW/tw; g.font=FONT(s); tw=g.measureText(name).width+s*LS*name.length; } return {name,size:s,tw,i,star}; });
   const order=list.filter(q=>!q.star).sort((a,b)=>b.tw-a.tw);
   let placed=[], gx=NAME.gx, gy=NAME.gy;
