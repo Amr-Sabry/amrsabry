@@ -7,7 +7,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="AD100 × Aroma — Projection Wall Previews">
 <meta property="og:description" content="Live motion previews for the 4.8 × 2.8 m projection wall. Updated 06 Dec 2026, 18:25 GST.">
-<meta property="og:image" content="https://aromahub.studio/r/ad100/preview-202612072110.jpg">
+<meta property="og:image" content="https://aromahub.studio/r/ad100/preview-202612080200.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:url" content="https://aromahub.studio/ad100">
@@ -91,7 +91,7 @@
     </section>
     <section class="tile t-wide" style="grid-column:1/-1">
       <h2>1b · Window Shadows — Wide Wall <span class="tag">Loop 2:00</span> <span class="tag">14.39 × 3.70 m</span></h2>
-      <div class="sub">The client's artwork for the wide wall, moved by simulated wind : the curtain is a real cloth simulation (hung from the rod, held at the tie), and the plants, leaf shadows and dappled light answer the same gusts with weight and follow-through</div>
+      <div class="sub">The client's artwork for the wide wall, alive : simulated wind in the curtain, trees and leaf shadows, flocks of birds crossing as shadows, and light that keeps changing — a passing cloud, drifting shafts of light, a level that swells and ebbs</div>
       <div class="view" id="vwd" style="aspect-ratio:3840/988"><canvas id="wd_c" width="3840" height="988" style="aspect-ratio:3840/988"></canvas></div>
       <div class="ctl"><input id="wd_scrub" type="range" min="0" max="120" step="0.1" value="0"><span class="clock" id="wd_clock"></span><button data-rec="wd_c" data-scrub="wd_scrub" data-dur="120" data-name="AD100_Window_Shadows_Wide_14.39x3.70_loop">⏺ Render</button><button data-fs="vwd">⛶ Fullscreen</button></div>
     </section>
@@ -2577,6 +2577,12 @@ const gl=glc.getContext('webgl',{premultipliedAlpha:false,preserveDrawingBuffer:
 const VS='attribute vec2 p; varying vec2 q; void main(){ q=p*0.5+0.5; q.y=1.0-q.y; gl_Position=vec4(p,0.,1.); }';
 const FS=`precision highp float; varying vec2 q; uniform sampler2D T; uniform sampler2D Wt; uniform float ph; uniform vec2 fit;
 const float TAU=6.28318530718;
+vec3 lit(vec3 c, vec2 q, float ph){ vec2 p=vec2(q.x*3.887,q.y);                        // the light itself keeps changing
+  float lv=0.96+0.20*sin(TAU*2.*ph-p.x*1.1+0.5)+0.12*sin(TAU*3.*ph+p.x*1.9-p.y*1.5+2.)+0.08*sin(TAU*7.*ph-p.x*3.3+p.y*2.+4.);      // its level swells and ebbs along the wall
+  float cl=1.0-0.30*smoothstep(0.62,1.0,0.5+0.5*sin(TAU*1.*ph-p.x*0.8+1.0)+0.12*sin(TAU*5.*ph+p.x*2.));                              // a cloud crosses once a loop
+  float s=p.x*0.86+p.y*0.5; float b=pow(0.5+0.5*sin(s*7.0-TAU*6.*ph),3.0)*(0.5+0.5*sin(s*2.3-TAU*2.*ph+1.0));                       // slanted shafts of light drift across
+  b*=0.55+0.45*sin(p.x*17.+p.y*29.+TAU*13.*ph)*sin(p.x*-11.+p.y*23.+TAU*9.*ph+1.3);                                                // broken up, as if through leaves
+  return c*lv*cl+vec3(1.0,0.56,0.22)*b*cl*0.30*(0.55+1.6*dot(c,vec3(0.333))); }
 vec4 S(float delay){ return texture2D(Wt,vec2(fract(ph-delay),0.5)); }            // r : wind strength · g,b,a : how slow, medium and quick things answer it
 void main(){
   vec2 uv=vec2(q.x,(q.y-fit.x)/fit.y);
@@ -2589,20 +2595,27 @@ void main(){
   float dl=u*${(2.6/120).toFixed(5)}+0.0012*sin(p.x*37.+p.y*23.);                 // the gust reaches each place a little later
   vec4 s=S(dl); float wind=s.r; float slow=(s.g-0.5)*2.0, mid=(s.b-0.5)*2.0; float quick=(S(dl+0.0009*sin(p.x*61.-p.y*47.)).a-0.5)*2.0;
   // leaves tremble (how hard depends on the wind) — kept tiny where there are window bars
-  float A=mix(0.0020,0.0080,mD); A=mix(A,0.0075,mV);
+  float A=mix(0.0020,0.0080,mD); A=mix(A,0.0115,mV);
   vec2 d=A*quick*vec2(sin(p.x*13.+p.y*8.)+0.6*sin(-p.x*9.+p.y*17.+1.7), sin(p.x*11.-p.y*10.+0.6)+0.6*sin(p.x*7.+p.y*15.+2.9));
   // plants lean with the gust and swing back (tips most)
-  d+=mV*vec2(0.020,0.005)*(0.6*slow+0.5*mid)*(0.35+0.65*(1.0-v));
+  d+=mV*vec2(0.036,0.009)*(0.6*slow+0.5*mid)*(0.35+0.65*(1.0-v));
   // the dappled light is leaf light : it swings along its slant
-  d+=mD*vec2(0.86,-0.5)*0.020*(0.55*slow+0.45*mid);
+  d+=mD*vec2(0.86,-0.5)*0.034*(0.55*slow+0.45*mid);
   d*=(1.0-mC);
   vec3 c=texture2D(T,uv-vec2(d.x/4.2,d.y)).rgb;
   float n=0.5+0.5*quick*sin(p.x*23.+p.y*17.)*0.9;
   c*=mix(0.95+0.08*n,0.62+0.62*n,mD);
-  gl_FragColor=vec4(c,1.0);
+  gl_FragColor=vec4(lit(c,q,ph),1.0);
 }`;
 const VC='attribute vec2 ip; attribute vec2 iuv; attribute float sh; uniform vec4 map; varying vec2 uv; varying float s; void main(){ uv=iuv; s=sh; gl_Position=vec4(ip.x*map.x-1.0, 1.0-(map.z+ip.y*map.w)*2.0, 0., 1.); }';
-const FC='precision highp float; varying vec2 uv; varying float s; uniform sampler2D Tc; void main(){ vec4 c=texture2D(Tc,uv); gl_FragColor=vec4(c.rgb*clamp(1.0+1.25*s,0.35,1.9),c.a); }';
+const FC=`precision highp float; varying vec2 uv; varying float s; uniform sampler2D Tc; uniform float ph; const float TAU=6.28318530718;
+vec3 lit(vec3 c, vec2 q, float ph){ vec2 p=vec2(q.x*3.887,q.y);                        // the light itself keeps changing
+  float lv=0.96+0.20*sin(TAU*2.*ph-p.x*1.1+0.5)+0.12*sin(TAU*3.*ph+p.x*1.9-p.y*1.5+2.)+0.08*sin(TAU*7.*ph-p.x*3.3+p.y*2.+4.);      // its level swells and ebbs along the wall
+  float cl=1.0-0.30*smoothstep(0.62,1.0,0.5+0.5*sin(TAU*1.*ph-p.x*0.8+1.0)+0.12*sin(TAU*5.*ph+p.x*2.));                              // a cloud crosses once a loop
+  float s=p.x*0.86+p.y*0.5; float b=pow(0.5+0.5*sin(s*7.0-TAU*6.*ph),3.0)*(0.5+0.5*sin(s*2.3-TAU*2.*ph+1.0));                       // slanted shafts of light drift across
+  b*=0.55+0.45*sin(p.x*17.+p.y*29.+TAU*13.*ph)*sin(p.x*-11.+p.y*23.+TAU*9.*ph+1.3);                                                // broken up, as if through leaves
+  return c*lv*cl+vec3(1.0,0.56,0.22)*b*cl*0.30*(0.55+1.6*dot(c,vec3(0.333))); }
+void main(){ vec4 c=texture2D(Tc,uv); vec2 q=vec2(gl_FragCoord.x/3840.0,1.0-gl_FragCoord.y/988.0); gl_FragColor=vec4(lit(c.rgb*clamp(1.0+1.25*s,0.35,1.9),q,ph),c.a); }`;
 const mkP=(v,f)=>{ const sh=(t,s)=>{ const o=gl.createShader(t); gl.shaderSource(o,s); gl.compileShader(o); if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)) window.WD_ERR=gl.getShaderInfoLog(o); return o; };
   const p=gl.createProgram(); gl.attachShader(p,sh(gl.VERTEX_SHADER,v)); gl.attachShader(p,sh(gl.FRAGMENT_SHADER,f)); gl.linkProgram(p); return p; };
 const P1=mkP(VS,FS), P2=mkP(VC,FC);
@@ -2641,15 +2654,31 @@ const BR=[]; { const r=rngW(4217);
   add(400,70,0.95,11,72,0.05,1.05); add(790,180,2.35,9,68,0.04,0.95); add(420,520,0.25,7,60,0.06,0.85);
   add(880,250,1.45,10,66,0.02,0.95); add(1010,330,1.75,8,60,-0.02,0.85);
   add(2940,110,0.85,11,72,0.05,1.05); add(3560,150,2.30,10,70,0.05,1.0); add(2950,560,0.15,7,62,0.07,0.9); add(3560,640,2.95,6,60,-0.06,0.85);
-  add(3640,220,1.5,8,64,0.0,0.85); add(2860,300,1.6,8,64,0.0,0.85); }
+  add(3640,220,1.5,8,64,0.0,0.85); add(2860,300,1.6,8,64,0.0,0.85);
+  // big boughs reaching in from above, all along the wall
+  add(300,-20,1.15,12,82,0.04,1.35); add(700,-30,1.95,11,80,0.03,1.25); add(1850,-20,1.20,13,84,0.035,1.5); add(2250,-30,1.60,13,84,0.02,1.55); add(2620,-20,2.00,12,82,0.03,1.4); add(3250,-30,1.25,12,82,0.04,1.35); add(3700,-20,1.90,11,80,0.03,1.25); }
+
+/* birds : small flocks cross the wall as shadows (seen wherever there is light), wings beating, each bird on its own slightly different line */
+const FLOCKS=[]; { const r=rngW(9151); const T0=[6,21,38,52,69,84,101,113], DIR=[1,-1,1,1,-1,1,-1,1];
+  T0.forEach((t0,k)=>{ const n=3+Math.floor(r()*5), birds=[]; for(let i=0;i<n;i++) birds.push({dx:-i*(120+90*r()),dy:(r()*2-1)*170,sz:0.75+0.6*r(),fl:5+Math.floor(r()*4),fp:r()*TAU,sp:0.92+0.16*r(),wob:r()*TAU});
+    FLOCKS.push({t0,dur:8+3*r(),dir:DIR[k],y0:120+520*r(),y1:120+520*r(),birds}); }); }
+function drawBirds(t){ for(const F of FLOCKS){ let tt=t-F.t0; if(tt<0) tt+=LOOP; if(tt>F.dur+2.5) continue;
+    for(const b of F.birds){ const u=tt/F.dur*b.sp, xx=-260+u*(W+900)+b.dx, x=F.dir>0?xx:W-xx; if(x<-150||x>W+150) continue;
+      const y=F.y0+(F.y1-F.y0)*u+b.dy+34*Math.sin(u*TAU*1.4+b.wob), ph=TAU*b.fl*0.42*tt+b.fp, glide=0.5+0.5*Math.sin(TAU*0.31*tt+b.wob), fl=Math.sin(ph)*(0.35+0.65*glide), S=62*b.sz;
+      og.save(); og.translate(x,y); og.scale(F.dir*S/34,S/34); og.rotate(0.10*Math.sin(u*TAU*1.4+b.wob));
+      og.beginPath(); og.ellipse(0,0,19,5.5,0,0,TAU); og.fill(); og.beginPath(); og.moveTo(-17,0); og.lineTo(-33,-4); og.lineTo(-31,4); og.closePath(); og.fill();        // body and tail
+      for(const sd of [-1,1]){ const ty=sd*(-fl)*30-6*sd*0, wy=-fl*30; og.beginPath(); og.moveTo(8,0); og.quadraticCurveTo(2,wy*0.55-10,-6+sd*3,wy-6); og.quadraticCurveTo(-8,wy*0.5,-9,0); og.closePath(); og.fill();
+        og.beginPath(); og.moveTo(8,0); og.quadraticCurveTo(4,-wy*0.25,-2+sd*2,-wy*0.45); og.quadraticCurveTo(-7,-wy*0.2,-9,0); og.closePath(); og.globalAlpha=0.55; og.fill(); og.globalAlpha=1; }
+      og.restore(); } } }
 function drawWindLeaves(t){ og.setTransform(1,0,0,1,0,0); og.clearRect(0,0,W,H); og.fillStyle='rgb(14,6,2)'; og.strokeStyle='rgb(14,6,2)'; og.lineCap='round';
   for(const b of BR){ const t0=t-b.x/W*SWEEP-b.lag; let x=b.x,y=b.y,a=b.ang; const pts=[[x,y,a]];
-    for(let i=1;i<=b.n;i++){ const ti=t0-i*0.07; a+=b.droop+(0.070*samp(Ra,ti)/NA+0.050*samp(Rb,ti)/NB)*b.stiff*(0.35+i/b.n); x+=Math.cos(a)*b.seg; y+=Math.sin(a)*b.seg; pts.push([x,y,a]); }
+    for(let i=1;i<=b.n;i++){ const ti=t0-i*0.07; a+=b.droop+(0.110*samp(Ra,ti)/NA+0.085*samp(Rb,ti)/NB)*b.stiff*(0.35+i/b.n); x+=Math.cos(a)*b.seg; y+=Math.sin(a)*b.seg; pts.push([x,y,a]); }
     og.lineWidth=5*b.sc; og.beginPath(); og.moveTo(pts[0][0],pts[0][1]); for(let i=1;i<pts.length;i++) og.lineTo(pts[i][0],pts[i][1]); og.stroke();
     for(const l of b.lv){ const p0=pts[l.i-1], p1=pts[l.i], px=p0[0]+(p1[0]-p0[0])*l.off, py=p0[1]+(p1[1]-p0[1])*l.off, tl=t0-l.i*0.07-l.lag;
       const la=p1[2]+l.side*l.a+0.55*l.g*samp(Rc,tl)/NCc+0.16*samp(Rb,tl)/NB;
       og.save(); og.translate(px,py); og.rotate(la); og.beginPath(); og.moveTo(0,0); og.quadraticCurveTo(l.l*0.5,-l.w,l.l,0); og.quadraticCurveTo(l.l*0.5,l.w,0,0); og.fill(); og.restore(); } }
-  ctx.filter='blur(2.2px)'; ctx.globalAlpha=0.74; ctx.drawImage(ov,0,0); ctx.filter='none'; ctx.globalAlpha=1; }
+  drawBirds(t);
+  ctx.filter='blur(2.2px)'; ctx.globalAlpha=0.78; ctx.drawImage(ov,0,0); ctx.filter='none'; ctx.globalAlpha=1; }
 function frame(t){ if(!ready) return; t=((t%LOOP)+LOOP)%LOOP; gl.viewport(0,0,W,H); gl.disable(gl.BLEND);
   gl.useProgram(P1); gl.bindBuffer(gl.ARRAY_BUFFER,quad); let l=gl.getAttribLocation(P1,'p'); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
   gl.uniform1i(gl.getUniformLocation(P1,'T'),0); gl.uniform1i(gl.getUniformLocation(P1,'Wt'),1); gl.uniform1f(gl.getUniformLocation(P1,'ph'),t/LOOP); gl.uniform2f(gl.getUniformLocation(P1,'fit'),fitY,fitH);
@@ -2661,7 +2690,7 @@ function frame(t){ if(!ready) return; t=((t%LOOP)+LOOP)%LOOP; gl.viewport(0,0,W,
   gl.bindBuffer(gl.ARRAY_BUFFER,posB); gl.bufferData(gl.ARRAY_BUFFER,POS,gl.DYNAMIC_DRAW); l=gl.getAttribLocation(P2,'ip'); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
   gl.bindBuffer(gl.ARRAY_BUFFER,uvB); l=gl.getAttribLocation(P2,'iuv'); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
   gl.bindBuffer(gl.ARRAY_BUFFER,shB); gl.bufferData(gl.ARRAY_BUFFER,SH,gl.DYNAMIC_DRAW); l=gl.getAttribLocation(P2,'sh'); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l,1,gl.FLOAT,false,0,0);
-  gl.uniform1i(gl.getUniformLocation(P2,'Tc'),2); gl.uniform4f(gl.getUniformLocation(P2,'map'),2/IW,0,fitY,fitH/IH);
+  gl.uniform1i(gl.getUniformLocation(P2,'Tc'),2); gl.uniform1f(gl.getUniformLocation(P2,'ph'),t/LOOP); gl.uniform4f(gl.getUniformLocation(P2,'map'),2/IW,0,fitY,fitH/IH);
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,idxB); gl.drawElements(gl.TRIANGLES,NIDX,gl.UNSIGNED_SHORT,0);
   gl.disableVertexAttribArray(gl.getAttribLocation(P2,'iuv')); gl.disableVertexAttribArray(gl.getAttribLocation(P2,'sh'));
   ctx.setTransform(1,0,0,1,0,0); ctx.globalCompositeOperation='source-over'; ctx.globalAlpha=1; ctx.filter='none'; ctx.drawImage(glc,0,0); drawWindLeaves(t); }
