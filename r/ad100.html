@@ -7,7 +7,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="AD100 × Aroma — Projection Wall Previews">
 <meta property="og:description" content="Live motion previews for the 4.8 × 2.8 m projection wall. Updated 06 Dec 2026, 18:25 GST.">
-<meta property="og:image" content="https://aromahub.studio/r/ad100/preview-202612071945.jpg">
+<meta property="og:image" content="https://aromahub.studio/r/ad100/preview-202612071955.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:url" content="https://aromahub.studio/ad100">
@@ -2845,7 +2845,7 @@ function build(){
         for(let c=0;c<40&&!ok;c++){ a=rnd()*TAU; cu=(rnd()*2-1)*1.5; d=380+560*rnd(); ok=clear(a,cu,d,wa*1.5+26); }
         if(!ok){ a=Math.atan2(y-(K[1]+K[3])/2, x+tw/2-(K[0]+K[2])/2); cu=0; d=520; wa=0; }
         return {va:a,vc:cu,vd:d,wa}; })()});
-    { const q=ITEMS[ITEMS.length-1]; q.rx=210+170*(0.5+0.5*Math.sin(q.p1*7.3)); q.ry=140+120*(0.5+0.5*Math.sin(q.p2*5.1)); if(star){ q.star=true; q.rev=9.4; q.pd=1.6; q.inD=2.6; q.out=66.5; q.outD=4.5; q.dim=0.95; } } }                                                          // how it glows and dims
+    { const q=ITEMS[ITEMS.length-1]; q.rx=210+170*(0.5+0.5*Math.sin(q.p1*7.3)); q.ry=140+120*(0.5+0.5*Math.sin(q.p2*5.1)); if(star) q.star=true; } }                                                          // how it glows and dims
   COLS=[];                                   // the name lists on glass columns were dropped : the scattered names carry the whole piece
   if(PT) PT.fill(ITEMS);
 }
@@ -2922,9 +2922,9 @@ const AURA=[{x:.22,y:.70,ax:.10,ay:.08,nx:1,ny:2,nb:3,p:0.4,r:560,a:.115,g:176,b
    10-22 names come up at random all over the wall, slowly · 22-58 they stand still, steady (36 seconds) while the glass and aura move
    58-71 they fade out at random, each over 4-6 seconds · 71-74 the logo returns to the centre · loop (1:15) */
 /* where a name is at time t. With "Names travel" on, a name never settles : it comes in from far away and then keeps roaming the whole wall
-   (bouncing softly off the edges and sliding round the logo). The featured name stays in its place under the logo. */
+   (bouncing softly off the edges and sliding round the logo). The featured name does the same, then settles in its place under the logo. */
 function place(it,t,te,dx,dy){
-  if(it.star||!FLY) return [it.x+dx*(it.star?0:1), it.y+dy*(it.star?0:1)];
+  if(!FLY) return [it.x+dx, it.y+dy];
   const hw=it.w/2; let cx=it.x+hw+dx+te*it.vd*Math.cos(it.va+it.vc*te), cy=it.y+dy+te*it.vd*Math.sin(it.va+it.vc*te);
   cx+=it.rx*(Math.sin(TAU*(it.n1-3)*t/L+it.p1)+0.45*Math.sin(TAU*(it.n2-3)*t/L+it.p2));
   cy+=it.ry*(Math.sin(TAU*(it.n2-4)*t/L+it.p2*1.7)+0.45*Math.sin(TAU*(it.n1-2)*t/L+it.p1*0.6));
@@ -2932,6 +2932,7 @@ function place(it,t,te,dx,dy){
   cx=fold(cx,hw+34,W-hw-34); cy=fold(cy,58,H-70);
   const K=OPT==='B'?NAME.keepB:NAME.keep, ox=(K[0]+K[2])/2, oy=(K[1]+K[3])/2, ea=((K[2]-K[0])/2+hw+18)*1.22, eb=((K[3]-K[1])/2+26)*1.30;
   const ex=(cx-ox)/ea, ey=(cy-oy)/eb, r=Math.hypot(ex,ey); if(r<1){ const q=r<1e-3?[1,0]:[ex/r,ey/r]; cx=ox+q[0]*ea; cy=oy+q[1]*eb; }
+  if(it.star){ const s=ss(24,33,t); cx+=(it.x+hw-cx)*s; cy+=(it.y-cy)*s; }   // the featured name flies in and roams like the rest, then comes to rest in its own place under the logo
   return [cx-hw, cy]; }
 function frame(t){
   t=((t%L)+L)%L; const lum=0.44+0.56*ss(1,9,t)*(1-ss(66,74.5,t)), amb=lum*(0.90+0.10*cyc(t,3));
