@@ -74,7 +74,7 @@ function renderHub() {
   let d = 0;
   const tiles = [];
   tiles.push(`<section class="tile c8 r2 hero" style="--d:${d++}">
-    <div class="eyebrow">CNN Business Arabic × Amr Sabry</div>
+    <div class="eyebrow">CNN Business Arabic · Show Identity System</div>
     <div><h1>Smart Branding<span>for every show.</span></h1></div>
     <p>${esc(data.project.statement)}</p>
     <div class="pills"><span class="pill">${I("fingerprint", "s")}Sub-brand lockups</span><span class="pill">${I("swatch-book", "s")}Color families</span><span class="pill">${I("layout-grid", "s")}Modular templates</span><span class="pill">${I("wand-sparkles", "s")}Motion toolkit</span></div>
