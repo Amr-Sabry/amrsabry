@@ -3114,12 +3114,13 @@ function build(){
         if(!ok){ a=Math.atan2(y-(K[1]+K[3])/2, x+tw/2-(K[0]+K[2])/2); cu=0; d=520; wa=0; }
         return {va:a,vc:cu,vd:d,wa}; })()});
     { const q=ITEMS[ITEMS.length-1]; q.rx=210+170*(0.5+0.5*Math.sin(q.p1*7.3)); q.ry=140+120*(0.5+0.5*Math.sin(q.p2*5.1)); if(star) q.star=true;
-      q.rev=23.5+3.0*rnd(); q.pd=0.4; q.inD=2.2+0.8*rnd(); q.out+=1.5; q.bs=[0,1,2,3].map(r=>5.5+4.4*r+0.6*rnd()); q.bh=[0,1,2,3].map(()=>0.5+0.5*rnd()); } }
+      q.rev=32.6+2.6*rnd(); q.pd=0.4; q.inD=2.8+0.8*rnd(); q.out=69+1.5*rnd(); q.outD=3.0+1.0*rnd(); q.bs=[0,1,2].map(r=>1.8+10*r+4.6*rnd()); q.bh=[0,1,2].map(()=>0.8+0.6*rnd()); } }
   // before it settles, each name glows softly and fades in four other places, one after another, like a reshuffle (places that belong to names of about its own length), then comes up in its own place
-  { const ord=ITEMS.map((q,i)=>i).sort((a,b)=>ITEMS[b].w-ITEMS[a].w), r2=rng(31); for(const key of ['s0','s1','s2','s3']){ const free=ord.slice(); for(const ii of ord) ITEMS[ii][key]=[ITEMS[ii].x,ITEMS[ii].y];
+  { const ord=ITEMS.map((q,i)=>i).sort((a,b)=>ITEMS[b].w-ITEMS[a].w), r2=rng(31); for(const key of ['s0','s1','s2']){ const rr=+key[1], free=ord.slice(); for(const ii of ord) ITEMS[ii][key]=[ITEMS[ii].x,ITEMS[ii].y];
          // a true exchange : two names of the same length (within 20 px) trade places, so every place holds exactly one name and nothing can overlap
          while(free.length){ const a=free.splice(Math.floor(r2()*free.length),1)[0], A=ITEMS[a], cand=free.filter(b=>Math.abs(ITEMS[b].w-A.w)<=20); if(!cand.length) continue;
-           const b=cand[Math.floor(r2()*cand.length)], B=ITEMS[b]; free.splice(free.indexOf(b),1); A[key]=[B.x+B.w/2-A.w/2,B.y]; B[key]=[A.x+A.w/2-B.w/2,A.y]; } } }                                                          // how it glows and dims
+           const b=cand[Math.floor(r2()*cand.length)], B=ITEMS[b]; free.splice(free.indexOf(b),1); A[key]=[B.x+B.w/2-A.w/2,B.y]; B[key]=[A.x+A.w/2-B.w/2,A.y]; B.bs[rr]=A.bs[rr]; B.bh[rr]=A.bh[rr]; } }
+       for(const q of ITEMS) q.rev=q.bs[2]+q.bh[2]+3.6+q.pd; }   // each name comes up in its own place just as the last exchange there fades : no empty beat                                                          // how it glows and dims
   COLS=[];                                   // the name lists on glass columns were dropped : the scattered names carry the whole piece
   if(PT) PT.fill(ITEMS);
 }
@@ -3217,7 +3218,7 @@ function frame(t){
   g.globalAlpha=0.9*lum; g.fillStyle=bg; g.fillRect(0,0,W,H);
   g.globalCompositeOperation='lighter';
   wrap(G3, 26*cyc(t,1), 0.42*amb); wrap(G2, -34*cyc(t,1,0.6), 0.24*amb);
-  for(const it of ITEMS){ if(it.s0){ for(let r=0;r<4;r++){ const bs=it.bs[r], bh=it.bh[r], sp=it['s'+r], a=ss(bs,bs+1.1,t)*(1-ss(bs+1.1+bh,bs+2.2+bh,t)); if(a>0.004){ g.globalAlpha=clamp(it.dim*0.95*a); g.drawImage(it.a,sp[0]-it.pad,sp[1]-it.a.height/2); g.globalAlpha=clamp(0.22*a); g.drawImage(it.b,sp[0]-it.pad,sp[1]-it.a.height/2); } } }
+  for(const it of ITEMS){ if(it.s0){ for(let r=0;r<3;r++){ const bs=it.bs[r], bh=it.bh[r], sp=it['s'+r], a=ss(bs,bs+2.0,t)*(1-ss(bs+2.0+bh,bs+4.0+bh,t)); if(a>0.004){ g.globalAlpha=clamp(it.dim*0.95*a); g.drawImage(it.a,sp[0]-it.pad,sp[1]-it.a.height/2); g.globalAlpha=clamp(0.22*a); g.drawImage(it.b,sp[0]-it.pad,sp[1]-it.a.height/2); } } }
     const k=t-it.rev; if(k<-it.pd) continue; const o=1-ss(it.out,it.out+it.outD,t); if(o<=0) continue;
     // a name drifts a little only while it is arriving ; once it has settled it stands perfectly still and its light is steady (the glass and the aura keep moving around it)
     const fa=1-ss(it.rev+it.inD*0.2,it.rev+it.inD+0.2,t), dx=fa*it.fx*(Math.sin(TAU*it.n1*t/L+it.p1)+0.35*Math.sin(TAU*it.n3*t/L+it.p2)), dy=fa*it.fy*(Math.sin(TAU*it.n2*t/L+it.p2)+0.35*Math.sin(TAU*(it.n3+2)*t/L+it.p1));
