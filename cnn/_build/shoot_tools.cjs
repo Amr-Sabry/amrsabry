@@ -30,7 +30,7 @@ const server = http.createServer((q, s) => {
     await p.click(`.card[data-id="${id}"]`);
     const d = await p.evaluate(() => {
       const s = window.__cnnba.state, sc = s.scene;
-      const t = sc.gout != null ? sc.gout - 0.4 : Math.min(...sc.groups.map(g => g.tout == null ? sc.dur : g.tout)) - 0.4;
+      const t = sc.hold != null ? sc.hold : sc.gout != null ? sc.gout - 0.4 : Math.min(...sc.groups.map(g => g.tout == null ? sc.dur : g.tout)) - 0.4;
       const c = document.createElement('canvas'); c.width = 1080; c.height = 1920;
       window.__cnnba.render(c.getContext('2d'), t, {}); return c.toDataURL('image/png');
     });
