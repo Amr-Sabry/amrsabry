@@ -136,6 +136,12 @@ function renderProgram(p) {
       return `<div class="phase ${cls}"><div class="ico">${I(ph.icon, "s")}</div><b>${esc(ph.title)}</b><small>${fmt(ph.start)} – ${fmt(ph.end)}</small><div class="bar"><i data-w="${pr * 100}"></i></div></div>`;
     }).join("")}</div>
     <div class="ms-row">${ms.map(m => `<span class="pill" style="${daysTo(m.date) < 0 ? "opacity:.5" : ""}">${I("milestone", "s")}${esc(m.title)} · ${fmt(m.date)}</span>`).join("")}</div></div>`);
+  if (p.blueprint) t.push(`<div class="tile c12 deck" style="--d:${d++}">
+    <div class="deck-hd"><div class="lbl">${I("presentation", "s")}Show presentation · ${p.blueprint.pages.length} pages</div>
+      <div class="deck-act"><a class="pill" href="#deck">${I("eye", "s")}View</a><a class="pill" href="${esc(p.blueprint.pdf)}" target="_blank" rel="noopener">${I("download", "s")}PDF</a></div></div>
+    <div class="deck-row"><a class="deck-cover" href="#deck"><img src="${esc(p.blueprint.pages[0])}" alt="" loading="lazy"><div><b>${esc(p.blueprint.title)}</b><small>${esc(p.blueprint.by)} · ${esc(p.blueprint.date)}</small></div></a>
+    <div class="deck-strip">${p.blueprint.pages.slice(1).map((src, k) => `<a href="#deck=${k + 1}"><img src="${esc(src)}" alt="Page ${k + 2}" loading="lazy"><span>${k + 2}</span></a>`).join("")}</div></div>
+  </div>`);
   t.push(`<div class="tile c4" style="--d:${d++}"><div class="lbl">${I("users", "s")}The pod</div><div class="pod">
     <div><div class="ico">${I("mic", "s")}</div><div><b>${esc(p.host)}</b><small>Host</small></div></div>
     <div><div class="ico">${I("target", "s")}</div><div><b>${esc(p.lead)}</b><small>Show lead</small></div></div>
@@ -219,12 +225,24 @@ function openTask(tid) {
   showSlide(0);
   if (!modal.classList.contains("open")) { modal.classList.add("open"); document.body.style.overflow = "hidden"; }
 }
-function step(dir) { const p = P.find(x => x.id === pageProg); const i = p.tasks.findIndex(x => x.id === cur.id); location.hash = "task=" + p.tasks[(i + dir + p.tasks.length) % p.tasks.length].id; }
+function step(dir) { if (cur?.id === "__deck") { const n = cur.previews.length, i = (+(location.hash.split("=")[1] || 0) + dir + n) % n; location.hash = "deck=" + i; return; } const p = P.find(x => x.id === pageProg); const i = p.tasks.findIndex(x => x.id === cur.id); location.hash = "task=" + p.tasks[(i + dir + p.tasks.length) % p.tasks.length].id; }
 function closeModal(silent) { modal.classList.remove("open"); document.body.style.overflow = ""; if (!silent && location.hash) history.replaceState(null, "", location.pathname); }
 $("#mPrev").onclick = () => step(-1); $("#mNext").onclick = () => step(1); $("#mClose").onclick = () => closeModal();
 modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
 addEventListener("keydown", e => { if (!modal.classList.contains("open")) return; if (e.key === "Escape") closeModal(); if (e.key === "ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1); });
-function route() { const h = decodeURIComponent(location.hash); if (pageProg && h.startsWith("#task=")) openTask(h.slice(6)); else if (modal.classList.contains("open")) closeModal(true); }
+function openDeck(n) {
+  const p = P.find(x => x.id === pageProg); if (!p?.blueprint) return closeModal(true);
+  cur = {id: "__deck", icon: "presentation", status: "delivered", previews: p.blueprint.pages.map((src, k) => ({type: "image", src, caption: `Page ${k + 1} of ${p.blueprint.pages.length}`}))};
+  $("#mTags").innerHTML = `<div class="ico">${I("presentation")}</div><span class="status delivered" style="--c:var(--s-delivered)">Client document</span>`;
+  $("#mTitle").textContent = p.blueprint.title;
+  $("#mDesc").textContent = "The show blueprint this identity is built on: format, audience, look, workflow and KPIs.";
+  $("#mStatus").innerHTML = "";
+  $("#mKv").innerHTML = `<div>${I("file-text", "s")}<div><small>Prepared by</small><span>${esc(p.blueprint.by)}</span></div></div><div>${I("calendar", "s")}<div><small>Last update</small><span>${esc(p.blueprint.date)}</span></div></div>`;
+  $("#mExtra").innerHTML = `<a class="btn solid" style="width:fit-content" href="${esc(p.blueprint.pdf)}" target="_blank" rel="noopener">${I("download", "s")}Download PDF</a>`;
+  showSlide(Math.min(n || 0, p.blueprint.pages.length - 1));
+  if (!modal.classList.contains("open")) { modal.classList.add("open"); document.body.style.overflow = "hidden"; }
+}
+function route() { const h = decodeURIComponent(location.hash); if (pageProg && h.startsWith("#task=")) openTask(h.slice(6)); else if (pageProg && h.startsWith("#deck")) openDeck(+(h.split("=")[1] || 0)); else if (modal.classList.contains("open")) closeModal(true); }
 
 /* ---------------- boot ---------------- */
 if (pageProg) { const p = P.find(x => x.id === pageProg); if (p) renderProgram(p); } else renderHub();

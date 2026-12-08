@@ -254,7 +254,27 @@
    ],
    "icon": "dna",
    "shortsPerWeek": "3–5",
-   "carouselsPerWeek": "2"
+   "carouselsPerWeek": "2",
+   "blueprint": {
+    "title": "Business DNA Blueprint",
+    "by": "Sufyan Alhussein",
+    "date": "Sep 2026",
+    "pdf": "/cnn/media/business-dna/blueprint.pdf",
+    "pages": [
+     "/cnn/media/business-dna/blueprint/p-01.jpg",
+     "/cnn/media/business-dna/blueprint/p-02.jpg",
+     "/cnn/media/business-dna/blueprint/p-03.jpg",
+     "/cnn/media/business-dna/blueprint/p-04.jpg",
+     "/cnn/media/business-dna/blueprint/p-05.jpg",
+     "/cnn/media/business-dna/blueprint/p-06.jpg",
+     "/cnn/media/business-dna/blueprint/p-07.jpg",
+     "/cnn/media/business-dna/blueprint/p-08.jpg",
+     "/cnn/media/business-dna/blueprint/p-09.jpg",
+     "/cnn/media/business-dna/blueprint/p-10.jpg",
+     "/cnn/media/business-dna/blueprint/p-11.jpg",
+     "/cnn/media/business-dna/blueprint/p-12.jpg"
+    ]
+   }
   },
   {
    "id": "money-language",
@@ -501,7 +521,27 @@
    ],
    "icon": "coins",
    "shortsPerWeek": "4",
-   "carouselsPerWeek": "2"
+   "carouselsPerWeek": "2",
+   "blueprint": {
+    "title": "Money Language Blueprint",
+    "by": "Sufyan Alhussein",
+    "date": "Sep 2026",
+    "pdf": "/cnn/media/money-language/blueprint.pdf",
+    "pages": [
+     "/cnn/media/money-language/blueprint/p-01.jpg",
+     "/cnn/media/money-language/blueprint/p-02.jpg",
+     "/cnn/media/money-language/blueprint/p-03.jpg",
+     "/cnn/media/money-language/blueprint/p-04.jpg",
+     "/cnn/media/money-language/blueprint/p-05.jpg",
+     "/cnn/media/money-language/blueprint/p-06.jpg",
+     "/cnn/media/money-language/blueprint/p-07.jpg",
+     "/cnn/media/money-language/blueprint/p-08.jpg",
+     "/cnn/media/money-language/blueprint/p-09.jpg",
+     "/cnn/media/money-language/blueprint/p-10.jpg",
+     "/cnn/media/money-language/blueprint/p-11.jpg",
+     "/cnn/media/money-language/blueprint/p-12.jpg"
+    ]
+   }
   }
  ]
 }
