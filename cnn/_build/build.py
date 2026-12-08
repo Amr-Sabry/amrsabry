@@ -271,7 +271,7 @@ OG_RE = re.compile(r"<!--OG-->.*?<!--/OG-->", re.S)
 for t in TOOLS:
     fp = os.path.join(ROOT, t["file"])
     src = open(fp, encoding="utf-8").read()
-    h = hashlib.md5(re.sub(r"<!--OG-->.*?<!--/OG-->\n?", "", src, flags=re.S).encode())
+    h = hashlib.md5(re.sub(r"<!--(OG|HEADER|SPRITE)-->.*?<!--/\1-->\n?", "", src, flags=re.S).encode())
     for dep in t["deps"] + ["cnn/_build/build.py"]:
         h.update(open(os.path.join(ROOT, dep), "rb").read())
     for f in sorted(os.listdir(SHOTS)) if os.path.isdir(SHOTS) else []:
@@ -310,3 +310,25 @@ for t in TOOLS:
         src = re.sub(r"<!--HEADER-->.*?<!--/HEADER-->", lambda m: "<!--HEADER-->" + NAV_TAGS + "<!--/HEADER-->", src, flags=re.S)
         open(fp, "w", encoding="utf-8").write(src)
         print("header ->", t["file"])
+
+# Icon sprite slot in tool pages: <!--SPRITE--><!--/SPRITE-->. Collects every #i-<name> and ico('<name>') used in the page.
+def tool_sprite(src):
+    used = set(re.findall(r"#i-([a-z0-9-]+)", src)) | set(re.findall(r"ico\('([a-z0-9-]+)'\)", src))
+    out = []
+    for n in sorted(used):
+        f = os.path.join(BUILD, "icons", n + ".svg")
+        if not os.path.exists(f):
+            sys.exit(f"Missing icon {n} in cnn/_build/icons (copy from lucide-static)")
+        body = re.sub(r"^.*?<svg[^>]*>|</svg>\s*$", "", open(f).read(), flags=re.S)
+        out.append(f'<symbol id="i-{n}" viewBox="0 0 24 24">{re.sub(chr(92)+"s+", " ", body).strip()}</symbol>')
+    return '<svg width="0" height="0" style="position:absolute" aria-hidden="true">' + "".join(out) + "</svg>"
+
+
+for t in TOOLS:
+    fp = os.path.join(ROOT, t["file"])
+    src = open(fp, encoding="utf-8").read()
+    if "<!--SPRITE-->" in src:
+        bare = re.sub(r"<!--SPRITE-->.*?<!--/SPRITE-->", "", src, flags=re.S)
+        src = re.sub(r"<!--SPRITE-->.*?<!--/SPRITE-->", lambda m: "<!--SPRITE-->" + tool_sprite(bare) + "<!--/SPRITE-->", src, flags=re.S)
+        open(fp, "w", encoding="utf-8").write(src)
+        print("sprite ->", t["file"])

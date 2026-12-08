@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -11,140 +11,169 @@
 <meta property="og:url" content="https://amrsabry.com/cnn/motion">
 <meta property="og:title" content="CNNBA · مولّد قوالب الموشن">
 <meta property="og:description" content="قوالب موشن 9:16 بهوية CNN Business Arabic: Grid من وحي البورد + Standard حسب الدليل. تصدير MP4 و PNG.">
-<meta property="og:image" content="https://amrsabry.com/cnn/og/motion-f2efea39ab.jpg">
-<meta property="og:image:secure_url" content="https://amrsabry.com/cnn/og/motion-f2efea39ab.jpg">
+<meta property="og:image" content="https://amrsabry.com/cnn/og/motion-06860c98c3.jpg">
+<meta property="og:image:secure_url" content="https://amrsabry.com/cnn/og/motion-06860c98c3.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://amrsabry.com/cnn/og/motion-f2efea39ab.jpg">
+<meta name="twitter:image" content="https://amrsabry.com/cnn/og/motion-06860c98c3.jpg">
 <!--/OG-->
 <meta name="robots" content="noindex">
 <link rel="icon" href="/cnn/img/favicon.png">
+<link rel="stylesheet" href="/cnn/app.css">
 <style>
-@font-face{font-family:"DIN";src:url(/cnn/fonts/din-Light.woff2) format("woff2");font-weight:300;font-display:block}
-@font-face{font-family:"DIN";src:url(/cnn/fonts/din-SmReg.woff2) format("woff2");font-weight:400;font-display:block}
-@font-face{font-family:"DIN";src:url(/cnn/fonts/din-Demi.woff2) format("woff2");font-weight:600;font-display:block}
-@font-face{font-family:"DIN";src:url(/cnn/fonts/din-Bold.woff2) format("woff2");font-weight:700;font-display:block}
-@font-face{font-family:"DIN";src:url(/cnn/fonts/din-Black.woff2) format("woff2");font-weight:900;font-display:block}
-:root{--midnight:#050F18;--deep:#0A1826;--ocean:#0C4A52;--paper:#F5F2EA;--teal:#00AFAF;--red:#CC0000;--line:rgba(245,242,234,.12);--mute:rgba(245,242,234,.6)}
-*{box-sizing:border-box}
-html,body{margin:0;height:100%}
-body{background:var(--midnight);color:var(--paper);font-family:DIN,system-ui,sans-serif;font-size:15px}
-a{color:var(--teal)}
-header{display:flex;align-items:center;gap:18px;padding:14px 22px;border-bottom:1px solid var(--line)}
-header img{height:22px}
-header h1{font-size:17px;font-weight:600;margin:0;flex:1}
-header nav a{font-size:14px;text-decoration:none;border:1px solid var(--line);padding:6px 12px;border-radius:99px;color:var(--paper)}
-header nav a:hover{border-color:var(--teal);color:var(--teal)}
-.app{display:grid;grid-template-columns:400px 1fr;height:calc(100% - 59px)}
-aside{border-left:1px solid var(--line);overflow:auto;padding:18px 20px 40px}
-main{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;gap:12px;min-height:0;background:radial-gradient(120% 80% at 100% 0,rgba(12,74,82,.35),transparent 60%)}
-h2{font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--teal);margin:22px 0 10px}
-h2:first-child{margin-top:0}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.card{background:rgba(245,242,234,.04);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;text-align:right;color:var(--paper);font:inherit}
-.card b{display:block;font-size:14px;font-weight:700;margin-bottom:3px}
-.card span{font-size:12px;color:var(--mute);line-height:1.4;display:block}
-.card .n{float:left;font-size:11px;color:var(--mute)}
-.set{grid-column:1/-1;font-size:12px;color:var(--mute);margin:6px 0 0}
+/* tool page on the CNN bento system (cnn/app.css) */
+.tool{padding-top:var(--gap)}
+.hero-t{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.hero-t h1{margin:6px 0 4px;font-size:clamp(28px,3.4vw,44px);font-weight:700;line-height:1.15}
+.hero-t p{margin:0;color:var(--soft);max-width:680px;line-height:1.55}
+.hero-t .txt{flex:1;min-width:260px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;padding:7px 12px;border-radius:999px;border:1px solid var(--line2);color:var(--soft);white-space:nowrap}
+.chip svg{color:var(--teal)}
+.col{display:flex;flex-direction:column;gap:var(--gap);min-width:0}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+.stage-t{position:sticky;top:calc(var(--nav-h,62px) + 12px);align-self:start;display:flex;flex-direction:column;gap:12px}
+.stage-t canvas{width:100%;aspect-ratio:9/16;height:auto;max-height:calc(100vh - 220px);object-fit:contain;border-radius:14px;background:#000;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.tile h3{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:15px;font-weight:700}
+.tile h3 .ico{width:34px;height:34px;border-radius:10px}
+.tile h3 small{margin-inline-start:auto;font-weight:400;font-size:12px;color:var(--mute)}
+.set{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:10px 0 2px;font-weight:600}
 .set:first-child{margin-top:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.card{display:flex;flex-direction:column;gap:6px;background:var(--tile2);border:1px solid var(--line);border-radius:14px;padding:12px;cursor:pointer;color:var(--paper);direction:rtl;text-align:right;transition:.25s var(--ease)}
+.card .ci{display:flex;align-items:center;justify-content:space-between;color:var(--teal)}
+.card .n{font-size:11px;color:var(--mute)}
+.card b{font-size:14.5px;font-weight:700}
+.card span.d{font-size:12px;color:var(--mute);line-height:1.4}
+.card:hover{border-color:var(--line2);transform:translateY(-2px)}
 .card.on{border-color:var(--teal);background:rgba(0,175,175,.1)}
-.card:hover{border-color:rgba(0,175,175,.6)}
-label{display:block;font-size:12.5px;color:var(--mute);margin:12px 0 5px}
-input[type=text],textarea,select{width:100%;background:rgba(245,242,234,.05);border:1px solid var(--line);border-radius:8px;color:var(--paper);font:inherit;font-size:16px;padding:9px 11px;direction:rtl}
-textarea{min-height:120px;line-height:1.55;resize:vertical}
+label{display:block;font-size:12.5px;color:var(--mute);margin:12px 0 5px;direction:rtl;text-align:right}
+#fields label:first-child{margin-top:0}
+input[type=text],textarea,select{width:100%;background:rgba(245,242,234,.05);border:1px solid var(--line);border-radius:10px;color:var(--paper);font:inherit;font-size:16px;padding:9px 11px;direction:rtl}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--mute) 50%),linear-gradient(135deg,var(--mute) 50%,transparent 50%);background-position:16px 52%,11px 52%;background-size:5px 5px;background-repeat:no-repeat}
+select option{background:var(--deep)}
+textarea{min-height:120px;line-height:1.6;resize:vertical}
 textarea:focus,input:focus,select:focus{outline:none;border-color:var(--teal)}
-.row{display:flex;gap:10px;align-items:center}
-.row>*{flex:1}
-.chk{display:flex;align-items:center;gap:8px;margin:10px 0;font-size:13.5px;color:var(--paper);cursor:pointer}
-.chk input{accent-color:var(--teal);width:16px;height:16px}
+.chk{display:flex;align-items:center;gap:9px;margin:10px 0;font-size:13.5px;color:var(--paper);cursor:pointer;direction:rtl;text-align:right}
+.chk input{accent-color:var(--teal);width:16px;height:16px;flex:none}
 input[type=range]{width:100%;accent-color:var(--teal)}
-.hint{font-size:12px;color:var(--mute);line-height:1.5;margin-top:6px}
+.hint{font-size:12px;color:var(--mute);line-height:1.55;margin-top:8px;direction:rtl;text-align:right}
 .warn{color:#F58757}
-.btn{background:var(--teal);color:#021014;border:0;border-radius:8px;padding:10px 14px;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
-.btn.ghost{background:transparent;color:var(--paper);border:1px solid var(--line);font-weight:400}
-.btn.ghost:hover{border-color:var(--teal)}
-.btn:disabled{opacity:.5;cursor:wait}
-.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
-.stage{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;width:100%}
-canvas#c{height:100%;max-height:100%;max-width:100%;aspect-ratio:9/16;border-radius:6px;box-shadow:0 20px 60px rgba(0,0,0,.5);background:#000}
-.transport{display:flex;gap:10px;align-items:center;width:min(640px,100%)}
-.transport button{background:transparent;border:1px solid var(--line);color:var(--paper);border-radius:99px;width:38px;height:38px;font-size:15px;cursor:pointer;flex:none}
+.btn2{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--teal);color:#021014;border:0;border-radius:12px;padding:11px 14px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;transition:.2s}
+.btn2.ghost{background:transparent;color:var(--paper);border:1px solid var(--line2);font-weight:600}
+.btn2.ghost:hover{border-color:var(--teal);color:var(--teal)}
+.btn2:disabled{opacity:.5;cursor:wait}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.transport{display:flex;gap:10px;align-items:center}
+.transport button{border:1px solid var(--line2);color:var(--paper);border-radius:999px;width:40px;height:40px;display:grid;place-items:center;flex:none}
 .transport button:hover{border-color:var(--teal);color:var(--teal)}
 .transport input{flex:1}
-.time{font-variant-numeric:tabular-nums;font-size:13px;color:var(--mute);min-width:92px;text-align:center;direction:ltr}
-.status{font-size:13px;color:var(--teal);min-height:18px}
-.drop{border:1px dashed var(--line);border-radius:10px;padding:12px;text-align:center;font-size:13px;color:var(--mute);cursor:pointer}
+.time{font-variant-numeric:tabular-nums;font-size:13px;color:var(--mute);min-width:86px;text-align:center}
+.status{font-size:13px;color:var(--teal);min-height:18px;margin-top:10px;direction:rtl;text-align:right}
+.drop{display:flex;flex-direction:column;align-items:center;gap:8px;border:1px dashed var(--line2);border-radius:14px;padding:18px;text-align:center;font-size:13px;color:var(--mute);cursor:pointer;margin:0}
+.drop svg{color:var(--teal)}
 .drop:hover{border-color:var(--teal);color:var(--paper)}
 .drop input{display:none}
-.spec{font-size:12px;color:var(--mute);line-height:1.6;border-top:1px solid var(--line);margin-top:18px;padding-top:12px}
-@media (max-width:900px){.app{grid-template-columns:1fr;height:auto}aside{border-left:0;border-bottom:1px solid var(--line)}main{height:85vh}}
+.concept{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.concept div{border:1px solid var(--line);border-radius:14px;padding:12px;direction:rtl;text-align:right;font-size:12.5px;color:var(--mute);line-height:1.5}
+.concept b{display:flex;align-items:center;gap:8px;color:var(--paper);font-size:13.5px;margin-bottom:4px}
+.concept svg{color:var(--teal)}
+.pts{display:flex;flex-direction:column;gap:6px}.pt{display:grid;grid-template-columns:22px 1fr 96px 34px;gap:6px;align-items:center;direction:rtl}.pt .pn{font-size:12px;color:var(--mute);text-align:center}.pt input{padding:7px 9px;font-size:15px}.ptx{border:1px solid var(--line);color:var(--mute);border-radius:10px;height:36px;font-size:18px}.ptx:hover{color:#F58757;border-color:#F58757}
+@media (max-width:1080px){.stage-t{position:relative;top:0}.split{grid-template-columns:1fr}.concept{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header>
-  <img src="/cnn/img/cnnba-logo-dark.png" alt="CNN Business Arabic">
-  <h1>مولّد قوالب الموشن · 9:16</h1>
-  <nav><a href="/cnn/kashida">أداة الكشيدة ←</a></nav>
-</header>
-<div class="app">
-<aside>
-  <h2>القالب</h2>
-  <div class="cards" id="cards"></div>
+<!--HEADER--><link rel="stylesheet" href="/cnn/nav.css"><script src="/cnn/nav.js" defer></script><!--/HEADER-->
+<!--SPRITE--><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-align-justify" viewBox="0 0 24 24"><path d="M3 5h18" /> <path d="M3 12h18" /> <path d="M3 19h18" /></symbol><symbol id="i-captions" viewBox="0 0 24 24"><rect width="18" height="14" x="3" y="5" rx="2" ry="2" /> <path d="M7 15h4m4 0h2M7 11h2m4 0h4" /></symbol><symbol id="i-chart-column" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16" /> <path d="M18 17V9" /> <path d="M13 17V5" /> <path d="M8 17v-3" /></symbol><symbol id="i-chart-line" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16" /> <path d="m19 9-5 5-4-4-3 3" /></symbol><symbol id="i-clapperboard" viewBox="0 0 24 24"><path d="m12.296 3.464 3.02 3.956" /> <path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z" /> <path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /> <path d="m6.18 5.276 3.1 3.899" /></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /> <circle cx="12" cy="12" r="3" /></symbol><symbol id="i-file-video" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M15.033 13.44a.647.647 0 0 1 0 1.12l-4.065 2.352a.645.645 0 0 1-.968-.56v-4.704a.645.645 0 0 1 .967-.56z" /></symbol><symbol id="i-grid-3x3" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" /> <path d="M3 9h18" /> <path d="M3 15h18" /> <path d="M9 3v18" /> <path d="M15 3v18" /></symbol><symbol id="i-hash" viewBox="0 0 24 24"><line x1="4" x2="20" y1="9" y2="9" /> <line x1="4" x2="20" y1="15" y2="15" /> <line x1="10" x2="8" y1="3" y2="21" /> <line x1="16" x2="14" y1="3" y2="21" /></symbol><symbol id="i-image" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /> <circle cx="9" cy="9" r="2" /> <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /></symbol><symbol id="i-image-plus" viewBox="0 0 24 24"><path d="M16 5h6" /> <path d="M19 2v6" /> <path d="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5" /> <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /> <circle cx="9" cy="9" r="2" /></symbol><symbol id="i-images" viewBox="0 0 24 24"><path d="m22 11-1.296-1.296a2.4 2.4 0 0 0-3.408 0L11 16" /> <path d="M4 8a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2" /> <circle cx="13" cy="7" r="1" fill="currentColor" /> <rect x="8" y="2" width="14" height="14" rx="2" /></symbol><symbol id="i-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /> <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /> <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></symbol><symbol id="i-layout-grid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1" /> <rect width="7" height="7" x="14" y="3" rx="1" /> <rect width="7" height="7" x="14" y="14" rx="1" /> <rect width="7" height="7" x="3" y="14" rx="1" /></symbol><symbol id="i-lightbulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" /> <path d="M9 18h6" /> <path d="M10 22h4" /></symbol><symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 19v3" /> <path d="M19 10v2a7 7 0 0 1-14 0v-2" /> <rect x="9" y="2" width="6" height="13" rx="3" /></symbol><symbol id="i-move-left" viewBox="0 0 24 24"><path d="m6 8-4 4 4 4" /> <path d="M2 12h20" /></symbol><symbol id="i-newspaper" viewBox="0 0 24 24"><path d="M15 18h-5" /> <path d="M18 14h-8" /> <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9a2 2 0 0 1 2-2h2" /> <rect width="8" height="4" x="10" y="6" rx="1" /></symbol><symbol id="i-pause" viewBox="0 0 24 24"><rect x="14" y="3" width="5" height="18" rx="1" /> <rect x="5" y="3" width="5" height="18" rx="1" /></symbol><symbol id="i-rotate-ccw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /></symbol><symbol id="i-scan-eye" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2" /> <path d="M17 3h2a2 2 0 0 1 2 2v2" /> <path d="M21 17v2a2 2 0 0 1-2 2h-2" /> <path d="M7 21H5a2 2 0 0 1-2-2v-2" /> <circle cx="12" cy="12" r="1" /> <path d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0" /></symbol><symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3" /> <path d="M8.12 8.12 12 12" /> <path d="M20 4 8.12 15.88" /> <circle cx="6" cy="18" r="3" /> <path d="M14.8 14.8 20 20" /></symbol><symbol id="i-siren" viewBox="0 0 24 24"><path d="M7 18v-6a5 5 0 1 1 10 0v6" /> <path d="M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z" /> <path d="M21 12h1" /> <path d="M18.5 4.5 18 5" /> <path d="M2 12h1" /> <path d="M12 2v1" /> <path d="m4.929 4.929.707.707" /> <path d="M12 12v6" /></symbol><symbol id="i-text-quote" viewBox="0 0 24 24"><path d="M17 5H3" /> <path d="M21 12H8" /> <path d="M21 19H8" /> <path d="M3 12v7" /></symbol><symbol id="i-type" viewBox="0 0 24 24"><path d="M12 4v16" /> <path d="M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2" /> <path d="M9 20h6" /></symbol><symbol id="i-type-outline" viewBox="0 0 24 24"><path d="M14 16.5a.5.5 0 0 0 .5.5h.5a2 2 0 0 1 0 4H9a2 2 0 0 1 0-4h.5a.5.5 0 0 0 .5-.5v-9a.5.5 0 0 0-.5-.5h-3a.5.5 0 0 0-.5.5V8a2 2 0 0 1-4 0V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v3a2 2 0 0 1-4 0v-.5a.5.5 0 0 0-.5-.5h-3a.5.5 0 0 0-.5.5Z" /></symbol><symbol id="i-user-round" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5" /> <path d="M20 21a8 8 0 0 0-16 0" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol></svg><!--/SPRITE-->
+<div class="bg"><i></i><i></i><i></i></div>
+<main class="wrap tool">
+<section class="bento">
+  <div class="tile c12 hero-t" style="--d:0">
+    <div class="ico big"><svg class="i l"><use href="#i-clapperboard"/></svg></div>
+    <div class="txt">
+      <div class="lbl">CNN Business Arabic · Motion templates · 9:16</div>
+      <h1 dir="rtl" style="text-align:left">مولّد قوالب الموشن</h1>
+      <p>Write the text, drop a photo or video, export the clip. Every template is set in URW DIN Arabic, justified with kashida, and moves on one concept: <b style="color:var(--teal)">the reading edge</b>.</p>
+    </div>
+    <div class="chips">
+      <span class="chip"><svg class="i s"><use href="#i-move-left"/></svg>The reading edge</span>
+      <span class="chip"><svg class="i s"><use href="#i-align-justify"/></svg>Kashida-justified</span>
+      <span class="chip"><svg class="i s"><use href="#i-grid-3x3"/></svg>18 × 32 grid · 12 fps cuts</span>
+      <span class="chip"><svg class="i s"><use href="#i-file-video"/></svg>MP4 · PNG · sequence</span>
+    </div>
+  </div>
 
-  <h2>النص</h2>
-  <div id="fields"></div>
+  <div class="tile c5 stage-t" style="--d:1">
+    <div class="lbl"><svg class="i s"><use href="#i-eye"/></svg>Preview · 1080 × 1920</div>
+    <canvas id="c" width="1080" height="1920"></canvas>
+    <div class="transport">
+      <button id="play" title="Play / pause"><svg class="i s"><use href="#i-pause"/></svg></button>
+      <button id="restart" title="Restart"><svg class="i s"><use href="#i-rotate-ccw"/></svg></button>
+      <input type="range" id="scrub" min="0" max="1000" value="0">
+      <span class="time" id="time">0.00 / 0.00</span>
+    </div>
+  </div>
 
-  <h2>الخلفية</h2>
-  <label class="drop" id="drop">اسحب صورة أو فيديو هنا، أو اضغط للاختيار
-    <input type="file" id="file" accept="image/*,video/*">
-  </label>
-  <div class="row" style="margin-top:8px">
-    <button class="btn ghost" id="clearMedia" type="button">إزالة الخلفية</button>
+  <div class="c7 col">
+    <div class="tile" style="--d:2">
+      <h3><span class="ico"><svg class="i s"><use href="#i-layout-grid"/></svg></span>Templates<small>Library · Grid · Standard</small></h3>
+      <div class="cards" id="cards"></div>
+    </div>
+    <div class="tile" style="--d:3">
+      <h3><span class="ico"><svg class="i s"><use href="#i-type"/></svg></span>Content<small id="tplName"></small></h3>
+      <div id="fields"></div>
+    </div>
+    <div class="split">
+      <div class="tile" style="--d:4">
+        <h3><span class="ico"><svg class="i s"><use href="#i-image-plus"/></svg></span>Background</h3>
+        <label class="drop" id="drop"><svg class="i l"><use href="#i-images"/></svg>اسحب صورة أو فيديو هنا، أو اضغط للاختيار
+          <input type="file" id="file" accept="image/*,video/*"></label>
+        <button class="btn2 ghost" id="clearMedia" type="button" style="width:100%;margin-top:8px"><svg class="i s"><use href="#i-x"/></svg>Remove background</button>
+        <label class="chk"><input type="checkbox" id="shade" checked> تظليل أسفل الصورة لقراءة النص</label>
+        <label class="chk"><input type="checkbox" id="guides"> إظهار مناطق الأمان (المعاينة فقط)</label>
+        <label class="chk"><input type="checkbox" id="edge" checked> حافة القراءة (خط التيل اللي بيقرا النص)</label>
+      </div>
+      <div class="tile" style="--d:5">
+        <h3><span class="ico"><svg class="i s"><use href="#i-align-justify"/></svg></span>Kashida<small><a href="/cnn/kashida" style="color:var(--teal)">How it works</a></small></h3>
+        <label class="chk"><input type="checkbox" id="kashida" checked> ضبط الأسطر بالكشيدة بدل المسافات</label>
+        <label>أقصى عدد كشيدات في الوصلة: <b id="maxv">3</b></label>
+        <input type="range" id="max" min="1" max="8" value="3">
+        <label>السطر الأخير</label>
+        <select id="lastLine">
+          <option value="auto">تلقائي (لو طوله ٧٠٪ أو أكتر)</option>
+          <option value="always">يتضبط دايمًا</option>
+          <option value="never">يفضل على اليمين</option>
+        </select>
+        <div class="hint">مسافة الأسطر محسوبة من مقاسات الحروف الحقيقية: أعمق حرف نازل في السطر + أطول حرف طالع في اللي بعده + ١٦٪ من حجم الخط، ونفس المسافة للبلوك كله.</div>
+      </div>
+    </div>
+    <div class="tile" style="--d:6">
+      <h3><span class="ico"><svg class="i s"><use href="#i-download"/></svg></span>Export</h3>
+      <div class="btns">
+        <button class="btn2" id="expVideo" type="button"><svg class="i s"><use href="#i-file-video"/></svg>Video MP4 / WebM</button>
+        <button class="btn2 ghost" id="expPng" type="button"><svg class="i s"><use href="#i-image"/></svg>Current frame PNG</button>
+        <button class="btn2 ghost" id="expSeq" type="button"><svg class="i s"><use href="#i-layers"/></svg>PNG sequence (ZIP)</button>
+        <button class="btn2 ghost" id="copyText" type="button"><svg class="i s"><use href="#i-copy"/></svg>Copy text with kashida</button>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;margin-top:6px">
+        <label class="chk" style="flex:1"><input type="checkbox" id="alpha" checked> خلفية شفافة للـ Sequence</label>
+        <select id="fps" style="max-width:110px;direction:ltr"><option value="30">30 fps</option><option value="60">60 fps</option><option value="25">25 fps</option></select>
+      </div>
+      <div class="status" id="status"></div>
+    </div>
+    <div class="tile" style="--d:7">
+      <h3><span class="ico"><svg class="i s"><use href="#i-lightbulb"/></svg></span>The motion concept</h3>
+      <div class="concept">
+        <div><b><svg class="i s"><use href="#i-move-left"/></svg>حافة القراءة</b>كل كلمة بتدخل من اليمين لليسار وخط تيل بيقراها، وبتخرج بنفس الخط. اتجاه السهم بتاع CNNBA بقى زمن.</div>
+        <div><b><svg class="i s"><use href="#i-align-justify"/></svg>نَفَس الكشيدة</b>العنوان بيدخل ممدود بالكشيدة وبيتنفّس لعرضه المضبوط. الحركة جاية من الخط العربي نفسه.</div>
+        <div><b><svg class="i s"><use href="#i-grid-3x3"/></svg>الشبكة</b>الصور والبلوكات بتتحرك على شبكة ١٨×٣٢ بقطعات ١٢ كادر في الثانية، وبلوك تيل واحد بس في الكادر.</div>
+      </div>
+    </div>
   </div>
-  <label class="chk"><input type="checkbox" id="shade" checked> تظليل أسفل الصورة (Midnight) لقراءة النص</label>
-  <label class="chk"><input type="checkbox" id="guides"> إظهار مناطق الأمان (المعاينة فقط)</label>
-
-  <h2>المحاذاة بالكشيدة</h2>
-  <label class="chk"><input type="checkbox" id="kashida" checked> ضبط الأسطر (Justify) بالكشيدة بدل المسافات</label>
-  <label>أقصى عدد كشيدات في الوصلة الواحدة: <b id="maxv">3</b></label>
-  <input type="range" id="max" min="1" max="8" value="3">
-  <label>السطر الأخير</label>
-  <select id="lastLine">
-    <option value="auto">تلقائي (يتضبط لو طوله ٧٠٪ أو أكتر)</option>
-    <option value="always">يتضبط دايمًا</option>
-    <option value="never">يفضل على اليمين</option>
-  </select>
-  <div class="hint">العنوان: كل سطر بيتمد لعرض أطول سطر (السطر الأقصر من ٦٠٪ بيفضل على اليمين عشان الكشيدة ما تبقاش مبالغ فيها). التعليق: النص بيتلف أوتوماتيك على عرض اللوحة وبيتضبط.</div>
-
-  <h2>التصدير</h2>
-  <div class="btns">
-    <button class="btn" id="expVideo" type="button">فيديو MP4 / WebM</button>
-    <button class="btn ghost" id="expPng" type="button">صورة الكادر الحالي</button>
-    <button class="btn ghost" id="expSeq" type="button">PNG Sequence (ZIP)</button>
-    <button class="btn ghost" id="copyText" type="button">نسخ النص بالكشيدة</button>
-  </div>
-  <div class="row" style="margin-top:6px">
-    <label class="chk"><input type="checkbox" id="alpha" checked> خلفية شفافة للـ Sequence</label>
-    <select id="fps" style="max-width:110px"><option value="30">30 fps</option><option value="60">60 fps</option><option value="25">25 fps</option></select>
-  </div>
-  <div class="status" id="status"></div>
-  <div class="spec">
-    الحركة حسب دليل CNNBA Brand DNA 2026 (صفحات الموشن): دخول بـ Masked slide من الهامش الأيمن (٤٠ بكسل، Ease-out، تتابع إطارين بين كل سطر)، ثبات طويل، وخروج بمسح واحد من اليمين لليسار لكل الأسطر مع بعض. لا Fade ولا Scale ولا Bounce.
-    الأبعاد 1080×1920، الهامش الأيمن ١٢٪، النص بين ٤٥٪ و٧٥٪ من الارتفاع.
-  </div>
-</aside>
-<main>
-  <div class="stage"><canvas id="c" width="1080" height="1920"></canvas></div>
-  <div class="transport">
-    <button id="play" title="تشغيل/إيقاف">❚❚</button>
-    <button id="restart" title="من الأول">↺</button>
-    <input type="range" id="scrub" min="0" max="1000" value="0">
-    <span class="time" id="time">0.00 / 0.00</span>
-  </div>
+</section>
 </main>
-</div>
 <script src="/cnn/lib/kashida.js"></script>
 <script src="/cnn/lib/zip.js"></script>
 <script>
@@ -161,32 +190,33 @@ const clamp=x=>x<0?0:x>1?1:x, eo=x=>1-Math.pow(1-x,5), ei=x=>x*x*x;
 const font=(w,s)=>`${w} ${s}px DIN`;
 
 /* ---------- templates ---------- */
+const ico=n=>n;   // icon names are collected by build.py into the page's sprite
 const TPL=[
- {id:'headline',name:'عنوان + لوجو',desc:'اللوجو فوق عنوان أبيض، ٣–٥ أسطر',fields:[
+ {id:'headline',icon:ico('captions'),name:'عنوان + لوجو',desc:'اللوجو فوق عنوان أبيض، ٣–٥ أسطر',fields:[
    {k:'text',l:'العنوان (كل سطر في سطر لوحده — اكسر الأسطر بالمعنى)',t:'area',v:'تواصل الأسواق العالمية\nتفاعلها مع المستجدات\nالاقتصادية والمالية، في\nوقت تتجه فيه الأنظار إلى\nأداء الشركات'},
    {k:'logo',l:'إظهار اللوجو فوق العنوان',t:'check',v:true},
    {k:'tags',l:'إظهار التاجات (المصدر والتاريخ) في الأركان',t:'check',v:true},
    {k:'tagR',l:'التاج اليمين',t:'text',v:'٨ ديسمبر ٢٠٢٦'},
    {k:'tagL',l:'التاج الشمال',t:'text',v:'X/@SOURCE'}]},
- {id:'caption',name:'لوحة تعليق',desc:'نص بنص الحجم على لوحة Midnight 60٪',fields:[
+ {id:'caption',icon:ico('text-quote'),name:'لوحة تعليق',desc:'نص بنص الحجم على لوحة Midnight 60٪',fields:[
    {k:'text',l:'التعليق (بيتلف أوتوماتيك — حتى ٦ أسطر)',t:'area',v:'المصدر: بيانات السوق عند الإغلاق اليوم، بحسب ما أعلنته الشركات المدرجة في البورصات الخليجية، وسط ترقب المستثمرين لقرارات أسعار الفائدة'},
    {k:'tags',l:'إظهار التاجات',t:'check',v:false},
    {k:'tagR',l:'التاج اليمين',t:'text',v:'٨ ديسمبر ٢٠٢٦'},
    {k:'tagL',l:'التاج الشمال',t:'text',v:'X/@SOURCE'}]},
- {id:'reporter',name:'مراسل / مذيع',desc:'غلاف بخط أحمر، ثم تاج الاسم',fields:[
+ {id:'reporter',icon:ico('mic'),name:'مراسل / مذيع',desc:'غلاف بخط أحمر، ثم تاج الاسم',fields:[
    {k:'cover',l:'عنوان الغلاف (حتى ٣ أسطر)',t:'area',v:'الذهب يقفز إلى\nمستوى قياسي جديد'},
    {k:'role',l:'الصفة (الصندوق الأحمر)',t:'text',v:'مراسلة CNN'},
    {k:'first',l:'الاسم الأول',t:'text',v:'سارة'},
    {k:'last',l:'اسم العائلة',t:'text',v:'المنصوري'}]},
- {id:'guest',name:'ضيف',desc:'كبسولة اسم بيضاء فوق النص',fields:[
+ {id:'guest',icon:ico('user-round'),name:'ضيف',desc:'كبسولة اسم بيضاء فوق النص',fields:[
    {k:'name',l:'اسم الضيف',t:'text',v:'د. خالد منصور'},
    {k:'text',l:'النص (٣–٥ أسطر)',t:'area',v:'نتوقع أن تستمر\nأسعار الفائدة المرتفعة\nحتى منتصف العام\nالمقبل على الأقل'}]},
- {id:'breaking',name:'خبر عاجل',desc:'تاج «خبر عاجل» + عنوان عريض',fields:[
+ {id:'breaking',icon:ico('siren'),name:'خبر عاجل',desc:'تاج «خبر عاجل» + عنوان عريض',fields:[
    {k:'variant',l:'الشكل',t:'select',v:'full',o:[['full','صورة كاملة + تدرج داكن'],['panel','صورة فوق + لوحة حمراء']]},
    {k:'tag',l:'التاج',t:'text',v:'خبر عاجل'},
    {k:'text',l:'العنوان (حتى ٤ أسطر)',t:'area',v:'المركزي الأمريكي يخفض\nأسعار الفائدة ربع نقطة\nللمرة الثالثة هذا العام'}]},
 ];
-const state={tpl:'g-cut',vals:{},media:null,t:0,playing:true,loop:true,scene:null};
+const state={tpl:'l-title',vals:{},media:null,t:0,playing:true,loop:true,scene:null};
 TPL.forEach(t=>{state.vals[t.id]={};t.fields.forEach(f=>state.vals[t.id][f.k]=f.v)});
 try{const s=JSON.parse(localStorage.getItem('cnnba-motion')||'null');if(s){Object.keys(s.vals||{}).forEach(k=>Object.assign(state.vals[k]||{},s.vals[k]));if(s.tpl)state.tpl=s.tpl;}}catch(e){}
 const save=()=>{try{localStorage.setItem('cnnba-motion',JSON.stringify({tpl:state.tpl,vals:state.vals}))}catch(e){}};
@@ -203,11 +233,19 @@ function layout(text,o){
   mc.font=font(o.w,size); mc.direction='rtl';
   const measure=s=>mc.measureText(s).width;
   const L=Kashida.layout(text,{measure,width:o.maxW,wrap:o.wrap!==false,fit:o.fit!==false,
-    mode:$('kashida').checked?'kashida':'none',maxPerSite:+$('max').value,lastLine:$('lastLine').value,everyLine:true});
+    mode:(!o.noKashida&&$('kashida').checked)?'kashida':'none',maxPerSite:+$('max').value,lastLine:$('lastLine').value,everyLine:true});
   const sp=measure(' ');
   L.lines.forEach(l=>{l.ww=l.words.map(measure);l.sp=sp;l.w=l.justified?l.width:measure(l.text)});
   L.w=Math.max(0,...L.lines.map(l=>l.w));
-  L.o={w:o.w,s:size,p:Math.round(o.p*size/o.s)};
+  // LINE SPACING RULE — measured, never guessed:
+  // pitch = max(brand pitch, deepest descender of a line + tallest ascender of the next + 16% of the size).
+  // One pitch for the whole block, so the rhythm stays even and dots, hamzas and shaddas never touch.
+  L.lines.forEach(l=>{const m=mc.measureText(l.text||' ');l.asc=m.actualBoundingBoxAscent;l.desc=m.actualBoundingBoxDescent});
+  let pitch=Math.round(o.p*size/o.s);
+  for(let i=0;i<L.lines.length-1;i++)pitch=Math.max(pitch,Math.ceil(L.lines[i].desc+L.lines[i+1].asc+size*0.16));
+  L.o={w:o.w,s:size,p:pitch};
+  L.asc0=Math.max(size*0.82,L.lines.length?L.lines[0].asc:0);
+  L.h=L.lines.length?L.asc0+(L.lines.length-1)*pitch+Math.max(size*0.3,L.lines[L.lines.length-1].desc):0;
   return L;
 }
 function drawLine(c,l,R,y,o){
@@ -223,8 +261,9 @@ function textEls(L,o,R,top,tin,centerX){
   o=L.o?{...L.o,color:o.color}:o;
   // returns line elements; baseline pitch o.p
   return L.lines.map((l,i)=>{
-    const r=centerX!=null?centerX+l.w/2:R, y=top+o.s*0.82+i*o.p;
-    return el(r,r-l.w,y-o.s*1.05,y+o.s*0.62,tin+i*STAG,c=>drawLine(c,l,r,y,o));
+    const r=centerX!=null?centerX+l.w/2:R, y=top+(L.asc0||o.s*0.82)+i*o.p;
+    const a=Math.max(l.asc||0,o.s*0.9)+10, d=Math.max(l.desc||0,o.s*0.35)+10;      // mask hugs the real glyphs: nothing gets clipped
+    return el(r,r-l.w,y-a,y+d,tin+i*STAG,c=>drawLine(c,l,r,y,o));
   });
 }
 function renderGroup(c,t,g){
@@ -238,8 +277,14 @@ function renderGroup(c,t,g){
     c.save();c.beginPath();c.rect(x0,e.y0,right-x0,e.y1-e.y0);c.clip();
     if(e.slide)c.translate(TRAVEL*(1-k),0);
     e.draw(c);c.restore();
+    if(p<1&&EDGE())readingEdge(c,x0,e.y0+6,e.y1-6);
   }
+  if(q>0&&q<1&&EDGE())readingEdge(c,cut,Math.min(...g.items.map(e=>e.y0))+6,Math.max(...g.items.map(e=>e.y1))-6);
 }
+// THE READING EDGE — the concept: every word is read in, right to left, by a Signal Teal edge,
+// and read out by the same edge. It is the CNNBA Arrow's direction turned into time.
+const EDGE=()=>!$('edge')||$('edge').checked;
+function readingEdge(c,x,y0,y1){c.fillStyle=C.teal;c.fillRect(Math.round(x)-3,y0,6,y1-y0);c.fillRect(Math.round(x)-3,y0,18,6);c.fillRect(Math.round(x)-3,y1-6,18,6)}
 function tagGroup(v,tin,tout){
   if(!v.tags)return null;
   const s=34,y=H*0.14+62,o={w:400,s};
@@ -257,7 +302,7 @@ const BUILD={
   const o={w:400,s:86,p:97}, R=W-135;
   const L=layout(v.text,{...o,maxW:670,wrap:false});const o2=L.o;
   const n=L.lines.length, logoH=v.logo?Math.round(413*171/1082):0, gap=v.logo?50:0;
-  const blockH=logoH+gap+(n-1)*o2.p+o2.s*1.1;
+  const blockH=logoH+gap+L.h;
   const top=Math.max(H*0.30,Math.min(H*0.45,H*0.75-blockH));
   const t0=0.2, items=[];
   if(v.logo)items.push(el(R,R-413,top-4,top+logoH+4,t0,c=>{if(logo.complete)c.drawImage(logo,R-413,top,413,logoH)}));
@@ -269,7 +314,7 @@ const BUILD={
  caption(v){
   const o={w:400,s:46,p:66}, R=W-135, pad=38, maxW=W*0.62-pad*2+60;
   const L=layout(v.text,{...o,maxW,fit:false});
-  const n=L.lines.length, innerW=L.width, pw=innerW+pad*2, ph=(n-1)*o.p+o.s*1.1+pad*2-6;
+  const n=L.lines.length, innerW=L.width, pw=innerW+pad*2, ph=L.h+pad*2-6;
   const top=Math.max(H*0.30,Math.min(H*0.45,H*0.75-ph));
   const t0=0.2, items=[el(R,R-pw,top,top+ph,t0,c=>{c.fillStyle='rgba(5,15,24,.6)';c.fillRect(R-pw,top,pw,ph)},false)];
   items.push(...textEls(L,o,R-pad,top+pad-4,t0+0.08));
@@ -303,7 +348,7 @@ const BUILD={
   const n=L.lines.length, ch=77, cs=40;
   mc.font=font(700,cs);mc.direction='rtl';
   const cw=Math.max(ch*2,mc.measureText(v.name||'').width+72);
-  const blockH=ch+37+(n-1)*L.o.p+L.o.s*1.1, top=Math.max(H*0.30,Math.min(H*0.44,H*0.75-blockH));
+  const blockH=ch+37+L.h, top=Math.max(H*0.30,Math.min(H*0.44,H*0.75-blockH));
   const t0=0.2, items=[];
   if(v.name)items.push(el(R,R-cw,top-2,top+ch+2,t0,c=>{c.fillStyle=C.white;c.beginPath();c.roundRect(R-cw,top,cw,ch,ch/2);c.fill();
      drawLine(c,{text:v.name,extra:0},R-(cw-mc.measureText(v.name).width)/2,top+ch/2+cs*0.36,{w:700,s:cs,color:'#000'})}));
@@ -317,7 +362,7 @@ const BUILD={
   const n=L.lines.length, ph=76, ps=40;
   mc.font=font(700,ps);mc.direction='rtl';
   const pw=Math.max(240,mc.measureText(v.tag||'').width+80);
-  const blockH=ph+28+(n-1)*L.o.p+L.o.s*1.1;
+  const blockH=ph+28+L.h;
   const top=panel?H*0.51+80:Math.max(H*0.40,H*0.76-blockH);
   const t0=0.2, items=[], groups=[];
   if(panel){
@@ -380,11 +425,11 @@ const AR=s=>String(s).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]).replace(/\.
 const gridFields=[{k:'bw',l:'الصورة أبيض وأسود (لون واحد بس: التيل)',t:'check',v:true},{k:'grid',l:'إظهار خطوط الشبكة',t:'check',v:true}];
 
 TPL.push(
- {id:'g-cut',set:'grid',name:'بورتريه مقطّع',desc:'الصورة تدخل في ١١ قطعة على الشبكة',fields:[
+ {id:'g-cut',icon:ico('scissors'),set:'grid',name:'بورتريه مقطّع',desc:'الصورة تدخل في ١١ قطعة على الشبكة',fields:[
    {k:'text',l:'العنوان (كل سطر لوحده)',t:'area',v:'من يملك\nخريطة الذكاء\nالاصطناعي؟'},
    {k:'logo',l:'إظهار اللوجو فوق العنوان',t:'check',v:true},
    {k:'seed',l:'توزيع البكسلات',t:'seed',v:11},...gridFields]},
- {id:'g-number',set:'grid',name:'رقم كبير',desc:'رقم يعدّ على الشبكة + بلوك التيل',fields:[
+ {id:'g-number',icon:ico('hash'),set:'grid',name:'رقم كبير',desc:'رقم يعدّ على الشبكة + بلوك التيل',fields:[
    {k:'label',l:'السطر فوق الرقم',t:'text',v:'قيمة صفقات الاستحواذ في الخليج'},
    {k:'num',l:'الرقم',t:'text',v:'46.8'},
    {k:'unit',l:'الوحدة (في بلوك التيل)',t:'text',v:'مليار دولار'},
@@ -392,19 +437,19 @@ TPL.push(
    {k:'meter',l:'مؤشر الخانات (٪ — فاضي = بدون)',t:'text',v:'68'},
    {k:'source',l:'المصدر',t:'text',v:'المصدر: بيانات السوق ٢٠٢٦'},
    {k:'photo',l:'الصورة في أعلى الكادر (بكسل)',t:'check',v:true},...gridFields]},
- {id:'g-bars',set:'grid',name:'أعمدة الشبكة',desc:'أعمدة تتبني خانة خانة، آخرها تيل',fields:[
+ {id:'g-bars',icon:ico('chart-column'),set:'grid',name:'أعمدة الشبكة',desc:'أعمدة تتبني خانة خانة، آخرها تيل',fields:[
    {k:'text',l:'العنوان',t:'area',v:'صادرات النفط\nخلال خمس سنوات'},
    {k:'data',l:'البيانات (سطر لكل عمود — السنة: القيمة)',t:'area',v:'2022: 18\n2023: 24\n2024: 31\n2025: 38\n2026: 46'},
    {k:'unit',l:'الوحدة بعد الرقم',t:'text',v:'مليار'},
    {k:'digits',l:'الأرقام',t:'select',v:'ar',o:[['ar','عربية'],['en','لاتينية']]},
    {k:'photo',l:'الصورة جوه الأعمدة',t:'check',v:true},...gridFields]},
- {id:'g-scan',set:'grid',name:'إطار المسح',desc:'مربعات تتبع تقفل على ٣ نقاط',fields:[
+ {id:'g-scan',icon:ico('scan-eye'),set:'grid',name:'إطار المسح',desc:'مربعات تتبع تقفل على ٣ نقاط',fields:[
    {k:'text',l:'العنوان',t:'area',v:'ثلاث قرارات\nغيّرت مسار الشركة'},
    {k:'l1',l:'نقطة ١ (اضغط على المعاينة لتحريكها)',t:'text',v:'٠١ · الرؤية'},
    {k:'l2',l:'نقطة ٢',t:'text',v:'٠٢ · الاستحواذ'},
    {k:'l3',l:'نقطة ٣',t:'text',v:'٠٣ · الطرح'},
    {k:'pts',t:'hidden',v:[[.5,.27],[.36,.38],[.64,.44]]},...gridFields]},
- {id:'g-paper',set:'grid',name:'قص ولزق',desc:'شرائح صورة على ورق + هاف تون',fields:[
+ {id:'g-paper',icon:ico('newspaper'),set:'grid',name:'قص ولزق',desc:'شرائح صورة على ورق + هاف تون',fields:[
    {k:'kicker',l:'الكلمة الصغيرة',t:'text',v:'تحليل'},
    {k:'text',l:'العنوان',t:'area',v:'كيف بنى\nالملياردير\nإمبراطوريته؟'},
    {k:'seed',l:'توزيع الشرائح',t:'seed',v:3},...gridFields]}
@@ -436,7 +481,7 @@ BUILD['g-cut']=function(v){
   const o={w:400,s:86,p:97}, R=W-135;
   const L=layout(v.text,{...o,maxW:670,wrap:false});const o2=L.o,n=L.lines.length;
   const logoH=v.logo?Math.round(413*171/1082):0,gap=v.logo?50:0;
-  const top=Math.max((y0+h+1)*G,Math.min(H*0.75-(logoH+gap+(n-1)*o2.p+o2.s*1.1),(y0+h+2)*G));
+  const top=Math.max((y0+h+1)*G,Math.min(H*0.75-(logoH+gap+L.h),(y0+h+2)*G));
   const tt=t0+CUTS/FPS_G+0.1, items=[];
   if(v.logo)items.push(el(R,R-413,top-4,top+logoH+4,tt,c=>{if(logo.complete)c.drawImage(logo,R-413,top,413,logoH)}));
   items.push(...textEls(L,o,R,top+logoH+gap,tt+(v.logo?STAG:0)));
@@ -496,7 +541,7 @@ BUILD['g-bars']=function(v){
   const bars=rows.map((r,i)=>({...r,h:Math.max(1,Math.round(r.v/max*MAXC)),x:right-(i+1)*bw-i*gap}));  // first item on the right
   const o={w:700,s:72,p:84}, R=W-135, t0=0.15;
   const L=layout(v.text,{...o,maxW:W-270,wrap:false});
-  const top=Math.max(H*0.15,(base-MAXC-1)*G-(L.lines.length-1)*L.o.p-L.o.s*1.1-90);
+  const top=Math.max(H*0.15,(base-MAXC-1)*G-L.h-90);
   const items=textEls(L,o,R,top,t0);
   const tb=t0+0.35, per=2/FPS_G;
   const dig=s=>v.digits==='ar'?AR(s):s;
@@ -521,7 +566,7 @@ BUILD['g-scan']=function(v){
   const pts=(v.pts||[]).slice(0,3), labels=[v.l1,v.l2,v.l3], t0=0.15;
   const o={w:400,s:80,p:92}, R=W-135;
   const L=layout(v.text,{...o,maxW:670,wrap:false});
-  const top=Math.min(H*0.75-((L.lines.length-1)*L.o.p+L.o.s*1.1),H*0.6);
+  const top=Math.min(H*0.75-L.h,H*0.6);
   const lock=pts.map((p,i)=>t0+0.4+i*0.55);
   const tt=lock[lock.length-1]+0.5, items=textEls(L,o,R,top,tt);
   const tout=tt+T_IN+3;
@@ -554,7 +599,7 @@ BUILD['g-paper']=function(v){
   const loud=[strips[0].x+strips[0].w-2,strips[0].y-1];
   const o={w:700,s:84,p:96}, R=W-135;
   const L=layout(v.text,{...o,maxW:W-270,wrap:false});
-  const top=Math.max(18*G,Math.min(H*0.75-((L.lines.length-1)*L.o.p+L.o.s*1.1),19*G));
+  const top=Math.max(18*G,Math.min(H*0.75-L.h,19*G));
   const tk=t0+strips.length*2/FPS_G+0.1;
   const ks=44;mc.font=font(700,ks);const kw=Math.ceil((mc.measureText(v.kicker||'').width+48)/G)*G;
   const items=[];
@@ -582,6 +627,179 @@ BUILD['g-paper']=function(v){
 // canvas clicks move the scan points
 cv.addEventListener('click',e=>{if(state.tpl!=='g-scan')return;const b=cv.getBoundingClientRect(),v=state.vals['g-scan'];
   v.pts=(v.pts||[]).slice();v._i=((v._i||0)%3);v.pts[v._i]=[(e.clientX-b.left)/b.width,(e.clientY-b.top)/b.height];v._i++;save();rebuild()});
+
+/* ================= LIBRARY — titles and charts ================= */
+const ee=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;            // ease in-out for the chart's reading cursor
+TPL.push(
+ {id:'l-title',icon:ico('type-outline'),set:'lib',name:'تايتلز',desc:'٥ حركات عناوين بكونسبت واحد: القراءة',fields:[
+   {k:'style',l:'حركة العنوان',t:'select',v:'breath',o:[['breath','نَفَس الكشيدة — العنوان يدخل ممدود ويتنفّس لمكانه'],['marker','كلمة مفتاحية — قلم تيل يعلّم *الكلمة*'],['assemble','تجميع الشبكة — الحروف تتبني من بكسلات'],['chapter','عنوان فصل — رقم + خط مزدوج'],['edge','حافة القراءة — الكلاسيك المطوّر']]},
+   {k:'kicker',l:'الكلمة الصغيرة فوق العنوان',t:'text',v:'الحلقة الثالثة'},
+   {k:'num',l:'رقم الفصل (لحركة عنوان الفصل)',t:'text',v:'٠٣'},
+   {k:'text',l:'العنوان — حط *نجمتين* حوالين الكلمة المفتاحية',t:'area',v:'كيف غيّر *النفط*\nخريطة الثروة\nفي الخليج؟'},
+   {k:'photo',l:'صورة الخلفية (لو موجودة) أبيض وأسود',t:'check',v:true},...gridFields]},
+ {id:'l-chart',icon:ico('chart-line'),set:'lib',name:'رسوم بيانية',desc:'ضيف نقطة برقم: خط، مساحة، أعمدة، نقاط',fields:[
+   {k:'type',l:'نوع الرسم',t:'select',v:'line',o:[['line','خط'],['area','مساحة'],['bars','أعمدة'],['dots','نقاط']]},
+   {k:'text',l:'العنوان',t:'area',v:'سعر خام برنت\nخلال ٢٠٢٦'},
+   {k:'points',l:'النقاط',t:'points',v:[['يناير',78.2],['فبراير',81.5],['مارس',79.9],['أبريل',84.3],['مايو',88.1],['يونيو',85.6],['يوليو',91.4]]},
+   {k:'hi',l:'النقطة المميزة (التيل)',t:'select',v:'max',o:[['max','أعلى قيمة'],['min','أقل قيمة'],['last','آخر نقطة'],['first','أول نقطة'],['none','بدون']]},
+   {k:'note',l:'تعليق على النقطة المميزة',t:'text',v:'أعلى مستوى في ٢٠٢٦'},
+   {k:'prefix',l:'قبل الرقم',t:'text',v:''},
+   {k:'unit',l:'بعد الرقم',t:'text',v:'دولار'},
+   {k:'dec',l:'الكسور العشرية',t:'select',v:'1',o:[['0','0'],['1','1'],['2','2']]},
+   {k:'digits',l:'الأرقام',t:'select',v:'ar',o:[['ar','عربية'],['en','لاتينية']]},
+   {k:'zero',l:'المحور يبدأ من الصفر',t:'check',v:false},
+   {k:'source',l:'المصدر',t:'text',v:'المصدر: بلومبرغ'},...gridFields]}
+);
+
+/* ---- titles ---- */
+function kwSplit(line){ // "كيف غيّر *النفط*" -> text without stars + keyword ranges
+  const out={text:'',ranges:[]};let on=false,start=0;
+  for(const ch of line){if(ch==='*'){if(!on)start=out.text.length;else out.ranges.push([start,out.text.length]);on=!on;continue}out.text+=ch}
+  return out;
+}
+BUILD['l-title']=function(v){
+  const style=v.style, R=W-135, t0=0.2;
+  const raw=String(v.text||'').split('\n'), parts=raw.map(kwSplit), clean=parts.map(p=>p.text).join('\n');
+  const o={w:700,s:style==='chapter'?92:100,p:112};
+  const L=layout(clean,{...o,maxW:W-270,wrap:false,noKashida:style==='marker'||style==='breath'});const s2=L.o.s;
+  const n=L.lines.length;
+  const top=Math.round(Math.max(H*0.36,Math.min(H*0.47,H*0.74-L.h)));
+  const ks=40;mc.font=font(700,ks);mc.direction='rtl';
+  const items=[], gfxs=[];
+  // kicker in a Midnight/Paper tag, same right edge
+  if(v.kicker&&style!=='chapter'){const kw=mc.measureText(v.kicker).width+44, ky=top-96;
+    items.push(el(R,R-kw,ky,ky+62,t0,c=>{c.fillStyle=C.paper;c.fillRect(R-kw,ky,kw,62);drawLine(c,{text:v.kicker,extra:0},R-22,ky+31+ks*.36,{w:700,s:ks,color:C.midnight})}))}
+  let tin=t0+0.18;
+  const lineY=i=>top+L.asc0+i*L.o.p;
+  if(style==='edge'){items.push(...textEls(L,o,R,top,tin))}
+  if(style==='breath'){
+    // NAFAS — the title arrives over-stretched (extra kashidas), read in by the edge, then breathes back to its justified width
+    const BREATH=0.75, EXTRA=6;
+    L.lines.forEach((l,i)=>{const y=lineY(i), ti=tin+i*0.12, sites=l.words.map(w=>Kashida.sites(w)[0]||null);
+      items.push(el(R,R-W*0.9,y-s2*1.05,y+s2*0.55,ti,c=>{
+        const tt=NOW, k=clamp((tt-ti-0.05)/BREATH), x=Math.round(EXTRA*Math.pow(1-k,3)*(1-k));
+        const words=l.words.map((w,j)=>sites[j]&&x?w.slice(0,sites[j].at)+'ـ'.repeat(x)+w.slice(sites[j].at):w);
+        c.font=font(700,s2);c.direction='rtl';c.textAlign='right';c.fillStyle=C.white;
+        if(!x)drawLine(c,l,R,y,{w:700,s:s2});else c.fillText(words.join(' '),R,y);
+        if(x){ // the stretched kashidas glow teal while they breathe
+          c.save();c.fillStyle=C.teal;let acc='';
+          words.forEach((w,j)=>{const m=w.match(/ـ+/);if(m){const pre=acc+w.slice(0,m.index),a=c.measureText(pre).width,b=c.measureText(pre+m[0]).width;
+            c.save();c.beginPath();c.rect(R-b,y-s2,b-a,s2*1.5);c.clip();c.fillText(words.join(' '),R,y);c.restore()}acc+=w+' '});
+          c.restore()}
+      },true))});
+  }
+  if(style==='marker'){
+    items.push(...textEls(L,o,R,top,tin));
+    // the marker: a Signal Teal block wipes behind each keyword, right to left, after its line has landed
+    parts.forEach((p,i)=>p.ranges.forEach(([a,b],r)=>{
+      const l=L.lines[i];if(!l)return;mc.font=font(700,s2);
+      const plain=l.text.replace(/ـ/g,''), kw=p.text.slice(a,b), pre=p.text.slice(0,a);
+      const preW=mc.measureText(pre).width, kwW=mc.measureText(kw).width, y=lineY(i);
+      const x1=R-preW+12, x0=R-preW-kwW-12, tm=tin+0.45+i*0.1+r*0.1;
+      gfxs.push((c,t)=>{const k=eo(clamp((t-tm)/0.32));if(k<=0)return;const xr=x1-(x1-x0)*k;
+        c.fillStyle=C.teal;c.fillRect(xr,y-s2*0.86,x1-xr,s2*1.22);
+        c.save();c.beginPath();c.rect(xr,y-s2*1.1,x1-xr,s2*1.6);c.clip();c.font=font(700,s2);c.direction='rtl';c.textAlign='right';c.fillStyle=C.midnight;c.fillText(kw,x1-12,y);c.restore();
+        if(k<1&&EDGE()){c.fillStyle=C.paper;c.fillRect(xr-3,y-s2*0.86,6,s2*1.22)}});
+    }));
+  }
+  if(style==='assemble'){
+    // the title is built from grid pixels: cells of the glyph mask switch on in 12 fps cuts, right to left
+    const cell=Math.round(s2/7);
+    L.lines.forEach((l,i)=>{const y=lineY(i), ti=tin+i*3/FPS_G;
+      items.push(el(R,R-W,y-s2*1.1,y+s2*0.6,ti,c=>{
+        const k=fr(NOW-ti), done=k>=14;
+        if(done){drawLine(c,l,R,y,{w:700,s:s2});return}
+        c.save();c.beginPath();const lw=l.w, x0=R-lw;
+        for(let gx=x0-cell;gx<R+cell;gx+=cell)for(let gy=y-s2*1.1;gy<y+s2*0.6;gy+=cell){
+          const col=(R-gx)/lw, h=hash(Math.round(gx/cell),Math.round(gy/cell),i);
+          if(h*0.55+col*0.45<k/14)c.rect(gx,gy,cell-2,cell-2)}
+        c.clip();drawLine(c,l,R,y,{w:700,s:s2});c.restore();
+        c.fillStyle=C.teal;for(let j=0;j<6;j++){const h=hash(k,j,i);if(h<0.5){const gx=R-Math.round(((k/14)*lw+hash(j,k,2)*80)/cell)*cell, gy=y-s2+Math.floor(hash(i,j,k)*8)*cell;c.fillRect(gx,gy,cell-2,cell-2)}}
+      },false))});
+  }
+  if(style==='chapter'){
+    // chapter card: a big number in Signal Teal, the Double Line (9:4) drawn right to left, the title rising from it
+    const ns=300, ny=top-200, dl=W-270;
+    gfxs.push((c,t)=>{const k=eo(clamp((t-t0)/0.5));if(k<=0)return;
+      c.save();c.beginPath();c.rect(R-k*900,ny-ns,k*900+10,ns*1.2);c.clip();
+      c.font=font(900,ns);c.direction='rtl';c.textAlign='right';c.fillStyle=C.teal;c.fillText(v.num||'',R,ny);c.restore();
+      const k2=eo(clamp((t-t0-0.25)/0.5)), yl=ny+40;if(k2>0){c.fillStyle=C.teal;c.fillRect(R-dl*k2,yl,dl*k2,9);c.fillRect(R-dl*k2,yl+9+9,dl*k2,4)}});
+    L.lines.forEach((l,i)=>{const y=lineY(i), ti=t0+0.6+i*0.1;
+      items.push(el(R,R-l.w,y-s2*1.1,y+s2*0.6,ti,c=>{const k=eo(clamp((NOW-ti)/0.45));
+        c.save();c.beginPath();c.rect(0,y-s2*1.1,W,s2*1.75);c.clip();c.translate(0,(1-k)*s2*1.3);drawLine(c,l,R,y,{w:700,s:s2});c.restore()},false));
+    });
+    if(v.kicker){const ky=ny+112;items.push(el(R,R-W,ky-46,ky+18,t0+0.5,c=>drawLine(c,{text:v.kicker,extra:0},R,ky,{w:600,s:44,color:'rgba(245,242,234,.85)'})))}
+  }
+  const tout=t0+1.2+n*0.12+Math.max(2.4,0.5*n+1.2);
+  const gfx=(c,t)=>{
+    if(v.photo&&state.media){photo(c);c.fillStyle='rgba(5,15,24,.62)';c.fillRect(0,0,W,H)}
+    else if(v.photo&&!state.media){}
+    if(state.vals['l-title'].grid!==false&&v.photo&&state.media)gridLines(c,'rgba(245,242,234,.06)','rgba(245,242,234,.12)');
+    gfxs.forEach(f=>f(c,t));
+  };
+  const g=group(items,tout);
+  return{dur:tout+0.5+0.6,groups:[g],gfx,gout:tout,wipe:'edge',bg:'grid',L,warn:style==='marker'&&!parts.some(p=>p.ranges.length)?'حط الكلمة المفتاحية بين نجمتين: *النفط*':''};
+};
+
+/* ---- charts ---- */
+BUILD['l-chart']=function(v){
+  const pts=(v.points||[]).filter(p=>p&&p[0]!==undefined&&!isNaN(parseFloat(p[1]))).map(p=>({k:String(p[0]),v:parseFloat(p[1])}));
+  const n=pts.length, R=W-135, t0=0.2, dec=+v.dec||0;
+  const fmt=x=>{const s=(v.prefix||'')+x.toFixed(dec)+(v.unit?' '+v.unit:'');return v.digits==='ar'?AR(s):s};
+  const o={w:700,s:70,p:82}, L=layout(v.text,{...o,maxW:W-270,wrap:false});
+  const top=Math.round(H*0.16), cx0=150, cx1=R, cy0=Math.round(top+L.h+170), cy1=Math.round(H*0.72);
+  let lo=Math.min(...pts.map(p=>p.v)), hi=Math.max(...pts.map(p=>p.v));
+  if(v.zero)lo=Math.min(0,lo);else{const pad=(hi-lo)*0.25||1;lo=lo-pad}
+  hi=hi+(hi-lo)*0.12;
+  const step=(()=>{const raw=(hi-lo)/4, m=Math.pow(10,Math.floor(Math.log10(raw))), c=[1,2,2.5,5,10].find(c=>c*m>=raw);return c*m})();
+  lo=Math.floor(lo/step)*step;hi=Math.ceil(hi/step)*step;
+  const X=i=>n<2?(cx0+cx1)/2:cx1-(cx1-cx0)*(v.type==='bars'?(i+0.5)/n:i/(n-1)), Y=val=>cy1-(val-lo)/(hi-lo)*(cy1-cy0);
+  const hiIdx=v.hi==='max'?pts.findIndex(p=>p.v===Math.max(...pts.map(q=>q.v))):v.hi==='min'?pts.findIndex(p=>p.v===Math.min(...pts.map(q=>q.v))):v.hi==='last'?n-1:v.hi==='first'?0:-1;
+  const items=textEls(L,o,R,top,t0);
+  const DRAW=Math.max(1.4,0.28*n), td=t0+0.45, tl=td+DRAW;
+  const inv=f=>f<.5?Math.cbrt(f/4):1-Math.cbrt(2*(1-f))/2;                              // inverse of the cursor's ease
+  const pass=i=>td+DRAW*inv(clamp((cx1+20-X(i))/(cx1+40-cx0)));                          // when the reading cursor reaches point i
+  const srcS={w:400,s:32,p:40}, SL=layout(v.source||'',{...srcS,maxW:W-270,wrap:false});
+  if(v.source)items.push(...textEls(SL,srcS,R,cy1+120,tl+0.2));
+  const tout=tl+0.6+Math.max(3,0.35*n);
+  const gfx=(c,t)=>{
+    if(t<td-0.2)return;
+    const a=clamp((t-(td-0.2))/0.2);
+    // value grid: hairlines on round numbers, labels on the right edge (the side we read from)
+    c.save();c.globalAlpha=a;c.font=font(400,30);c.direction='rtl';c.textAlign='left';
+    for(let val=lo;val<=hi+1e-9;val+=step){const y=Math.round(Y(val))+.5;c.strokeStyle=val===lo?'rgba(245,242,234,.55)':'rgba(245,242,234,.12)';c.lineWidth=val===lo?2:1;
+      c.beginPath();c.moveTo(cx0-30,y);c.lineTo(cx1+10,y);c.stroke();c.fillStyle='rgba(245,242,234,.55)';c.fillText(v.digits==='ar'?AR(val.toFixed(step%1?1:0)):val.toFixed(step%1?1:0),cx1+22,y+10)}
+    c.restore();
+    const p=ee(clamp((t-td)/DRAW)), cur=cx1+20-(cx1+40-cx0)*p;                      // reading cursor x
+    const path=()=>{c.beginPath();pts.forEach((q,i)=>i?c.lineTo(X(i),Y(q.v)):c.moveTo(X(i),Y(q.v)))};
+    c.save();c.beginPath();c.rect(cur,0,W,H);c.clip();
+    if(v.type==='area'||v.type==='line'){
+      if(v.type==='area'){path();c.lineTo(X(n-1),cy1);c.lineTo(X(0),cy1);c.closePath();const g=c.createLinearGradient(0,cy0,0,cy1);g.addColorStop(0,'rgba(0,175,175,.42)');g.addColorStop(1,'rgba(0,175,175,0)');c.fillStyle=g;c.fill()}
+      path();c.strokeStyle=C.paper;c.lineWidth=6;c.lineJoin='round';c.lineCap='round';c.stroke();
+    }
+    c.restore();
+    if(v.type==='bars'){const bw=Math.min(90,(cx1-cx0)/n*0.56);
+      pts.forEach((q,i)=>{const k=eo(clamp((t-pass(i)+0.1)/0.45));if(k<=0)return;const y=Y(q.v), h=(cy1-y)*k;
+        c.fillStyle=i===hiIdx?C.teal:C.paper;c.fillRect(X(i)-bw/2,cy1-h,bw,h)})}
+    // points: a hard cut on when the cursor reaches them, value counts up beside it
+    pts.forEach((q,i)=>{const tp=pass(i);if(t<tp)return;const x=X(i),y=Y(q.v),isH=i===hiIdx;
+      const kc=clamp((t-tp)/0.35), val=lo+(q.v-lo)*(1-Math.pow(1-kc,3));
+      if(v.type!=='bars'){const sz=isH?30:18;c.fillStyle=isH?C.teal:C.paper;c.fillRect(x-sz/2,y-sz/2,sz,sz);if(isH){c.strokeStyle=C.midnight;c.lineWidth=4;c.strokeRect(x-sz/2,y-sz/2,sz,sz)}}
+      c.font=font(isH?700:600,isH?44:32);c.direction='rtl';c.textAlign='center';
+      const txt=fmt(val), ty=y-(v.type==='bars'?24:36);
+      if(isH){const tw=c.measureText(txt).width+32;c.fillStyle=C.teal;c.fillRect(x-tw/2,ty-46,tw,60);c.fillStyle=C.midnight;c.fillText(txt,x,ty-2)}
+      else{c.fillStyle=C.paper;c.fillText(txt,x,ty)}
+      c.font=font(400,30);c.fillStyle='rgba(245,242,234,.7)';c.fillText(v.digits==='ar'?AR(q.k):q.k,x,cy1+52);
+      if(isH&&v.note&&t>tp+0.35){const nk=eo(clamp((t-tp-0.35)/0.3));c.save();c.beginPath();c.rect(x-400,ty-140,800,70);c.clip();
+        c.font=font(700,34);c.fillStyle=C.teal;c.fillText(v.note,x,ty-80+(1-nk)*40);c.restore()}
+    });
+    // the reading cursor itself
+    if(p>0&&p<1){c.fillStyle=C.teal;c.fillRect(Math.round(cur)-2,cy0-40,4,cy1-cy0+40);
+      const iy=(()=>{for(let i=0;i<n-1;i++){const xa=X(i),xb=X(i+1);if(cur<=xa&&cur>=xb){const f=(xa-cur)/(xa-xb);return Y(pts[i].v)+(Y(pts[i+1].v)-Y(pts[i].v))*f}}return null})();
+      if(iy!=null&&v.type!=='bars'){c.beginPath();c.arc(cur,iy,14,0,7);c.fill()}}
+  };
+  return{dur:tout+0.5+0.6,groups:[group(items,tout)],gfx,gout:tout,wipe:'edge',bg:'grid',L,warn:n<2?'ضيف نقطتين على الأقل':''};
+};
 
 // register the grid templates' defaults and any saved edits
 TPL.forEach(t=>{if(!state.vals[t.id]){state.vals[t.id]={};t.fields.forEach(f=>state.vals[t.id][f.k]=JSON.parse(JSON.stringify(f.v)))}});
@@ -611,21 +829,24 @@ function guides(c){
   c.strokeStyle='rgba(0,175,175,.7)';c.setLineDash([12,10]);c.lineWidth=2;
   c.beginPath();c.moveTo(W*0.875,0);c.lineTo(W*0.875,H);c.moveTo(0,H*0.45);c.lineTo(W,H*0.45);c.moveTo(0,H*0.75);c.lineTo(W,H*0.75);c.stroke();c.restore();
 }
+let NOW=0;
 function render(c,t,opt={}){
-  const sc=state.scene;c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,W,H);
+  NOW=t;const sc=state.scene;c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,W,H);
   if(sc.gfx){
     if(!opt.alpha)gridBg(c,sc.bg==='paper');
-    const cut=stepWipe(c,t,sc.gout);
+    const smooth=sc.wipe==='edge', cut=smooth?(t<sc.gout?W:W+10-ei(clamp((t-sc.gout)/0.4))*(W+20)):stepWipe(c,t,sc.gout);
     if(cut>0){c.save();c.beginPath();c.rect(0,0,cut,H);c.clip();sc.gfx(c,t);c.restore()}
+    if(smooth&&cut<W&&cut>0&&EDGE()){c.fillStyle=C.teal;c.fillRect(Math.round(cut)-3,0,6,H)}
   }else if(!opt.alpha)background(c,sc);
   sc.groups.forEach(g=>renderGroup(c,t,g));
   if(opt.guides)guides(c);
 }
 /* ---------- UI ---------- */
 function cards(){
-  const card=(t,i)=>`<button class="card${t.id===state.tpl?' on':''}" data-id="${t.id}"><span class="n">0${i+1}</span><b>${t.name}</b><span>${t.desc}</span></button>`;
-  const grid=TPL.filter(t=>t.set==='grid'), std=TPL.filter(t=>t.set!=='grid');
-  $('cards').innerHTML=`<div class="set">Grid · من وحي البورد ونظام 11.11</div>`+grid.map(card).join('')+`<div class="set">Standard · حسب دليل الهوية</div>`+std.map(card).join('');
+  const card=(t,i)=>`<button class="card${t.id===state.tpl?' on':''}" data-id="${t.id}"><span class="ci"><svg class="i"><use href="#i-${t.icon||'clapperboard'}"/></svg><span class="n">0${i+1}</span></span><b>${t.name}</b><span class="d">${t.desc}</span></button>`;
+  const by=k=>TPL.filter(t=>(t.set||'std')===k);
+  $('cards').innerHTML=`<div class="set">Library · titles and charts</div>`+by('lib').map(card).join('')+`<div class="set">Grid · from the reference board</div>`+by('grid').map(card).join('')+`<div class="set">Standard · by the brand book</div>`+by('std').map(card).join('');
+  const cur=TPL.find(x=>x.id===state.tpl);if($('tplName'))$('tplName').textContent=cur?cur.name:'';
   $('cards').querySelectorAll('.card').forEach(b=>b.onclick=()=>{state.tpl=b.dataset.id;save();cards();fields();rebuild(true)});
 }
 function esc(s){return String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]))}
@@ -636,9 +857,15 @@ function fields(){
     if(f.t==='check')return`<label class="chk"><input type="checkbox" data-k="${f.k}"${v[f.k]?' checked':''}> ${f.l}</label>`;
     if(f.t==='select')return`<label>${f.l}</label><select data-k="${f.k}">${f.o.map(o=>`<option value="${o[0]}"${v[f.k]===o[0]?' selected':''}>${o[1]}</option>`).join('')}</select>`;
     if(f.t==='hidden')return'';
-    if(f.t==='seed')return`<button class="btn ghost" type="button" data-seed="${f.k}" style="margin-top:12px;width:100%">↻ ${f.l} (${v[f.k]})</button>`;
+    if(f.t==='points')return`<label>${f.l}</label><div class="pts">${(v[f.k]||[]).map((p,i)=>`<div class="pt"><span class="pn">${i+1}</span><input type="text" data-pt="${i}" data-c="0" value="${esc(p[0])}" placeholder="العنوان"><input type="text" data-pt="${i}" data-c="1" value="${esc(p[1])}" placeholder="الرقم" inputmode="decimal" style="direction:ltr;text-align:left"><button type="button" class="ptx" data-del="${i}" title="حذف">×</button></div>`).join('')}</div><button type="button" class="btn2 ghost" id="addPt" style="width:100%;margin-top:8px">+ إضافة نقطة</button>`;
+    if(f.t==='seed')return`<button class="btn2 ghost" type="button" data-seed="${f.k}" style="margin-top:12px;width:100%">↻ ${f.l} (${v[f.k]})</button>`;
     return`<label>${f.l}</label><input type="text" data-k="${f.k}" value="${esc(v[f.k])}">`;
   }).join('')+'<div class="hint warn" id="warn"></div>';
+  const P=t.fields.find(f=>f.t==='points');
+  if(P){const arr=()=>v[P.k]=(v[P.k]||[]).map(x=>x.slice());
+    $('fields').querySelectorAll('[data-pt]').forEach(i=>i.oninput=()=>{const a=arr();a[+i.dataset.pt][+i.dataset.c]=i.dataset.c==='1'?i.value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace('٫','.'):i.value;save();rebuild()});
+    $('fields').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{const a=arr();a.splice(+b.dataset.del,1);save();fields();rebuild(true)});
+    $('addPt').onclick=()=>{const a=arr();const last=a[a.length-1];a.push(['نقطة '+(a.length+1),last?+last[1]:0]);save();fields();rebuild(true);const ins=$('fields').querySelectorAll('[data-c="0"]');ins[ins.length-1].select()};}
   $('fields').querySelectorAll('[data-seed]').forEach(b=>b.onclick=()=>{v[b.dataset.seed]=(+v[b.dataset.seed]||1)+1;save();fields();rebuild(true)});
   $('fields').querySelectorAll('[data-k]').forEach(i=>i.oninput=i.onchange=()=>{v[i.dataset.k]=i.type==='checkbox'?i.checked:i.value;save();rebuild()});
 }
@@ -663,9 +890,10 @@ function tick(now){
   }
   last=now;requestAnimationFrame(tick);
 }
-$('play').onclick=()=>{state.playing=!state.playing;$('play').textContent=state.playing?'❚❚':'►';syncVideo()};
+const playIco=()=>{$('play').innerHTML=`<svg class="i s"><use href="#i-${state.playing?'pause':'play'}"/></svg>`};
+$('play').onclick=()=>{state.playing=!state.playing;playIco();syncVideo()};
 $('restart').onclick=()=>{state.t=0;syncVideo()};
-$('scrub').oninput=e=>{state.playing=false;$('play').textContent='►';state.t=e.target.value/1000*state.scene.dur;syncVideo();draw()};
+$('scrub').oninput=e=>{state.playing=false;playIco();state.t=e.target.value/1000*state.scene.dur;syncVideo();draw()};
 ['kashida','max','lastLine'].forEach(id=>$(id).oninput=()=>{$('maxv').textContent=$('max').value;rebuild()});
 ['shade','guides'].forEach(id=>$(id).onchange=()=>{if(!state.playing)draw()});
 
@@ -695,7 +923,7 @@ $('expVideo').onclick=async()=>{
   const types=['video/mp4;codecs=avc1.640028','video/mp4','video/webm;codecs=vp9','video/webm'];
   const type=types.find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t));
   if(!type){status('المتصفح ده مش بيدعم تسجيل الفيديو — جرّب Chrome');return}
-  busy(true);rendering=true;state.playing=false;$('play').textContent='►';
+  busy(true);rendering=true;state.playing=false;playIco();
   const stream=cv.captureStream(60), rec=new MediaRecorder(stream,{mimeType:type,videoBitsPerSecond:16e6}), chunks=[];
   rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
   const done=new Promise(r=>rec.onstop=r);
@@ -709,7 +937,7 @@ $('expVideo').onclick=async()=>{
 };
 function seek(v,t){return new Promise(r=>{if(Math.abs(v.currentTime-t)<0.001)return r();v.onseeked=()=>r();v.currentTime=t})}
 $('expSeq').onclick=async()=>{
-  busy(true);rendering=true;state.playing=false;$('play').textContent='►';
+  busy(true);rendering=true;state.playing=false;playIco();
   const fps=+$('fps').value, alpha=$('alpha').checked, dur=state.scene.dur, n=Math.ceil(dur*fps);
   const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
   const zip=new MiniZip(), m=state.media;
