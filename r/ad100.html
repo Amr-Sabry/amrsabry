@@ -7,7 +7,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="AD100 × Aroma — Projection Wall Previews">
 <meta property="og:description" content="Live motion previews for the 4.8 × 2.8 m projection wall. Updated 06 Dec 2026, 18:25 GST.">
-<meta property="og:image" content="https://aromahub.studio/r/ad100/preview-202612080250.jpg">
+<meta property="og:image" content="https://aromahub.studio/r/ad100/preview-202612081330.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:url" content="https://aromahub.studio/ad100">
@@ -2939,9 +2939,10 @@ void main(){ float d=length(gl_PointCoord-0.5)*2.0; float soft=exp(-d*d*2.2)*(1.
 
 /* ---- names : one size for everyone, scattered freely with even breathing room (no columns, no overlaps).
         Each one lights up when a light passes near it ---- */
-const NAME={size:21,x0:0.035,x1:0.968,y0:0.075,y1:0.905,gx:24,gy:15, keep:[125,425,570,716], keepB:[612,380,1308,758], star:/^mohamed\s+fares$/i};   // keep = the logo's area (A : on the left · B : in the centre)
+const NAME={size:21,x0:0.035,x1:0.968,y0:0.075,y1:0.905,gx:24,gy:15, keep:[125,425,570,716], keepB:[655,388,1265,716], star:/^(studio\s+ko|mohamed\s+fares)$/i};   // keep = the logo's area (A : on the left · B : in the centre)
 let OPT='A'; try{ if(localStorage.getItem('ad100_opt')==='B') OPT='B'; }catch(e){}
-let FLY=true; try{ if(localStorage.getItem('ad100_fly')==='0') FLY=false; }catch(e){}   // names travel across the wall while they arrive
+OPT='B';                                  // approved : the logo stays in the centre
+let FLY=false;   // names travel across the wall while they arrive
 let ITEMS=[], COLS=[];
 function build(){
   ITEMS=[]; const n=NAMES.length, size=NAME.size, FONT=s=>`500 ${s}px "Geograph Brand", "IBM Plex Sans", sans-serif`, maxW=W*0.44, LS=0.035;   // the client's typeface ; names keep the spelling and capitals they were given
@@ -2959,7 +2960,7 @@ function build(){
         if(hit) continue; found++; const sc=Math.min(md,160)+rnd()*26; if(sc>bs){ bs=sc; best={x,y}; } }
       if(!best){ ok=false; break; } placed.push({...it,x:best.x,y:best.y}); }
     if(ok) break; gx*=0.86; gy=Math.max(11.5,gy*0.93); }
-  { const K=OPT==='B'?NAME.keepB:NAME.keep; for(const q of list) if(q.star) placed.push({...q,x:(K[0]+K[2])/2-q.tw/2,y:K[3]-40}); }   // the featured name : always under the logo
+  { const K=OPT==='B'?NAME.keepB:NAME.keep, st=list.filter(q=>q.star).sort((a,b)=>/ko/i.test(a.name)?1:-1), gap=64, tot=st.reduce((s,q)=>s+q.tw,0)+gap*(st.length-1); let x=(K[0]+K[2])/2-tot/2; for(const q of st){ placed.push({...q,x,y:K[3]-40}); x+=q.tw+gap; } }   // the featured name : always under the logo
   const rnd=rng(77);
   for(const it of placed){ const {name,size:s,tw,x,y,star}=it, font=FONT(s), pad=Math.ceil(s*1.4);
     const mkS=(glow)=>{ const k=mk(Math.ceil(tw+pad*2),Math.ceil(s*1.5+pad*2)), c=k.getContext('2d'); c.font=font; c.textBaseline='middle'; try{ c.letterSpacing=(s*LS)+'px'; }catch(e){}
@@ -2978,7 +2979,10 @@ function build(){
         for(let c=0;c<40&&!ok;c++){ a=rnd()*TAU; cu=(rnd()*2-1)*1.5; d=380+560*rnd(); ok=clear(a,cu,d,wa*1.5+26); }
         if(!ok){ a=Math.atan2(y-(K[1]+K[3])/2, x+tw/2-(K[0]+K[2])/2); cu=0; d=520; wa=0; }
         return {va:a,vc:cu,vd:d,wa}; })()});
-    { const q=ITEMS[ITEMS.length-1]; q.rx=210+170*(0.5+0.5*Math.sin(q.p1*7.3)); q.ry=140+120*(0.5+0.5*Math.sin(q.p2*5.1)); if(star) q.star=true; } }                                                          // how it glows and dims
+    { const q=ITEMS[ITEMS.length-1]; q.rx=210+170*(0.5+0.5*Math.sin(q.p1*7.3)); q.ry=140+120*(0.5+0.5*Math.sin(q.p2*5.1)); if(star) q.star=true;
+      q.rev=23.5+3.0*rnd(); q.pd=0.4; q.inD=2.2+0.8*rnd(); q.out+=1.5; q.bs=[0,1,2,3].map(r=>6.3+4.4*r+2.6*rnd()); q.bh=[0,1,2,3].map(()=>0.8+0.8*rnd()); } }
+  // before it settles, each name glows softly and fades in four other places, one after another, like a reshuffle (places that belong to names of about its own length), then comes up in its own place
+  { const ord=ITEMS.map((q,i)=>i).sort((a,b)=>ITEMS[b].w-ITEMS[a].w), r2=rng(31); for(const key of ['s0','s1','s2','s3']){ for(let c=0;c<ord.length;c+=8){ const ch=ord.slice(c,c+8), sh=ch.slice(); for(let i=sh.length-1;i>0;i--){ const j=Math.floor(r2()*(i+1)); [sh[i],sh[j]]=[sh[j],sh[i]]; } ch.forEach((ii,k)=>{ const s=ITEMS[sh[k]]; ITEMS[ii][key]=[s.x+s.w/2-ITEMS[ii].w/2, s.y]; }); } } }                                                          // how it glows and dims
   COLS=[];                                   // the name lists on glass columns were dropped : the scattered names carry the whole piece
   if(PT) PT.fill(ITEMS);
 }
@@ -3076,14 +3080,15 @@ function frame(t){
   g.globalAlpha=0.9*lum; g.fillStyle=bg; g.fillRect(0,0,W,H);
   g.globalCompositeOperation='lighter';
   wrap(G3, 26*cyc(t,1), 0.42*amb); wrap(G2, -34*cyc(t,1,0.6), 0.24*amb);
-  for(const it of ITEMS){ const k=t-it.rev; if(k<-it.pd) continue; const o=1-ss(it.out,it.out+it.outD,t); if(o<=0) continue;
+  for(const it of ITEMS){ if(it.s0){ for(let r=0;r<4;r++){ const bs=it.bs[r], bh=it.bh[r], sp=it['s'+r], a=ss(bs,bs+1.5,t)*(1-ss(bs+1.5+bh,bs+3.0+bh,t)); if(a>0.004){ g.globalAlpha=clamp(it.dim*0.95*a); g.drawImage(it.a,sp[0]-it.pad,sp[1]-it.a.height/2); g.globalAlpha=clamp(0.22*a); g.drawImage(it.b,sp[0]-it.pad,sp[1]-it.a.height/2); } } }
+    const k=t-it.rev; if(k<-it.pd) continue; const o=1-ss(it.out,it.out+it.outD,t); if(o<=0) continue;
     // a name drifts a little only while it is arriving ; once it has settled it stands perfectly still and its light is steady (the glass and the aura keep moving around it)
     const fa=1-ss(it.rev+it.inD*0.2,it.rev+it.inD+0.2,t), dx=fa*it.fx*(Math.sin(TAU*it.n1*t/L+it.p1)+0.35*Math.sin(TAU*it.n3*t/L+it.p2)), dy=fa*it.fy*(Math.sin(TAU*it.n2*t/L+it.p2)+0.35*Math.sin(TAU*(it.n3+2)*t/L+it.p1));
     const kk=Math.max(0,k), i=ss(0,it.inD,kk), fl=Math.exp(-kk/3.4)*ss(0,1.8,kk), tu=clamp((t-(it.rev-it.pd))/(it.pd+it.inD)), te=FLY?Math.pow(1-tu,2.2):0, P=place(it,t,te,dx,dy), sx=P[0]-it.pad, sy=P[1]-it.a.height/2;
     const u=clamp((k+it.pd)/it.pd), F=0.5-0.5*Math.cos(TAU*0.30*(k+it.pd)), pre=(FLY?Math.pow(u,0.45)*(0.50+0.50*F):Math.pow(u,1.2)*(0.22+0.78*F))*(1-i)*(OPT==='B'?1:ss(7.6,9.2,t));
     g.globalAlpha=clamp((it.dim*0.80*pre+(it.dim*1.18+(1-it.dim)*fl*0.45)*i)*o); g.drawImage(it.a,sx,sy);
     const gl=clamp(fl*0.55+0.16*i+0.16*pre*F)*o; if(gl>0.01){ g.globalAlpha=gl; g.drawImage(it.b,sx,sy); } }
-  { const m=OPT==='B'?0:ss(5.0,7.6,t)*(1-ss(71.0,74.2,t)), sB=0.85, sS=350/LOGO_W, sc=sB+(sS-sB)*m, lw=logoSprite.width*sc, lh=logoSprite.height*sc;   // m : 0 = centre, 1 = its place on the left
+  { const m=OPT==='B'?0:ss(5.0,7.6,t)*(1-ss(71.0,74.2,t)), sB=0.68, sS=350/LOGO_W, sc=sB+(sS-sB)*m, lw=logoSprite.width*sc, lh=logoSprite.height*sc;   // m : 0 = centre, 1 = its place on the left
     const xB=W/2-logoSprite.width*sB/2, xS=W*0.055+60-120*sS, x=xB+(xS-xB)*m, y=H*0.47-lh/2;
     g.globalAlpha=0.93+0.07*cyc(t,6); g.drawImage(logoSprite,x,y,lw,lh); }
   rg_.setTransform(1,0,0,1,0,0); rg_.globalCompositeOperation='source-over'; rg_.clearRect(0,0,W,H); rg_.globalCompositeOperation='lighter';
@@ -3121,7 +3126,7 @@ requestAnimationFrame(tick);
 const optA=document.getElementById('n_optA'), optB=document.getElementById('n_optB');
 function setOpt(o){ OPT=o==='B'?'B':'A'; try{ localStorage.setItem('ad100_opt',OPT); }catch(e){} for(const [b,on] of [[optA,OPT==='A'],[optB,OPT==='B']]){ b.style.borderColor=on?'#F6A268':''; b.style.color=on?'#F6A268':''; b.style.opacity=on?'1':'0.6'; } build(); }
 optA.onclick=()=>setOpt('A'); optB.onclick=()=>setOpt('B'); window.setOpt=setOpt; setOpt(OPT);
-{ const fb=document.getElementById('n_fly'); const setFly=v=>{ FLY=!!v; try{ localStorage.setItem('ad100_fly',FLY?'1':'0'); }catch(e){} fb.style.borderColor=FLY?'#F6A268':''; fb.style.color=FLY?'#F6A268':''; fb.style.opacity=FLY?'1':'0.6'; fb.textContent='↕ Names roam: '+(FLY?'ON':'OFF'); }; fb.onclick=()=>setFly(!FLY); window.setFly=setFly; setFly(FLY); }
+{ const fb=document.getElementById('n_fly'); const setFly=v=>{ FLY=!!v; try{ localStorage.setItem('ad100_fly',FLY?'1':'0'); }catch(e){} fb.style.borderColor=FLY?'#F6A268':''; fb.style.color=FLY?'#F6A268':''; fb.style.opacity=FLY?'1':'0.6'; fb.textContent='↕ Names roam: '+(FLY?'ON':'OFF'); }; fb.onclick=()=>setFly(!FLY); window.setFly=setFly; setFly(FLY); fb.style.display='none'; optA.style.display='none'; optB.style.display='none'; }
 const iorS=document.getElementById('n_ior'), iorV=document.getElementById('n_iorv'); iorS.value=IOR; iorV.textContent=IOR.toFixed(2);
 iorS.oninput=()=>{ IOR=+iorS.value; iorV.textContent=IOR.toFixed(2); try{ localStorage.setItem('ad100_ior',String(IOR)); }catch(e){} };
 const panel=document.getElementById('n_panel'), ta=document.getElementById('n_text'), cnt=document.getElementById('n_count');
