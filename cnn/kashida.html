@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CNNBA · الضبط بالكشيدة</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/cnn/img/favicon.png">
+<style>
+@font-face{font-family:"DIN";src:url(/cnn/fonts/din-Light.woff2) format("woff2");font-weight:300;font-display:block}
+@font-face{font-family:"DIN";src:url(/cnn/fonts/din-SmReg.woff2) format("woff2");font-weight:400;font-display:block}
+@font-face{font-family:"DIN";src:url(/cnn/fonts/din-Demi.woff2) format("woff2");font-weight:600;font-display:block}
+@font-face{font-family:"DIN";src:url(/cnn/fonts/din-Bold.woff2) format("woff2");font-weight:700;font-display:block}
+@font-face{font-family:"DIN";src:url(/cnn/fonts/din-Black.woff2) format("woff2");font-weight:900;font-display:block}
+:root{--midnight:#050F18;--deep:#0A1826;--paper:#F5F2EA;--teal:#00AFAF;--red:#CC0000;--line:rgba(245,242,234,.12);--mute:rgba(245,242,234,.6)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--midnight);color:var(--paper);font-family:DIN,system-ui,sans-serif;font-size:15px}
+header{display:flex;align-items:center;gap:18px;padding:14px 22px;border-bottom:1px solid var(--line)}
+header img{height:22px}
+header h1{font-size:17px;font-weight:600;margin:0;flex:1}
+header nav a{font-size:14px;text-decoration:none;border:1px solid var(--line);padding:6px 12px;border-radius:99px;color:var(--paper)}
+header nav a:hover{border-color:var(--teal);color:var(--teal)}
+.wrap{max-width:1500px;margin:0 auto;padding:22px}
+.intro{max-width:860px;color:var(--mute);line-height:1.7;margin:0 0 18px}
+.intro b{color:var(--paper)}
+.controls{display:grid;grid-template-columns:2fr repeat(5,1fr);gap:16px;align-items:end;background:rgba(245,242,234,.03);border:1px solid var(--line);border-radius:12px;padding:16px}
+label{display:block;font-size:12.5px;color:var(--mute);margin-bottom:6px}
+textarea,select{width:100%;background:rgba(245,242,234,.05);border:1px solid var(--line);border-radius:8px;color:var(--paper);font:inherit;font-size:15px;padding:9px 11px}
+textarea{min-height:96px;line-height:1.6;resize:vertical;direction:rtl}
+input[type=range]{width:100%;accent-color:var(--teal)}
+.chk{display:flex;gap:8px;align-items:center;font-size:13.5px;color:var(--paper);margin:6px 0;cursor:pointer}
+.chk input{accent-color:var(--teal)}
+.panels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px}
+.panel{background:rgba(245,242,234,.03);border:1px solid var(--line);border-radius:12px;padding:16px;overflow:hidden}
+.panel.best{border-color:var(--teal);background:rgba(0,175,175,.06)}
+.panel h3{margin:0 0 4px;font-size:15px;font-weight:700}
+.panel .sub{font-size:12px;color:var(--mute);margin-bottom:14px;line-height:1.5}
+.panel.best h3{color:var(--teal)}
+.col{position:relative;margin-right:0;border-right:2px solid var(--red);border-left:2px solid var(--red);padding:0;direction:rtl}
+.col.dark{background:var(--deep)}
+.col div{white-space:nowrap}
+.k{color:var(--teal)}
+.hl .k{background:rgba(0,175,175,.22);color:#5fe3e3}
+.css{text-align:justify;text-align-last:right;white-space:normal}
+.css div{white-space:normal}
+.stats{font-size:12.5px;color:var(--mute);margin-top:12px;line-height:1.7}
+.stats b{color:var(--paper);font-weight:600}
+.btn{background:var(--teal);color:#021014;border:0;border-radius:8px;padding:9px 14px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;margin-top:12px}
+.btn.ghost{background:transparent;color:var(--paper);border:1px solid var(--line);font-weight:400}
+.rules{margin-top:26px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.rule{border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:13px;line-height:1.6;color:var(--mute)}
+.rule b{display:block;color:var(--paper);font-size:14px;margin-bottom:4px}
+.rule .ex{font-size:26px;color:var(--paper);margin:6px 0 0}
+.rule .ex .k{color:var(--teal)}
+@media (max-width:1100px){.panels{grid-template-columns:1fr}.controls{grid-template-columns:1fr 1fr}.controls>:first-child{grid-column:1/-1}.rules{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header>
+  <img src="/cnn/img/cnnba-logo-dark.png" alt="CNN Business Arabic">
+  <h1>الضبط بالكشيدة · Kashida Justification</h1>
+  <nav><a href="/cnn/motion">← مولّد قوالب الموشن</a></nav>
+</header>
+<div class="wrap">
+  <p class="intro">المتصفحات وأغلب برامج الفيديو لما تعمل <b>Justify</b> للعربي بتوسّع المسافات بين الكلمات، فيظهر «أنهار» بيضاء في النص. الأداة دي بتضبط السطر زي الخطاط: بتمدّ الحروف بالكشيدة <b>(ـ)</b> في الوصلات المسموح بيها في خط <b>URW DIN Arabic</b>، والباقي الصغير اللي أقل من كشيدة واحدة بيتوزع على المسافات. قارن الأعمدة التلاتة.</p>
+
+  <div class="controls">
+    <div><label>النص</label><textarea id="text">واصلت الأسواق العالمية تفاعلها مع المستجدات الاقتصادية والمالية، في وقت تتجه فيه الأنظار إلى أداء الشركات الكبرى خلال موسم الإعلان عن النتائج الفصلية. وسجلت مؤشرات الأسهم في الخليج مكاسب محدودة مع تحسن شهية المستثمرين للمخاطرة، بينما استقرت أسعار النفط قرب أعلى مستوياتها في أسبوعين وسط توقعات بتباطؤ نمو المعروض.</textarea></div>
+    <div><label>عرض العمود: <b id="wv"></b></label><input type="range" id="w" min="220" max="520" value="340"></div>
+    <div><label>حجم الخط: <b id="sv"></b></label><input type="range" id="s" min="16" max="48" value="24">
+      <label style="margin-top:10px">الوزن</label><select id="wt"><option value="300">Light</option><option value="400" selected>Regular</option><option value="600">Demi</option><option value="700">Bold</option><option value="900">Black</option></select></div>
+    <div><label>أقصى كشيدة في الوصلة: <b id="mv"></b></label><input type="range" id="m" min="1" max="8" value="3">
+      <label style="margin-top:10px">السطر الأخير</label><select id="last"><option value="never">على اليمين</option><option value="auto">تلقائي (٧٠٪)</option><option value="always">يتضبط</option></select></div>
+    <div><label>ارتفاع السطر: <b id="lv"></b></label><input type="range" id="lh" min="120" max="220" value="170">
+      <label class="chk" style="margin-top:10px"><input type="checkbox" id="hl" checked> تلوين الكشيدات</label>
+      <label class="chk"><input type="checkbox" id="dark" checked> خلفية Deep Navy</label></div>
+    <div><label class="chk"><input type="checkbox" id="second" checked> وصلة تانية في الكلمات الطويلة</label>
+      <button class="btn" id="copy">نسخ النص بالكشيدة</button><div class="stats" id="copied"></div></div>
+  </div>
+
+  <div class="panels">
+    <div class="panel"><h3>١ · محاذاة يمين</h3><div class="sub">بدون ضبط — الطرف الشمال غير منتظم.</div><div class="col" id="p1"></div></div>
+    <div class="panel"><h3>٢ · Justify بالمسافات (المتصفح / أغلب البرامج)</h3><div class="sub">السطر بيتملى بتوسيع المسافات بين الكلمات.</div><div class="col css" id="p2"></div><div class="stats" id="s2"></div></div>
+    <div class="panel best"><h3>٣ · Justify بالكشيدة (أداتنا)</h3><div class="sub">السطر بيتملى بمدّ الحروف، والمسافات تفضل شبه طبيعية.</div><div class="col" id="p3"></div><div class="stats" id="s3"></div></div>
+  </div>
+
+  <div class="rules">
+    <div class="rule"><b>١ · بعد السين والصاد</b>أول اختيار: بعد س ش ص ض.<div class="ex">ســلام · مصـرف</div></div>
+    <div class="rule"><b>٢ · قبل الأحرف الأخيرة</b>قبل ة ه د في آخر الكلمة، ثم قبل ا ط ل ك، ثم قبل و ر ع ق ف م.<div class="ex">شركـة · مالـية</div></div>
+    <div class="rule"><b>٣ · الوصلات الوسطى</b>بين حرفين متصلين في وسط الكلمة، وآخر اختيار قبل ي ن ب في الآخر.<div class="ex">المستـثمرين</div></div>
+    <div class="rule"><b>ممنوع</b>لا كشيدة بعد حرف لا يتصل بما بعده (ا د ذ ر ز و)، ولا داخل «لا»، ولا في كلمة من حرف واحد. كشيدة واحدة لكل كلمة بالتوزيع، وحد أقصى للوصلة.<div class="ex">لا · رد · وزارة</div></div>
+  </div>
+</div>
+<script src="/cnn/lib/kashida.js"></script>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const mc=document.createElement('canvas').getContext('2d');
+const esc=s=>s.replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m]));
+let lastText='';
+function run(){
+  const w=+$('w').value, s=+$('s').value, wt=$('wt').value, lh=+$('lh').value/100;
+  $('wv').textContent=w+'px';$('sv').textContent=s+'px';$('mv').textContent=$('m').value;$('lv').textContent=lh.toFixed(2);
+  mc.font=`${wt} ${s}px DIN`;mc.direction='rtl';
+  const measure=t=>mc.measureText(t).width;
+  const opt={measure,width:w,maxPerSite:+$('m').value,lastLine:$('last').value,everyLine:false,second:$('second').checked};
+  const K=Kashida.layout($('text').value,opt);
+  const N=Kashida.layout($('text').value,{...opt,mode:'none'});
+  const S=Kashida.layout($('text').value,{...opt,mode:'space'});
+  const style=`font:${wt} ${s}px/${lh} DIN;width:${w}px`;
+  [$('p1'),$('p2'),$('p3')].forEach(p=>{p.style.cssText=style;p.classList.toggle('dark',$('dark').checked)});
+  $('p1').innerHTML=N.lines.map(l=>`<div>${esc(l.text)}</div>`).join('');
+  $('p2').innerHTML=$('text').value.split('\n').map(p=>`<div>${esc(p)}</div>`).join('');
+  const hl=$('hl').checked; $('p3').classList.toggle('hl',hl);
+  $('p3').innerHTML=K.lines.map(l=>{
+    const html=hl?esc(l.text).replace(/ـ+/g,m=>`<span class="k">${m}</span>`):esc(l.text);
+    return `<div style="word-spacing:${l.extra.toFixed(2)}px">${html}</div>`}).join('');
+  const sp=measure(' ');
+  const maxS=Math.max(0,...S.lines.map(l=>l.extra)), maxK=Math.max(0,...K.lines.map(l=>l.extra));
+  $('s2').innerHTML=`أكبر مسافة بين كلمتين: <b>${(sp+maxS).toFixed(1)}px</b> (${((sp+maxS)/sp).toFixed(1)}× المسافة الطبيعية)`;
+  $('s3').innerHTML=`كشيدات مضافة: <b>${K.kashidas}</b> · عرض الكشيدة: <b>${K.unit.toFixed(1)}px</b><br>أكبر مسافة بين كلمتين: <b>${(sp+maxK).toFixed(1)}px</b> (${((sp+maxK)/sp).toFixed(1)}× المسافة الطبيعية)`;
+  lastText=K.lines.map(l=>l.text).join('\n');
+}
+['text','w','s','wt','m','last','lh','hl','dark','second'].forEach(id=>{$(id).addEventListener('input',run);$(id).addEventListener('change',run)});
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(lastText);$('copied').textContent='اتنسخ — الأسطر مكسورة زي ما هي بالكشيدة'}catch(e){$('copied').textContent=e.message}};
+Promise.all([300,400,600,700,900].map(w=>document.fonts.load(`${w} 24px DIN`,'أبجد'))).then(run);
+window.__run=run;
+})();
+</script>
+</body>
+</html>
