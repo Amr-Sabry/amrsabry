@@ -135,40 +135,49 @@
      "previews": [
       {
        "type": "image",
-       "src": "/cnn/media/business-dna/logo-v1-summary.jpg",
-       "caption": "Logo concepts v1 · three routes, C recommended"
+       "src": "/cnn/media/business-dna/logo-v2-p1.jpg",
+       "caption": "Logo v2 · Every business has a code"
       },
       {
        "type": "image",
-       "src": "/cnn/media/business-dna/logo-v1-route-a.jpg",
-       "caption": "Route A · Decoded"
+       "src": "/cnn/media/business-dna/logo-v2-p2.jpg",
+       "caption": "Concept · base pairs that spell DNA"
       },
       {
        "type": "image",
-       "src": "/cnn/media/business-dna/logo-v1-route-b.jpg",
-       "caption": "Route B · Paper Cut"
+       "src": "/cnn/media/business-dna/logo-v2-p3.jpg",
+       "caption": "Construction · one unit, one grid"
       },
       {
        "type": "image",
-       "src": "/cnn/media/business-dna/logo-v1-route-c.jpg",
-       "caption": "Route C · The Code (recommended)"
+       "src": "/cnn/media/business-dna/logo-v2-p5.jpg",
+       "caption": "Variants and minimum sizes"
       },
       {
        "type": "image",
-       "src": "/cnn/media/business-dna/logo-v1-lockup.jpg",
-       "caption": "CNNBA sub-brand lockup (fixed by Brand DNA p.13)"
+       "src": "/cnn/media/business-dna/logo-v2-p6.jpg",
+       "caption": "System · a code for every company"
+      },
+      {
+       "type": "image",
+       "src": "/cnn/media/business-dna/logo-v2-p7.jpg",
+       "caption": "CNNBA sub-brand lockup"
       }
      ],
      "icon": "fingerprint",
      "files": [
       {
-       "label": "Logo concepts v1 (PDF)",
-       "src": "/cnn/media/business-dna/business-dna-logo-concepts-v1.pdf"
+       "label": "Logo v2 presentation (PDF)",
+       "src": "/cnn/media/business-dna/business-dna-logo-v2.pdf"
+      },
+      {
+       "label": "Master artwork (SVG, ZIP)",
+       "src": "/cnn/media/business-dna/business-dna-logo-v2-svg.zip"
       }
      ],
      "notes": [
-      "v1 presents three routes for discussion, all in URW DIN Arabic with the Orange family. Route C is recommended: each episode carries its own bar sequence derived from the company's figures.",
-      "Once a route is selected, it will be developed into final artwork."
+      "v2 replaces the three v1 routes with one concept: the band under DNA is a sequence of base pairs that encodes the word DNA, built on a unit of one fourteenth of the cap height.",
+      "The same rule generates a unique band for every company featured, so the identity extends to each episode without new design."
      ]
     },
     {
@@ -251,39 +260,30 @@
      "format": "MOV ProRes 4444 · MP4",
      "ratio": "9/16",
      "due": "2027-01-08",
-     "status": "in-progress",
+     "status": "review",
      "previews": [
       {
        "type": "video",
-       "src": "/cnn/media/business-dna/business-dna-sting-v1.mp4",
-       "poster": "/cnn/media/business-dna/sting-v1-poster.jpg",
-       "caption": "Sting v1 · Cut-out Collapse (logo: Route B labels with Route C code)"
+       "src": "/cnn/media/business-dna/business-dna-sting-v2.mp4",
+       "poster": "/cnn/media/business-dna/sting-v2-poster.jpg",
+       "caption": "Sting v2 · collage to code (5.6 s, 1080×1920)"
       },
       {
        "type": "image",
-       "src": "/cnn/media/business-dna/motion-idea-v1-p1.jpg",
-       "caption": "Brand motion idea · Cut-out Collapse (rules)"
-      },
-      {
-       "type": "image",
-       "src": "/cnn/media/business-dna/motion-idea-v1-p2.jpg",
-       "caption": "Applied to the show sting · keyframes"
+       "src": "/cnn/media/business-dna/logo-v2-p8.jpg",
+       "caption": "Sting keyframes and timing"
       }
      ],
      "icon": "clapperboard",
      "files": [
       {
-       "label": "Motion idea v1 (PDF)",
-       "src": "/cnn/media/business-dna/business-dna-motion-idea-v1.pdf"
-      },
-      {
-       "label": "Sting v1 (MP4)",
-       "src": "/cnn/media/business-dna/business-dna-sting-v1.mp4"
+       "label": "Sting v2 (MP4)",
+       "src": "/cnn/media/business-dna/business-dna-sting-v2.mp4"
       }
      ],
      "notes": [
-      "Motion direction: the cut-out collage collapses, rotates as a single block and unfolds into the next composition, animated at 12 fps.",
-      "v1 is a motion test using graphic cut-outs. Photographic cut-outs will be sourced per episode from B-roll and archive material."
+      "v2 follows the CNNBA Reveal: masked slide and wipe from the right, 0.30 s per element, 2-frame stagger, ease-out with no overshoot. No fade, scale, bounce or spin.",
+      "The episode collage collapses into twelve rungs, which close into the band that spells DNA."
      ]
     },
     {
