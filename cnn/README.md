@@ -62,3 +62,15 @@ CNN Pulse Red `#CC0000` only for the logo and the solid accent line, URW DIN Ara
 Each show gets one secondary-palette family (shown as the color band on its card).
 
 The page is `noindex` and not linked from the homepage; anyone with the URL can open it.
+
+
+## Shared header + latest-update bar (every /cnn page)
+
+- Component: `cnn/nav.css` + `cnn/nav.js` (generated from `cnn/_build/nav.src.js` by the build, which inlines all icons).
+- Include on any page: `<link rel="stylesheet" href="/cnn/nav.css"><script src="/cnn/nav.js" defer></script>`
+  (the build injects it into `<!--HEADER--><!--/HEADER-->` in the tool pages, and the program pages get it from the template).
+- **Tabs**: `cnn/nav.json`. Add a tab whenever a new section ships.
+- **Updates**: `cnn/updates.json`, newest first. **Every thread adds one entry per shipped change**
+  (`at` ISO time with +04:00, `page` link, `pageLabel`, `type` new/update/review/fix, `icon`, `title`, `detail`).
+  Both files are fetched live, so no rebuild is needed unless you use a new icon.
+- House rule from Amr: every new /cnn page uses the bento tiles (`cnn/app.css`) and Lucide icons as its visual language.

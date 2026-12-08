@@ -163,6 +163,25 @@ def save_og(name, img, key):
 # ---------- pages ----------
 tpl = open(os.path.join(BUILD, "template.html"), encoding="utf-8").read()
 SPRITE = sprite()
+
+# ---------- shared header (cnn/nav.js) ----------
+def nav_js():
+    """Inline every icon in cnn/_build/icons as #ni-<name> symbols so tabs and updates can use any of them."""
+    syms = []
+    for f in sorted(os.listdir(os.path.join(BUILD, "icons"))):
+        if f.endswith(".svg"):
+            body = re.sub(r"^.*?<svg[^>]*>|</svg>\s*$", "", open(os.path.join(BUILD, "icons", f)).read(), flags=re.S)
+            syms.append(f'<symbol id="ni-{f[:-4]}" viewBox="0 0 24 24">{re.sub(r"\s+", " ", body).strip()}</symbol>')
+    src = open(os.path.join(BUILD, "nav.src.js"), encoding="utf-8").read().replace("__SPRITE__", "".join(syms))
+    open(os.path.join(CNN, "nav.js"), "w", encoding="utf-8").write(src)
+    for j in ("nav.json", "updates.json"):
+        doc = json.load(open(os.path.join(CNN, j), encoding="utf-8"))
+        names = [t.get("icon") for t in doc.get("tabs", [])] + [u.get("icon") for u in doc.get("updates", [])]
+        miss = [n for n in names if n and not os.path.exists(os.path.join(BUILD, "icons", n + ".svg"))]
+        if miss: sys.exit(f"cnn/{j}: missing icons {miss} (copy from lucide-static into cnn/_build/icons)")
+    print("wrote cnn/nav.js")
+nav_js()
+NAV_TAGS = '<link rel="stylesheet" href="/cnn/nav.css"><script src="/cnn/nav.js" defer></script>'
 V = hashlib.md5((open(os.path.join(CNN, "app.css"), "rb").read() + open(os.path.join(CNN, "app.js"), "rb").read())).hexdigest()[:8]
 
 
@@ -281,3 +300,13 @@ for t in TOOLS:
         src = OG_RE.sub(lambda m: block, src)
     open(fp, "w", encoding="utf-8").write(src)
     print("wrote", t["file"], "->", og)
+
+
+# Shared header slot in tool pages (motion / kashida): <!--HEADER--><!--/HEADER--> right after <body>.
+for t in TOOLS:
+    fp = os.path.join(ROOT, t["file"])
+    src = open(fp, encoding="utf-8").read()
+    if "<!--HEADER-->" in src:
+        src = re.sub(r"<!--HEADER-->.*?<!--/HEADER-->", lambda m: "<!--HEADER-->" + NAV_TAGS + "<!--/HEADER-->", src, flags=re.S)
+        open(fp, "w", encoding="utf-8").write(src)
+        print("header ->", t["file"])

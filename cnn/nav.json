@@ -1,0 +1,10 @@
+{
+ "_comment": "Tabs of the fixed CNN header on every /cnn page. Add a tab here when a new section ships, then run python3 cnn/_build/build.py. icon = a Lucide icon name present in cnn/_build/icons/.",
+ "tabs": [
+  {"label": "Overview", "href": "/cnn", "icon": "layout-grid"},
+  {"label": "Business DNA", "labelAr": "بزنس DNA", "href": "/cnn/business-dna", "icon": "dna"},
+  {"label": "Money Language", "labelAr": "لغة المال", "href": "/cnn/money-language", "icon": "coins"},
+  {"label": "Motion", "href": "/cnn/motion", "icon": "clapperboard"},
+  {"label": "Kashida", "href": "/cnn/kashida", "icon": "type"}
+ ]
+}
