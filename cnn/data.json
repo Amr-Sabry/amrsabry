@@ -388,9 +388,41 @@
      "format": "Lockup · stacked · avatar",
      "ratio": "1/1",
      "due": "2026-12-20",
-     "status": "upcoming",
-     "previews": [],
-     "icon": "fingerprint"
+     "status": "review",
+     "previews": [
+      {
+       "type": "image",
+       "src": "/cnn/media/money-language/logo-overview.jpg",
+       "caption": "Logo routes v1 · overview, recommendation and two decisions"
+      },
+      {
+       "type": "image",
+       "src": "/cnn/media/money-language/logo-route-a.jpg",
+       "caption": "Route A · Coin Dots (recommended)"
+      },
+      {
+       "type": "image",
+       "src": "/cnn/media/money-language/logo-route-b.jpg",
+       "caption": "Route B · Growth Stems"
+      },
+      {
+       "type": "image",
+       "src": "/cnn/media/money-language/logo-route-c.jpg",
+       "caption": "Route C · Receipt Sticker"
+      }
+     ],
+     "icon": "fingerprint",
+     "files": [
+      {
+       "label": "Logo routes v1 (PDF)",
+       "src": "/cnn/media/money-language/money-language-logo-routes-v1.pdf"
+      }
+     ],
+     "notes": [
+      "Three routes, all in URW DIN Arabic Black, built on the CNNBA sub-brand lockup rule (½x gap, 1¼x name, centered).",
+      "Recommended: Route A, the only one that keeps its idea inside the fixed lockup.",
+      "To confirm: mint carries the show (red only via the CNNBA logo), and whether a customised name is allowed in the lockup slot."
+     ]
     },
     {
      "id": "color-type",
