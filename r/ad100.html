@@ -91,7 +91,7 @@
     </section>
     <section class="tile t-wide" style="grid-column:1/-1">
       <h2>1b · Window Shadows — Wide Wall <span class="tag">Loop 2:00</span> <span class="tag">14.39 × 3.70 m</span></h2>
-      <div class="sub">Drawn entirely in code, in sepia : steady light (windows, a lit panel behind the curtain, slanted bars of light across the middle) and living shadows — trees, vines, ivy and palm fronds with every leaf moving in a simulated wind, a cloth-simulated curtain, birds crossing</div>
+      <div class="sub">Drawn entirely in code, in sepia : steady light (windows, a lit panel behind the curtain, soft light across the middle, a dim glow on the whole wall) and layered living shadows — far canopies, trees, vines, ivy and palm fronds with every leaf moving in a simulated wind — a cloth-simulated curtain, and soft light gliding across like a reflection</div>
       <div class="view" id="vwd" style="aspect-ratio:3840/988"><canvas id="wd_c" width="3840" height="988" style="aspect-ratio:3840/988"></canvas></div>
       <div class="ctl"><input id="wd_scrub" type="range" min="0" max="120" step="0.1" value="0"><span class="clock" id="wd_clock"></span><button data-rec="wd_c" data-scrub="wd_scrub" data-dur="120" data-name="AD100_Window_Shadows_Wide_14.39x3.70_loop">⏺ Render</button><button data-fs="vwd">⛶ Fullscreen</button></div>
     </section>
@@ -2551,6 +2551,8 @@ const wS=t=>samp(Ra,t)/NA, wM=t=>samp(Rb,t)/NB, wQ=t=>samp(Rc,t)/NCc;      // sl
 /* ---- the light : built once, never changes ---- */
 const LIGHT=mk(W,H);
 function archPath(g,x,y,w,h){ const r=w/2; g.beginPath(); g.moveTo(x,y+h); g.lineTo(x,y+r); g.arc(x+r,y+r,r,Math.PI,0); g.lineTo(x+w,y+h); g.closePath(); }
+function rail(g,x,y,w,hh){ g.lineWidth=9; g.beginPath(); g.moveTo(x,y); g.lineTo(x+w,y); g.moveTo(x,y+hh); g.lineTo(x+w,y+hh); g.stroke(); g.lineWidth=5; const n=Math.round(w/46), st=w/n;
+  for(let i=0;i<=n;i++){ const xx=x+i*st; g.beginPath(); g.moveTo(xx,y); g.lineTo(xx,y+hh); g.stroke(); if(i<n){ const cx=xx+st/2, r=st*0.36; g.beginPath(); g.arc(cx,y+hh*0.50-r*0.86,r,0,TAU); g.stroke(); g.beginPath(); g.arc(cx,y+hh*0.50+r*0.86,r,0,TAU); g.stroke(); } } }
 function drawShapes(g){ g.fillStyle=CREAM; g.strokeStyle='#000'; g.lineCap='butt';
   const cut=f=>{ g.save(); g.globalCompositeOperation='destination-out'; f(); g.restore(); };
   // far-left sliver of another window
@@ -2561,32 +2563,28 @@ function drawShapes(g){ g.fillStyle=CREAM; g.strokeStyle='#000'; g.lineCap='butt
   cut(()=>{ g.lineWidth=13; g.beginPath(); g.moveTo(w/2,0); g.lineTo(w/2,h); g.moveTo(0,r); g.lineTo(w,r); g.stroke();
     g.lineWidth=8; for(const x of [w*0.25,w*0.75]){ g.beginPath(); g.moveTo(x,r); g.lineTo(x,h); g.stroke(); } for(const y of [r+(h-r)*0.34,r+(h-r)*0.68]){ g.beginPath(); g.moveTo(0,y); g.lineTo(w,y); g.stroke(); }
     g.beginPath(); g.arc(r,r,r*0.46,Math.PI,0); g.stroke(); for(let k=1;k<6;k++){ const a=Math.PI+k*Math.PI/6; g.beginPath(); g.moveTo(r+Math.cos(a)*r*0.46,r+Math.sin(a)*r*0.46); g.lineTo(r+Math.cos(a)*r,r+Math.sin(a)*r); g.stroke(); }
-    // rail : two bars with a lattice of rings and crosses
-    const y0=h*0.63,y1=h*0.83; g.lineWidth=9; g.beginPath(); g.moveTo(-10,y0); g.lineTo(w+10,y0); g.moveTo(-10,y1); g.lineTo(w+10,y1); g.stroke(); g.lineWidth=5;
-    for(let x=14;x<w;x+=44){ g.beginPath(); g.arc(x+22,(y0+y1)/2,17,0,TAU); g.moveTo(x,y0); g.lineTo(x+44,y1); g.moveTo(x+44,y0); g.lineTo(x,y1); g.stroke(); } });
+    rail(g,-10,h*0.60,w+20,h*0.26); });
   g.restore();
   // narrow strip between the window and the curtain
   g.beginPath(); g.moveTo(900,320); g.lineTo(1040,382); g.lineTo(1040,985); g.lineTo(900,985); g.closePath(); g.fill();
   cut(()=>{ g.lineWidth=8; g.beginPath(); g.moveTo(970,300); g.lineTo(970,985); g.moveTo(890,640); g.lineTo(1050,700); g.stroke(); });
   // lit wall behind the curtain
   g.beginPath(); g.moveTo(1420,985); g.lineTo(1420,360); g.lineTo(1560,210); g.lineTo(1745,60); g.lineTo(1745,985); g.closePath(); g.fill();
-  // slanted bars of light across the middle of the wall
-  g.save(); g.beginPath(); g.rect(1835,36,1000,916); g.clip(); g.translate(2335,500); g.rotate(-0.50);
-  [[-470,84],[-300,128],[-128,70],[28,140],[214,104],[378,76],[520,120]].forEach(([o,hh])=>g.fillRect(-950,o-hh/2,1900,hh)); g.restore();
-  cut(()=>{ let gr=g.createLinearGradient(1835,0,1975,0); gr.addColorStop(0,'rgba(0,0,0,1)'); gr.addColorStop(1,'rgba(0,0,0,0)'); g.fillStyle=gr; g.fillRect(1830,0,150,H);
-    gr=g.createLinearGradient(2835,0,2695,0); gr.addColorStop(0,'rgba(0,0,0,1)'); gr.addColorStop(1,'rgba(0,0,0,0)'); g.fillStyle=gr; g.fillRect(2690,0,150,H);
-    g.fillStyle='#000'; g.lineWidth=7; g.strokeRect(1990,150,690,760); });                      // the outline of a door let into the wall
+  // the middle of the wall : broad, soft-edged light (as if thrown through tall openings), not slats
+  g.save(); g.transform(1,-0.10,-0.16,1,0,0); for(const [x,y,w2,h2] of [[2060,260,330,640],[2470,300,300,600],[2830,330,210,540]]){ g.beginPath(); g.rect(x,y,w2,h2); g.fill(); } g.restore();
   // the upright arched window on the right
   { const x=3060,y=100,w=490,h=832,r=w/2; g.fillStyle=CREAM; archPath(g,x,y,w,h); g.fill();
     cut(()=>{ g.lineWidth=16; g.beginPath(); g.moveTo(x+r,y+r*0.58); g.lineTo(x+r,y+h); g.moveTo(x,y+r); g.lineTo(x+w,y+r); g.stroke();
       g.lineWidth=9; for(const xx of [x+w*0.25,x+w*0.75]){ g.beginPath(); g.moveTo(xx,y+r); g.lineTo(xx,y+h); g.stroke(); } for(let k=1;k<4;k++){ const yy=y+r+(h-r)*k/4; g.beginPath(); g.moveTo(x,yy); g.lineTo(x+w,yy); g.stroke(); }
       g.beginPath(); g.arc(x+r,y+r,r*0.42,Math.PI,0); g.stroke(); g.beginPath(); g.arc(x+r,y+r,r*0.72,Math.PI,0); g.stroke();
-      for(let k=1;k<9;k++){ const a=Math.PI+k*Math.PI/9; g.beginPath(); g.moveTo(x+r+Math.cos(a)*r*0.42,y+r+Math.sin(a)*r*0.42); g.lineTo(x+r+Math.cos(a)*r,y+r+Math.sin(a)*r); g.stroke(); } }); }
+      for(let k=1;k<9;k++){ const a=Math.PI+k*Math.PI/9; g.beginPath(); g.moveTo(x+r+Math.cos(a)*r*0.42,y+r+Math.sin(a)*r*0.42); g.lineTo(x+r+Math.cos(a)*r,y+r+Math.sin(a)*r); g.stroke(); }
+      rail(g,x-6,y+h*0.68,w+12,h*0.20); }); }
   // spill of light beside it
   g.globalAlpha=0.55; g.fillStyle=CREAM; g.beginPath(); g.moveTo(3615,200); g.lineTo(3800,268); g.lineTo(3800,640); g.lineTo(3615,580); g.closePath(); g.fill(); g.globalAlpha=1; }
 { const sh=mk(W,H), sg=sh.getContext('2d'); drawShapes(sg);
   const halo=mk(W,H), hg=halo.getContext('2d'); hg.drawImage(sh,0,0); hg.globalCompositeOperation='source-in'; hg.fillStyle='rgb(150,98,42)'; hg.fillRect(0,0,W,H);
-  const g=LIGHT.getContext('2d'); g.fillStyle='#060301'; g.fillRect(0,0,W,H); g.globalCompositeOperation='lighter';
+  const g=LIGHT.getContext('2d'); { const wg=g.createLinearGradient(0,0,0,H); wg.addColorStop(0,'rgb(46,31,15)'); wg.addColorStop(0.5,'rgb(74,51,25)'); wg.addColorStop(1,'rgb(52,35,17)'); g.fillStyle=wg; g.fillRect(0,0,W,H); }   // the wall itself is dimly lit everywhere : no black
+  g.globalCompositeOperation='lighter';
   g.filter='blur(60px)'; g.globalAlpha=0.55; g.drawImage(halo,0,0); g.filter='blur(18px)'; g.globalAlpha=0.35; g.drawImage(halo,0,0);
   g.globalCompositeOperation='source-over'; g.filter='blur(3.5px)'; g.globalAlpha=1; g.drawImage(sh,0,0); g.filter='none';
   // soft sepia fall-off inside the light (brighter at the heart of each window)
@@ -2598,13 +2596,27 @@ const leaf=(g,x,y,a,l,w)=>{ const c=Math.cos(a), s=Math.sin(a), mx=x+c*l*0.5, my
 const VINES=[]; { const r=rngW(4217);
   const add=(near,x,y,ang,n,seg,droop,sc,per)=>{ const lv=[]; for(let i=1;i<=n;i++) for(let k=0;k<(per||2);k++) lv.push({i,side:k%2?1:-1,a:0.5+0.6*r(),l:(30+24*r())*sc,w:(10+7*r())*sc,lag:r()*0.5,off:r(),g:0.6+0.8*r()});
     VINES.push({near,x,y,ang,n,seg,droop,lag:r()*0.6,stiff:0.8+0.5*r(),lv,sc}); };
-  for(let x=40;x<W;x+=150+60*r()){ add(r()<0.5,x,-20-30*r(),1.25+0.7*r(),9+Math.floor(r()*5),62+18*r(),(r()-0.4)*0.07,0.85+0.55*r()); }      // hanging all along the top
+  for(let x=40;x<W;x+=95+45*r()){ add(r()<0.5,x,-20-30*r(),1.25+0.7*r(),9+Math.floor(r()*5),62+18*r(),(r()-0.4)*0.07,0.85+0.55*r()); }      // hanging all along the top
   for(const [x,y,a] of [[395,960,-1.25],[620,985,-1.75],[810,985,-1.45],[905,985,-1.55],[1035,985,-1.7],[250,985,-1.4],[60,985,-1.5],[3045,975,-1.5],[3565,975,-1.66],[3300,985,-1.2],[3200,985,-1.85],[3700,985,-1.6],[2950,985,-1.35],[3440,985,-1.5]]) add(r()<0.6,x,y,a,12+Math.floor(r()*4),58+14*r(),(r()-0.5)*0.06,0.7+0.3*r(),3);   // ivy climbing
   for(const [x,y,a] of [[3055,330,-0.9],[3555,330,-2.2],[3120,120,0.5],[3500,130,2.6],[420,330,-0.7],[800,560,-2.3]]) add(true,x,y,a,8,50,0.05,0.7,3); }
 function drawVines(t){ for(const b of VINES){ const g=b.near?gN:gF, t0=t-b.x/W*SWEEP-b.lag; let x=b.x,y=b.y,a=b.ang; const pts=[[x,y,a]];
     for(let i=1;i<=b.n;i++){ const ti=t0-i*0.07; a+=b.droop+(0.105*wS(ti)+0.085*wM(ti))*b.stiff*(0.35+i/b.n); x+=Math.cos(a)*b.seg; y+=Math.sin(a)*b.seg; pts.push([x,y,a]); }
     g.lineWidth=4.5*b.sc; g.beginPath(); g.moveTo(pts[0][0],pts[0][1]); for(let i=1;i<pts.length;i++) g.lineTo(pts[i][0],pts[i][1]); g.stroke();
     for(const l of b.lv){ const p0=pts[l.i-1], p1=pts[l.i], tl=t0-l.i*0.07-l.lag; leaf(g,p0[0]+(p1[0]-p0[0])*l.off,p0[1]+(p1[1]-p0[1])*l.off,p1[2]+l.side*l.a+0.55*l.g*wQ(tl)+0.16*wM(tl),l.l,l.w); } } }
+// far canopy : loose clouds of leaves, well off the wall, so their shadow is very soft ; they cover the whole wall
+const SV=mk(W/2,H/2), gV=SV.getContext('2d'), CANOPY=[]; { const r=rngW(313); for(let i=0;i<46;i++){ const lv=[]; for(let k=0;k<26;k++) lv.push({dx:(r()*2-1)*150,dy:(r()*2-1)*110,a:r()*TAU,l:34+34*r(),w:13+9*r(),g:0.5+r(),lag:r()*0.6}); CANOPY.push({x:r()*W,y:40+r()*(H-80),lag:r(),sw:30+50*r(),lv}); } }
+function drawCanopy(t){ const g=gV; g.setTransform(0.5,0,0,0.5,0,0); g.clearRect(0,0,W,H); g.fillStyle=DARK;
+  for(const c of CANOPY){ const t0=t-c.x/W*SWEEP-c.lag, ox=c.sw*(0.7*wS(t0)+0.5*wM(t0)), oy=c.sw*0.25*wM(t0-0.3); for(const l of c.lv) leaf(g,c.x+l.dx+ox*l.g,c.y+l.dy+oy*l.g,l.a+0.5*l.g*wQ(t0-l.lag)+0.25*wM(t0-l.lag),l.l,l.w); } }
+// passing light : soft warm glows that glide across the whole wall like a reflection — they only ever add light
+const GLOW=mk(900,520); { const g=GLOW.getContext('2d'); g.translate(450,260); g.rotate(-0.42); g.scale(1,0.36); const rg=g.createRadialGradient(0,0,0,0,0,420); rg.addColorStop(0,'rgba(255,224,170,0.9)'); rg.addColorStop(0.4,'rgba(255,206,140,0.38)'); rg.addColorStop(1,'rgba(255,190,120,0)'); g.fillStyle=rg; g.beginPath(); g.arc(0,0,420,0,TAU); g.fill(); }
+const SWEEPS=[]; { const r=rngW(5150); for(let i=0;i<9;i++) SWEEPS.push({k:2+(i%4),ph:r(),y:60+r()*(H-120),s:0.8+0.9*r(),a:0.16+0.14*r(),wy:r()*TAU,dir:i%3===0?-1:1}); }
+// bokeh : soft round discs of light, out of focus, floating and breathing gently over the whole wall
+const BOK=mk(256,256); { const g=BOK.getContext('2d'), rg=g.createRadialGradient(128,128,0,128,128,126); rg.addColorStop(0,'rgba(255,226,176,0.55)'); rg.addColorStop(0.72,'rgba(255,220,166,0.62)'); rg.addColorStop(0.9,'rgba(255,214,156,0.42)'); rg.addColorStop(1,'rgba(255,210,150,0)'); g.fillStyle=rg; g.fillRect(0,0,256,256); }
+const BOKEH=[]; { const r=rngW(2718); for(let i=0;i<110;i++) BOKEH.push({x:r()*W,y:r()*H,s:46+150*r()*r(),a:0.08+0.17*r(),k1:1+Math.floor(r()*3),k2:2+Math.floor(r()*4),kb:3+Math.floor(r()*6),p:r()*TAU,ax:60+160*r(),ay:30+70*r()}); }
+function drawBokeh(t){ ctx.globalCompositeOperation='lighter'; ctx.filter='blur(3px)'; const th=TAU*t/LOOP; for(const b of BOKEH){ const x=b.x+b.ax*Math.sin(b.k1*th+b.p), y=b.y+b.ay*Math.sin(b.k2*th+b.p*1.7), s=b.s*(1+0.12*Math.sin(b.kb*th+b.p*2.3));
+    ctx.globalAlpha=b.a*(0.55+0.45*Math.sin(b.kb*th+b.p)); ctx.drawImage(BOK,x-s/2,y-s/2,s,s); } ctx.filter='none'; ctx.globalAlpha=1; ctx.globalCompositeOperation='source-over'; }
+function drawSweeps(t){ ctx.globalCompositeOperation='lighter'; ctx.filter='none'; for(const s of SWEEPS){ const u=((s.k*t/LOOP+s.ph)%1+1)%1, span=W+1800*s.s, x=(s.dir>0?u:1-u)*span-900*s.s, y=s.y+60*Math.sin(TAU*u*2+s.wy), w2=900*s.s, h2=520*s.s;
+    ctx.globalAlpha=s.a*(0.75+0.25*Math.sin(TAU*u*3+s.wy)); ctx.drawImage(GLOW,x-w2/2,y-h2/2,w2,h2); } ctx.globalAlpha=1; ctx.globalCompositeOperation='source-over'; }
 // palm fronds : a bending rib with a comb of leaflets (no broad banana leaves)
 const PALMS=[]; { const r=rngW(771); for(const [x,y,a,len,cv] of [[1585,1010,-1.95,560,0.045],[1600,1010,-1.55,640,-0.03],[1625,1010,-1.15,560,-0.05],[1560,1010,-2.3,430,0.06],[1650,1010,-0.85,420,-0.06],[1770,150,2.45,430,0.05],[1775,90,2.85,360,0.045],[1770,230,2.1,380,0.05],[1410,640,-0.75,330,-0.05]]) PALMS.push({x,y,a,len,cv,lag:r()*0.5,n:18,ph:r()*TAU}); }
 function drawPalms(t){ const g=gN; for(const p of PALMS){ const t0=t-p.x/W*SWEEP-p.lag, seg=p.len/p.n; let x=p.x,y=p.y,a=p.a+0.07*wS(t0); const pts=[[x,y,a]];
@@ -2614,14 +2626,14 @@ function drawPalms(t){ const g=gN; for(const p of PALMS){ const t0=t-p.x/W*SWEEP
       for(const sd of [-1,1]) leaf(g,q[0],q[1],q[2]+sd*(0.62-0.2*f)+fl*sd+0.05*Math.sin(i*1.7+p.ph),L,5.2); } } }
 // trees : trunk, boughs, twigs and leaves ; every branch swings on its parent
 const TREES=[]; { const mkTree=(x,y,len,lean,seed)=>{ const r=rngW(seed), nodes=[];
-    const rec=(p,len,rel,d,w)=>{ const id=nodes.length; nodes.push({p,len,rel,d,w,ph:r()*TAU,lv:d>=3?Array.from({length:3+Math.floor(r()*3)},()=>({o:0.25+0.75*r(),a:(r()<0.5?-1:1)*(0.5+0.7*r()),l:26+26*r(),w:9+7*r(),lag:r()*0.4,g:0.6+0.8*r()})):[]});
-      if(d<5){ const k=(d>0&&r()<0.3)?3:2; for(let i=0;i<k;i++) rec(id,len*(0.66+0.14*r()),(i-(k-1)/2)*(0.62+0.3*r())+(r()-0.5)*0.3,d+1,Math.max(2.5,w*0.62)); } };
+    const rec=(p,len,rel,d,w)=>{ const id=nodes.length; nodes.push({p,len,rel,d,w,ph:r()*TAU,lv:d>=2?Array.from({length:(d>=3?5:2)+Math.floor(r()*3)},()=>({o:0.15+0.95*r(),a:(r()<0.5?-1:1)*(0.4+0.9*r()),l:30+30*r(),w:11+8*r(),lag:r()*0.4,g:0.6+0.8*r()})):[]});
+      if(d<4){ const k=(d>0&&r()<0.4)?3:2; for(let i=0;i<k;i++) rec(id,len*(0.60+0.12*r()),(i-(k-1)/2)*(0.66+0.3*r())+(r()-0.5)*0.3,d+1,Math.max(2,w*0.55)); } };
     rec(-1,len,-Math.PI/2+lean,0,26); TREES.push({x,y,nodes,lag:r()*0.4}); };
-  mkTree(1985,1010,300,0.10,11); mkTree(2330,1020,340,-0.06,23); mkTree(2670,1010,290,0.04,37); mkTree(2160,1030,200,-0.15,51); mkTree(2520,1030,210,0.16,67); }
+  mkTree(1985,1010,330,0.10,11); mkTree(2330,1020,370,-0.06,23); mkTree(2690,1010,320,0.04,37); mkTree(2160,1030,230,-0.15,51); mkTree(2520,1030,240,0.16,67); mkTree(2900,1030,260,-0.08,83); mkTree(1250,1040,240,0.05,91); }
 function drawTrees(t){ const g=gN; for(const T of TREES){ const t0=t-T.x/W*SWEEP-T.lag, N=T.nodes, ax=new Float32Array(N.length), ex=new Float32Array(N.length), ey=new Float32Array(N.length);
     for(let i=0;i<N.length;i++){ const n=N[i], pa=n.p<0?0:ax[n.p], sx=n.p<0?T.x:ex[n.p], sy=n.p<0?T.y:ey[n.p], ti=t0-n.d*0.09;
       const a=pa+n.rel+(0.010+0.020*n.d)*wS(ti)+(0.004+0.016*n.d)*wM(ti)+0.010*n.d*wQ(ti+n.ph*0.05)*(n.d>2?1:0); ax[i]=a; ex[i]=sx+Math.cos(a)*n.len; ey[i]=sy+Math.sin(a)*n.len;
-      g.lineWidth=n.w; g.beginPath(); g.moveTo(sx,sy); g.lineTo(ex[i],ey[i]); g.stroke();
+      if(n.d<4){ g.lineWidth=n.w; g.beginPath(); g.moveTo(sx,sy); g.lineTo(ex[i],ey[i]); g.stroke(); }
       for(const l of n.lv) leaf(g,sx+(ex[i]-sx)*l.o,sy+(ey[i]-sy)*l.o,a+l.a+0.55*l.g*wQ(ti-l.lag)+0.14*wM(ti-l.lag),l.l,l.w); } } }
 // birds
 const FLOCKS=[]; { const r=rngW(9151); const T0=[6,21,38,52,69,84,101,113], DIR=[1,-1,1,1,-1,1,-1,1];
@@ -2691,11 +2703,12 @@ function drawCloth(t){ gl.viewport(0,0,W,H); gl.clearColor(0,0,0,0); gl.clear(gl
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,idxB); gl.drawElements(gl.TRIANGLES,NIDX,gl.UNSIGNED_SHORT,0); }
 function frame(t){ if(!ready) return; t=((t%LOOP)+LOOP)%LOOP;
   for(const g of [gF,gN]){ g.setTransform(1,0,0,1,0,0); g.clearRect(0,0,W,H); g.fillStyle=DARK; g.strokeStyle=DARK; g.lineCap='round'; g.lineJoin='round'; }
-  drawVines(t); drawPalms(t); drawTrees(t); drawBirds(t); drawCloth(t);
+  drawCanopy(t); drawVines(t); drawPalms(t); drawTrees(t); drawCloth(t);
   ctx.setTransform(1,0,0,1,0,0); ctx.globalCompositeOperation='source-over'; ctx.globalAlpha=1; ctx.filter='none'; ctx.drawImage(LIGHT,0,0);
+  ctx.filter='blur(20px)'; ctx.globalAlpha=0.50; ctx.drawImage(SV,0,0,W,H);         // far canopy : very soft
   ctx.filter='blur(7px)'; ctx.globalAlpha=0.62; ctx.drawImage(SF,0,0);            // leaves further from the wall : softer, lighter
   ctx.filter='blur(2.4px)'; ctx.globalAlpha=0.90; ctx.drawImage(SN,0,0);
-  ctx.filter='none'; ctx.globalAlpha=1; ctx.drawImage(glc,0,0); }                // the curtain on top, no shadow on it
+  ctx.filter='none'; ctx.globalAlpha=1; drawSweeps(t); drawBokeh(t); ctx.drawImage(glc,0,0); }                // the curtain on top, no shadow on it
 const clock=document.getElementById('wd_clock'), scrub=document.getElementById('wd_scrub');
 const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 let OFF=0; const seek=v=>{OFF=v-(performance.now()/1000)};
