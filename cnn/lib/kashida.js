@@ -141,6 +141,9 @@
       last.n--; given--;
       nw = build(); w = measure(nw.join(' '));
     }
+    var extra = gaps ? Math.max(0, (width - w) / gaps) : 0;
+    // no rivers: if the kashidas could not fill the line and the word gaps would open too wide, leave the line ragged
+    if (gaps && extra > opt.maxSpace * measure(' ')) return Object.assign(res, { justified: false });
     res.words = nw;
     res.text = nw.join(' ');
     res.kashidas = given;
@@ -158,7 +161,7 @@
    * opt.everyLine    treat each \n line as part of one block (headlines) – true by default
    */
   function layout(text, opt) {
-    opt = Object.assign({ wrap: true, mode: 'kashida', maxPerSite: 4, lastLine: 'auto', fit: false, second: true, threshold: 0.7, minFill: 0.6 }, opt || {});
+    opt = Object.assign({ wrap: true, mode: 'kashida', maxPerSite: 4, lastLine: 'auto', fit: false, second: true, threshold: 0.7, minFill: 0.6, maxSpace: 0.9 }, opt || {});
     var measure = opt.measure;
     opt.unit = measure(TATWEEL.repeat(20)) / 20;
     var paras = String(text || '').replace(/\r/g, '').split('\n').map(function (s) { return s.trim(); });

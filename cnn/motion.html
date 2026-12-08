@@ -4,6 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CNNBA · مولّد قوالب الموشن</title>
+<!--OG-->
+<meta name="description" content="قوالب موشن 9:16 بهوية CNN Business Arabic: Grid من وحي البورد + Standard حسب الدليل. تصدير MP4 و PNG.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Amr Sabry · CNN Business Arabic">
+<meta property="og:url" content="https://amrsabry.com/cnn/motion">
+<meta property="og:title" content="CNNBA · مولّد قوالب الموشن">
+<meta property="og:description" content="قوالب موشن 9:16 بهوية CNN Business Arabic: Grid من وحي البورد + Standard حسب الدليل. تصدير MP4 و PNG.">
+<meta property="og:image" content="https://amrsabry.com/cnn/og/motion-7c3a2a0f09.jpg">
+<meta property="og:image:secure_url" content="https://amrsabry.com/cnn/og/motion-7c3a2a0f09.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://amrsabry.com/cnn/og/motion-7c3a2a0f09.jpg">
+<!--/OG-->
 <meta name="robots" content="noindex">
 <link rel="icon" href="/cnn/img/favicon.png">
 <style>
@@ -32,6 +47,8 @@ h2:first-child{margin-top:0}
 .card b{display:block;font-size:14px;font-weight:700;margin-bottom:3px}
 .card span{font-size:12px;color:var(--mute);line-height:1.4;display:block}
 .card .n{float:left;font-size:11px;color:var(--mute)}
+.set{grid-column:1/-1;font-size:12px;color:var(--mute);margin:6px 0 0}
+.set:first-child{margin-top:0}
 .card.on{border-color:var(--teal);background:rgba(0,175,175,.1)}
 .card:hover{border-color:rgba(0,175,175,.6)}
 label{display:block;font-size:12.5px;color:var(--mute);margin:12px 0 5px}
@@ -169,7 +186,7 @@ const TPL=[
    {k:'tag',l:'التاج',t:'text',v:'خبر عاجل'},
    {k:'text',l:'العنوان (حتى ٤ أسطر)',t:'area',v:'المركزي الأمريكي يخفض\nأسعار الفائدة ربع نقطة\nللمرة الثالثة هذا العام'}]},
 ];
-const state={tpl:'headline',vals:{},media:null,t:0,playing:true,loop:true,scene:null};
+const state={tpl:'g-cut',vals:{},media:null,t:0,playing:true,loop:true,scene:null};
 TPL.forEach(t=>{state.vals[t.id]={};t.fields.forEach(f=>state.vals[t.id][f.k]=f.v)});
 try{const s=JSON.parse(localStorage.getItem('cnnba-motion')||'null');if(s){Object.keys(s.vals||{}).forEach(k=>Object.assign(state.vals[k]||{},s.vals[k]));if(s.tpl)state.tpl=s.tpl;}}catch(e){}
 const save=()=>{try{localStorage.setItem('cnnba-motion',JSON.stringify({tpl:state.tpl,vals:state.vals}))}catch(e){}};
@@ -203,7 +220,7 @@ function drawLine(c,l,R,y,o){
 function group(items,tout){return{items,tout}}
 function el(R,L,y0,y1,tin,draw,slide=true){return{R,L,y0,y1,tin,draw,slide}}
 function textEls(L,o,R,top,tin,centerX){
-  o=L.o||o;
+  o=L.o?{...L.o,color:o.color}:o;
   // returns line elements; baseline pitch o.p
   return L.lines.map((l,i)=>{
     const r=centerX!=null?centerX+l.w/2:R, y=top+o.s*0.82+i*o.p;
@@ -318,6 +335,258 @@ const BUILD={
  }
 };
 
+/* ================= CNNBA GRID — templates from the reference board, built on the 11.11 grid method ================= */
+// One grid for every frame: 18 × 32 cells of 60 px. Pictures and blocks move on it in hard cuts at 12 fps;
+// words keep the CNNBA masked slide. One loud block (Signal Teal) per layout.
+const G=60, COLS=18, ROWS=32, FPS_G=12;
+const st=t=>Math.floor(t*FPS_G)/FPS_G;                      // stepped time
+const fr=t=>Math.floor(t*FPS_G);                             // frame index at 12 fps
+function rng(seed){let a=seed>>>0||1;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function hash(a,b,c){return rng(a*73856093^b*19349663^c*83492791)()}
+let placeholder=null;
+function ph(){ // neutral stand-in picture until a photo is dropped in
+  if(placeholder)return placeholder;
+  const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#6d7277');g.addColorStop(1,'#1c2125');x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.filter='blur(28px)';x.fillStyle='#c9c6bf';x.beginPath();x.ellipse(540,640,190,240,0,0,7);x.fill();
+  x.fillStyle='#9a9892';x.beginPath();x.ellipse(540,1320,470,420,0,0,7);x.fill();x.filter='none';
+  const r=rng(7);for(let i=0;i<9000;i++){x.fillStyle=`rgba(${r()<.5?0:255},${r()<.5?0:255},${r()<.5?0:255},.05)`;x.fillRect(r()*W,r()*H,2,2)}
+  return placeholder=c;
+}
+const src=()=>state.media?state.media.el:ph();
+function coverRect(m){const iw=m.videoWidth||m.naturalWidth||m.width, ih=m.videoHeight||m.naturalHeight||m.height;const s=Math.max(W/iw,H/ih);return[(W-iw*s)/2,(H-ih*s)/2,iw*s,ih*s]}
+function photo(c,gray=true){const m=src(),r=coverRect(m);c.filter=gray&&state.vals[state.tpl].bw!==false?'grayscale(1) contrast(1.12)':'none';c.drawImage(m,...r);c.filter='none'}
+const small=document.createElement('canvas'),sx=small.getContext('2d');
+function pixelSheet(div){ // the same picture sampled to whole grid pixels (div = sub-cells per cell)
+  small.width=COLS*div;small.height=ROWS*div;const m=src(),r=coverRect(m),k=small.width/W;
+  sx.filter=state.vals[state.tpl].bw!==false?'grayscale(1) contrast(1.15)':'none';
+  sx.drawImage(m,r[0]*k,r[1]*k,r[2]*k,r[3]*k);sx.filter='none';return small;
+}
+function drawPixel(c,cells,div=1){c.save();c.beginPath();cells.forEach(([x,y,w=1,h=1])=>c.rect(x*G,y*G,w*G,h*G));c.clip();
+  c.imageSmoothingEnabled=false;c.drawImage(pixelSheet(div),0,0,W,H);c.imageSmoothingEnabled=true;c.restore()}
+function drawPhoto(c,cells){c.save();c.beginPath();cells.forEach(([x,y,w=1,h=1])=>c.rect(x*G,y*G,w*G,h*G));c.clip();photo(c);c.restore()}
+function gridLines(c,col,strong){
+  c.save();c.lineWidth=1;c.strokeStyle=col;c.beginPath();
+  for(let i=1;i<COLS;i++){c.moveTo(i*G+.5,0);c.lineTo(i*G+.5,H)}for(let j=1;j<ROWS;j++){c.moveTo(0,j*G+.5);c.lineTo(W,j*G+.5)}c.stroke();
+  c.strokeStyle=strong;c.beginPath();for(let i=6;i<COLS;i+=6){c.moveTo(i*G+.5,0);c.lineTo(i*G+.5,H)}for(let j=8;j<ROWS;j+=8){c.moveTo(0,j*G+.5);c.lineTo(W,j*G+.5)}c.stroke();c.restore();
+}
+function gridBg(c,paper){
+  if(paper){c.fillStyle=C.paper;c.fillRect(0,0,W,H);if(state.vals[state.tpl].grid!==false)gridLines(c,'rgba(5,15,24,.07)','rgba(5,15,24,.14)');return}
+  midnight(c,0,0,W,H);if(state.vals[state.tpl].grid!==false)gridLines(c,'rgba(245,242,234,.05)','rgba(245,242,234,.11)');
+}
+// stepped exit: whole columns leave right → left, a few per frame
+function stepWipe(c,t,tout){if(tout==null||t<tout)return W;const n=Math.ceil(clamp((st(t)-tout)/0.33)*COLS);return W-n*G}
+const AR=s=>String(s).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]).replace(/\./g,'٫');
+const gridFields=[{k:'bw',l:'الصورة أبيض وأسود (لون واحد بس: التيل)',t:'check',v:true},{k:'grid',l:'إظهار خطوط الشبكة',t:'check',v:true}];
+
+TPL.push(
+ {id:'g-cut',set:'grid',name:'بورتريه مقطّع',desc:'الصورة تدخل في ١١ قطعة على الشبكة',fields:[
+   {k:'text',l:'العنوان (كل سطر لوحده)',t:'area',v:'من يملك\nخريطة الذكاء\nالاصطناعي؟'},
+   {k:'logo',l:'إظهار اللوجو فوق العنوان',t:'check',v:true},
+   {k:'seed',l:'توزيع البكسلات',t:'seed',v:11},...gridFields]},
+ {id:'g-number',set:'grid',name:'رقم كبير',desc:'رقم يعدّ على الشبكة + بلوك التيل',fields:[
+   {k:'label',l:'السطر فوق الرقم',t:'text',v:'قيمة صفقات الاستحواذ في الخليج'},
+   {k:'num',l:'الرقم',t:'text',v:'46.8'},
+   {k:'unit',l:'الوحدة (في بلوك التيل)',t:'text',v:'مليار دولار'},
+   {k:'digits',l:'الأرقام',t:'select',v:'ar',o:[['ar','عربية ٠١٢٣'],['en','لاتينية 0123']]},
+   {k:'meter',l:'مؤشر الخانات (٪ — فاضي = بدون)',t:'text',v:'68'},
+   {k:'source',l:'المصدر',t:'text',v:'المصدر: بيانات السوق ٢٠٢٦'},
+   {k:'photo',l:'الصورة في أعلى الكادر (بكسل)',t:'check',v:true},...gridFields]},
+ {id:'g-bars',set:'grid',name:'أعمدة الشبكة',desc:'أعمدة تتبني خانة خانة، آخرها تيل',fields:[
+   {k:'text',l:'العنوان',t:'area',v:'صادرات النفط\nخلال خمس سنوات'},
+   {k:'data',l:'البيانات (سطر لكل عمود — السنة: القيمة)',t:'area',v:'2022: 18\n2023: 24\n2024: 31\n2025: 38\n2026: 46'},
+   {k:'unit',l:'الوحدة بعد الرقم',t:'text',v:'مليار'},
+   {k:'digits',l:'الأرقام',t:'select',v:'ar',o:[['ar','عربية'],['en','لاتينية']]},
+   {k:'photo',l:'الصورة جوه الأعمدة',t:'check',v:true},...gridFields]},
+ {id:'g-scan',set:'grid',name:'إطار المسح',desc:'مربعات تتبع تقفل على ٣ نقاط',fields:[
+   {k:'text',l:'العنوان',t:'area',v:'ثلاث قرارات\nغيّرت مسار الشركة'},
+   {k:'l1',l:'نقطة ١ (اضغط على المعاينة لتحريكها)',t:'text',v:'٠١ · الرؤية'},
+   {k:'l2',l:'نقطة ٢',t:'text',v:'٠٢ · الاستحواذ'},
+   {k:'l3',l:'نقطة ٣',t:'text',v:'٠٣ · الطرح'},
+   {k:'pts',t:'hidden',v:[[.5,.27],[.36,.38],[.64,.44]]},...gridFields]},
+ {id:'g-paper',set:'grid',name:'قص ولزق',desc:'شرائح صورة على ورق + هاف تون',fields:[
+   {k:'kicker',l:'الكلمة الصغيرة',t:'text',v:'تحليل'},
+   {k:'text',l:'العنوان',t:'area',v:'كيف بنى\nالملياردير\nإمبراطوريته؟'},
+   {k:'seed',l:'توزيع الشرائح',t:'seed',v:3},...gridFields]}
+);
+
+/* ---- 1 · Pixel cut ---- */
+BUILD['g-cut']=function(v){
+  const r=rng(+v.seed||11), x0=1,y0=3,w=16,h=13;               // main window, whole cells
+  const on=new Set(), key=(x,y)=>x+','+y;
+  for(let x=x0;x<x0+w;x++)for(let y=y0;y<y0+h;y++)on.add(key(x,y));
+  const sides=['t','l','b','r'].sort(()=>r()-.5).slice(0,r()<.5?1:2); // one or two sides break, never all four
+  const brk=[];
+  sides.forEach(s=>{const len=s==='t'||s==='b'?w:h;let d=0;for(let i=0;i<len;i++){d=Math.max(0,Math.min(3,d+(r()<.5?-1:1)));
+    for(let k=0;k<d;k++){let x,y;if(s==='t'){x=x0+i;y=y0+k}else if(s==='b'){x=x0+i;y=y0+h-1-k}else if(s==='l'){x=x0+k;y=y0+i}else{x=x0+w-1-k;y=y0+i}
+      if(on.delete(key(x,y)))brk.push([x,y])}}});
+  // exactly 11 loose pieces fly off the broken sides (1–3 cells, never touching)
+  const loose=[];let tries=0;
+  while(loose.length<11&&tries++<600){const b=brk.length?brk[Math.floor(r()*brk.length)]:[x0,y0];
+    const lx=b[0]+Math.round((r()-.5)*6), ly=b[1]+Math.round((r()-.5)*6), n=1+Math.floor(r()*3), hz=r()<.5;
+    const cells=[];for(let k=0;k<n;k++)cells.push(hz?[lx+k,ly]:[lx,ly+k]);
+    if(cells.some(([x,y])=>x<0||x>=COLS||y<2||y>=ROWS-6||on.has(key(x,y))))continue;
+    const near=cells.some(([x,y])=>[[1,0],[-1,0],[0,1],[0,-1]].some(([a,b2])=>on.has(key(x+a,y+b2))||loose.some(L=>L.cells.some(c2=>c2[0]===x+a&&c2[1]===y+b2))));
+    if(near)continue;loose.push({cells,paper:r()<.25,rank:r()})}
+  const cells=[...on].map(s=>{const[x,y]=s.split(',').map(Number);
+    const edge=[[1,0],[-1,0],[0,1],[0,-1]].some(([a,b2])=>!on.has(key(x+a,y+b2)));return{x,y,edge,pix:edge&&r()<.45,rank:r()}});
+  const unbroken=['t','l','b','r'].filter(s=>!sides.includes(s));
+  const corner=unbroken.includes('t')&&unbroken.includes('r')?[x0+w-2,y0-1]:unbroken.includes('b')&&unbroken.includes('l')?[x0-1,y0+h-1]:unbroken.includes('t')?[x0+1,y0-1]:[x0+w-1,y0+h-2];
+  const t0=0.15, CUTS=11;
+  const o={w:400,s:86,p:97}, R=W-135;
+  const L=layout(v.text,{...o,maxW:670,wrap:false});const o2=L.o,n=L.lines.length;
+  const logoH=v.logo?Math.round(413*171/1082):0,gap=v.logo?50:0;
+  const top=Math.max((y0+h+1)*G,Math.min(H*0.75-(logoH+gap+(n-1)*o2.p+o2.s*1.1),(y0+h+2)*G));
+  const tt=t0+CUTS/FPS_G+0.1, items=[];
+  if(v.logo)items.push(el(R,R-413,top-4,top+logoH+4,tt,c=>{if(logo.complete)c.drawImage(logo,R-413,top,413,logoH)}));
+  items.push(...textEls(L,o,R,top+logoH+gap,tt+(v.logo?STAG:0)));
+  const tout=tt+T_IN+STAG*n+Math.max(2.5,0.5*n+1);
+  const gfx=(c,t)=>{
+    const k=Math.min(CUTS,fr(t-t0)+1); if(t<t0)return;
+    const landed=k>=CUTS, frac=k/CUTS;
+    const vis=cells.filter(q=>landed||q.rank<frac*0.95);
+    const asPhoto=vis.filter(q=>landed?!q.pix:hash(k,q.x,q.y)>.35), asPix=vis.filter(q=>landed?q.pix:hash(k,q.x,q.y)<=.35);
+    drawPhoto(c,asPhoto.map(q=>[q.x,q.y]));drawPixel(c,asPix.map(q=>[q.x,q.y]));
+    const ls=loose.filter(q=>landed||q.rank<frac);
+    drawPixel(c,ls.filter(q=>!q.paper).flatMap(q=>q.cells));
+    c.fillStyle=C.paper;ls.filter(q=>q.paper).forEach(q=>q.cells.forEach(([x,y])=>c.fillRect(x*G,y*G,G,G)));
+    if(k>=CUTS-1){c.fillStyle=C.teal;c.fillRect(corner[0]*G,corner[1]*G,2*G,2*G)}  // the loud block lands on cut 10
+  };
+  return{dur:tout+0.33+0.5,groups:[group(items,tout)],gfx,gout:tout,bg:'grid',L,warn:''};
+};
+
+/* ---- 2 · Hero number ---- */
+BUILD['g-number']=function(v){
+  const R=W-135, t0=0.15;
+  const raw=String(v.num||'0').trim(), val=parseFloat(raw.replace(/[^\d.]/g,''))||0, dec=(raw.split('.')[1]||'').length;
+  const show=x=>{const s=x.toFixed(dec);return v.digits==='ar'?AR(s):s};
+  let ns=400;mc.font=font(900,ns);while(mc.measureText(show(val)).width>W*0.74&&ns>160){ns-=10;mc.font=font(900,ns)}
+  const lab={w:400,s:46,p:60}, LL=layout(v.label,{...lab,maxW:W-270,wrap:true,fit:true});
+  const ny=Math.round(H*0.40/G)*G;                              // number top on a grid line
+  const items=textEls(LL,lab,R,ny-LL.lines.length*lab.p-30,t0);
+  const unitS=54;mc.font=font(700,unitS);const uw=Math.ceil((mc.measureText(v.unit||'').width+60)/G)*G;
+  const ux=Math.round(R/G)*G-uw, uy=ny+Math.round(ns*1.05/G)*G;
+  const COUNT=1.0, tc=t0+0.2, tu=tc+COUNT, meter=v.meter===''?null:clamp((parseFloat(String(v.meter).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)))||0)/100);
+  const my=uy+3*G, mcells=12, mx=Math.round(R/G)*G-mcells*G;
+  const srcS={w:400,s:32,p:40}, SL=layout(v.source||'',{...srcS,maxW:W-270,wrap:false});
+  const sy=meter!=null?my+2*G:uy+3*G;
+  const tout=tu+0.6+3;
+  if(v.source)items.push(...textEls(SL,srcS,R,sy,tu+0.3));
+  const gfx=(c,t)=>{
+    if(v.photo){ // picture strip in the top band, sampled to pixels, arriving in cuts
+      const k=fr(t-t0)+1; if(t>=t0){const cs=[];for(let x=0;x<COLS;x++)for(let y=3;y<7;y++)if(hash(x,y,1)<Math.min(1,k/8))cs.push([x,y]);drawPixel(c,cs,2)}
+    }
+    if(t>=tc){const p=clamp((st(t)-tc)/COUNT),e=1-Math.pow(1-p,3);
+      c.font=font(900,ns);c.direction='rtl';c.textAlign='right';c.fillStyle=C.paper;c.textBaseline='top';c.fillText(show(val*e),R,ny-ns*0.08);c.textBaseline='alphabetic'}
+    if(t>=tu&&v.unit){const n=Math.min(3,fr(t-tu)+1); c.fillStyle=C.teal; c.fillRect(ux+uw-uw*n/3,uy,uw*n/3,2*G);
+      if(n===3)drawLine(c,{text:v.unit,extra:0},ux+uw-30,uy+G+unitS*0.36,{w:700,s:unitS,color:C.midnight})}
+    if(meter!=null&&t>=tu+0.15){const on=Math.round(meter*mcells), k=Math.min(mcells,fr(t-tu-0.15)+1);
+      for(let i=0;i<mcells;i++){const x=Math.round(R/G)*G-(i+1)*G; if(i<Math.min(on,k)){c.fillStyle=C.paper;c.fillRect(x+4,my+4,G-8,G-8)}
+        else if(i<k){c.strokeStyle='rgba(245,242,234,.35)';c.lineWidth=2;c.strokeRect(x+5,my+5,G-10,G-10)}}}
+  };
+  return{dur:tout+0.33+0.5,groups:[group(items,tout)],gfx,gout:tout,bg:'grid',L:LL,warn:''};
+};
+
+/* ---- 3 · Grid bars ---- */
+BUILD['g-bars']=function(v){
+  const rows=String(v.data||'').split('\n').map(s=>s.split(/[:：]/)).filter(a=>a.length>1).slice(0,7)
+    .map(([k,x])=>({k:k.trim(),v:parseFloat(x.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)))||0}));
+  const n=rows.length||1, max=Math.max(1,...rows.map(r=>r.v)), MAXC=11, base=23;     // bars grow up to 11 cells
+  const bw=2, gap=1, total=n*bw+(n-1)*gap, right=COLS-Math.floor((COLS-total)/2);
+  const bars=rows.map((r,i)=>({...r,h:Math.max(1,Math.round(r.v/max*MAXC)),x:right-(i+1)*bw-i*gap}));  // first item on the right
+  const o={w:700,s:72,p:84}, R=W-135, t0=0.15;
+  const L=layout(v.text,{...o,maxW:W-270,wrap:false});
+  const top=Math.max(H*0.15,(base-MAXC-1)*G-(L.lines.length-1)*L.o.p-L.o.s*1.1-90);
+  const items=textEls(L,o,R,top,t0);
+  const tb=t0+0.35, per=2/FPS_G;
+  const dig=s=>v.digits==='ar'?AR(s):s;
+  const tout=tb+bars.length*per+MAXC/FPS_G+3;
+  const gfx=(c,t)=>{
+    c.fillStyle='rgba(245,242,234,.6)';c.fillRect(G,base*G,W-2*G,3);
+    bars.forEach((b,i)=>{const ts=tb+i*per; if(t<ts)return; const k=Math.min(b.h,fr(t-ts)+1), last=i===bars.length-1;
+      const cells=[];for(let j=0;j<k;j++)cells.push([b.x,base-1-j,bw,1]);
+      if(last){c.fillStyle=C.teal;cells.forEach(([x,y,w])=>c.fillRect(x*G,y*G,w*G,G))}
+      else if(v.photo)drawPhoto(c,cells);else{c.fillStyle=C.paper;cells.forEach(([x,y,w])=>c.fillRect(x*G,y*G,w*G,G))}
+      if(v.photo&&!last){c.strokeStyle='rgba(5,15,24,.55)';c.lineWidth=2;cells.forEach(([x,y,w])=>c.strokeRect(x*G+1,y*G+1,w*G-2,G-2))}
+      c.direction='rtl';c.textAlign='center';
+      if(k===b.h){c.font=font(700,44);c.fillStyle=last?C.teal:C.paper;c.fillText(dig(String(b.v))+(last&&v.unit?' '+v.unit:''),(b.x+bw/2)*G,(base-b.h)*G-22)}
+      c.font=font(400,34);c.fillStyle='rgba(245,242,234,.75)';c.fillText(dig(b.k),(b.x+bw/2)*G,(base+1)*G);c.textAlign='right';
+    });
+  };
+  return{dur:tout+0.33+0.5,groups:[group(items,tout)],gfx,gout:tout,bg:'grid',L,warn:rows.length?'':'اكتب البيانات بالشكل: 2024: 31'};
+};
+
+/* ---- 4 · Scan frame ---- */
+BUILD['g-scan']=function(v){
+  const pts=(v.pts||[]).slice(0,3), labels=[v.l1,v.l2,v.l3], t0=0.15;
+  const o={w:400,s:80,p:92}, R=W-135;
+  const L=layout(v.text,{...o,maxW:670,wrap:false});
+  const top=Math.min(H*0.75-((L.lines.length-1)*L.o.p+L.o.s*1.1),H*0.6);
+  const lock=pts.map((p,i)=>t0+0.4+i*0.55);
+  const tt=lock[lock.length-1]+0.5, items=textEls(L,o,R,top,tt);
+  const tout=tt+T_IN+3;
+  const gfx=(c,t)=>{
+    photo(c);const sh=c.createLinearGradient(0,H*0.45,0,H);sh.addColorStop(0,'rgba(5,15,24,0)');sh.addColorStop(1,'rgba(5,15,24,.92)');c.fillStyle=sh;c.fillRect(0,0,W,H);
+    c.fillStyle='rgba(5,15,24,.18)';c.fillRect(0,0,W,H);
+    if(state.vals[state.tpl].grid!==false)gridLines(c,'rgba(245,242,234,.07)','rgba(245,242,234,.14)');
+    const row=3+fr(t)%17; c.fillStyle='rgba(0,175,175,.85)';c.fillRect(0,row*G,W,2);         // scan line, one cell per frame
+    for(let x=0;x<COLS;x++)c.fillRect(x*G,row*G-6,2,14);
+    pts.forEach((p,i)=>{if(t<lock[i]-3/FPS_G)return;
+      const k=fr(t-(lock[i]-3/FPS_G)), size=k<1?8:k<2?6:4;                                 // 8 → 6 → 4 cells: the box locks on
+      const cx=Math.round(p[0]*COLS), cy=Math.round(p[1]*ROWS), x=(cx-size/2)*G, y=(cy-size/2)*G, s=size*G, a=36;
+      if(k<3)drawPixel(c,[[cx-size/2,cy-size/2,size,size]],2);
+      c.strokeStyle=C.teal;c.lineWidth=6;c.beginPath();
+      [[x,y,1,1],[x+s,y,-1,1],[x,y+s,1,-1],[x+s,y+s,-1,-1]].forEach(([px,py,dx,dy])=>{c.moveTo(px+dx*a,py);c.lineTo(px,py);c.lineTo(px,py+dy*a)});c.stroke();
+      if(k>=2&&labels[i]){c.font=font(700,30);c.direction='rtl';const tw=c.measureText(labels[i]).width+28, lx=x+s+tw+8<W-20?x+s+8:x-tw-8;
+        c.fillStyle=C.midnight;c.fillRect(lx,y,tw,48);c.fillStyle=C.paper;c.textAlign='right';c.fillText(labels[i],lx+tw-14,y+34)}
+    });
+  };
+  return{dur:tout+0.33+0.5,groups:[group(items,tout)],gfx,gout:tout,bg:'none',L,warn:''};
+};
+
+/* ---- 5 · Paper cut ---- */
+BUILD['g-paper']=function(v){
+  const r=rng(+v.seed||3), t0=0.15;
+  const widths=[4,3,5,4], x1=COLS-1, strips=[];let x=x1;
+  widths.forEach((w,i)=>{x-=w;const dy=Math.round((r()-.5)*2), y=3+dy, h=12+Math.round(r()*2);
+    const tear=[];for(let c2=0;c2<w;c2++)tear.push(Math.floor(r()*3));                    // a torn bottom edge in whole pixels
+    strips.push({x,y,w,h,tear,half:i===2})});
+  const loud=[strips[0].x+strips[0].w-2,strips[0].y-1];
+  const o={w:700,s:84,p:96}, R=W-135;
+  const L=layout(v.text,{...o,maxW:W-270,wrap:false});
+  const top=Math.max(18*G,Math.min(H*0.75-((L.lines.length-1)*L.o.p+L.o.s*1.1),19*G));
+  const tk=t0+strips.length*2/FPS_G+0.1;
+  const ks=44;mc.font=font(700,ks);const kw=Math.ceil((mc.measureText(v.kicker||'').width+48)/G)*G;
+  const items=[];
+  if(v.kicker)items.push(el(Math.round(R/G)*G,Math.round(R/G)*G-kw,top-G-14,top-14,tk,c=>{const rx=Math.round(R/G)*G;c.fillStyle=C.midnight;c.fillRect(rx-kw,top-G-14,kw,G);drawLine(c,{text:v.kicker,extra:0},rx-24,top-G-14+G/2+ks*.36,{w:700,s:ks,color:C.paper})}));
+  items.push(...textEls(L,{...o,color:C.midnight},R,top+20,tk+STAG));
+  const tout=tk+T_IN+STAG*L.lines.length+3;
+  const half=document.createElement('canvas');half.width=W;half.height=H;const hx=half.getContext('2d');
+  const gfx=(c,t)=>{
+    strips.forEach((s,i)=>{if(t<t0+i*2/FPS_G)return;
+      const cells=[];for(let cx=0;cx<s.w;cx++)cells.push([s.x+cx,s.y,1,s.h-s.tear[cx]]);
+      c.fillStyle='rgba(5,15,24,.22)';cells.forEach(([a,b,w,h])=>c.fillRect(a*G+10,b*G+10,w*G,h*G));    // one-pixel-style drop shadow
+      if(s.half){ // newsprint halftone of the same picture
+        const sh=pixelSheet(4), d=sh.getContext('2d').getImageData(0,0,sh.width,sh.height).data, step=G/4;
+        c.save();c.beginPath();cells.forEach(([a,b,w,h])=>c.rect(a*G,b*G,w*G,h*G));c.clip();c.fillStyle=C.paper;c.fillRect(s.x*G,s.y*G,s.w*G,s.h*G);c.fillStyle=C.midnight;
+        for(let yy=s.y*4;yy<(s.y+s.h)*4;yy++)for(let xx=s.x*4;xx<(s.x+s.w)*4;xx++){const p=(yy*sh.width+xx)*4, l=(d[p]+d[p+1]+d[p+2])/765, rad=(1-l)*step*0.62;
+          if(rad>0.6){c.beginPath();c.arc(xx*step+step/2,yy*step+step/2,rad,0,7);c.fill()}}
+        c.restore();
+      }else drawPhoto(c,cells);
+    });
+    if(t>=t0+(strips.length+1)*2/FPS_G){c.fillStyle=C.teal;c.fillRect(loud[0]*G,loud[1]*G,2*G,3*G)}
+  };
+  return{dur:tout+0.33+0.5,groups:[group(items,tout)],gfx,gout:tout,bg:'paper',L,warn:''};
+};
+
+// canvas clicks move the scan points
+cv.addEventListener('click',e=>{if(state.tpl!=='g-scan')return;const b=cv.getBoundingClientRect(),v=state.vals['g-scan'];
+  v.pts=(v.pts||[]).slice();v._i=((v._i||0)%3);v.pts[v._i]=[(e.clientX-b.left)/b.width,(e.clientY-b.top)/b.height];v._i++;save();rebuild()});
+
+// register the grid templates' defaults and any saved edits
+TPL.forEach(t=>{if(!state.vals[t.id]){state.vals[t.id]={};t.fields.forEach(f=>state.vals[t.id][f.k]=JSON.parse(JSON.stringify(f.v)))}});
+try{const s=JSON.parse(localStorage.getItem('cnnba-motion')||'null');if(s&&s.vals)Object.keys(s.vals).forEach(k=>{if(k.startsWith('g-')&&state.vals[k])Object.assign(state.vals[k],s.vals[k])})}catch(e){}
+
 /* ---------- background ---------- */
 function cover(c,m,x,y,w,h){
   const iw=m.videoWidth||m.naturalWidth, ih=m.videoHeight||m.naturalHeight; if(!iw)return;
@@ -344,14 +613,19 @@ function guides(c){
 }
 function render(c,t,opt={}){
   const sc=state.scene;c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,W,H);
-  if(!opt.alpha)background(c,sc);
+  if(sc.gfx){
+    if(!opt.alpha)gridBg(c,sc.bg==='paper');
+    const cut=stepWipe(c,t,sc.gout);
+    if(cut>0){c.save();c.beginPath();c.rect(0,0,cut,H);c.clip();sc.gfx(c,t);c.restore()}
+  }else if(!opt.alpha)background(c,sc);
   sc.groups.forEach(g=>renderGroup(c,t,g));
   if(opt.guides)guides(c);
 }
-
 /* ---------- UI ---------- */
 function cards(){
-  $('cards').innerHTML=TPL.map((t,i)=>`<button class="card${t.id===state.tpl?' on':''}" data-id="${t.id}"><span class="n">0${i+1}</span><b>${t.name}</b><span>${t.desc}</span></button>`).join('');
+  const card=(t,i)=>`<button class="card${t.id===state.tpl?' on':''}" data-id="${t.id}"><span class="n">0${i+1}</span><b>${t.name}</b><span>${t.desc}</span></button>`;
+  const grid=TPL.filter(t=>t.set==='grid'), std=TPL.filter(t=>t.set!=='grid');
+  $('cards').innerHTML=`<div class="set">Grid · من وحي البورد ونظام 11.11</div>`+grid.map(card).join('')+`<div class="set">Standard · حسب دليل الهوية</div>`+std.map(card).join('');
   $('cards').querySelectorAll('.card').forEach(b=>b.onclick=()=>{state.tpl=b.dataset.id;save();cards();fields();rebuild(true)});
 }
 function esc(s){return String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]))}
@@ -361,8 +635,11 @@ function fields(){
     if(f.t==='area')return`<label>${f.l}</label><textarea data-k="${f.k}">${esc(v[f.k])}</textarea>`;
     if(f.t==='check')return`<label class="chk"><input type="checkbox" data-k="${f.k}"${v[f.k]?' checked':''}> ${f.l}</label>`;
     if(f.t==='select')return`<label>${f.l}</label><select data-k="${f.k}">${f.o.map(o=>`<option value="${o[0]}"${v[f.k]===o[0]?' selected':''}>${o[1]}</option>`).join('')}</select>`;
+    if(f.t==='hidden')return'';
+    if(f.t==='seed')return`<button class="btn ghost" type="button" data-seed="${f.k}" style="margin-top:12px;width:100%">↻ ${f.l} (${v[f.k]})</button>`;
     return`<label>${f.l}</label><input type="text" data-k="${f.k}" value="${esc(v[f.k])}">`;
   }).join('')+'<div class="hint warn" id="warn"></div>';
+  $('fields').querySelectorAll('[data-seed]').forEach(b=>b.onclick=()=>{v[b.dataset.seed]=(+v[b.dataset.seed]||1)+1;save();fields();rebuild(true)});
   $('fields').querySelectorAll('[data-k]').forEach(i=>i.oninput=i.onchange=()=>{v[i.dataset.k]=i.type==='checkbox'?i.checked:i.value;save();rebuild()});
 }
 function rebuild(restart){

@@ -18,9 +18,17 @@ so the page can be updated from any cloud session with no local machine involved
 | `cnn/fonts/` | URW DIN Arabic (Boutros) woff2 subsets: Light, Regular, Demi, Bold, Black. |
 | `cnn/img/` | CNNBA logo (dark / light), favicon, social share image. |
 
+## Tool pages: motion templates and kashida
+
+`/cnn/motion` (`cnn/motion.html`) and `/cnn/kashida` (`cnn/kashida.html`) are hand-written tools that share `cnn/lib/kashida.js`.
+Their link previews are made from fresh frames of the tools: run `node cnn/_build/shoot_tools.cjs` (Playwright) and then
+`build.py`, which writes `cnn/og/motion-<hash>.jpg` / `kashida-<hash>.jpg` and injects the meta tags between `<!--OG-->` and
+`<!--/OG-->` in each page. Any new CNN page gets the same treatment: add it to `TOOLS` in `build.py`.
+
 ## After every change: rebuild, then push
 
 ```bash
+node cnn/_build/shoot_tools.cjs  # fresh frames of the tool pages (needs Playwright)
 python3 cnn/_build/build.py      # needs Pillow with libraqm; rewrites pages + cnn/og/*.jpg
 git add -A && git commit -m "CNN: …" && git push origin main
 ```

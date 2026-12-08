@@ -189,3 +189,95 @@ for p in P:
     page(f"cnn/{p['id']}.html", f"{p['nameAr']} · {p['nameEn']} — Identity Delivery | CNNBA", desc,
          save_og(p["id"], og_program(p), key),
          f'<a href="/cnn" class="hide-s">Show Identity</a><span class="hide-s">/</span><b style="color:var(--paper)">{html.escape(p["nameEn"])}</b>', p["id"])
+
+
+# ---------- tool pages (motion templates, kashida) ----------
+# Each tool page carries its own link preview, made from fresh frames of the tool itself
+# (cnn/_build/shots/*.png, written by `node cnn/_build/shoot_tools.cjs`). The preview is
+# injected between <!--OG--> and <!--/OG--> in the page, and its file name changes whenever
+# the tool or its frames change, so WhatsApp always fetches the new one.
+SHOTS = os.path.join(BUILD, "shots")
+
+
+def shot(name):
+    f = os.path.join(SHOTS, name + ".png")
+    return Image.open(f).convert("RGBA") if os.path.exists(f) else None
+
+
+def thumb(im, h):
+    return im.resize((round(im.width * h / im.height), h), Image.LANCZOS)
+
+
+def og_tool_head(title_ar, label):
+    im = canvas(); d = ImageDraw.Draw(im)
+    logo(im, 64, 58, 250)
+    d.text((W - 64, 66), label, font=font("Demi", 22), fill=(245, 242, 234, 150), anchor="ra")
+    arabic(d, W - 100, 118, title_ar, font("Bold", 66))
+    return im, d
+
+
+def og_motion():
+    im, d = og_tool_head("مولّد قوالب الموشن", "MOTION TEMPLATES · 9:16")
+    frames = [s for s in (shot("motion-" + i) for i in ["g-cut", "g-number", "g-bars", "g-scan", "g-paper", "headline"]) if s]
+    x, y, h = 64, 236, 340
+    for fimg in frames[:6]:
+        t = thumb(fimg, h)
+        if x + t.width > W - 64: break
+        im.alpha_composite(t, (x, y)); x += t.width + 14
+    d.text((64, 140), f"{len(frames)} frames from the live tool · Grid + Standard", font=font("Light", 26), fill=(190, 195, 200))
+    return im.convert("RGB")
+
+
+def og_kashida():
+    im, d = og_tool_head("الضبط بالكشيدة", "KASHIDA JUSTIFICATION")
+    y, h = 282, 326
+    for i, (name, lab, col) in enumerate([("kashida-spaces", "Justify بالمسافات", (190, 195, 200)), ("kashida-kashida", "Justify بالكشيدة", TEAL)]):
+        s = shot(name)
+        if not s: continue
+        t = thumb(s, h)
+        x = W - 64 - t.width if i == 0 else W - 64 - t.width * 2 - 40
+        im.alpha_composite(t, (x, y))
+        arabic(d, x + t.width, y - 46, lab, font("Demi", 28), fill=col, arrow=False)
+    d.text((64, 140), "Arabic justified by stretching letters, not word gaps", font=font("Light", 26), fill=(190, 195, 200))
+    return im.convert("RGB")
+
+
+TOOLS = [
+    {"id": "motion", "file": "cnn/motion.html", "make": og_motion, "deps": ["cnn/lib/kashida.js"],
+     "title": "CNNBA · مولّد قوالب الموشن", "desc": "قوالب موشن 9:16 بهوية CNN Business Arabic: Grid من وحي البورد + Standard حسب الدليل. تصدير MP4 و PNG."},
+    {"id": "kashida", "file": "cnn/kashida.html", "make": og_kashida, "deps": ["cnn/lib/kashida.js"],
+     "title": "CNNBA · الضبط بالكشيدة", "desc": "ضبط النص العربي (Justify) بمدّ الحروف بالكشيدة بدل توسيع المسافات، بخط URW DIN Arabic."},
+]
+OG_RE = re.compile(r"<!--OG-->.*?<!--/OG-->", re.S)
+for t in TOOLS:
+    fp = os.path.join(ROOT, t["file"])
+    src = open(fp, encoding="utf-8").read()
+    h = hashlib.md5(re.sub(r"<!--OG-->.*?<!--/OG-->\n?", "", src, flags=re.S).encode())
+    for dep in t["deps"] + ["cnn/_build/build.py"]:
+        h.update(open(os.path.join(ROOT, dep), "rb").read())
+    for f in sorted(os.listdir(SHOTS)) if os.path.isdir(SHOTS) else []:
+        if f.startswith(t["id"]):
+            h.update(open(os.path.join(SHOTS, f), "rb").read())
+    og = save_og(t["id"], t["make"](), h.hexdigest())
+    url = SITE + "/" + t["file"].replace(".html", "")
+    e = html.escape
+    block = ("<!--OG-->\n"
+             f'<meta name="description" content="{e(t["desc"])}">\n'
+             '<meta property="og:type" content="website">\n'
+             '<meta property="og:site_name" content="Amr Sabry · CNN Business Arabic">\n'
+             f'<meta property="og:url" content="{url}">\n'
+             f'<meta property="og:title" content="{e(t["title"])}">\n'
+             f'<meta property="og:description" content="{e(t["desc"])}">\n'
+             f'<meta property="og:image" content="{og}">\n'
+             f'<meta property="og:image:secure_url" content="{og}">\n'
+             '<meta property="og:image:type" content="image/jpeg">\n'
+             '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
+             '<meta name="twitter:card" content="summary_large_image">\n'
+             f'<meta name="twitter:image" content="{og}">\n'
+             "<!--/OG-->")
+    if "<!--OG-->" not in src:
+        src = src.replace("<meta name=\"robots\"", block + "\n<meta name=\"robots\"", 1)
+    else:
+        src = OG_RE.sub(lambda m: block, src)
+    open(fp, "w", encoding="utf-8").write(src)
+    print("wrote", t["file"], "->", og)
