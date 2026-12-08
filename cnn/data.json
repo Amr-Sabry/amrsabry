@@ -121,9 +121,45 @@
      "format": "Lockup · stacked · avatar",
      "ratio": "1/1",
      "due": "2026-12-18",
-     "status": "upcoming",
-     "previews": [],
-     "icon": "fingerprint"
+     "status": "review",
+     "previews": [
+      {
+       "type": "image",
+       "src": "/cnn/media/business-dna/logo-v1-summary.jpg",
+       "caption": "Logo concepts v1 · three routes, C recommended"
+      },
+      {
+       "type": "image",
+       "src": "/cnn/media/business-dna/logo-v1-route-a.jpg",
+       "caption": "Route A · Decoded"
+      },
+      {
+       "type": "image",
+       "src": "/cnn/media/business-dna/logo-v1-route-b.jpg",
+       "caption": "Route B · Paper Cut"
+      },
+      {
+       "type": "image",
+       "src": "/cnn/media/business-dna/logo-v1-route-c.jpg",
+       "caption": "Route C · The Code (recommended)"
+      },
+      {
+       "type": "image",
+       "src": "/cnn/media/business-dna/logo-v1-lockup.jpg",
+       "caption": "CNNBA sub-brand lockup (fixed by Brand DNA p.13)"
+      }
+     ],
+     "icon": "fingerprint",
+     "files": [
+      {
+       "label": "Logo concepts v1 (PDF)",
+       "src": "/cnn/media/business-dna/business-dna-logo-concepts-v1.pdf"
+      }
+     ],
+     "notes": [
+      "v1: three routes for discussion, all in URW DIN Arabic + Orange family. Route C recommended: each episode gets its own 'DNA' bar sequence from the company's numbers.",
+      "Pick a route (or mix) and we refine it into final artwork."
+     ]
     },
     {
      "id": "color-type",
