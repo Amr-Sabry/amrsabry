@@ -2,6 +2,15 @@
  "_comment": "Newest first. Add one entry per shipped change (any thread), then run python3 cnn/_build/build.py and push. The header shows the first entry and lists the rest. type: new | update | fix | review. icon: a Lucide name in cnn/_build/icons/.",
  "updates": [
   {
+   "at": "2026-12-08T10:24:00+04:00",
+   "page": "/cnn/money-language#task=logo",
+   "pageLabel": "Money Language",
+   "type": "update",
+   "icon": "fingerprint",
+   "title": "Logo routes v1 in bento cards",
+   "detail": "The logo boards and PDF now use the bento card layout with icons, like the portal."
+  },
+  {
    "at": "2026-12-08T10:22:00+04:00",
    "page": "/cnn/motion",
    "pageLabel": "Motion",
