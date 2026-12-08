@@ -252,9 +252,40 @@
      "format": "MOV ProRes 4444 · MP4",
      "ratio": "9/16",
      "due": "2027-01-08",
-     "status": "upcoming",
-     "previews": [],
-     "icon": "clapperboard"
+     "status": "in-progress",
+     "previews": [
+      {
+       "type": "video",
+       "src": "/cnn/media/business-dna/business-dna-sting-v1.mp4",
+       "poster": "/cnn/media/business-dna/sting-v1-poster.jpg",
+       "caption": "Sting v1 · Cut-out Collapse motion idea (logo: Route B labels + Route C code)"
+      },
+      {
+       "type": "image",
+       "src": "/cnn/media/business-dna/motion-idea-v1-p1.jpg",
+       "caption": "Brand motion idea · Cut-out Collapse (rules)"
+      },
+      {
+       "type": "image",
+       "src": "/cnn/media/business-dna/motion-idea-v1-p2.jpg",
+       "caption": "Applied to the show sting · keyframes"
+      }
+     ],
+     "icon": "clapperboard",
+     "files": [
+      {
+       "label": "Motion idea v1 (PDF)",
+       "src": "/cnn/media/business-dna/business-dna-motion-idea-v1.pdf"
+      },
+      {
+       "label": "Sting v1 (MP4)",
+       "src": "/cnn/media/business-dna/business-dna-sting-v1.mp4"
+      }
+     ],
+     "notes": [
+      "Motion direction from Amr's reference: cut-out collage collapses, spins as one block, unfolds into the next composition; 12 fps stop-motion.",
+      "v1 is a motion test with graphic cut-outs; real photo cut-outs come from B-roll/archive per episode."
+     ]
     },
     {
      "id": "pilot",
