@@ -2,6 +2,15 @@
  "_comment": "Newest first. Add one entry per shipped change (any thread), then run python3 cnn/_build/build.py and push. The header shows the first entry and lists the rest. type: new | update | fix | review. icon: a Lucide name in cnn/_build/icons/.",
  "updates": [
   {
+   "at": "2026-12-08T10:50:00+04:00",
+   "page": "/cnn/business-dna#task=logo",
+   "pageLabel": "Business DNA",
+   "type": "update",
+   "icon": "layout-grid",
+   "title": "Logo concepts v1 on bento cards",
+   "detail": "The logo concepts PDF and previews now use the bento card layout with icons, plus a 'where it works' card per route."
+  },
+  {
    "at": "2026-12-08T10:45:00+04:00",
    "page": "/cnn/business-dna#task=opener",
    "pageLabel": "Business DNA",
