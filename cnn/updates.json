@@ -1,6 +1,7 @@
 {
  "_comment": "Newest first. Add one entry per shipped change (any thread), then run python3 cnn/_build/build.py and push. The header shows the first entry and lists the rest. type: new | update | fix | review. icon: a Lucide name in cnn/_build/icons/.",
  "updates": [
+  {"at": "2026-12-08T10:25:00+04:00", "page": "/cnn/kashida", "pageLabel": "Kashida", "type": "update", "icon": "align-justify", "title": "Kashida page on the bento grid", "detail": "The kashida tool now uses the same bento tiles, icons and shared header as the other CNN pages, with its own link preview."},
   {
    "at": "2026-12-08T10:24:00+04:00",
    "page": "/cnn/money-language#task=logo",
