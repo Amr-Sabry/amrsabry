@@ -2,6 +2,15 @@
  "_comment": "Newest first. Add one entry per shipped change (any thread), then run python3 cnn/_build/build.py and push. The header shows the first entry and lists the rest. type: new | update | fix | review. icon: a Lucide name in cnn/_build/icons/.",
  "updates": [
   {
+   "at": "2026-12-08T10:30:00+04:00",
+   "page": "/cnn/motion",
+   "pageLabel": "Motion",
+   "type": "update",
+   "icon": "type",
+   "title": "Interface copy refined",
+   "detail": "All labels, hints and messages in the motion tool rewritten in formal Arabic."
+  },
+  {
    "at": "2026-12-08T10:50:00+04:00",
    "page": "/cnn/business-dna#task=logo",
    "pageLabel": "Business DNA",
