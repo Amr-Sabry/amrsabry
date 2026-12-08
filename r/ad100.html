@@ -2586,37 +2586,55 @@ function drawShapes(g){ g.fillStyle=CREAM; g.strokeStyle='#000'; g.lineCap='butt
   const g=LIGHT.getContext('2d'); { const wg=g.createLinearGradient(0,0,0,H); wg.addColorStop(0,'rgb(46,31,15)'); wg.addColorStop(0.5,'rgb(74,51,25)'); wg.addColorStop(1,'rgb(52,35,17)'); g.fillStyle=wg; g.fillRect(0,0,W,H); }   // the wall itself is dimly lit everywhere : no black
   g.globalCompositeOperation='lighter';
   g.filter='blur(60px)'; g.globalAlpha=0.55; g.drawImage(halo,0,0); g.filter='blur(18px)'; g.globalAlpha=0.35; g.drawImage(halo,0,0);
-  g.globalCompositeOperation='source-over'; g.filter='blur(3.5px)'; g.globalAlpha=1; g.drawImage(sh,0,0); g.filter='none';
+  // sheer curtains inside the two big windows : faint soft folds in their light
+  sg.globalCompositeOperation='source-atop'; { const r=rngW(99); for(const [x0,x1] of [[390,820],[3050,3560]]){ let x=x0; while(x<x1){ const ww=14+40*r(); sg.fillStyle=`rgba(96,62,24,${0.05+0.16*r()})`; sg.filter='blur(9px)'; sg.fillRect(x,0,ww,H); x+=ww+10+34*r(); } } sg.filter='none'; } sg.globalCompositeOperation='source-over';
+  g.globalCompositeOperation='lighter'; g.filter='blur(16px)'; g.globalAlpha=0.30; g.drawImage(sh,16,12);                     // a second, softer edge (the light is not a point)
+  g.globalCompositeOperation='source-over'; g.filter='blur(3.5px)'; g.globalAlpha=0.94; g.drawImage(sh,0,0); g.filter='none'; g.globalAlpha=1;
+  // plaster : mottled and a little uneven
+  { const r=rngW(4242); g.globalCompositeOperation='multiply'; for(const [nw,al] of [[64,0.55],[300,0.38],[1100,0.22]]){ const nh=Math.round(nw*H/W), n=mk(nw,nh), ng=n.getContext('2d'), id=ng.createImageData(nw,nh); for(let i=0;i<nw*nh;i++){ const v=212+43*r(); id.data[i*4]=v; id.data[i*4+1]=v*0.97; id.data[i*4+2]=v*0.92; id.data[i*4+3]=255; } ng.putImageData(id,0,0); g.globalAlpha=al; g.imageSmoothingQuality='high'; g.drawImage(n,0,0,W,H); } g.globalAlpha=1; g.globalCompositeOperation='source-over'; }
   // soft sepia fall-off inside the light (brighter at the heart of each window)
   g.globalCompositeOperation='multiply'; const vg=g.createLinearGradient(0,0,0,H); vg.addColorStop(0,'rgb(214,186,140)'); vg.addColorStop(0.45,'rgb(255,246,226)'); vg.addColorStop(1,'rgb(206,170,118)'); g.fillStyle=vg; g.fillRect(0,0,W,H); g.globalCompositeOperation='source-over'; }
 /* ---- living shadows ---- */
 const SF=mk(W,H), SN=mk(W,H), gF=SF.getContext('2d'), gN=SN.getContext('2d');
+const leafS=(g,x,y,a,l,w,k)=>{ if(!k){ leaf(g,x,y,a,l,w); return; } const c=Math.cos(a), s=Math.sin(a);
+  if(k===1){ g.beginPath(); g.ellipse(x+c*l*0.5,y+s*l*0.5,l*0.5,w*1.15,a,0,TAU); g.fill(); }                                   // round
+  else if(k===2){ leaf(g,x,y,a,l*1.7,w*0.55); }                                                                              // long and narrow
+  else if(k===3){ leaf(g,x,y,a,l,w*0.8); leaf(g,x,y,a+0.75,l*0.75,w*0.7); leaf(g,x,y,a-0.75,l*0.75,w*0.7); }                     // three together
+  else { g.beginPath(); g.moveTo(x,y); g.quadraticCurveTo(x+c*l*0.3-s*w*1.5,y+s*l*0.3+c*w*1.5,x+c*l,y+s*l); g.quadraticCurveTo(x+c*l*0.3+s*w*1.5,y+s*l*0.3-c*w*1.5,x,y); g.fill(); } };   // broad at the base
 const leaf=(g,x,y,a,l,w)=>{ const c=Math.cos(a), s=Math.sin(a), mx=x+c*l*0.5, my=y+s*l*0.5, ex=x+c*l, ey=y+s*l; g.beginPath(); g.moveTo(x,y); g.quadraticCurveTo(mx-s*w,my+c*w,ex,ey); g.quadraticCurveTo(mx+s*w,my-c*w,x,y); g.fill(); };
 // vines and ivy : a chain of joints, each pushed by the wind a moment after the one before it
 const VINES=[]; { const r=rngW(4217);
-  const add=(near,x,y,ang,n,seg,droop,sc,per)=>{ const lv=[]; for(let i=1;i<=n;i++) for(let k=0;k<(per||2);k++) lv.push({i,side:k%2?1:-1,a:0.5+0.6*r(),l:(30+24*r())*sc,w:(10+7*r())*sc,lag:r()*0.5,off:r(),g:0.6+0.8*r()});
-    VINES.push({near,x,y,ang,n,seg,droop,lag:r()*0.6,stiff:0.8+0.5*r(),lv,sc}); };
-  for(let x=40;x<W;x+=95+45*r()){ add(r()<0.5,x,-20-30*r(),1.25+0.7*r(),9+Math.floor(r()*5),62+18*r(),(r()-0.4)*0.07,0.85+0.55*r()); }      // hanging all along the top
-  for(const [x,y,a] of [[395,960,-1.25],[620,985,-1.75],[810,985,-1.45],[905,985,-1.55],[1035,985,-1.7],[250,985,-1.4],[60,985,-1.5],[3045,975,-1.5],[3565,975,-1.66],[3300,985,-1.2],[3200,985,-1.85],[3700,985,-1.6],[2950,985,-1.35],[3440,985,-1.5]]) add(r()<0.6,x,y,a,12+Math.floor(r()*4),58+14*r(),(r()-0.5)*0.06,0.7+0.3*r(),3);   // ivy climbing
-  for(const [x,y,a] of [[3055,330,-0.9],[3555,330,-2.2],[3120,120,0.5],[3500,130,2.6],[420,330,-0.7],[800,560,-2.3]]) add(true,x,y,a,8,50,0.05,0.7,3); }
-function drawVines(t){ for(const b of VINES){ const g=b.near?gN:gF, t0=t-b.x/W*SWEEP-b.lag; let x=b.x,y=b.y,a=b.ang; const pts=[[x,y,a]];
+  const add=(layer,x,y,ang,n,seg,droop,sc,per,kind)=>{ const lv=[]; for(let i=1;i<=n;i++) for(let k=0;k<(per||2);k++) if(r()<0.86) lv.push({i,side:k%2?1:-1,a:0.4+0.8*r(),l:(24+34*r())*sc,w:(8+10*r())*sc,lag:r()*0.5,off:r(),g:0.6+0.8*r()});
+    VINES.push({layer,x,y,ang,n,seg,droop,lag:r()*0.6,stiff:0.7+0.7*r(),lv,sc,kind:kind||0}); };
+  let x=20; while(x<W){ const cl=1+Math.floor(r()*r()*4);                         // hanging from above, in loose clumps with gaps between them
+    for(let k=0;k<cl;k++) add(r()<0.45?2:1,x+k*(26+40*r()),-20-40*r(),1.2+0.75*r(),4+Math.floor(r()*r()*15),48+34*r(),(r()-0.4)*0.08,0.6+1.1*r()*r()+0.25,2+(r()<0.3?1:0),[0,0,2,3,4,1][Math.floor(r()*6)]);
+    x+=70+330*r()*r()+cl*30; }
+  for(const [bx,by,a] of [[395,960,-1.25],[620,985,-1.75],[905,985,-1.55],[250,985,-1.4],[60,985,-1.5],[3045,975,-1.5],[3565,975,-1.66],[3300,985,-1.2],[3700,985,-1.6],[2950,985,-1.35]]) add(r()<0.6?2:1,bx+(r()-0.5)*40,by,a+(r()-0.5)*0.3,7+Math.floor(r()*10),44+26*r(),(r()-0.5)*0.08,0.55+0.6*r(),3,[0,1,3,4][Math.floor(r()*4)]);   // climbers
+  for(const [bx,by,a] of [[3055,330,-0.9],[3555,330,-2.2],[3120,120,0.5],[3500,130,2.6],[420,330,-0.7],[800,560,-2.3]]) add(2,bx,by,a,5+Math.floor(r()*6),50,0.05,0.6+0.4*r(),3,3); }
+function drawVines(t){ for(const b of VINES){ const g=b.layer===2?gN:gF, t0=t-b.x/W*SWEEP-b.lag; let x=b.x,y=b.y,a=b.ang; const pts=[[x,y,a]];
     for(let i=1;i<=b.n;i++){ const ti=t0-i*0.07; a+=b.droop+(0.105*wS(ti)+0.085*wM(ti))*b.stiff*(0.35+i/b.n); x+=Math.cos(a)*b.seg; y+=Math.sin(a)*b.seg; pts.push([x,y,a]); }
     g.lineWidth=4.5*b.sc; g.beginPath(); g.moveTo(pts[0][0],pts[0][1]); for(let i=1;i<pts.length;i++) g.lineTo(pts[i][0],pts[i][1]); g.stroke();
-    for(const l of b.lv){ const p0=pts[l.i-1], p1=pts[l.i], tl=t0-l.i*0.07-l.lag; leaf(g,p0[0]+(p1[0]-p0[0])*l.off,p0[1]+(p1[1]-p0[1])*l.off,p1[2]+l.side*l.a+0.55*l.g*wQ(tl)+0.16*wM(tl),l.l,l.w); } } }
+    for(const l of b.lv){ const p0=pts[l.i-1], p1=pts[l.i], tl=t0-l.i*0.07-l.lag; leafS(g,p0[0]+(p1[0]-p0[0])*l.off,p0[1]+(p1[1]-p0[1])*l.off,p1[2]+l.side*l.a+0.55*l.g*wQ(tl)+0.16*wM(tl),l.l,l.w,b.kind); } } }
 // far canopy : loose clouds of leaves, well off the wall, so their shadow is very soft ; they cover the whole wall
-const SV=mk(W/2,H/2), gV=SV.getContext('2d'), CANOPY=[]; { const r=rngW(313); for(let i=0;i<46;i++){ const lv=[]; for(let k=0;k<26;k++) lv.push({dx:(r()*2-1)*150,dy:(r()*2-1)*110,a:r()*TAU,l:34+34*r(),w:13+9*r(),g:0.5+r(),lag:r()*0.6}); CANOPY.push({x:r()*W,y:40+r()*(H-80),lag:r(),sw:30+50*r(),lv}); } }
-function drawCanopy(t){ const g=gV; g.setTransform(0.5,0,0,0.5,0,0); g.clearRect(0,0,W,H); g.fillStyle=DARK;
+const SV=mk(W/2,H/2), gV=SV.getContext('2d'), CANOPY=[]; { const r=rngW(313); for(let i=0;i<34;i++){ const lv=[], sz=0.5+1.6*r()*r(), nn=8+Math.floor(r()*34); for(let k=0;k<nn;k++) lv.push({dx:(r()*2-1)*190*sz,dy:(r()*2-1)*130*sz,a:r()*TAU,l:(30+44*r())*sz,w:(11+12*r())*sz,g:0.5+r(),lag:r()*0.6}); CANOPY.push({x:r()*W,y:40+r()*(H-80),lag:r(),sw:30+50*r(),lv}); } }
+function drawCanopy(t){ const g=gV;
   for(const c of CANOPY){ const t0=t-c.x/W*SWEEP-c.lag, ox=c.sw*(0.7*wS(t0)+0.5*wM(t0)), oy=c.sw*0.25*wM(t0-0.3); for(const l of c.lv) leaf(g,c.x+l.dx+ox*l.g,c.y+l.dy+oy*l.g,l.a+0.5*l.g*wQ(t0-l.lag)+0.25*wM(t0-l.lag),l.l,l.w); } }
 // passing light : soft warm glows that glide across the whole wall like a reflection — they only ever add light
 const GLOW=mk(900,520); { const g=GLOW.getContext('2d'); g.translate(450,260); g.rotate(-0.42); g.scale(1,0.36); const rg=g.createRadialGradient(0,0,0,0,0,420); rg.addColorStop(0,'rgba(255,224,170,0.9)'); rg.addColorStop(0.4,'rgba(255,206,140,0.38)'); rg.addColorStop(1,'rgba(255,190,120,0)'); g.fillStyle=rg; g.beginPath(); g.arc(0,0,420,0,TAU); g.fill(); }
-const SWEEPS=[]; { const r=rngW(5150); for(let i=0;i<9;i++) SWEEPS.push({k:2+(i%4),ph:r(),y:60+r()*(H-120),s:0.8+0.9*r(),a:0.16+0.14*r(),wy:r()*TAU,dir:i%3===0?-1:1}); }
-// bokeh : soft round discs of light, out of focus, floating and breathing gently over the whole wall
-const BOK=mk(256,256); { const g=BOK.getContext('2d'), rg=g.createRadialGradient(128,128,0,128,128,126); rg.addColorStop(0,'rgba(255,226,176,0.55)'); rg.addColorStop(0.72,'rgba(255,220,166,0.62)'); rg.addColorStop(0.9,'rgba(255,214,156,0.42)'); rg.addColorStop(1,'rgba(255,210,150,0)'); g.fillStyle=rg; g.fillRect(0,0,256,256); }
-const BOKEH=[]; { const r=rngW(2718); for(let i=0;i<110;i++) BOKEH.push({x:r()*W,y:r()*H,s:46+150*r()*r(),a:0.08+0.17*r(),k1:1+Math.floor(r()*3),k2:2+Math.floor(r()*4),kb:3+Math.floor(r()*6),p:r()*TAU,ax:60+160*r(),ay:30+70*r()}); }
-function drawBokeh(t){ ctx.globalCompositeOperation='lighter'; ctx.filter='blur(3px)'; const th=TAU*t/LOOP; for(const b of BOKEH){ const x=b.x+b.ax*Math.sin(b.k1*th+b.p), y=b.y+b.ay*Math.sin(b.k2*th+b.p*1.7), s=b.s*(1+0.12*Math.sin(b.kb*th+b.p*2.3));
-    ctx.globalAlpha=b.a*(0.55+0.45*Math.sin(b.kb*th+b.p)); ctx.drawImage(BOK,x-s/2,y-s/2,s,s); } ctx.filter='none'; ctx.globalAlpha=1; ctx.globalCompositeOperation='source-over'; }
-function drawSweeps(t){ ctx.globalCompositeOperation='lighter'; ctx.filter='none'; for(const s of SWEEPS){ const u=((s.k*t/LOOP+s.ph)%1+1)%1, span=W+1800*s.s, x=(s.dir>0?u:1-u)*span-900*s.s, y=s.y+60*Math.sin(TAU*u*2+s.wy), w2=900*s.s, h2=520*s.s;
-    ctx.globalAlpha=s.a*(0.75+0.25*Math.sin(TAU*u*3+s.wy)); ctx.drawImage(GLOW,x-w2/2,y-h2/2,w2,h2); } ctx.globalAlpha=1; ctx.globalCompositeOperation='source-over'; }
+// the light that passes like sun through a shutter : a soft-edged sheaf of slanted bands, gliding the length of the wall (it only adds light)
+const SLATS=mk(1500,1100); { const g=SLATS.getContext('2d'); g.translate(750,550); g.rotate(-0.50); const r=rngW(1414); let y=-460; while(y<460){ const hh=26+70*r(); const gr=g.createLinearGradient(0,y,0,y+hh); gr.addColorStop(0,'rgba(255,226,176,0)'); gr.addColorStop(0.3,'rgba(255,226,176,0.85)'); gr.addColorStop(0.7,'rgba(255,226,176,0.85)'); gr.addColorStop(1,'rgba(255,226,176,0)'); g.fillStyle=gr; g.fillRect(-900,y,1800,hh); y+=hh+22+60*r(); }
+  g.setTransform(1,0,0,1,0,0); g.globalCompositeOperation='destination-in'; const m=g.createRadialGradient(750,550,80,750,550,720); m.addColorStop(0,'rgba(0,0,0,1)'); m.addColorStop(0.55,'rgba(0,0,0,0.75)'); m.addColorStop(1,'rgba(0,0,0,0)'); g.fillStyle=m; g.fillRect(0,0,1500,1100); }
+const SWEEPS=[]; { const r=rngW(5150); for(let i=0;i<6;i++) SWEEPS.push({k:2+(i%3),ph:r(),y:60+r()*(H-120),s:0.9+0.9*r(),a:0.10+0.10*r(),wy:r()*TAU,dir:i%3===0?-1:1}); }
+const PASSES=[{k:3,ph:0.05,y:470,s:1.25,a:0.50},{k:4,ph:0.52,y:520,s:1.0,a:0.40},{k:5,ph:0.30,y:440,s:1.45,a:0.34}];
+function drawSweeps(t){ ctx.globalCompositeOperation='lighter'; ctx.filter='none';
+  for(const s of PASSES){ const u=((s.k*t/LOOP+s.ph)%1+1)%1, w2=1500*s.s, h2=1100*s.s, x=u*(W+w2)-w2/2; ctx.globalAlpha=s.a; ctx.drawImage(SLATS,x-w2/2,s.y-h2/2,w2,h2); }
+  for(const s of SWEEPS){ const u=((s.k*t/LOOP+s.ph)%1+1)%1, span=W+1800*s.s, x=(s.dir>0?u:1-u)*span-900*s.s, y=s.y+60*Math.sin(TAU*u*2+s.wy), w2=900*s.s, h2=520*s.s; ctx.globalAlpha=s.a*(0.75+0.25*Math.sin(TAU*u*3+s.wy)); ctx.drawImage(GLOW,x-w2/2,y-h2/2,w2,h2); }
+  ctx.globalAlpha=1; ctx.globalCompositeOperation='source-over'; }
+// bokeh : very soft, large, faint discs of light, barely there, breathing slowly over the whole wall
+const BOK=mk(256,256); { const g=BOK.getContext('2d'), rg=g.createRadialGradient(128,128,0,128,128,127); rg.addColorStop(0,'rgba(255,228,182,0.50)'); rg.addColorStop(0.45,'rgba(255,224,174,0.36)'); rg.addColorStop(0.8,'rgba(255,218,164,0.10)'); rg.addColorStop(1,'rgba(255,214,156,0)'); g.fillStyle=rg; g.fillRect(0,0,256,256); }
+const BOKEH=[]; { const r=rngW(2718); for(let i=0;i<64;i++) BOKEH.push({x:r()*W,y:r()*H,s:170+360*r()*r(),a:0.05+0.08*r(),k1:1+Math.floor(r()*2),k2:1+Math.floor(r()*3),kb:2+Math.floor(r()*4),p:r()*TAU,ax:80+180*r(),ay:30+70*r()}); }
+function drawBokeh(t){ ctx.globalCompositeOperation='lighter'; ctx.filter='none'; const th=TAU*t/LOOP; for(const b of BOKEH){ const x=b.x+b.ax*Math.sin(b.k1*th+b.p), y=b.y+b.ay*Math.sin(b.k2*th+b.p*1.7), s=b.s*(1+0.10*Math.sin(b.kb*th+b.p*2.3));
+    ctx.globalAlpha=b.a*(0.6+0.4*Math.sin(b.kb*th+b.p)); ctx.drawImage(BOK,x-s/2,y-s/2,s,s); } ctx.globalAlpha=1; ctx.globalCompositeOperation='source-over'; }
 // palm fronds : a bending rib with a comb of leaflets (no broad banana leaves)
 const PALMS=[]; { const r=rngW(771); for(const [x,y,a,len,cv] of [[1585,1010,-1.95,560,0.045],[1600,1010,-1.55,640,-0.03],[1625,1010,-1.15,560,-0.05],[1560,1010,-2.3,430,0.06],[1650,1010,-0.85,420,-0.06],[1770,150,2.45,430,0.05],[1775,90,2.85,360,0.045],[1770,230,2.1,380,0.05],[1410,640,-0.75,330,-0.05]]) PALMS.push({x,y,a,len,cv,lag:r()*0.5,n:18,ph:r()*TAU}); }
 function drawPalms(t){ const g=gN; for(const p of PALMS){ const t0=t-p.x/W*SWEEP-p.lag, seg=p.len/p.n; let x=p.x,y=p.y,a=p.a+0.07*wS(t0); const pts=[[x,y,a]];
@@ -2624,28 +2642,28 @@ function drawPalms(t){ const g=gN; for(const p of PALMS){ const t0=t-p.x/W*SWEEP
     g.lineWidth=5; g.beginPath(); g.moveTo(pts[0][0],pts[0][1]); for(let i=1;i<pts.length;i++) g.lineTo(pts[i][0],pts[i][1]); g.stroke();
     for(let i=2;i<=p.n;i++){ const q=pts[i], f=i/p.n, L=p.len*0.20*Math.sin(Math.PI*Math.min(1,f*1.08))+14, fl=0.10*wQ(t0-i*0.06)+0.06*wM(t0-i*0.05);
       for(const sd of [-1,1]) leaf(g,q[0],q[1],q[2]+sd*(0.62-0.2*f)+fl*sd+0.05*Math.sin(i*1.7+p.ph),L,5.2); } } }
-// trees : trunk, boughs, twigs and leaves ; every branch swings on its parent
-const TREES=[]; { const mkTree=(x,y,len,lean,seed)=>{ const r=rngW(seed), nodes=[];
-    const rec=(p,len,rel,d,w)=>{ const id=nodes.length; nodes.push({p,len,rel,d,w,ph:r()*TAU,lv:d>=2?Array.from({length:(d>=3?5:2)+Math.floor(r()*3)},()=>({o:0.15+0.95*r(),a:(r()<0.5?-1:1)*(0.4+0.9*r()),l:30+30*r(),w:11+8*r(),lag:r()*0.4,g:0.6+0.8*r()})):[]});
-      if(d<4){ const k=(d>0&&r()<0.4)?3:2; for(let i=0;i<k;i++) rec(id,len*(0.60+0.12*r()),(i-(k-1)/2)*(0.66+0.3*r())+(r()-0.5)*0.3,d+1,Math.max(2,w*0.55)); } };
-    rec(-1,len,-Math.PI/2+lean,0,26); TREES.push({x,y,nodes,lag:r()*0.4}); };
-  mkTree(1985,1010,330,0.10,11); mkTree(2330,1020,370,-0.06,23); mkTree(2690,1010,320,0.04,37); mkTree(2160,1030,230,-0.15,51); mkTree(2520,1030,240,0.16,67); mkTree(2900,1030,260,-0.08,83); mkTree(1250,1040,240,0.05,91); }
-function drawTrees(t){ const g=gN; for(const T of TREES){ const t0=t-T.x/W*SWEEP-T.lag, N=T.nodes, ax=new Float32Array(N.length), ex=new Float32Array(N.length), ey=new Float32Array(N.length);
+// trees : every one has its own height, lean, habit and leaf ; trunks curve and taper ; they stand unevenly, at three depths
+const TREES=[]; { const R=rngW(60606);
+  const mkTree=(x,y,len,lean,seed,layer,sc)=>{ const r=rngW(seed), nodes=[], sp=0.45+0.55*r(), dec=0.58+0.2*r(), md=3+Math.floor(r()*3), kind=Math.floor(r()*5), dens=0.5+r(), ll=(22+30*r())*sc, lw=(8+9*r())*sc, tw=(10+22*r())*sc*Math.min(1.3,len/300);
+    const rec=(p,len,rel,d,w,trunk)=>{ const id=nodes.length, nl=d>=2?Math.round(((d>=md?6:d>=md-1?4:1)+r()*3)*dens):0;
+      nodes.push({p,len,rel,d,w,ph:r()*TAU,lv:Array.from({length:nl},()=>({o:0.1+1.0*r(),a:(r()<0.5?-1:1)*(0.3+1.0*r()),l:ll*(0.7+0.7*r()),w:lw*(0.7+0.6*r()),lag:r()*0.4,g:0.6+0.8*r()}))});
+      if(trunk>0){ rec(id,len*(0.8+0.3*r()),(r()-0.5)*0.26,d,w*0.86,trunk-1); if(r()<0.45) rec(id,len*(0.5+0.3*r()),(r()<0.5?-1:1)*(0.5+0.5*r()),d+1,w*0.45,0); return; }
+      if(d<md){ const k=r()<0.25?3:(r()<0.12?1:2); for(let i=0;i<k;i++) rec(id,len*(dec+0.16*r()),(i-(k-1)/2)*sp*(0.8+0.6*r())+(r()-0.5)*0.4,d+1,Math.max(1.6,w*(0.5+0.16*r())),0); } };
+    rec(-1,len*0.42,-Math.PI/2+lean,0,tw,1+Math.floor(r()*3)); TREES.push({x,y,nodes,lag:r()*0.4,layer,kind,md}); };
+  // the middle of the wall, then a few elsewhere ; positions, sizes and depths are irregular on purpose
+  for(const [x,len,lay,sc] of [[1905,620,1,1.5],[2075,250,2,0.8],[2215,430,2,1.0],[2300,170,2,0.7],[2465,560,1,1.4],[2620,330,2,0.95],[2760,210,2,0.75],[2880,470,2,1.1],[2975,150,2,0.65],[1210,360,1,1.1],[1345,180,2,0.7],[345,260,1,0.9],[3660,300,2,0.9],[3810,520,1,1.3],[130,420,2,1.0]])
+    mkTree(x+(R()-0.5)*50,1000+30*R(),len*(0.85+0.3*R()),(R()-0.5)*0.36,Math.floor(R()*1e6),lay,sc);
+  // giants, far off : only their soft shadow reaches the wall
+  for(const [x,len] of [[820,1150],[2140,1350],[3330,1200]]) mkTree(x,1150,len,(R()-0.5)*0.3,Math.floor(R()*1e6),0,3.0); }
+function drawTrees(t){ for(const T of TREES){ const g=T.layer===2?gN:T.layer===1?gF:gV, t0=t-T.x/W*SWEEP-T.lag, N=T.nodes, ax=new Float32Array(N.length), ex=new Float32Array(N.length), ey=new Float32Array(N.length);
     for(let i=0;i<N.length;i++){ const n=N[i], pa=n.p<0?0:ax[n.p], sx=n.p<0?T.x:ex[n.p], sy=n.p<0?T.y:ey[n.p], ti=t0-n.d*0.09;
-      const a=pa+n.rel+(0.010+0.020*n.d)*wS(ti)+(0.004+0.016*n.d)*wM(ti)+0.010*n.d*wQ(ti+n.ph*0.05)*(n.d>2?1:0); ax[i]=a; ex[i]=sx+Math.cos(a)*n.len; ey[i]=sy+Math.sin(a)*n.len;
-      if(n.d<4){ g.lineWidth=n.w; g.beginPath(); g.moveTo(sx,sy); g.lineTo(ex[i],ey[i]); g.stroke(); }
-      for(const l of n.lv) leaf(g,sx+(ex[i]-sx)*l.o,sy+(ey[i]-sy)*l.o,a+l.a+0.55*l.g*wQ(ti-l.lag)+0.14*wM(ti-l.lag),l.l,l.w); } } }
-// birds
-const FLOCKS=[]; { const r=rngW(9151); const T0=[6,21,38,52,69,84,101,113], DIR=[1,-1,1,1,-1,1,-1,1];
-  T0.forEach((t0,k)=>{ const n=3+Math.floor(r()*5), birds=[]; for(let i=0;i<n;i++) birds.push({dx:-i*(120+90*r()),dy:(r()*2-1)*170,sz:0.75+0.6*r(),fl:5+Math.floor(r()*4),fp:r()*TAU,sp:0.92+0.16*r(),wob:r()*TAU});
-    FLOCKS.push({t0,dur:8+3*r(),dir:DIR[k],y0:120+520*r(),y1:120+520*r(),birds}); }); }
-function drawBirds(t){ const og=gN; for(const F of FLOCKS){ let tt=t-F.t0; if(tt<0) tt+=LOOP; if(tt>F.dur+2.5) continue;
-    for(const b of F.birds){ const u=tt/F.dur*b.sp, xx=-260+u*(W+900)+b.dx, x=F.dir>0?xx:W-xx; if(x<-150||x>W+150) continue;
-      const y=F.y0+(F.y1-F.y0)*u+b.dy+34*Math.sin(u*TAU*1.4+b.wob), ph=TAU*b.fl*0.42*tt+b.fp, glide=0.5+0.5*Math.sin(TAU*0.31*tt+b.wob), fl=Math.sin(ph)*(0.35+0.65*glide), S=62*b.sz, wy=-fl*30;
-      og.save(); og.translate(x,y); og.scale(F.dir*S/34,S/34); og.rotate(0.10*Math.sin(u*TAU*1.4+b.wob));
-      og.beginPath(); og.ellipse(0,0,19,5.5,0,0,TAU); og.fill(); og.beginPath(); og.moveTo(-17,0); og.lineTo(-33,-4); og.lineTo(-31,4); og.closePath(); og.fill();
-      og.beginPath(); og.moveTo(8,0); og.quadraticCurveTo(2,wy*0.55-10,-6,wy-6); og.quadraticCurveTo(-8,wy*0.5,-9,0); og.closePath(); og.fill();
-      og.globalAlpha=0.55; og.beginPath(); og.moveTo(8,0); og.quadraticCurveTo(4,-wy*0.25,-2,-wy*0.45); og.quadraticCurveTo(-7,-wy*0.2,-9,0); og.closePath(); og.fill(); og.globalAlpha=1; og.restore(); } } }
+      const a=pa+n.rel+(0.008+0.020*n.d)*wS(ti)+(0.003+0.016*n.d)*wM(ti)+0.010*n.d*wQ(ti+n.ph*0.05)*(n.d>1?1:0); ax[i]=a; ex[i]=sx+Math.cos(a)*n.len; ey[i]=sy+Math.sin(a)*n.len;
+      if(n.d<T.md||n.w>2.5){ g.lineWidth=n.w; g.beginPath(); g.moveTo(sx,sy); g.lineTo(ex[i],ey[i]); g.stroke(); }
+      for(const l of n.lv) leafS(g,sx+(ex[i]-sx)*l.o,sy+(ey[i]-sy)*l.o,a+l.a+0.55*l.g*wQ(ti-l.lag)+0.14*wM(ti-l.lag),l.l,l.w,T.kind); } } }
+// tall grasses and reeds along the foot of the wall, in uneven tufts
+const TUFTS=[]; { const r=rngW(8128); let x=30; while(x<W){ const n=3+Math.floor(r()*14), bl=[]; for(let i=0;i<n;i++) bl.push({dx:(r()-0.5)*(60+n*9),h:90+420*r()*r(),lean:(r()-0.5)*0.9,w:3+7*r(),lag:r()*0.5,head:r()<0.25}); TUFTS.push({x,layer:r()<0.5?2:1,bl}); x+=120+620*r()*r(); } }
+function drawGrass(t){ for(const T of TUFTS){ const g=T.layer===2?gN:gF, t0=t-T.x/W*SWEEP; for(const b of T.bl){ const tb=t0-b.lag, bx=T.x+b.dx, sw=b.lean+0.22*wS(tb)+0.16*wM(tb)+0.05*wQ(tb), tx=bx+Math.sin(sw)*b.h, ty=1000-Math.cos(sw)*b.h, cx=bx+Math.sin(sw*0.35)*b.h*0.55, cy=1000-b.h*0.55;
+      g.beginPath(); g.moveTo(bx-b.w,1000); g.quadraticCurveTo(cx-b.w*0.5,cy,tx,ty); g.quadraticCurveTo(cx+b.w*0.5,cy,bx+b.w,1000); g.closePath(); g.fill(); if(b.head){ g.beginPath(); g.ellipse(tx,ty,5+b.w,16+b.w*2,sw,0,TAU); g.fill(); } } } }
 /* ---- the curtain : cloth simulation (outline in a 3212 x 763 drawing space) ---- */
 const POLY=[[886,0],[1338,0],[1328,80],[1303,160],[1273,240],[1248,300],[1218,360],[1193,410],[1163,452],[1123,492],[1083,523],[1043,551],[1003,569],[968,582],[964,600],[978,640],[993,690],[1008,740],[1012,763],[926,763],[924,640],[920,590],[912,540],[898,450],[888,300]];
 const TIE=[938,590], BX0=860, BX1=1360, NC=26, NR=39, DX=(BX1-BX0)/(NC-1), DY=IH/(NR-1), N=NC*NR;
@@ -2701,14 +2719,49 @@ function drawCloth(t){ gl.viewport(0,0,W,H); gl.clearColor(0,0,0,0); gl.clear(gl
   gl.bindBuffer(gl.ARRAY_BUFFER,shB); gl.bufferData(gl.ARRAY_BUFFER,SH,gl.DYNAMIC_DRAW); l=gl.getAttribLocation(P2,'sh'); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l,1,gl.FLOAT,false,0,0);
   gl.uniform1i(gl.getUniformLocation(P2,'Tc'),0); gl.uniform4f(gl.getUniformLocation(P2,'map'),2/IW,0,FITY,FITH/IH);
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,idxB); gl.drawElements(gl.TRIANGLES,NIDX,gl.UNSIGNED_SHORT,0); }
+/* ---- the planting, composed like the first Window Shadows option : a few large, different plants at four depths — the near ones crisp, the far ones soft ---- */
+const SC=mk(W,H), gC=SC.getContext('2d');
+const wnd=(t,ph,x)=>{ const tt=t-x/W*SWEEP-(ph%1.7)*0.35; return 0.60*wS(tt)+0.45*wM(tt)+0.16*wQ(tt-ph*0.07); };
+function frond(g,bx,by,ang,len,curl,t,ph,amp){ const N=30, ds=len/N; let x=bx,y=by; const sway=wnd(t,ph,bx)*amp*1.5; g.beginPath(); g.moveTo(x,y); const pts=[];
+  for(let i=0;i<=N;i++){ const s=i/N, a=ang+curl*s*s+sway*Math.pow(s,1.4)+0.05*Math.sin(s*3+ph); pts.push([x,y,a,s]); x+=Math.cos(a)*ds; y+=Math.sin(a)*ds; g.lineTo(x,y); }
+  g.lineWidth=Math.max(2,len*0.012); g.lineCap='round'; g.stroke();
+  for(const [px,py,a,s] of pts){ if(s<0.07) continue; const L=len*0.36*Math.pow(Math.sin(Math.PI*(0.1+0.86*s)),0.7), fl=0.20*wnd(t,ph+s*5.0,bx)+0.10*wQ(t-bx/W*SWEEP-s*0.4-ph*0.05);
+    for(const side of [-1,1]){ const la=a+side*(1.18-0.55*s)+fl*side+0.10*side*Math.sin(ph*7+s*31), droop=0.25*L*(0.4+s), tx=px+Math.cos(la)*L, ty=py+Math.sin(la)*L+droop, mx=px+Math.cos(la)*L*0.5, my=py+Math.sin(la)*L*0.5+droop*0.25, nx=-Math.sin(la)*len*0.013, ny=Math.cos(la)*len*0.013;
+      g.beginPath(); g.moveTo(px,py); g.quadraticCurveTo(mx+nx,my+ny,tx,ty); g.quadraticCurveTo(mx-nx,my-ny,px,py); g.fill(); } } }
+function palmCrown(g,cx,cy,len,t,seed,a0,a1,n,amp){ const r=rngW(seed*977+5); for(let i=0;i<n;i++){ const f=i/(n-1), ang=a0+(a1-a0)*f+(r()-.5)*0.18, dir=Math.cos(ang)>=0?1:-1; frond(g,cx,cy,ang,len*(0.78+0.3*r()),dir*(0.55+0.5*r())*(Math.sin(ang)>0.6?0.35:1),t,seed+i*1.7,amp); } }
+function buildBranch(r,len,depth,big){ const n={len,rel:(r()-.5)*0.7,ph:r()*TAU,kids:[],leaves:[]}, nl=depth<=1?7:(depth==2?5:2);
+  for(let i=0;i<nl;i++) n.leaves.push({s:0.25+0.75*r(),side:(r()<.5?-1:1)*(0.5+0.7*r()),size:(20+22*r())*(big||1),ph:r()*TAU});
+  if(depth>0){ const k=2+(r()<0.55?1:0); for(let i=0;i<k;i++){ const ch=buildBranch(r,len*(0.60+0.2*r()),depth-1,big); ch.at=i==0?1:0.45+0.5*r(); n.kids.push(ch); } } return n; }
+function bleaf(g,x,y,a,L){ const tx=x+Math.cos(a)*L, ty=y+Math.sin(a)*L, nx=-Math.sin(a)*L*0.30, ny=Math.cos(a)*L*0.30, mx=(x+tx)/2, my=(y+ty)/2; g.beginPath(); g.moveTo(x,y); g.quadraticCurveTo(mx+nx,my+ny,tx,ty); g.quadraticCurveTo(mx-nx,my-ny,x,y); g.fill(); }
+function drawBranch(g,n,x,y,ang,t,depth,maxd,sc,bx){ const lvl=maxd-depth, a=ang+n.rel+wnd(t,n.ph,bx)*0.055*(lvl+1), L=n.len*sc, x2=x+Math.cos(a)*L, y2=y+Math.sin(a)*L;
+  g.lineWidth=Math.max(1.6,(depth+1)*3.2*sc); g.lineCap='round'; g.beginPath(); g.moveTo(x,y); g.lineTo(x2,y2); g.stroke();
+  for(const lf of n.leaves) bleaf(g,x+(x2-x)*lf.s,y+(y2-y)*lf.s,a+lf.side+0.34*wnd(t,lf.ph,bx)+0.22*wQ(t-bx/W*SWEEP-lf.ph*0.11),lf.size*sc*1.5);
+  for(const ch of n.kids) drawBranch(g,ch,x+(x2-x)*ch.at,y+(y2-y)*ch.at,a,t,depth-1,maxd,sc,bx); }
+const BRS=[11,29,47,5,71,93,131,157,199,223,251,277].map((s,i)=>buildBranch(rngW(s*31+7),[300,260,240,300,300,250,280,230,310,260,240,290][i],[4,4,3,4,4,3,4,3,4,4,3,3][i],[1,1,1,1,1,1.15,1,1.1,1,1,1.2,1][i]));
+function drawPlanting(t){ const B=(g,i,x,y,a,d,sc)=>drawBranch(g,BRS[i],x,y,a,t,d,d,sc,x), up=-Math.PI/2;
+  // very far : big soft crowns rising from below, palms hanging from above
+  B(gV,3,520,1330,up+0.10,4,2.1); B(gV,4,1960,1400,up-0.15,4,2.4); B(gV,8,3270,1350,up+0.06,4,2.2); B(gV,9,2640,1420,up-0.05,4,1.9);
+  palmCrown(gV,1250,-170,780,t,21,0.5,2.6,5,0.10); palmCrown(gV,2950,-190,820,t,22,0.6,2.7,5,0.10);
+  // far : palm crowns, tree tops coming up between the windows
+  palmCrown(gF,210,-40,560,t,3,0.35,2.6,5,0.16); palmCrown(gF,2380,-70,620,t,4,0.5,2.75,6,0.15); palmCrown(gF,3640,-30,520,t,6,0.6,2.9,5,0.16);
+  B(gF,1,1330,1260,up+0.05,4,1.15); B(gF,6,2820,1280,up-0.10,4,1.25); B(gF,9,820,1240,up+0.14,4,0.95);
+  // near : palm from above, leafy branches reaching in from the edges and the top
+  palmCrown(gN,1790,-90,600,t,8,0.85,2.75,5,0.20); palmCrown(gN,3080,-110,560,t,9,0.4,2.3,4,0.20);
+  B(gN,0,-70,610,-0.22,4,1.0); B(gN,2,980,-40,Math.PI*0.56,3,0.85); B(gN,7,2180,-50,Math.PI*0.44,3,1.0); B(gN,10,3910,470,Math.PI*1.04,3,1.05); B(gN,11,3340,-40,Math.PI*0.60,3,0.8); B(gN,2,560,1030,up+0.5,3,0.7);
+  // very close : a big frond sweeping a corner, a few very large leaves
+  frond(gC,-120,250,0.42,760,0.5,t,31.3,0.24); frond(gC,3990,180,Math.PI-0.55,700,-0.5,t,17.9,0.24); frond(gC,2480,1090,-1.9,560,0.5,t,44.1,0.22);
+  B(gC,5,2120,1010,Math.PI*1.12,3,1.3); B(gC,10,1180,1050,-0.5,3,1.15); B(gC,5,3560,1050,Math.PI*1.30,3,1.1); }
 function frame(t){ if(!ready) return; t=((t%LOOP)+LOOP)%LOOP;
-  for(const g of [gF,gN]){ g.setTransform(1,0,0,1,0,0); g.clearRect(0,0,W,H); g.fillStyle=DARK; g.strokeStyle=DARK; g.lineCap='round'; g.lineJoin='round'; }
-  drawCanopy(t); drawVines(t); drawPalms(t); drawTrees(t); drawCloth(t);
+  for(const g of [gF,gN,gC]){ g.setTransform(1,0,0,1,0,0); g.clearRect(0,0,W,H); g.fillStyle=DARK; g.strokeStyle=DARK; g.lineCap='round'; g.lineJoin='round'; }
+  gV.setTransform(0.5,0,0,0.5,0,0); gV.clearRect(0,0,W,H); gV.fillStyle=DARK; gV.strokeStyle=DARK; gV.lineCap='round';
+  drawPlanting(t); drawCloth(t);
   ctx.setTransform(1,0,0,1,0,0); ctx.globalCompositeOperation='source-over'; ctx.globalAlpha=1; ctx.filter='none'; ctx.drawImage(LIGHT,0,0);
-  ctx.filter='blur(20px)'; ctx.globalAlpha=0.50; ctx.drawImage(SV,0,0,W,H);         // far canopy : very soft
-  ctx.filter='blur(7px)'; ctx.globalAlpha=0.62; ctx.drawImage(SF,0,0);            // leaves further from the wall : softer, lighter
-  ctx.filter='blur(2.4px)'; ctx.globalAlpha=0.90; ctx.drawImage(SN,0,0);
-  ctx.filter='none'; ctx.globalAlpha=1; drawSweeps(t); drawBokeh(t); ctx.drawImage(glc,0,0); }                // the curtain on top, no shadow on it
+  drawSweeps(t);                                                                 // the passing light lands on the wall first …
+  ctx.filter='blur(26px)'; ctx.globalAlpha=0.36; ctx.drawImage(SV,0,0,W,H);      // … then the shadows fall across everything : very far (very soft)
+  ctx.filter='blur(11px)'; ctx.globalAlpha=0.52; ctx.drawImage(SF,0,0);          // far
+  ctx.filter='blur(4px)'; ctx.globalAlpha=0.86; ctx.drawImage(SN,0,0);           // near
+  ctx.filter='blur(1.3px)'; ctx.globalAlpha=0.95; ctx.drawImage(SC,0,0);         // very close : crisp
+  ctx.filter='none'; ctx.globalAlpha=1; drawBokeh(t); ctx.drawImage(glc,0,0); }  // bokeh, then the curtain on top (no shadow on it)
 const clock=document.getElementById('wd_clock'), scrub=document.getElementById('wd_scrub');
 const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 let OFF=0; const seek=v=>{OFF=v-(performance.now()/1000)};
