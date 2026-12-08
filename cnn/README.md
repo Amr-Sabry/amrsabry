@@ -8,11 +8,25 @@ so the page can be updated from any cloud session with no local machine involved
 
 | Path | What it is |
 |------|-----------|
-| `cnn.html` | The whole page: layout, styles, script. Reads everything from `cnn/data.json`. |
+| `cnn.html`, `cnn/<program-id>.html` | **Generated** pages: hub (`/cnn`) and one page per program (`/cnn/business-dna`, `/cnn/money-language`). Do not edit by hand. |
+| `cnn/app.css`, `cnn/app.js` | Shared bento layout, styles and rendering for all pages. Content comes from `cnn/data.json`. |
+| `cnn/_build/build.py` | Generator: writes the pages and a fresh link-preview image per page into `cnn/og/`. Blocked from the web by `middleware.js`. |
+| `cnn/_build/template.html`, `cnn/_build/icons/` | Page template and the Lucide icons inlined as a sprite. |
+| `cnn/og/` | Generated WhatsApp / social preview images (file name changes with content so apps refetch). |
 | `cnn/data.json` | **The only file to edit for day-to-day updates**: programs, phases, milestones, tasks, previews. |
 | `cnn/media/<program-id>/` | Preview images and videos for each program's tasks. |
 | `cnn/fonts/` | URW DIN Arabic (Boutros) woff2 subsets: Light, Regular, Demi, Bold, Black. |
 | `cnn/img/` | CNNBA logo (dark / light), favicon, social share image. |
+
+## After every change: rebuild, then push
+
+```bash
+python3 cnn/_build/build.py      # needs Pillow with libraqm; rewrites pages + cnn/og/*.jpg
+git add -A && git commit -m "CNN: …" && git push origin main
+```
+Rebuilding is what refreshes each link's preview (progress, current phase, next milestone). The preview also depends on
+today's date (current phase), so rebuild when a phase changes even if nothing else did.
+New icon? Copy it from the `lucide-static` npm package into `cnn/_build/icons/`; the build stops and names any missing one.
 
 ## Common updates (all in `cnn/data.json`)
 
@@ -28,10 +42,10 @@ so the page can be updated from any cloud session with no local machine involved
 - **Add downloadable files**: `"files": [{"label": "Logo pack (ZIP)", "src": "/cnn/media/business-dna/logo-pack.zip"}]`.
 - **Add notes / feedback on a task**: `"notes": ["Client asked for warmer grade", "…"]`.
 - **Move dates**: edit a phase's `start` / `end`, a task's `due`, or `milestones`. Dates are `YYYY-MM-DD`.
-- **Add a new program**: copy a whole program object, give it a new `id` (used in links like `/cnn#task=<id>/<task-id>`), and create `cnn/media/<id>/`.
+- **Add a new program**: copy a whole program object, give it a new `id` (its page becomes `/cnn/<id>`), set its `icon`, and create `cnn/media/<id>/`. The build makes its page and preview.
 - Update `project.updated` to today's date after each change.
 
-Direct link to any task: `https://amrsabry.com/cnn#task=business-dna/logo`.
+Direct link to any task: `https://amrsabry.com/cnn/business-dna#task=logo`.
 
 ## Brand rules the page follows (CNNBA Brand DNA 2026)
 

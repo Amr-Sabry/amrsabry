@@ -5,7 +5,8 @@
   "subtitle": "Identity systems for CNNBA digital shows, built on CNNBA Brand DNA 2026.",
   "designer": "Amr Sabry",
   "updated": "2026-12-08",
-  "note": "Schedule is a proposed plan and will be confirmed with the CNNBA team."
+  "note": "Schedule is a proposed plan and will be confirmed with the CNNBA team.",
+  "statement": "One CNNBA system, many shows. Each identity is a modular sub-brand: logo lockup, color family, templates and motion, built once and reused every episode."
  },
  "programs": [
   {
@@ -50,37 +51,43 @@
      "key": "discovery",
      "title": "Discovery & Brief",
      "start": "2026-12-08",
-     "end": "2026-12-11"
+     "end": "2026-12-11",
+     "icon": "compass"
     },
     {
      "key": "concept",
      "title": "Identity Concepts",
      "start": "2026-12-12",
-     "end": "2026-12-18"
+     "end": "2026-12-18",
+     "icon": "pen-tool"
     },
     {
      "key": "system",
      "title": "Graphic System & Templates",
      "start": "2026-12-19",
-     "end": "2027-01-01"
+     "end": "2027-01-01",
+     "icon": "blocks"
     },
     {
      "key": "motion",
      "title": "Motion Toolkit",
      "start": "2026-12-29",
-     "end": "2027-01-08"
+     "end": "2027-01-08",
+     "icon": "wand-sparkles"
     },
     {
      "key": "pilot",
      "title": "Pilot Episode & QA",
      "start": "2027-01-09",
-     "end": "2027-01-14"
+     "end": "2027-01-14",
+     "icon": "rocket"
     },
     {
      "key": "handover",
      "title": "Style Guide & Handover",
      "start": "2027-01-15",
-     "end": "2027-01-20"
+     "end": "2027-01-20",
+     "icon": "package-check"
     }
    ],
    "tasks": [
@@ -93,7 +100,8 @@
      "ratio": null,
      "due": "2026-12-11",
      "status": "in-progress",
-     "previews": []
+     "previews": [],
+     "icon": "lightbulb"
     },
     {
      "id": "logo",
@@ -104,7 +112,8 @@
      "ratio": "1/1",
      "due": "2026-12-18",
      "status": "upcoming",
-     "previews": []
+     "previews": [],
+     "icon": "fingerprint"
     },
     {
      "id": "color-type",
@@ -115,7 +124,8 @@
      "ratio": "16/9",
      "due": "2026-12-18",
      "status": "upcoming",
-     "previews": []
+     "previews": [],
+     "icon": "swatch-book"
     },
     {
      "id": "gfx-kit",
@@ -126,7 +136,8 @@
      "ratio": "16/9",
      "due": "2027-01-01",
      "status": "upcoming",
-     "previews": []
+     "previews": [],
+     "icon": "shapes"
     },
     {
      "id": "thumb",
@@ -137,7 +148,8 @@
      "ratio": "9/16",
      "due": "2027-01-01",
      "status": "upcoming",
-     "previews": []
+     "previews": [],
+     "icon": "image"
     },
     {
      "id": "carousel",
@@ -148,7 +160,8 @@
      "ratio": "4/5",
      "due": "2027-01-01",
      "status": "upcoming",
-     "previews": []
+     "previews": [],
+     "icon": "gallery-horizontal"
     },
     {
      "id": "captions",
@@ -159,7 +172,8 @@
      "ratio": "9/16",
      "due": "2027-01-08",
      "status": "upcoming",
-     "previews": []
+     "previews": [],
+     "icon": "captions"
     },
     {
      "id": "nametags",
@@ -170,7 +184,8 @@
      "ratio": "9/16",
      "due": "2027-01-08",
      "status": "upcoming",
-     "previews": []
+     "previews": [],
+     "icon": "id-card"
     },
     {
      "id": "opener",
@@ -181,7 +196,8 @@
      "ratio": "9/16",
      "due": "2027-01-08",
      "status": "upcoming",
-     "previews": []
+     "previews": [],
+     "icon": "clapperboard"
     },
     {
      "id": "pilot",
@@ -192,7 +208,8 @@
      "ratio": "9/16",
      "due": "2027-01-14",
      "status": "upcoming",
-     "previews": []
+     "previews": [],
+     "icon": "film"
     },
     {
      "id": "guide",
@@ -203,7 +220,8 @@
      "ratio": "16/9",
      "due": "2027-01-20",
      "status": "upcoming",
-     "previews": []
+     "previews": [],
+     "icon": "book-open"
     }
    ],
    "milestones": [
@@ -223,7 +241,10 @@
      "date": "2027-01-20",
      "title": "Final delivery"
     }
-   ]
+   ],
+   "icon": "dna",
+   "shortsPerWeek": "3–5",
+   "carouselsPerWeek": "2"
   },
   {
    "id": "money-language",
@@ -267,37 +288,43 @@
      "key": "discovery",
      "title": "Discovery & Brief",
      "start": "2026-12-10",
-     "end": "2026-12-13"
+     "end": "2026-12-13",
+     "icon": "compass"
     },
     {
      "key": "concept",
      "title": "Identity Concepts",
      "start": "2026-12-14",
-     "end": "2026-12-20"
+     "end": "2026-12-20",
+     "icon": "pen-tool"
     },
     {
      "key": "system",
      "title": "Graphic System & Templates",
      "start": "2026-12-21",
-     "end": "2027-01-03"
+     "end": "2027-01-03",
+     "icon": "blocks"
     },
     {
      "key": "motion",
      "title": "Motion Toolkit",
      "start": "2026-12-31",
-     "end": "2027-01-10"
+     "end": "2027-01-10",
+     "icon": "wand-sparkles"
     },
     {
      "key": "pilot",
      "title": "Pilot Episode & QA",
      "start": "2027-01-11",
-     "end": "2027-01-16"
+     "end": "2027-01-16",
+     "icon": "rocket"
     },
     {
      "key": "handover",
      "title": "Style Guide & Handover",
      "start": "2027-01-17",
-     "end": "2027-01-22"
+     "end": "2027-01-22",
+     "icon": "package-check"
     }
    ],
    "tasks": [
@@ -310,7 +337,8 @@
      "ratio": null,
      "due": "2026-12-13",
      "status": "in-progress",
-     "previews": []
+     "previews": [],
+     "icon": "lightbulb"
     },
     {
      "id": "logo",
@@ -321,7 +349,8 @@
      "ratio": "1/1",
      "due": "2026-12-20",
      "status": "upcoming",
-     "previews": []
+     "previews": [],
+     "icon": "fingerprint"
     },
     {
      "id": "color-type",
@@ -332,7 +361,8 @@
      "ratio": "16/9",
      "due": "2026-12-20",
      "status": "upcoming",
-     "previews": []
+     "previews": [],
+     "icon": "swatch-book"
     },
     {
      "id": "gfx-kit",
@@ -343,7 +373,8 @@
      "ratio": "16/9",
      "due": "2027-01-03",
      "status": "upcoming",
-     "previews": []
+     "previews": [],
+     "icon": "shapes"
     },
     {
      "id": "thumb",
@@ -354,7 +385,8 @@
      "ratio": "9/16",
      "due": "2027-01-03",
      "status": "upcoming",
-     "previews": []
+     "previews": [],
+     "icon": "image"
     },
     {
      "id": "carousel",
@@ -365,7 +397,8 @@
      "ratio": "4/5",
      "due": "2027-01-03",
      "status": "upcoming",
-     "previews": []
+     "previews": [],
+     "icon": "gallery-horizontal"
     },
     {
      "id": "captions",
@@ -376,7 +409,8 @@
      "ratio": "9/16",
      "due": "2027-01-10",
      "status": "upcoming",
-     "previews": []
+     "previews": [],
+     "icon": "captions"
     },
     {
      "id": "nametags",
@@ -387,7 +421,8 @@
      "ratio": "9/16",
      "due": "2027-01-10",
      "status": "upcoming",
-     "previews": []
+     "previews": [],
+     "icon": "id-card"
     },
     {
      "id": "opener",
@@ -398,7 +433,8 @@
      "ratio": "9/16",
      "due": "2027-01-10",
      "status": "upcoming",
-     "previews": []
+     "previews": [],
+     "icon": "clapperboard"
     },
     {
      "id": "pilot",
@@ -409,7 +445,8 @@
      "ratio": "9/16",
      "due": "2027-01-16",
      "status": "upcoming",
-     "previews": []
+     "previews": [],
+     "icon": "film"
     },
     {
      "id": "guide",
@@ -420,7 +457,8 @@
      "ratio": "16/9",
      "due": "2027-01-22",
      "status": "upcoming",
-     "previews": []
+     "previews": [],
+     "icon": "book-open"
     }
    ],
    "milestones": [
@@ -440,7 +478,10 @@
      "date": "2027-01-22",
      "title": "Final delivery"
     }
-   ]
+   ],
+   "icon": "coins",
+   "shortsPerWeek": "4",
+   "carouselsPerWeek": "2"
   }
  ]
 }

@@ -16,6 +16,7 @@ export default function middleware(request) {
   const host = (request.headers.get('host') || '').toLowerCase().split(':')[0];
   const path = url.pathname.replace(/\/+$/, '') || '/';
   if (path === '/package.json' || path === '/package-lock.json') return notFound();   // build files, not pages
+  if (path.startsWith('/cnn/_build')) return notFound();                              // CNNBA page generator + icon sources
 
   if (HUB_HOSTS.includes(host)) {
     if (path === '/') return rewrite(request, '/aromahub');
