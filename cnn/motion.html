@@ -11,13 +11,13 @@
 <meta property="og:url" content="https://amrsabry.com/cnn/motion">
 <meta property="og:title" content="CNNBA · مولّد قوالب الموشن">
 <meta property="og:description" content="قوالب موشن 9:16 بهوية CNN Business Arabic: Grid من وحي البورد + Standard حسب الدليل. تصدير MP4 و PNG.">
-<meta property="og:image" content="https://amrsabry.com/cnn/og/motion-f12b64a7ab.jpg">
-<meta property="og:image:secure_url" content="https://amrsabry.com/cnn/og/motion-f12b64a7ab.jpg">
+<meta property="og:image" content="https://amrsabry.com/cnn/og/motion-75e8e2bca1.jpg">
+<meta property="og:image:secure_url" content="https://amrsabry.com/cnn/og/motion-75e8e2bca1.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://amrsabry.com/cnn/og/motion-f12b64a7ab.jpg">
+<meta name="twitter:image" content="https://amrsabry.com/cnn/og/motion-75e8e2bca1.jpg">
 <!--/OG-->
 <meta name="robots" content="noindex">
 <link rel="icon" href="/cnn/img/favicon.png">
@@ -142,11 +142,11 @@ input[type=range]{width:100%;accent-color:var(--teal)}
         <input type="range" id="max" min="1" max="8" value="3">
         <label>السطر الأخير</label>
         <select id="lastLine">
-          <option value="auto">تلقائي (عند ٧٠٪ من العرض أو أكثر)</option>
+          <option value="auto">تلقائي (عند 70٪ من العرض أو أكثر)</option>
           <option value="always">ضبط دائم</option>
           <option value="never">محاذاة إلى اليمين</option>
         </select>
-        <div class="hint">تُحسب المسافة بين الأسطر من القياسات الفعلية للحروف: أعمق امتداد سفلي في السطر، وأعلى امتداد علوي في السطر التالي، مضافًا إليهما ١٦٪ من حجم الخط، وتُعتمد مسافة موحّدة للكتلة كاملة.</div>
+        <div class="hint">تُحسب المسافة بين الأسطر من القياسات الفعلية للحروف: أعمق امتداد سفلي في السطر، وأعلى امتداد علوي في السطر التالي، مضافًا إليهما 16٪ من حجم الخط، وتُعتمد مسافة موحّدة للكتلة كاملة.</div>
       </div>
     </div>
     <div class="tile" style="--d:6">
@@ -168,7 +168,7 @@ input[type=range]{width:100%;accent-color:var(--teal)}
       <div class="concept">
         <div><b><svg class="i s"><use href="#i-move-left"/></svg>حافة القراءة</b>تدخل كل كلمة من اليمين إلى اليسار يقودها خط بلون التيل، وتخرج بالخط ذاته؛ فيتحوّل اتجاه سهم CNNBA إلى إيقاع زمني.</div>
         <div><b><svg class="i s"><use href="#i-align-justify"/></svg>نَفَس الكشيدة</b>يدخل العنوان ممدودًا بالكشيدة ثم يستقر على عرضه المضبوط، فتنبع الحركة من طبيعة الخط العربي نفسه.</div>
-        <div><b><svg class="i s"><use href="#i-grid-3x3"/></svg>الشبكة</b>تتحرك الصور والكتل على شبكة من ١٨×٣٢ خانة بقطعات حادة بمعدل ١٢ كادرًا في الثانية، مع كتلة واحدة فقط بلون التيل في كل كادر.</div>
+        <div><b><svg class="i s"><use href="#i-grid-3x3"/></svg>الشبكة</b>تتحرك الصور والكتل على شبكة من 18×32 خانة بقطعات حادة بمعدل 12 كادرًا في الثانية، مع كتلة واحدة فقط بلون التيل في كل كادر.</div>
       </div>
     </div>
   </div>
@@ -192,29 +192,29 @@ const font=(w,s)=>`${w} ${s}px DIN`;
 /* ---------- templates ---------- */
 const ico=n=>n;   // icon names are collected by build.py into the page's sprite
 const TPL=[
- {id:'headline',icon:ico('captions'),name:'عنوان + لوجو',desc:'الشعار فوق عنوان أبيض من ٣ إلى ٥ أسطر',fields:[
+ {id:'headline',icon:ico('captions'),name:'عنوان + لوجو',desc:'الشعار فوق عنوان أبيض من 3 إلى 5 أسطر',fields:[
    {k:'text',l:'العنوان (سطر مستقل لكل وحدة معنى)',t:'area',v:'تواصل الأسواق العالمية\nتفاعلها مع المستجدات\nالاقتصادية والمالية، في\nوقت تتجه فيه الأنظار إلى\nأداء الشركات'},
    {k:'logo',l:'إظهار الشعار فوق العنوان',t:'check',v:true},
    {k:'tags',l:'إظهار الوسوم (المصدر والتاريخ) في الأركان',t:'check',v:true},
-   {k:'tagR',l:'الوسم الأيمن',t:'text',v:'٨ ديسمبر ٢٠٢٦'},
+   {k:'tagR',l:'الوسم الأيمن',t:'text',v:'8 ديسمبر 2026'},
    {k:'tagL',l:'الوسم الأيسر',t:'text',v:'X/@SOURCE'}]},
- {id:'caption',icon:ico('text-quote'),name:'لوحة تعليق',desc:'نص بنصف الحجم على لوحة Midnight بشفافية ٦٠٪',fields:[
-   {k:'text',l:'التعليق (يُوزَّع على الأسطر تلقائيًا، حتى ٦ أسطر)',t:'area',v:'المصدر: بيانات السوق عند الإغلاق اليوم، بحسب ما أعلنته الشركات المدرجة في البورصات الخليجية، وسط ترقب المستثمرين لقرارات أسعار الفائدة'},
+ {id:'caption',icon:ico('text-quote'),name:'لوحة تعليق',desc:'نص بنصف الحجم على لوحة Midnight بشفافية 60٪',fields:[
+   {k:'text',l:'التعليق (يُوزَّع على الأسطر تلقائيًا، حتى 6 أسطر)',t:'area',v:'المصدر: بيانات السوق عند الإغلاق اليوم، بحسب ما أعلنته الشركات المدرجة في البورصات الخليجية، وسط ترقب المستثمرين لقرارات أسعار الفائدة'},
    {k:'tags',l:'إظهار الوسوم',t:'check',v:false},
-   {k:'tagR',l:'الوسم الأيمن',t:'text',v:'٨ ديسمبر ٢٠٢٦'},
+   {k:'tagR',l:'الوسم الأيمن',t:'text',v:'8 ديسمبر 2026'},
    {k:'tagL',l:'الوسم الأيسر',t:'text',v:'X/@SOURCE'}]},
  {id:'reporter',icon:ico('mic'),name:'مراسل / مذيع',desc:'غلاف بخط أحمر يليه وسم الاسم',fields:[
-   {k:'cover',l:'عنوان الغلاف (حتى ٣ أسطر)',t:'area',v:'الذهب يقفز إلى\nمستوى قياسي جديد'},
+   {k:'cover',l:'عنوان الغلاف (حتى 3 أسطر)',t:'area',v:'الذهب يقفز إلى\nمستوى قياسي جديد'},
    {k:'role',l:'الصفة (الصندوق الأحمر)',t:'text',v:'مراسلة CNN'},
    {k:'first',l:'الاسم الأول',t:'text',v:'سارة'},
    {k:'last',l:'اسم العائلة',t:'text',v:'المنصوري'}]},
  {id:'guest',icon:ico('user-round'),name:'ضيف',desc:'كبسولة اسم بيضاء فوق النص',fields:[
    {k:'name',l:'اسم الضيف',t:'text',v:'د. خالد منصور'},
-   {k:'text',l:'النص (٣–٥ أسطر)',t:'area',v:'نتوقع أن تستمر\nأسعار الفائدة المرتفعة\nحتى منتصف العام\nالمقبل على الأقل'}]},
+   {k:'text',l:'النص (3–5 أسطر)',t:'area',v:'نتوقع أن تستمر\nأسعار الفائدة المرتفعة\nحتى منتصف العام\nالمقبل على الأقل'}]},
  {id:'breaking',icon:ico('siren'),name:'خبر عاجل',desc:'وسم «خبر عاجل» وعنوان عريض',fields:[
    {k:'variant',l:'الشكل',t:'select',v:'full',o:[['full','صورة كاملة مع تدرج داكن'],['panel','صورة علوية ولوحة حمراء']]},
    {k:'tag',l:'الوسم',t:'text',v:'خبر عاجل'},
-   {k:'text',l:'العنوان (حتى ٤ أسطر)',t:'area',v:'المركزي الأمريكي يخفض\nأسعار الفائدة ربع نقطة\nللمرة الثالثة هذا العام'}]},
+   {k:'text',l:'العنوان (حتى 4 أسطر)',t:'area',v:'المركزي الأمريكي يخفض\nأسعار الفائدة ربع نقطة\nللمرة الثالثة هذا العام'}]},
 ];
 const state={tpl:'l-title',vals:{},media:null,t:0,playing:true,loop:true,scene:null};
 TPL.forEach(t=>{state.vals[t.id]={};t.fields.forEach(f=>state.vals[t.id][f.k]=f.v)});
@@ -222,7 +222,9 @@ try{const s=JSON.parse(localStorage.getItem('cnnba-motion')||'null');if(s){Objec
 const save=()=>{try{localStorage.setItem('cnnba-motion',JSON.stringify({tpl:state.tpl,vals:state.vals}))}catch(e){}};
 
 /* ---------- text layout with kashida ---------- */
+const LAT=s=>String(s==null?'':s).replace(/[\u0660-\u0669]/g,d=>d.charCodeAt(0)-0x660).replace(/[\u06F0-\u06F9]/g,d=>d.charCodeAt(0)-0x6F0).replace(/\u066B/g,'.');
 function layout(text,o){
+  text=LAT(text);
   // sense-broken templates do not wrap: the size steps down (to a floor) so the widest line fits the brand max width
   let size=o.s;
   if(o.wrap===false&&o.shrink!==false){
@@ -249,6 +251,7 @@ function layout(text,o){
   return L;
 }
 function drawLine(c,l,R,y,o){
+  if(!l.words)l={...l,text:LAT(l.text)};
   c.font=font(o.w,o.s);c.direction='rtl';c.textAlign='right';c.fillStyle=o.color||C.white;
   if(!l.extra){c.fillText(l.text,R,y);return}
   let x=R; l.words.forEach((w,i)=>{c.fillText(w,x,y);x-=l.ww[i]+l.sp+l.extra});
@@ -309,7 +312,7 @@ const BUILD={
   items.push(...textEls(L,o,R,top+logoH+gap,t0+(v.logo?STAG:0)));
   const hold=Math.max(2.5,0.5*n), tout=t0+T_IN+STAG*n+hold;
   const g=[group(items,tout)], tg=tagGroup(v,0.1,tout); if(tg)g.push(tg);
-  return{dur:tout+T_OUT+0.6,groups:g,L,warn:(n>5?'العنوان أطول من خمسة أسطر. ':n<3?'يوصي الدليل بثلاثة إلى خمسة أسطر. ':'')+(o2.s<86?`أطول سطر يتجاوز ٦٢٪ من عرض الكادر، لذا خُفّض الحجم إلى ${o2.s}px. اختصر السطر لاستعادة 86px.`:'')};
+  return{dur:tout+T_OUT+0.6,groups:g,L,warn:(n>5?'العنوان أطول من خمسة أسطر. ':n<3?'يوصي الدليل بثلاثة إلى خمسة أسطر. ':'')+(o2.s<86?`أطول سطر يتجاوز 62٪ من عرض الكادر، لذا خُفّض الحجم إلى ${o2.s}px. اختصر السطر لاستعادة 86px.`:'')};
  },
  caption(v){
   const o={w:400,s:46,p:66}, R=W-135, pad=38, maxW=W*0.62-pad*2+60;
@@ -421,11 +424,11 @@ function gridBg(c,paper){
 }
 // stepped exit: whole columns leave right → left, a few per frame
 function stepWipe(c,t,tout){if(tout==null||t<tout)return W;const n=Math.ceil(clamp((st(t)-tout)/0.33)*COLS);return W-n*G}
-const AR=s=>String(s).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]).replace(/\./g,'٫');
+const AR=s=>String(s);   // house rule: numbers are always Latin digits (0123)
 const gridFields=[{k:'bw',l:'الصورة بالأبيض والأسود (التيل هو اللون الوحيد)',t:'check',v:true},{k:'grid',l:'إظهار خطوط الشبكة',t:'check',v:true}];
 
 TPL.push(
- {id:'g-cut',icon:ico('scissors'),set:'grid',name:'بورتريه مقطّع',desc:'تظهر الصورة على الشبكة في ١١ قطعة',fields:[
+ {id:'g-cut',icon:ico('scissors'),set:'grid',name:'بورتريه مقطّع',desc:'تظهر الصورة على الشبكة في 11 قطعة',fields:[
    {k:'text',l:'العنوان (سطر مستقل لكل وحدة معنى)',t:'area',v:'من يملك\nخريطة الذكاء\nالاصطناعي؟'},
    {k:'logo',l:'إظهار الشعار فوق العنوان',t:'check',v:true},
    {k:'seed',l:'توزيع البكسلات',t:'seed',v:11},...gridFields]},
@@ -433,21 +436,19 @@ TPL.push(
    {k:'label',l:'السطر فوق الرقم',t:'text',v:'قيمة صفقات الاستحواذ في الخليج'},
    {k:'num',l:'الرقم',t:'text',v:'46.8'},
    {k:'unit',l:'الوحدة (في بلوك التيل)',t:'text',v:'مليار دولار'},
-   {k:'digits',l:'الأرقام',t:'select',v:'ar',o:[['ar','عربية ٠١٢٣'],['en','لاتينية 0123']]},
    {k:'meter',l:'مؤشر الخانات (نسبة مئوية، اتركه فارغًا لإخفائه)',t:'text',v:'68'},
-   {k:'source',l:'المصدر',t:'text',v:'المصدر: بيانات السوق ٢٠٢٦'},
+   {k:'source',l:'المصدر',t:'text',v:'المصدر: بيانات السوق 2026'},
    {k:'photo',l:'الصورة أعلى الكادر (بكسلات)',t:'check',v:true},...gridFields]},
  {id:'g-bars',icon:ico('chart-column'),set:'grid',name:'أعمدة الشبكة',desc:'أعمدة تُبنى خانة تلو الأخرى، وآخرها بلون التيل',fields:[
    {k:'text',l:'العنوان',t:'area',v:'صادرات النفط\nخلال خمس سنوات'},
    {k:'data',l:'البيانات (سطر لكل عمود بصيغة السنة: القيمة)',t:'area',v:'2022: 18\n2023: 24\n2024: 31\n2025: 38\n2026: 46'},
    {k:'unit',l:'الوحدة بعد الرقم',t:'text',v:'مليار'},
-   {k:'digits',l:'الأرقام',t:'select',v:'ar',o:[['ar','عربية'],['en','لاتينية']]},
    {k:'photo',l:'الصورة داخل الأعمدة',t:'check',v:true},...gridFields]},
  {id:'g-scan',icon:ico('scan-eye'),set:'grid',name:'إطار المسح',desc:'إطارات تتبّع تثبت على ثلاث نقاط',fields:[
    {k:'text',l:'العنوان',t:'area',v:'ثلاث قرارات\nغيّرت مسار الشركة'},
-   {k:'l1',l:'النقطة ١ (انقر على المعاينة لتحديد موضعها)',t:'text',v:'٠١ · الرؤية'},
-   {k:'l2',l:'النقطة ٢',t:'text',v:'٠٢ · الاستحواذ'},
-   {k:'l3',l:'النقطة ٣',t:'text',v:'٠٣ · الطرح'},
+   {k:'l1',l:'النقطة 1 (انقر على المعاينة لتحديد موضعها)',t:'text',v:'01 · الرؤية'},
+   {k:'l2',l:'النقطة 2',t:'text',v:'02 · الاستحواذ'},
+   {k:'l3',l:'النقطة 3',t:'text',v:'03 · الطرح'},
    {k:'pts',t:'hidden',v:[[.5,.27],[.36,.38],[.64,.44]]},...gridFields]},
  {id:'g-paper',icon:ico('newspaper'),set:'grid',name:'قص ولزق',desc:'شرائح صور على خلفية ورقية مع نقش نقطي',fields:[
    {k:'kicker',l:'العنوان التمهيدي',t:'text',v:'تحليل'},
@@ -504,14 +505,14 @@ BUILD['g-cut']=function(v){
 BUILD['g-number']=function(v){
   const R=W-135, t0=0.15;
   const raw=String(v.num||'0').trim(), val=parseFloat(raw.replace(/[^\d.]/g,''))||0, dec=(raw.split('.')[1]||'').length;
-  const show=x=>{const s=x.toFixed(dec);return v.digits==='ar'?AR(s):s};
+  const show=x=>{const s=x.toFixed(dec);return s};
   let ns=400;mc.font=font(900,ns);while(mc.measureText(show(val)).width>W*0.74&&ns>160){ns-=10;mc.font=font(900,ns)}
   const lab={w:400,s:46,p:60}, LL=layout(v.label,{...lab,maxW:W-270,wrap:true,fit:true});
   const ny=Math.round(H*0.40/G)*G;                              // number top on a grid line
   const items=textEls(LL,lab,R,ny-LL.lines.length*lab.p-30,t0);
   const unitS=54;mc.font=font(700,unitS);const uw=Math.ceil((mc.measureText(v.unit||'').width+60)/G)*G;
   const ux=Math.round(R/G)*G-uw, uy=ny+Math.round(ns*1.05/G)*G;
-  const COUNT=1.0, tc=t0+0.2, tu=tc+COUNT, meter=v.meter===''?null:clamp((parseFloat(String(v.meter).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)))||0)/100);
+  const COUNT=1.0, tc=t0+0.2, tu=tc+COUNT, meter=v.meter===''?null:clamp((parseFloat(LAT(v.meter))||0)/100);
   const my=uy+3*G, mcells=12, mx=Math.round(R/G)*G-mcells*G;
   const srcS={w:400,s:32,p:40}, SL=layout(v.source||'',{...srcS,maxW:W-270,wrap:false});
   const sy=meter!=null?my+2*G:uy+3*G;
@@ -535,7 +536,7 @@ BUILD['g-number']=function(v){
 /* ---- 3 · Grid bars ---- */
 BUILD['g-bars']=function(v){
   const rows=String(v.data||'').split('\n').map(s=>s.split(/[:：]/)).filter(a=>a.length>1).slice(0,7)
-    .map(([k,x])=>({k:k.trim(),v:parseFloat(x.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)))||0}));
+    .map(([k,x])=>({k:k.trim(),v:parseFloat(LAT(x))||0}));
   const n=rows.length||1, max=Math.max(1,...rows.map(r=>r.v)), MAXC=11, base=23;     // bars grow up to 11 cells
   const bw=2, gap=1, total=n*bw+(n-1)*gap, right=COLS-Math.floor((COLS-total)/2);
   const bars=rows.map((r,i)=>({...r,h:Math.max(1,Math.round(r.v/max*MAXC)),x:right-(i+1)*bw-i*gap}));  // first item on the right
@@ -544,7 +545,7 @@ BUILD['g-bars']=function(v){
   const top=Math.max(H*0.15,(base-MAXC-1)*G-L.h-90);
   const items=textEls(L,o,R,top,t0);
   const tb=t0+0.35, per=2/FPS_G;
-  const dig=s=>v.digits==='ar'?AR(s):s;
+  const dig=s=>s;
   const tout=tb+bars.length*per+MAXC/FPS_G+3;
   const gfx=(c,t)=>{
     c.fillStyle='rgba(245,242,234,.6)';c.fillRect(G,base*G,W-2*G,3);
@@ -634,19 +635,18 @@ TPL.push(
  {id:'l-title',icon:ico('type-outline'),set:'lib',name:'تايتلز',desc:'خمس حركات للعناوين بمفهوم واحد: القراءة',fields:[
    {k:'style',l:'حركة العنوان',t:'select',v:'breath',o:[['breath','نَفَس الكشيدة: يدخل العنوان ممدودًا ثم يستقر'],['marker','كلمة مفتاحية: تظليل بلون التيل'],['assemble','تجميع الشبكة: تتكوّن الحروف من بكسلات'],['chapter','عنوان فصل: رقم وخط مزدوج'],['edge','حافة القراءة: الحركة الأساسية']]},
    {k:'kicker',l:'العنوان التمهيدي',t:'text',v:'الحلقة الثالثة'},
-   {k:'num',l:'رقم الفصل (لحركة عنوان الفصل)',t:'text',v:'٠٣'},
+   {k:'num',l:'رقم الفصل (لحركة عنوان الفصل)',t:'text',v:'03'},
    {k:'text',l:'العنوان (ضع الكلمة المفتاحية بين *نجمتين*)',t:'area',v:'كيف غيّر *النفط*\nخريطة الثروة\nفي الخليج؟'},
    {k:'photo',l:'صورة الخلفية بالأبيض والأسود (عند توفرها)',t:'check',v:true},...gridFields]},
  {id:'l-chart',icon:ico('chart-line'),set:'lib',name:'رسوم بيانية',desc:'إدخال النقاط بالأرقام: خط، مساحة، أعمدة، نقاط',fields:[
    {k:'type',l:'نوع الرسم',t:'select',v:'line',o:[['line','خط'],['area','مساحة'],['bars','أعمدة'],['dots','نقاط']]},
-   {k:'text',l:'العنوان',t:'area',v:'سعر خام برنت\nخلال ٢٠٢٦'},
+   {k:'text',l:'العنوان',t:'area',v:'سعر خام برنت\nخلال 2026'},
    {k:'points',l:'النقاط',t:'points',v:[['يناير',78.2],['فبراير',81.5],['مارس',79.9],['أبريل',84.3],['مايو',88.1],['يونيو',85.6],['يوليو',91.4]]},
    {k:'hi',l:'النقطة المميزة (التيل)',t:'select',v:'max',o:[['max','أعلى قيمة'],['min','أقل قيمة'],['last','آخر نقطة'],['first','أول نقطة'],['none','بدون']]},
-   {k:'note',l:'تعليق على النقطة المميزة',t:'text',v:'أعلى مستوى في ٢٠٢٦'},
+   {k:'note',l:'تعليق على النقطة المميزة',t:'text',v:'أعلى مستوى في 2026'},
    {k:'prefix',l:'قبل الرقم',t:'text',v:''},
    {k:'unit',l:'بعد الرقم',t:'text',v:'دولار'},
    {k:'dec',l:'الكسور العشرية',t:'select',v:'1',o:[['0','0'],['1','1'],['2','2']]},
-   {k:'digits',l:'الأرقام',t:'select',v:'ar',o:[['ar','عربية'],['en','لاتينية']]},
    {k:'zero',l:'المحور يبدأ من الصفر',t:'check',v:false},
    {k:'source',l:'المصدر',t:'text',v:'المصدر: بلومبرغ'},...gridFields]}
 );
@@ -745,7 +745,7 @@ BUILD['l-title']=function(v){
 BUILD['l-chart']=function(v){
   const pts=(v.points||[]).filter(p=>p&&p[0]!==undefined&&!isNaN(parseFloat(p[1]))).map(p=>({k:String(p[0]),v:parseFloat(p[1])}));
   const n=pts.length, R=W-135, t0=0.2, dec=+v.dec||0;
-  const fmt=x=>{const s=(v.prefix||'')+x.toFixed(dec)+(v.unit?' '+v.unit:'');return v.digits==='ar'?AR(s):s};
+  const fmt=x=>{const s=(v.prefix||'')+x.toFixed(dec)+(v.unit?' '+v.unit:'');return s};
   const o={w:700,s:70,p:82}, L=layout(v.text,{...o,maxW:W-270,wrap:false});
   const top=Math.round(H*0.16), cx0=150, cx1=R, cy0=Math.round(top+L.h+170), cy1=Math.round(H*0.72);
   let lo=Math.min(...pts.map(p=>p.v)), hi=Math.max(...pts.map(p=>p.v));
@@ -768,7 +768,7 @@ BUILD['l-chart']=function(v){
     // value grid: hairlines on round numbers, labels on the right edge (the side we read from)
     c.save();c.globalAlpha=a;c.font=font(400,30);c.direction='rtl';c.textAlign='left';
     for(let val=lo;val<=hi+1e-9;val+=step){const y=Math.round(Y(val))+.5;c.strokeStyle=val===lo?'rgba(245,242,234,.55)':'rgba(245,242,234,.12)';c.lineWidth=val===lo?2:1;
-      c.beginPath();c.moveTo(cx0-30,y);c.lineTo(cx1+10,y);c.stroke();c.fillStyle='rgba(245,242,234,.55)';c.fillText(v.digits==='ar'?AR(val.toFixed(step%1?1:0)):val.toFixed(step%1?1:0),cx1+22,y+10)}
+      c.beginPath();c.moveTo(cx0-30,y);c.lineTo(cx1+10,y);c.stroke();c.fillStyle='rgba(245,242,234,.55)';c.fillText(val.toFixed(step%1?1:0),cx1+22,y+10)}
     c.restore();
     const p=ee(clamp((t-td)/DRAW)), cur=cx1+20-(cx1+40-cx0)*p;                      // reading cursor x
     const path=()=>{c.beginPath();pts.forEach((q,i)=>i?c.lineTo(X(i),Y(q.v)):c.moveTo(X(i),Y(q.v)))};
@@ -789,7 +789,7 @@ BUILD['l-chart']=function(v){
       const txt=fmt(val), ty=y-(v.type==='bars'?24:36);
       if(isH){const tw=c.measureText(txt).width+32;c.fillStyle=C.teal;c.fillRect(x-tw/2,ty-46,tw,60);c.fillStyle=C.midnight;c.fillText(txt,x,ty-2)}
       else{c.fillStyle=C.paper;c.fillText(txt,x,ty)}
-      c.font=font(400,30);c.fillStyle='rgba(245,242,234,.7)';c.fillText(v.digits==='ar'?AR(q.k):q.k,x,cy1+52);
+      c.font=font(400,30);c.fillStyle='rgba(245,242,234,.7)';c.fillText(q.k,x,cy1+52);
       if(isH&&v.note&&t>tp+0.35){const nk=eo(clamp((t-tp-0.35)/0.3));c.save();c.beginPath();c.rect(x-400,ty-140,800,70);c.clip();
         c.font=font(700,34);c.fillStyle=C.teal;c.fillText(v.note,x,ty-80+(1-nk)*40);c.restore()}
     });
@@ -863,7 +863,7 @@ function fields(){
   }).join('')+'<div class="hint warn" id="warn"></div>';
   const P=t.fields.find(f=>f.t==='points');
   if(P){const arr=()=>v[P.k]=(v[P.k]||[]).map(x=>x.slice());
-    $('fields').querySelectorAll('[data-pt]').forEach(i=>i.oninput=()=>{const a=arr();a[+i.dataset.pt][+i.dataset.c]=i.dataset.c==='1'?i.value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace('٫','.'):i.value;save();rebuild()});
+    $('fields').querySelectorAll('[data-pt]').forEach(i=>i.oninput=()=>{const a=arr();a[+i.dataset.pt][+i.dataset.c]=i.dataset.c==='1'?LAT(i.value):i.value;save();rebuild()});
     $('fields').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{const a=arr();a.splice(+b.dataset.del,1);save();fields();rebuild(true)});
     $('addPt').onclick=()=>{const a=arr();const last=a[a.length-1];a.push(['نقطة '+(a.length+1),last?+last[1]:0]);save();fields();rebuild(true);const ins=$('fields').querySelectorAll('[data-c="0"]');ins[ins.length-1].select()};}
   $('fields').querySelectorAll('[data-seed]').forEach(b=>b.onclick=()=>{v[b.dataset.seed]=(+v[b.dataset.seed]||1)+1;save();fields();rebuild(true)});
