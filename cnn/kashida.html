@@ -5,19 +5,19 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CNNBA · الضبط بالكشيدة</title>
 <!--OG-->
-<meta name="description" content="ضبط النص العربي (Justify) بمدّ الحروف بالكشيدة بدل توسيع المسافات، بخط URW DIN Arabic.">
+<meta name="description" content="ضبط النص العربي (Justify) بمدّ الحروف بالكشيدة بدلًا من توسيع المسافات، بخط URW DIN Arabic.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Amr Sabry · CNN Business Arabic">
+<meta property="og:site_name" content="CNN Business Arabic · Smart Branding">
 <meta property="og:url" content="https://amrsabry.com/cnn/kashida">
 <meta property="og:title" content="CNNBA · الضبط بالكشيدة">
-<meta property="og:description" content="ضبط النص العربي (Justify) بمدّ الحروف بالكشيدة بدل توسيع المسافات، بخط URW DIN Arabic.">
-<meta property="og:image" content="https://amrsabry.com/cnn/og/kashida-209a57d12d.jpg">
-<meta property="og:image:secure_url" content="https://amrsabry.com/cnn/og/kashida-209a57d12d.jpg">
+<meta property="og:description" content="ضبط النص العربي (Justify) بمدّ الحروف بالكشيدة بدلًا من توسيع المسافات، بخط URW DIN Arabic.">
+<meta property="og:image" content="https://amrsabry.com/cnn/og/kashida-c85a39871b.jpg">
+<meta property="og:image:secure_url" content="https://amrsabry.com/cnn/og/kashida-c85a39871b.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://amrsabry.com/cnn/og/kashida-209a57d12d.jpg">
+<meta name="twitter:image" content="https://amrsabry.com/cnn/og/kashida-c85a39871b.jpg">
 <!--/OG-->
 <meta name="robots" content="noindex">
 <link rel="icon" href="/cnn/img/favicon.png">
@@ -85,7 +85,7 @@ input[type=range]{width:100%;accent-color:var(--teal)}
       <div class="lbl">CNN Business Arabic · Kashida justification</div>
       <h1 dir="rtl" style="text-align:left">الضبط بالكشيدة</h1>
       <p>Justify Arabic the way a calligrapher does: stretch the letters with kashida instead of widening word gaps, so the column stays even without white rivers. Set in <b>URW DIN Arabic</b>.</p>
-      <p class="ar">المتصفحات وأغلب برامج الفيديو لما تعمل <b>Justify</b> للعربي بتوسّع المسافات بين الكلمات. الأداة دي بتمدّ الحروف بالكشيدة <b>(ـ)</b> في الوصلات المسموح بيها، والباقي الصغير بيتوزع على المسافات. قارن الأعمدة التلاتة.</p>
+      <p class="ar">عند ضبط النص العربي (<b>Justify</b>)، توسّع المتصفحات ومعظم برامج الفيديو المسافات بين الكلمات. تعتمد هذه الأداة على مدّ الحروف بالكشيدة <b>(ـ)</b> في مواضع الوصل المسموح بها، ويُوزَّع الفارق المتبقي على المسافات. قارن بين الأعمدة الثلاثة.</p>
     </div>
     <div class="chips">
       <span class="chip"><svg class="i s"><use href="#i-type"/></svg>URW DIN Arabic</span>
@@ -105,16 +105,16 @@ input[type=range]{width:100%;accent-color:var(--teal)}
       <div><label>Max kashida per joint <b id="mv"></b></label><input type="range" id="m" min="1" max="8" value="3">
         <label style="margin-top:12px">Last line</label><select id="last"><option value="never">Right-aligned</option><option value="auto">Auto (70%)</option><option value="always">Justified</option></select></div>
       <div><label>Line height <b id="lv"></b></label><input type="range" id="lh" min="120" max="220" value="170">
-        <label class="chk" style="margin-top:12px"><input type="checkbox" id="hl" checked> تلوين الكشيدات</label>
+        <label class="chk" style="margin-top:12px"><input type="checkbox" id="hl" checked> تمييز الكشيدات بلون</label>
         <label class="chk"><input type="checkbox" id="dark" checked> خلفية Deep Navy</label></div>
-      <div><label class="chk"><input type="checkbox" id="second" checked> وصلة تانية في الكلمات الطويلة</label>
+      <div><label class="chk"><input type="checkbox" id="second" checked> وصلة إضافية في الكلمات الطويلة</label>
         <button class="btn2" id="copy"><svg class="i s"><use href="#i-copy"/></svg>Copy text with kashida</button><div class="stats" id="copied"></div></div>
     </div>
   </div>
 
-  <div class="tile c4 panel" style="--d:2"><h3><span class="ico"><svg class="i s"><use href="#i-align-right"/></svg></span>١ · محاذاة يمين</h3><div class="sub">بدون ضبط: الطرف الشمال غير منتظم.</div><div class="col" id="p1"></div></div>
-  <div class="tile c4 panel" style="--d:3"><h3><span class="ico"><svg class="i s"><use href="#i-scan-eye"/></svg></span>٢ · Justify بالمسافات</h3><div class="sub">المتصفح وأغلب البرامج: السطر بيتملى بتوسيع المسافات بين الكلمات.</div><div class="col css" id="p2"></div><div class="stats" id="s2"></div></div>
-  <div class="tile c4 panel best" style="--d:4"><h3><span class="ico"><svg class="i s"><use href="#i-sparkles"/></svg></span>٣ · Justify بالكشيدة</h3><div class="sub">أداتنا: السطر بيتملى بمدّ الحروف، والمسافات تفضل شبه طبيعية.</div><div class="col" id="p3"></div><div class="stats" id="s3"></div></div>
+  <div class="tile c4 panel" style="--d:2"><h3><span class="ico"><svg class="i s"><use href="#i-align-right"/></svg></span>١ · محاذاة يمين</h3><div class="sub">دون ضبط: الحافة اليسرى غير منتظمة.</div><div class="col" id="p1"></div></div>
+  <div class="tile c4 panel" style="--d:3"><h3><span class="ico"><svg class="i s"><use href="#i-scan-eye"/></svg></span>٢ · Justify بالمسافات</h3><div class="sub">أسلوب المتصفحات ومعظم البرامج: يكتمل السطر بتوسيع المسافات بين الكلمات.</div><div class="col css" id="p2"></div><div class="stats" id="s2"></div></div>
+  <div class="tile c4 panel best" style="--d:4"><h3><span class="ico"><svg class="i s"><use href="#i-sparkles"/></svg></span>٣ · Justify بالكشيدة (موصى به)</h3><div class="sub">يكتمل السطر بمدّ الحروف، وتبقى المسافات قريبة من وضعها الطبيعي.</div><div class="col" id="p3"></div><div class="stats" id="s3"></div></div>
 
   <div class="tile c3 rule" style="--d:5"><h3><span class="ico"><svg class="i s"><use href="#i-circle-check"/></svg></span>١ · بعد السين والصاد</h3>أول اختيار: بعد س ش ص ض.<div class="ex">ســلام · مصـرف</div></div>
   <div class="tile c3 rule" style="--d:6"><h3><span class="ico"><svg class="i s"><use href="#i-circle-check"/></svg></span>٢ · قبل الأحرف الأخيرة</h3>قبل ة ه د في آخر الكلمة، ثم قبل ا ط ل ك، ثم قبل و ر ع ق ف م.<div class="ex">شركـة · مالـية</div></div>
@@ -153,7 +153,7 @@ function run(){
   lastText=K.lines.map(l=>l.text).join('\n');
 }
 ['text','w','s','wt','m','last','lh','hl','dark','second'].forEach(id=>{$(id).addEventListener('input',run);$(id).addEventListener('change',run)});
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(lastText);$('copied').textContent='اتنسخ — الأسطر مكسورة زي ما هي بالكشيدة'}catch(e){$('copied').textContent=e.message}};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(lastText);$('copied').textContent='تم النسخ مع الحفاظ على تقسيم الأسطر والكشيدة'}catch(e){$('copied').textContent=e.message}};
 Promise.all([300,400,600,700,900].map(w=>document.fonts.load(`${w} 24px DIN`,'أبجد'))).then(run);
 window.__run=run;
 })();

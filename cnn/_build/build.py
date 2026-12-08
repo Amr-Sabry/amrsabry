@@ -265,7 +265,7 @@ TOOLS = [
     {"id": "motion", "file": "cnn/motion.html", "make": og_motion, "deps": ["cnn/lib/kashida.js"],
      "title": "CNNBA · مولّد قوالب الموشن", "desc": "قوالب موشن 9:16 بهوية CNN Business Arabic: Grid من وحي البورد + Standard حسب الدليل. تصدير MP4 و PNG."},
     {"id": "kashida", "file": "cnn/kashida.html", "make": og_kashida, "deps": ["cnn/lib/kashida.js"],
-     "title": "CNNBA · الضبط بالكشيدة", "desc": "ضبط النص العربي (Justify) بمدّ الحروف بالكشيدة بدل توسيع المسافات، بخط URW DIN Arabic."},
+     "title": "CNNBA · الضبط بالكشيدة", "desc": "ضبط النص العربي (Justify) بمدّ الحروف بالكشيدة بدلًا من توسيع المسافات، بخط URW DIN Arabic."},
 ]
 OG_RE = re.compile(r"<!--OG-->.*?<!--/OG-->", re.S)
 for t in TOOLS:
@@ -283,7 +283,7 @@ for t in TOOLS:
     block = ("<!--OG-->\n"
              f'<meta name="description" content="{e(t["desc"])}">\n'
              '<meta property="og:type" content="website">\n'
-             '<meta property="og:site_name" content="Amr Sabry · CNN Business Arabic">\n'
+             '<meta property="og:site_name" content="CNN Business Arabic · Smart Branding">\n'
              f'<meta property="og:url" content="{url}">\n'
              f'<meta property="og:title" content="{e(t["title"])}">\n'
              f'<meta property="og:description" content="{e(t["desc"])}">\n'
