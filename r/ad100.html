@@ -3116,11 +3116,14 @@ function build(){
     { const q=ITEMS[ITEMS.length-1]; q.rx=210+170*(0.5+0.5*Math.sin(q.p1*7.3)); q.ry=140+120*(0.5+0.5*Math.sin(q.p2*5.1)); if(star) q.star=true;
       q.rev=32.6+2.6*rnd(); q.pd=0.4; q.inD=2.8+0.8*rnd(); q.out=69+1.5*rnd(); q.outD=3.0+1.0*rnd(); q.bs=[0,1,2].map(r=>1.8+10*r+4.6*rnd()); q.bh=[0,1,2].map(()=>0.8+0.6*rnd()); } }
   // before it settles, each name glows softly and fades in four other places, one after another, like a reshuffle (places that belong to names of about its own length), then comes up in its own place
-  { const ord=ITEMS.map((q,i)=>i).sort((a,b)=>ITEMS[b].w-ITEMS[a].w), r2=rng(31); for(const key of ['s0','s1','s2']){ const rr=+key[1], free=ord.slice(); for(const ii of ord) ITEMS[ii][key]=[ITEMS[ii].x,ITEMS[ii].y];
-         // a true exchange : two names of the same length (within 20 px) trade places, so every place holds exactly one name and nothing can overlap
-         while(free.length){ const a=free.splice(Math.floor(r2()*free.length),1)[0], A=ITEMS[a], cand=free.filter(b=>Math.abs(ITEMS[b].w-A.w)<=20); if(!cand.length) continue;
-           const b=cand[Math.floor(r2()*cand.length)], B=ITEMS[b]; free.splice(free.indexOf(b),1); A[key]=[B.x+B.w/2-A.w/2,B.y]; B[key]=[A.x+A.w/2-B.w/2,A.y]; B.bs[rr]=A.bs[rr]; B.bh[rr]=A.bh[rr]; } }
-       for(const q of ITEMS) q.rev=q.bs[2]+q.bh[2]+3.6+q.pd; }   // each name comes up in its own place just as the last exchange there fades : no empty beat                                                          // how it glows and dims
+  { // before they settle, the names keep trading places : a name dims to about a third (never out), hops to the place of a name of its own length, and brightens again.
+       // Worked out backwards from the final layout, so that after three rounds every name is in its own place ; one place always holds exactly one name.
+       const n=ITEMS.length, r2=rng(31), occ=ITEMS.map((q,i)=>i), base=[9,16.5,24]; for(const q of ITEMS) q.seg=[];
+       for(let r=2;r>=0;r--){ const free=ITEMS.map((q,i)=>i), T=new Array(n), prev=occ.slice();
+         while(free.length){ const X=free.splice(Math.floor(r2()*free.length),1)[0], cand=free.filter(Y=>Math.abs(ITEMS[Y].w-ITEMS[X].w)<=8), tt=base[r]+4.5*r2(); T[X]=tt;
+           if(cand.length){ const Y=cand[Math.floor(r2()*cand.length)]; free.splice(free.indexOf(Y),1); T[Y]=tt; prev[X]=occ[Y]; prev[Y]=occ[X]; } }
+         for(let X=0;X<n;X++){ const it=ITEMS[prev[X]], S=ITEMS[X]; it.seg[r]={x:S.x+S.w/2-it.w/2,y:S.y,T:T[X],h:T[X]+1.2}; } for(let X=0;X<n;X++) occ[X]=prev[X]; }
+       for(const q of ITEMS){ q.seg[0].a0=1.5+5.0*r2(); q.seg[0].first=true; q.seg[1].a0=q.seg[0].h; q.seg[2].a0=q.seg[1].h; q.rev=q.seg[2].h+q.pd; } }
   COLS=[];                                   // the name lists on glass columns were dropped : the scattered names carry the whole piece
   if(PT) PT.fill(ITEMS);
 }
@@ -3218,7 +3221,7 @@ function frame(t){
   g.globalAlpha=0.9*lum; g.fillStyle=bg; g.fillRect(0,0,W,H);
   g.globalCompositeOperation='lighter';
   wrap(G3, 26*cyc(t,1), 0.42*amb); wrap(G2, -34*cyc(t,1,0.6), 0.24*amb);
-  for(const it of ITEMS){ if(it.s0){ for(let r=0;r<3;r++){ const bs=it.bs[r], bh=it.bh[r], sp=it['s'+r], a=ss(bs,bs+2.0,t)*(1-ss(bs+2.0+bh,bs+4.0+bh,t)); if(a>0.004){ g.globalAlpha=clamp(it.dim*0.95*a); g.drawImage(it.a,sp[0]-it.pad,sp[1]-it.a.height/2); g.globalAlpha=clamp(0.22*a); g.drawImage(it.b,sp[0]-it.pad,sp[1]-it.a.height/2); } } }
+  for(const it of ITEMS){ if(it.seg){ for(const sg of it.seg){ if(t<sg.a0||t>sg.h+0.5) continue; let a=sg.first?ss(sg.a0,sg.a0+2.2,t):(0.35*ss(sg.a0,sg.a0+0.5,t)+0.65*ss(sg.a0+0.5,sg.a0+1.7,t)); a*=(1-0.65*ss(sg.T,sg.T+1.2,t))*(1-ss(sg.h,sg.h+0.5,t)); if(a>0.004){ g.globalAlpha=clamp(it.dim*0.95*a); g.drawImage(it.a,sg.x-it.pad,sg.y-it.a.height/2); g.globalAlpha=clamp(0.22*a); g.drawImage(it.b,sg.x-it.pad,sg.y-it.a.height/2); } } }
     const k=t-it.rev; if(k<-it.pd) continue; const o=1-ss(it.out,it.out+it.outD,t); if(o<=0) continue;
     // a name drifts a little only while it is arriving ; once it has settled it stands perfectly still and its light is steady (the glass and the aura keep moving around it)
     const fa=1-ss(it.rev+it.inD*0.2,it.rev+it.inD+0.2,t), dx=fa*it.fx*(Math.sin(TAU*it.n1*t/L+it.p1)+0.35*Math.sin(TAU*it.n3*t/L+it.p2)), dy=fa*it.fy*(Math.sin(TAU*it.n2*t/L+it.p2)+0.35*Math.sin(TAU*(it.n3+2)*t/L+it.p1));
