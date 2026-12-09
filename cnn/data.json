@@ -128,56 +128,62 @@
      "phase": "concept",
      "title": "Show logo & CNNBA sub-brand lockup",
      "description": "Show wordmark built under the CNNBA logo per the sub-brand lockup rule: name ½x below CNN, ≈1¼x tall, centered. Two to three routes, one recommended.",
-     "format": "Lockup · stacked · avatar",
+     "format": "Primary · symbol · avatar · network lockup",
      "ratio": "1/1",
      "due": "2026-12-18",
      "status": "review",
      "previews": [
       {
        "type": "image",
-       "src": "/cnn/media/business-dna/logo-v2-p1.jpg",
-       "caption": "Logo v2 · Every business has a code"
+       "src": "/cnn/media/business-dna/logo-v3-p1.jpg",
+       "caption": "Logo v3 · The Link"
       },
       {
        "type": "image",
-       "src": "/cnn/media/business-dna/logo-v2-p2.jpg",
-       "caption": "Concept · base pairs that spell DNA"
+       "src": "/cnn/media/business-dna/logo-v3-p2.jpg",
+       "caption": "Concept · the kashida becomes the helix"
       },
       {
        "type": "image",
-       "src": "/cnn/media/business-dna/logo-v2-p3.jpg",
-       "caption": "Construction · one unit, one grid"
+       "src": "/cnn/media/business-dna/logo-v3-p3.jpg",
+       "caption": "Construction · one unit, one stroke"
       },
       {
        "type": "image",
-       "src": "/cnn/media/business-dna/logo-v2-p5.jpg",
-       "caption": "Variants and minimum sizes"
+       "src": "/cnn/media/business-dna/logo-v3-p4.jpg",
+       "caption": "Master mark · color and one-color"
       },
       {
        "type": "image",
-       "src": "/cnn/media/business-dna/logo-v2-p6.jpg",
-       "caption": "System · a code for every company"
+       "src": "/cnn/media/business-dna/logo-v3-p5.jpg",
+       "caption": "Variants · symbol, avatar, minimum sizes"
       },
       {
        "type": "image",
-       "src": "/cnn/media/business-dna/logo-v2-p7.jpg",
-       "caption": "CNNBA sub-brand lockup"
+       "src": "/cnn/media/business-dna/logo-v3-p6.jpg",
+       "caption": "Network lockup inside CNNBA"
+      },
+      {
+       "type": "image",
+       "src": "/cnn/media/business-dna/logo-v3-p7.jpg",
+       "caption": "Motion · drawn in reading order"
       }
      ],
      "icon": "fingerprint",
      "files": [
       {
-       "label": "Logo v2 presentation (PDF)",
-       "src": "/cnn/media/business-dna/business-dna-logo-v2.pdf"
+       "label": "Logo v3 presentation (PDF)",
+       "src": "/cnn/media/business-dna/business-dna-logo-v3.pdf"
       },
       {
-       "label": "Master artwork (SVG, ZIP)",
-       "src": "/cnn/media/business-dna/business-dna-logo-v2-svg.zip"
+       "label": "Master artwork v3 (SVG, ZIP)",
+       "src": "/cnn/media/business-dna/business-dna-logo-v3-svg.zip"
       }
      ],
      "notes": [
-      "v2 replaces the three v1 routes with one concept: the band under DNA is a sequence of base pairs that encodes the word DNA, built on a unit of one fourteenth of the cap height.",
-      "The same rule generates a unique band for every company featured, so the identity extends to each episode without new design."
+      "v3 develops approved direction 07, The Link: the kashida of the Arabic word extends, twists into a double helix and reaches DNA, so the business and its code form one continuous mark.",
+      "Built on URW DIN Arabic Black with a unit of one fourteenth of the cap height; the strand weight is the font's own kashida.",
+      "Exploration sheet of the seven directions is kept for reference."
      ]
     },
     {

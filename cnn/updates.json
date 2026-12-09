@@ -1,203 +1,212 @@
 {
-  "_comment": "Newest first. Add one entry per shipped change (any thread), then run python3 cnn/_build/build.py and push. The header shows the first entry and lists the rest. type: new | update | fix | review. icon: a Lucide name in cnn/_build/icons/.",
-  "updates": [
-    {
-      "at": "2026-12-08T11:30:00+04:00",
-      "page": "/cnn/motion",
-      "pageLabel": "Motion",
-      "type": "Update",
-      "icon": "layers",
-      "title": "Motion system v2: staged choreography, zero overlaps",
-      "detail": "Every reveal now runs in stages on a 25 fps beat; charts build structure, data and emphasis in sequence, and every template passes a frame-by-frame collision audit."
-    },
-    {
-      "at": "2026-12-08T11:05:00+04:00",
-      "page": "/cnn/business-dna#task=logo",
-      "pageLabel": "Business DNA",
-      "type": "update",
-      "icon": "dna",
-      "title": "Logo v2: concept, construction and sting",
-      "detail": "One concept built on a defined grid: a base-pair band that spells DNA and extends to every company. Master SVG files and a new 5.6-second sting."
-    },
-    {
-      "at": "2026-12-08T10:56:00+04:00",
-      "page": "/cnn/money-language#task=logo",
-      "pageLabel": "Money Language",
-      "type": "review",
-      "icon": "fingerprint",
-      "title": "Logo concepts v2",
-      "detail": "Two concept-led routes with construction, mark family and opener storyboards. Route 1, I’jam, recommended."
-    },
-    {
-      "at": "2026-12-08T11:15:00+04:00",
-      "page": "/cnn/motion",
-      "pageLabel": "Motion",
-      "type": "Update",
-      "icon": "hash",
-      "title": "Numbers standardised to Latin digits",
-      "detail": "All motion templates now render figures in Latin digits (0-9); Arabic-Indic input is converted automatically."
-    },
-    {
-      "at": "2026-12-08T10:50:00+04:00",
-      "page": "/cnn/business-dna#task=logo",
-      "pageLabel": "Business DNA",
-      "type": "update",
-      "icon": "layout-grid",
-      "title": "Logo concepts v1 on bento cards",
-      "detail": "The logo concepts PDF and previews now use the bento card layout with icons, plus a 'where it works' card per route."
-    },
-    {
-      "at": "2026-12-08T10:45:00+04:00",
-      "page": "/cnn/business-dna#task=opener",
-      "pageLabel": "Business DNA",
-      "type": "new",
-      "icon": "clapperboard",
-      "title": "Brand motion idea + sting v1",
-      "detail": "Cut-out Collapse motion direction (bento board PDF) and a 6-second vertical show sting built on it."
-    },
-    {
-      "at": "2026-12-08T10:30:00+04:00",
-      "page": "/cnn/motion",
-      "pageLabel": "Motion",
-      "type": "update",
-      "icon": "type",
-      "title": "Interface copy refined",
-      "detail": "All labels, hints and messages in the motion tool rewritten in formal Arabic."
-    },
-    {
-      "at": "2026-12-08T10:28:00+04:00",
-      "page": "/cnn",
-      "pageLabel": "All pages",
-      "type": "update",
-      "icon": "file-text",
-      "title": "Editorial review",
-      "detail": "Portal copy aligned to a consistent corporate tone; personal credits removed from client-facing pages."
-    },
-    {
-      "at": "2026-12-08T10:25:00+04:00",
-      "page": "/cnn/kashida",
-      "pageLabel": "Kashida",
-      "type": "update",
-      "icon": "align-justify",
-      "title": "Kashida page on the bento grid",
-      "detail": "The kashida tool now uses the same bento tiles, icons and shared header as the other CNN pages, with its own link preview."
-    },
-    {
-      "at": "2026-12-08T10:24:00+04:00",
-      "page": "/cnn/money-language#task=logo",
-      "pageLabel": "Money Language",
-      "type": "update",
-      "icon": "fingerprint",
-      "title": "Logo routes v1 revised",
-      "detail": "Boards and PDF revised to the card layout with icons, with refined copy throughout."
-    },
-    {
-      "at": "2026-12-08T10:22:00+04:00",
-      "page": "/cnn/business-dna#task=brief",
-      "pageLabel": "Business DNA · Money Language",
-      "type": "update",
-      "icon": "file-text",
-      "title": "Creative brief v1.1 + PDF",
-      "detail": "Briefs rebuilt as bento cards with icons; PDF download added on both program pages."
-    },
-    {
-      "at": "2026-12-08T10:22:00+04:00",
-      "page": "/cnn/motion",
-      "pageLabel": "Motion",
-      "type": "new",
-      "icon": "chart-line",
-      "title": "Charts and titles library",
-      "detail": "Charts built point by point (line, area, bars, dots) with a highlighted point, and 5 title animations including the kashida breath."
-    },
-    {
-      "at": "2026-12-08T10:21:00+04:00",
-      "page": "/cnn/motion",
-      "pageLabel": "Motion",
-      "type": "update",
-      "icon": "move-left",
-      "title": "Motion concept: the reading edge",
-      "detail": "Every line is read in and out right to left by a Signal Teal edge. Line spacing is now measured from the real glyphs, so nothing touches or gets clipped."
-    },
-    {
-      "at": "2026-12-08T10:20:00+04:00",
-      "page": "/cnn/motion",
-      "pageLabel": "Motion",
-      "type": "update",
-      "icon": "layout-grid",
-      "title": "Motion page on the bento grid",
-      "detail": "Preview, templates, content, background, kashida and export in their own tiles with icons, under the shared header."
-    },
-    {
-      "at": "2026-12-08T10:10:00+04:00",
-      "page": "/cnn",
-      "pageLabel": "All pages",
-      "type": "new",
-      "icon": "panels-top-left",
-      "title": "Fixed header and update bar",
-      "detail": "One header across every CNN page: logo, a tab per section, and this bar showing the latest change."
-    },
-    {
-      "at": "2026-12-08T10:03:33+04:00",
-      "page": "/cnn/motion",
-      "pageLabel": "Motion",
-      "type": "new",
-      "icon": "clapperboard",
-      "title": "Grid motion templates",
-      "detail": "New Grid templates inspired by the reference board, plus link previews for the tool pages."
-    },
-    {
-      "at": "2026-12-08T09:52:49+04:00",
-      "page": "/cnn/business-dna#task=logo",
-      "pageLabel": "Business DNA",
-      "type": "review",
-      "icon": "fingerprint",
-      "title": "Logo concepts v1",
-      "detail": "Three logo routes and the CNNBA sub-brand lockup, ready for review."
-    },
-    {
-      "at": "2026-12-08T09:52:21+04:00",
-      "page": "/cnn/money-language#task=logo",
-      "pageLabel": "Money Language",
-      "type": "review",
-      "icon": "fingerprint",
-      "title": "Logo routes v1",
-      "detail": "Three logo routes, ready for review."
-    },
-    {
-      "at": "2026-12-08T09:50:22+04:00",
-      "page": "/cnn/business-dna#deck",
-      "pageLabel": "Programs",
-      "type": "new",
-      "icon": "presentation",
-      "title": "Show presentations added",
-      "detail": "Each program page now carries its 12-page blueprint with a page viewer and PDF download."
-    },
-    {
-      "at": "2026-12-08T09:47:02+04:00",
-      "page": "/cnn/business-dna#task=brief",
-      "pageLabel": "Programs",
-      "type": "review",
-      "icon": "lightbulb",
-      "title": "Creative brief v1",
-      "detail": "Briefs for Business DNA and Money Language, with two design decisions each to confirm."
-    },
-    {
-      "at": "2026-12-08T09:30:44+04:00",
-      "page": "/cnn/kashida",
-      "pageLabel": "Motion · Kashida",
-      "type": "new",
-      "icon": "wand-sparkles",
-      "title": "Motion generator and Kashida tool",
-      "detail": "Five motion templates and an Arabic kashida justification tool."
-    },
-    {
-      "at": "2026-12-08T09:28:07+04:00",
-      "page": "/cnn",
-      "pageLabel": "Overview",
-      "type": "update",
-      "icon": "layout-grid",
-      "title": "Bento redesign",
-      "detail": "Compact bento layout, a page per program and live link previews."
-    }
-  ]
+ "_comment": "Newest first. Add one entry per shipped change (any thread), then run python3 cnn/_build/build.py and push. The header shows the first entry and lists the rest. type: new | update | fix | review. icon: a Lucide name in cnn/_build/icons/.",
+ "updates": [
+  {
+   "at": "2026-12-09T12:30:00+04:00",
+   "page": "/cnn/business-dna#task=logo",
+   "pageLabel": "Business DNA",
+   "type": "update",
+   "icon": "dna",
+   "title": "Logo v3: The Link",
+   "detail": "Approved direction 07 built in URW DIN Arabic Black: the kashida of the Arabic word becomes a double helix that reaches DNA. Construction, symbol, avatar, network lockup and master SVG files."
+  },
+  {
+   "at": "2026-12-08T11:30:00+04:00",
+   "page": "/cnn/motion",
+   "pageLabel": "Motion",
+   "type": "Update",
+   "icon": "layers",
+   "title": "Motion system v2: staged choreography, zero overlaps",
+   "detail": "Every reveal now runs in stages on a 25 fps beat; charts build structure, data and emphasis in sequence, and every template passes a frame-by-frame collision audit."
+  },
+  {
+   "at": "2026-12-08T11:05:00+04:00",
+   "page": "/cnn/business-dna#task=logo",
+   "pageLabel": "Business DNA",
+   "type": "update",
+   "icon": "dna",
+   "title": "Logo v2: concept, construction and sting",
+   "detail": "One concept built on a defined grid: a base-pair band that spells DNA and extends to every company. Master SVG files and a new 5.6-second sting."
+  },
+  {
+   "at": "2026-12-08T10:56:00+04:00",
+   "page": "/cnn/money-language#task=logo",
+   "pageLabel": "Money Language",
+   "type": "review",
+   "icon": "fingerprint",
+   "title": "Logo concepts v2",
+   "detail": "Two concept-led routes with construction, mark family and opener storyboards. Route 1, I’jam, recommended."
+  },
+  {
+   "at": "2026-12-08T11:15:00+04:00",
+   "page": "/cnn/motion",
+   "pageLabel": "Motion",
+   "type": "Update",
+   "icon": "hash",
+   "title": "Numbers standardised to Latin digits",
+   "detail": "All motion templates now render figures in Latin digits (0-9); Arabic-Indic input is converted automatically."
+  },
+  {
+   "at": "2026-12-08T10:50:00+04:00",
+   "page": "/cnn/business-dna#task=logo",
+   "pageLabel": "Business DNA",
+   "type": "update",
+   "icon": "layout-grid",
+   "title": "Logo concepts v1 on bento cards",
+   "detail": "The logo concepts PDF and previews now use the bento card layout with icons, plus a 'where it works' card per route."
+  },
+  {
+   "at": "2026-12-08T10:45:00+04:00",
+   "page": "/cnn/business-dna#task=opener",
+   "pageLabel": "Business DNA",
+   "type": "new",
+   "icon": "clapperboard",
+   "title": "Brand motion idea + sting v1",
+   "detail": "Cut-out Collapse motion direction (bento board PDF) and a 6-second vertical show sting built on it."
+  },
+  {
+   "at": "2026-12-08T10:30:00+04:00",
+   "page": "/cnn/motion",
+   "pageLabel": "Motion",
+   "type": "update",
+   "icon": "type",
+   "title": "Interface copy refined",
+   "detail": "All labels, hints and messages in the motion tool rewritten in formal Arabic."
+  },
+  {
+   "at": "2026-12-08T10:28:00+04:00",
+   "page": "/cnn",
+   "pageLabel": "All pages",
+   "type": "update",
+   "icon": "file-text",
+   "title": "Editorial review",
+   "detail": "Portal copy aligned to a consistent corporate tone; personal credits removed from client-facing pages."
+  },
+  {
+   "at": "2026-12-08T10:25:00+04:00",
+   "page": "/cnn/kashida",
+   "pageLabel": "Kashida",
+   "type": "update",
+   "icon": "align-justify",
+   "title": "Kashida page on the bento grid",
+   "detail": "The kashida tool now uses the same bento tiles, icons and shared header as the other CNN pages, with its own link preview."
+  },
+  {
+   "at": "2026-12-08T10:24:00+04:00",
+   "page": "/cnn/money-language#task=logo",
+   "pageLabel": "Money Language",
+   "type": "update",
+   "icon": "fingerprint",
+   "title": "Logo routes v1 revised",
+   "detail": "Boards and PDF revised to the card layout with icons, with refined copy throughout."
+  },
+  {
+   "at": "2026-12-08T10:22:00+04:00",
+   "page": "/cnn/business-dna#task=brief",
+   "pageLabel": "Business DNA · Money Language",
+   "type": "update",
+   "icon": "file-text",
+   "title": "Creative brief v1.1 + PDF",
+   "detail": "Briefs rebuilt as bento cards with icons; PDF download added on both program pages."
+  },
+  {
+   "at": "2026-12-08T10:22:00+04:00",
+   "page": "/cnn/motion",
+   "pageLabel": "Motion",
+   "type": "new",
+   "icon": "chart-line",
+   "title": "Charts and titles library",
+   "detail": "Charts built point by point (line, area, bars, dots) with a highlighted point, and 5 title animations including the kashida breath."
+  },
+  {
+   "at": "2026-12-08T10:21:00+04:00",
+   "page": "/cnn/motion",
+   "pageLabel": "Motion",
+   "type": "update",
+   "icon": "move-left",
+   "title": "Motion concept: the reading edge",
+   "detail": "Every line is read in and out right to left by a Signal Teal edge. Line spacing is now measured from the real glyphs, so nothing touches or gets clipped."
+  },
+  {
+   "at": "2026-12-08T10:20:00+04:00",
+   "page": "/cnn/motion",
+   "pageLabel": "Motion",
+   "type": "update",
+   "icon": "layout-grid",
+   "title": "Motion page on the bento grid",
+   "detail": "Preview, templates, content, background, kashida and export in their own tiles with icons, under the shared header."
+  },
+  {
+   "at": "2026-12-08T10:10:00+04:00",
+   "page": "/cnn",
+   "pageLabel": "All pages",
+   "type": "new",
+   "icon": "panels-top-left",
+   "title": "Fixed header and update bar",
+   "detail": "One header across every CNN page: logo, a tab per section, and this bar showing the latest change."
+  },
+  {
+   "at": "2026-12-08T10:03:33+04:00",
+   "page": "/cnn/motion",
+   "pageLabel": "Motion",
+   "type": "new",
+   "icon": "clapperboard",
+   "title": "Grid motion templates",
+   "detail": "New Grid templates inspired by the reference board, plus link previews for the tool pages."
+  },
+  {
+   "at": "2026-12-08T09:52:49+04:00",
+   "page": "/cnn/business-dna#task=logo",
+   "pageLabel": "Business DNA",
+   "type": "review",
+   "icon": "fingerprint",
+   "title": "Logo concepts v1",
+   "detail": "Three logo routes and the CNNBA sub-brand lockup, ready for review."
+  },
+  {
+   "at": "2026-12-08T09:52:21+04:00",
+   "page": "/cnn/money-language#task=logo",
+   "pageLabel": "Money Language",
+   "type": "review",
+   "icon": "fingerprint",
+   "title": "Logo routes v1",
+   "detail": "Three logo routes, ready for review."
+  },
+  {
+   "at": "2026-12-08T09:50:22+04:00",
+   "page": "/cnn/business-dna#deck",
+   "pageLabel": "Programs",
+   "type": "new",
+   "icon": "presentation",
+   "title": "Show presentations added",
+   "detail": "Each program page now carries its 12-page blueprint with a page viewer and PDF download."
+  },
+  {
+   "at": "2026-12-08T09:47:02+04:00",
+   "page": "/cnn/business-dna#task=brief",
+   "pageLabel": "Programs",
+   "type": "review",
+   "icon": "lightbulb",
+   "title": "Creative brief v1",
+   "detail": "Briefs for Business DNA and Money Language, with two design decisions each to confirm."
+  },
+  {
+   "at": "2026-12-08T09:30:44+04:00",
+   "page": "/cnn/kashida",
+   "pageLabel": "Motion · Kashida",
+   "type": "new",
+   "icon": "wand-sparkles",
+   "title": "Motion generator and Kashida tool",
+   "detail": "Five motion templates and an Arabic kashida justification tool."
+  },
+  {
+   "at": "2026-12-08T09:28:07+04:00",
+   "page": "/cnn",
+   "pageLabel": "Overview",
+   "type": "update",
+   "icon": "layout-grid",
+   "title": "Bento redesign",
+   "detail": "Compact bento layout, a page per program and live link previews."
+  }
+ ]
 }
