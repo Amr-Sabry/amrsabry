@@ -2,6 +2,15 @@
  "_comment": "Newest first. Add one entry per shipped change (any thread), then run python3 cnn/_build/build.py and push. The header shows the first entry and lists the rest. type: new | update | fix | review. icon: a Lucide name in cnn/_build/icons/.",
  "updates": [
   {
+   "at": "2026-12-09T11:45:00+04:00",
+   "page": "/cnn/business-dna#task=logo",
+   "pageLabel": "Business DNA",
+   "type": "update",
+   "icon": "dna",
+   "title": "Logo v3.1: the helix enters the A",
+   "detail": "The strand now leaves the foot of A as it leaves the Seen, and the code strand passes behind the leg of A, so DNA, the helix and the Arabic word are one continuous mark."
+  },
+  {
    "at": "2026-12-09T13:00:00+04:00",
    "page": "/cnn/business-dna",
    "pageLabel": "Business DNA",
