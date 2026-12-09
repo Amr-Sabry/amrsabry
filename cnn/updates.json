@@ -2,6 +2,15 @@
  "_comment": "Newest first. Add one entry per shipped change (any thread), then run python3 cnn/_build/build.py and push. The header shows the first entry and lists the rest. type: new | update | fix | review. icon: a Lucide name in cnn/_build/icons/.",
  "updates": [
   {
+   "at": "2026-12-09T13:00:00+04:00",
+   "page": "/cnn/business-dna",
+   "pageLabel": "Business DNA",
+   "type": "new",
+   "icon": "layers",
+   "title": "Identity system on logo v3",
+   "detail": "Color and type, graphic language kit, cover and carousel templates, a 1.92-second sting with end card, name tags and kinetic captions, all built on The Link."
+  },
+  {
    "at": "2026-12-09T12:30:00+04:00",
    "page": "/cnn/business-dna#task=logo",
    "pageLabel": "Business DNA",

@@ -194,9 +194,30 @@
      "format": "Spec sheet",
      "ratio": "16/9",
      "due": "2026-12-18",
-     "status": "upcoming",
-     "previews": [],
-     "icon": "swatch-book"
+     "status": "review",
+     "previews": [
+      {
+       "type": "image",
+       "src": "/cnn/media/business-dna/color-type-p1.jpg",
+       "caption": "Color · one ground, one signal"
+      },
+      {
+       "type": "image",
+       "src": "/cnn/media/business-dna/color-type-p2.jpg",
+       "caption": "Type · URW DIN Arabic, one family"
+      }
+     ],
+     "icon": "swatch-book",
+     "files": [
+      {
+       "label": "Color and type system (PDF)",
+       "src": "/cnn/media/business-dna/business-dna-color-type.pdf"
+      }
+     ],
+     "notes": [
+      "Midnight carries every format and one Orange signal marks the decoded figure; Signal Teal and CNN Red stay reserved for the network signature and logo.",
+      "Type follows a 4:3 scale from the 30 px label to the 224 px hero figure, in four weights of URW DIN Arabic, with Western digits set as Latin runs."
+     ]
     },
     {
      "id": "gfx-kit",
@@ -206,9 +227,34 @@
      "format": "AE / PSD library",
      "ratio": "16/9",
      "due": "2027-01-01",
-     "status": "upcoming",
-     "previews": [],
-     "icon": "shapes"
+     "status": "review",
+     "previews": [
+      {
+       "type": "image",
+       "src": "/cnn/media/business-dna/gfx-kit-p1.jpg",
+       "caption": "The evidence board · frames, textures, strips, stamps"
+      },
+      {
+       "type": "image",
+       "src": "/cnn/media/business-dna/gfx-kit-p2.jpg",
+       "caption": "Numbers and the helix · treatments, divider, connector"
+      }
+     ],
+     "icon": "shapes",
+     "files": [
+      {
+       "label": "Graphic language kit (PDF)",
+       "src": "/cnn/media/business-dna/business-dna-gfx-kit.pdf"
+      },
+      {
+       "label": "Kit assets, SVG and PNG (ZIP)",
+       "src": "/cnn/media/business-dna/business-dna-gfx-kit-assets.zip"
+      }
+     ],
+     "notes": [
+      "Each episode is treated as an investigation: facts arrive as cut paper on Midnight, and the helix from the logo is the only drawn line, linking the evidence to the finding.",
+      "Every asset is supplied as outlined SVG and transparent PNG; the helix uses the exact logo geometry."
+     ]
     },
     {
      "id": "thumb",
@@ -218,9 +264,44 @@
      "format": "1080×1920 · 1080×1350",
      "ratio": "9/16",
      "due": "2027-01-01",
-     "status": "upcoming",
-     "previews": [],
-     "icon": "image"
+     "status": "review",
+     "previews": [
+      {
+       "type": "image",
+       "src": "/cnn/media/business-dna/thumb-p1.jpg",
+       "caption": "Covers · 9:16 and 4:5"
+      },
+      {
+       "type": "image",
+       "src": "/cnn/media/business-dna/thumb-p2.jpg",
+       "caption": "Grid · feed-crop zone, safe areas, specification"
+      },
+      {
+       "type": "image",
+       "src": "/cnn/media/business-dna/thumb-916-amazon.jpg",
+       "caption": "Example · 9:16 cover"
+      },
+      {
+       "type": "image",
+       "src": "/cnn/media/business-dna/thumb-45-amazon.jpg",
+       "caption": "Example · 4:5 cover"
+      }
+     ],
+     "icon": "image",
+     "files": [
+      {
+       "label": "Cover and thumbnail system (PDF)",
+       "src": "/cnn/media/business-dna/business-dna-thumb.pdf"
+      },
+      {
+       "label": "Cover templates (ZIP)",
+       "src": "/cnn/media/business-dna/business-dna-cover-templates.zip"
+      }
+     ],
+     "notes": [
+      "The hook and logo sit inside the centered 1080 × 1350 area, so 9:16 covers hold in the 4:5 feed crop and platform interface zones stay clear.",
+      "Silhouettes stand in for the presenter until host photography is supplied."
+     ]
     },
     {
      "id": "carousel",
@@ -230,9 +311,34 @@
      "format": "1080×1350 · 6–10 slides",
      "ratio": "4/5",
      "due": "2027-01-01",
-     "status": "upcoming",
-     "previews": [],
-     "icon": "gallery-horizontal"
+     "status": "review",
+     "previews": [
+      {
+       "type": "image",
+       "src": "/cnn/media/business-dna/carousel-p1.jpg",
+       "caption": "Example · six slides in episode order"
+      },
+      {
+       "type": "image",
+       "src": "/cnn/media/business-dna/carousel-p2.jpg",
+       "caption": "System · cover, body and closing grids"
+      }
+     ],
+     "icon": "gallery-horizontal",
+     "files": [
+      {
+       "label": "Carousel system (PDF)",
+       "src": "/cnn/media/business-dna/business-dna-carousel.pdf"
+      },
+      {
+       "label": "Carousel templates (ZIP)",
+       "src": "/cnn/media/business-dna/business-dna-carousel-templates.zip"
+      }
+     ],
+     "notes": [
+      "The carousel follows the episode order (hook, evidence, figure, context, insight, question), so each one reads as a short decode.",
+      "One signature per layout: the CNNBA Double Line marks the cover and closing slides. Example figures are for layout only and require editorial verification."
+     ]
     },
     {
      "id": "captions",
@@ -242,9 +348,35 @@
      "format": "MOGRT / AE template",
      "ratio": "9/16",
      "due": "2027-01-08",
-     "status": "upcoming",
-     "previews": [],
-     "icon": "captions"
+     "status": "review",
+     "previews": [
+      {
+       "type": "video",
+       "src": "/cnn/media/business-dna/business-dna-captions-demo.mp4",
+       "poster": "/cnn/media/business-dna/captions-demo-poster.jpg",
+       "caption": "Kinetic captions demo, word by word"
+      },
+      {
+       "type": "image",
+       "src": "/cnn/media/business-dna/captions-v3-board.jpg",
+       "caption": "Caption rules, key word treatment and specification"
+      }
+     ],
+     "icon": "captions",
+     "files": [
+      {
+       "label": "Captions board (PDF)",
+       "src": "/cnn/media/business-dna/business-dna-captions-v3.pdf"
+      },
+      {
+       "label": "Demo timing (SRT)",
+       "src": "/cnn/media/business-dna/business-dna-captions-demo.srt"
+      }
+     ],
+     "notes": [
+      "Each word wipes in from the right as it is spoken, in DIN Black with a Midnight outline so it reads on mute; the key idea lands on a Vermilion block.",
+      "At most two lines of three words, broken at phrase ends and anchored inside the safe area."
+     ]
     },
     {
      "id": "nametags",
@@ -254,9 +386,31 @@
      "format": "MOGRT · 1080×1920",
      "ratio": "9/16",
      "due": "2027-01-08",
-     "status": "upcoming",
-     "previews": [],
-     "icon": "id-card"
+     "status": "review",
+     "previews": [
+      {
+       "type": "video",
+       "src": "/cnn/media/business-dna/business-dna-nametags-demo.mp4",
+       "poster": "/cnn/media/business-dna/nametags-demo-poster.jpg",
+       "caption": "Host tag and guest capsule over a neutral plate"
+      },
+      {
+       "type": "image",
+       "src": "/cnn/media/business-dna/nametags-v3-board.jpg",
+       "caption": "Host tag, guest capsule and specification"
+      }
+     ],
+     "icon": "id-card",
+     "files": [
+      {
+       "label": "Name tags board (PDF)",
+       "src": "/cnn/media/business-dna/business-dna-nametags-v3.pdf"
+      }
+     ],
+     "notes": [
+      "Host tag: Paper name block, Vermilion role strip, the helix symbol drawn last as the show signature. Guest capsule: Midnight with a Vermilion rule.",
+      "Both enter with the CNNBA masked wipe from the right and leave with one wipe toward the left; alpha masters held for handover."
+     ]
     },
     {
      "id": "opener",
@@ -270,26 +424,37 @@
      "previews": [
       {
        "type": "video",
-       "src": "/cnn/media/business-dna/business-dna-sting-v2.mp4",
-       "poster": "/cnn/media/business-dna/sting-v2-poster.jpg",
-       "caption": "Sting v2 · collage to code (5.6 s, 1080×1920)"
+       "src": "/cnn/media/business-dna/business-dna-opener-v3.mp4",
+       "poster": "/cnn/media/business-dna/opener-v3-poster.jpg",
+       "caption": "Sting v3 · drawn in reading order (1.92 s)"
+      },
+      {
+       "type": "video",
+       "src": "/cnn/media/business-dna/business-dna-endcard-v3.mp4",
+       "poster": "/cnn/media/business-dna/endcard-v3-poster.jpg",
+       "caption": "End card v3 · next-company question and follow (3 s)"
       },
       {
        "type": "image",
-       "src": "/cnn/media/business-dna/logo-v2-p8.jpg",
+       "src": "/cnn/media/business-dna/opener-v3-board.jpg",
        "caption": "Sting keyframes and timing"
+      },
+      {
+       "type": "image",
+       "src": "/cnn/media/business-dna/endcard-v3-board.jpg",
+       "caption": "End card keyframes, timing and layout"
       }
      ],
      "icon": "clapperboard",
      "files": [
       {
-       "label": "Sting v2 (MP4)",
-       "src": "/cnn/media/business-dna/business-dna-sting-v2.mp4"
+       "label": "Opener and end card board (PDF)",
+       "src": "/cnn/media/business-dna/business-dna-opener-endcard-v3.pdf"
       }
      ],
      "notes": [
-      "v2 follows the CNNBA Reveal: masked slide and wipe from the right, 0.30 s per element, 2-frame stagger, ease-out with no overshoot. No fade, scale, bounce or spin.",
-      "The episode collage collapses into twelve rungs, which close into the band that spells DNA."
+      "The sting flashes the episode question as paper cut-outs, then draws the mark in reading order in 1.92 s, so it never delays the hook.",
+      "ProRes 4444 masters are held for the handover package."
      ]
     },
     {
