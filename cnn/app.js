@@ -85,7 +85,7 @@ function renderHub() {
   tiles.push(`<div class="tile c2 stat" style="--d:${d++}"><div class="ico">${I("timer")}</div><div><div class="v num" data-count="${final ? Math.max(0, daysTo(final.date)) : 0}">0</div><div class="s">Days to final delivery</div></div></div>`);
   P.forEach(p => {
     const cp = curPhase(p), nt = nextTask(p);
-    tiles.push(`<a class="tile link c6 prog" href="/cnn/${p.id}" style="--d:${d++};--pc:${p.family.tones[0]}">
+    tiles.push(`<a class="tile link ${P.length % 3 === 0 ? "c4" : "c6"} prog" href="/cnn/${p.id}" style="--d:${d++};--pc:${p.family.tones[0]}">
       <div class="band">${p.family.tones.map(c => `<i style="background:${c}"></i>`).join("")}</div><div class="glow"></div>
       <span class="corner">${I("arrow-up-right", "s")}</span>
       <div class="hd"><div class="ico big">${I(p.icon, "l")}</div><div><div class="en">${esc(p.nameEn)}</div><div style="font-size:13px;color:var(--mute)">Host · ${esc(p.host)}</div></div></div>

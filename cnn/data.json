@@ -3,7 +3,7 @@
   "client": "CNN Business Arabic",
   "title": "Show Identity Delivery",
   "subtitle": "Identity systems for CNNBA digital shows, built on CNNBA Brand DNA 2026.",
-  "updated": "2026-12-08",
+  "updated": "2026-12-10",
   "note": "Schedule is a proposed plan and will be confirmed with the CNNBA team.",
   "statement": "One CNNBA system, many shows. Each identity is a modular sub-brand: logo lockup, color family, templates and motion, built once and reused every episode."
  },
@@ -847,6 +847,275 @@
      "/cnn/media/money-language/blueprint/p-10.jpg",
      "/cnn/media/money-language/blueprint/p-11.jpg",
      "/cnn/media/money-language/blueprint/p-12.jpg"
+    ]
+   }
+  },
+  {
+   "id": "markets-360",
+   "nameAr": "أسواق 360",
+   "nameEn": "Markets 360",
+   "tagline": "A 360° read on what moved in the markets, why, and what it signals.",
+   "synopsisAr": "صيغة تتابع حركة الأسواق بطريقة جديدة: تفكيك الأرقام وتحليلها بالرسوم البيانية والمرئيات ووجهة نظر واضحة. ليست شريط أسعار، بل قراءة 360° لما تحرك ولماذا يهم.",
+   "host": "Rima Alnajjar",
+   "lead": "Amir Gomaa",
+   "producer": "Mahmoud Hussein",
+   "cadence": "1 LIVE + 2–3 Shorts + 1 Carousel / day",
+   "homes": "X · LinkedIn · Facebook — Instagram · TikTok",
+   "audience": "Deciders: market signals for the people who act on them, with context Builders can use.",
+   "tone": "Professional, straightforward, confident. Credible and sharp, in command of the numbers.",
+   "look": [
+    "Clean, premium, bright markets look",
+    "Two cameras: front anchor + iPad top-down",
+    "Live charts and tickers as the visual proof",
+    "Kinetic callouts over the iPad",
+    "Light seamless set, house grade"
+   ],
+   "family": {
+    "name": "Neutral family + Signal Teal (proposed)",
+    "tones": [
+     "#00AFAF",
+     "#8C9AA6",
+     "#DDE2E6"
+    ]
+   },
+   "anatomy": [
+    "Hook",
+    "The Update",
+    "The Read",
+    "The 360 + Expert",
+    "What It Means",
+    "The Takeaway",
+    "CTA"
+   ],
+   "phases": [
+    {
+     "key": "discovery",
+     "title": "Discovery & Brief",
+     "start": "2026-12-10",
+     "end": "2026-12-15",
+     "icon": "compass"
+    },
+    {
+     "key": "concept",
+     "title": "Identity Concepts",
+     "start": "2026-12-16",
+     "end": "2026-12-22",
+     "icon": "pen-tool"
+    },
+    {
+     "key": "system",
+     "title": "Graphic System & Templates",
+     "start": "2026-12-23",
+     "end": "2027-01-05",
+     "icon": "blocks"
+    },
+    {
+     "key": "motion",
+     "title": "Motion Toolkit",
+     "start": "2027-01-02",
+     "end": "2027-01-12",
+     "icon": "wand-sparkles"
+    },
+    {
+     "key": "pilot",
+     "title": "Pilot Episode & QA",
+     "start": "2027-01-13",
+     "end": "2027-01-18",
+     "icon": "rocket"
+    },
+    {
+     "key": "handover",
+     "title": "Style Guide & Handover",
+     "start": "2027-01-19",
+     "end": "2027-01-24",
+     "icon": "package-check"
+    }
+   ],
+   "tasks": [
+    {
+     "id": "brief",
+     "phase": "discovery",
+     "title": "Creative brief & moodboard",
+     "description": "Decode the blueprint into a one-page creative brief: Deciders audience, confident tone, the two-camera talk ↔ data look, and must-haves. Moodboard of visual directions.",
+     "format": "PDF · Milanote board",
+     "ratio": null,
+     "due": "2026-12-15",
+     "status": "upcoming",
+     "previews": [],
+     "icon": "lightbulb"
+    },
+    {
+     "id": "logo",
+     "phase": "concept",
+     "title": "Show logo & CNNBA sub-brand lockup",
+     "description": "Show wordmark built under the CNNBA logo per the sub-brand lockup rule: name ½x below CNN, ≈1¼x tall, centered. The 360 read as one clear idea. Two to three routes, one recommended.",
+     "format": "Lockup · stacked · avatar",
+     "ratio": "1/1",
+     "due": "2026-12-22",
+     "status": "upcoming",
+     "previews": [],
+     "icon": "fingerprint"
+    },
+    {
+     "id": "color-type",
+     "phase": "concept",
+     "title": "Color & type system",
+     "description": "Neutral, bold, clear palette per the blueprint, paired with Midnight / Paper / Signal Teal, plus market up / down signal colors. URW DIN Arabic weights for headline, ticker and hero figure.",
+     "format": "Spec sheet",
+     "ratio": "16/9",
+     "due": "2026-12-22",
+     "status": "upcoming",
+     "previews": [],
+     "icon": "swatch-book"
+    },
+    {
+     "id": "gfx-kit",
+     "phase": "system",
+     "title": "Market data graphics kit",
+     "description": "Ticker cards, stat callouts, % move badges and chart highlights that layer over the live iPad top-down shot: arrows, highlights and numbers that drop in and go.",
+     "format": "AE / PSD library",
+     "ratio": "16/9",
+     "due": "2027-01-05",
+     "status": "upcoming",
+     "previews": [],
+     "icon": "chart-line"
+    },
+    {
+     "id": "live",
+     "phase": "system",
+     "title": "LIVE session package",
+     "description": "On-screen package for the daily LIVE session (5 days a week): live bug, market ticker strip, topic card and host tag for X, LinkedIn and Facebook.",
+     "format": "Overlay pack · 16:9 + 9:16",
+     "ratio": "16/9",
+     "due": "2027-01-05",
+     "status": "upcoming",
+     "previews": [],
+     "icon": "radio"
+    },
+    {
+     "id": "thumb",
+     "phase": "system",
+     "title": "Cover & thumbnail template",
+     "description": "Clean creator cover with the main market move in two words maximum, neutral and bold, following the CNNBA design language.",
+     "format": "1080×1920 · 1080×1350",
+     "ratio": "9/16",
+     "due": "2027-01-05",
+     "status": "upcoming",
+     "previews": [],
+     "icon": "image"
+    },
+    {
+     "id": "carousel",
+     "phase": "system",
+     "title": "Carousel & X post templates",
+     "description": "Daily carousel carrying the Markets 360 name on every post, plus static post and tweet-card templates with the #Markets360 hashtag.",
+     "format": "1080×1350 · 1200×675",
+     "ratio": "4/5",
+     "due": "2027-01-05",
+     "status": "upcoming",
+     "previews": [],
+     "icon": "gallery-horizontal"
+    },
+    {
+     "id": "captions",
+     "phase": "motion",
+     "title": "Kinetic captions & number pops",
+     "description": "Big animated captions where the key number pops as it is said; RTL motion, built to be understood on mute.",
+     "format": "MOGRT / AE template",
+     "ratio": "9/16",
+     "due": "2027-01-12",
+     "status": "upcoming",
+     "previews": [],
+     "icon": "captions"
+    },
+    {
+     "id": "nametags",
+     "phase": "motion",
+     "title": "Name tags & lower thirds",
+     "description": "Host tag and expert capsule for the 360 + Expert segment, per CNNBA Video & Motion rules.",
+     "format": "MOGRT · 1080×1920",
+     "ratio": "9/16",
+     "due": "2027-01-12",
+     "status": "upcoming",
+     "previews": [],
+     "icon": "id-card"
+    },
+    {
+     "id": "opener",
+     "phase": "motion",
+     "title": "Opener sting & end card",
+     "description": "A sub-2-second show sting that never delays the 3-second hook, plus a CTA end card that asks the comment question.",
+     "format": "MOV ProRes 4444 · MP4",
+     "ratio": "9/16",
+     "due": "2027-01-12",
+     "status": "upcoming",
+     "previews": [],
+     "icon": "clapperboard"
+    },
+    {
+     "id": "pilot",
+     "phase": "pilot",
+     "title": "Pilot episode application",
+     "description": "Full identity applied to one real 60–90s episode end-to-end, front cam and top-down cut together; QA against the blueprint checklist.",
+     "format": "MP4 1080×1920",
+     "ratio": "9/16",
+     "due": "2027-01-18",
+     "status": "upcoming",
+     "previews": [],
+     "icon": "film"
+    },
+    {
+     "id": "guide",
+     "phase": "handover",
+     "title": "Show style guide & master files",
+     "description": "Mini brand book for the show plus organized master files (logos, templates, MOGRTs, live package, fonts list).",
+     "format": "PDF + package",
+     "ratio": "16/9",
+     "due": "2027-01-24",
+     "status": "upcoming",
+     "previews": [],
+     "icon": "book-open"
+    }
+   ],
+   "milestones": [
+    {
+     "date": "2026-12-22",
+     "title": "Identity routes review"
+    },
+    {
+     "date": "2027-01-05",
+     "title": "Templates sign-off"
+    },
+    {
+     "date": "2027-01-18",
+     "title": "Pilot episode approval"
+    },
+    {
+     "date": "2027-01-24",
+     "title": "Final delivery"
+    }
+   ],
+   "icon": "chart-line",
+   "shortsPerWeek": "10–15",
+   "carouselsPerWeek": "5",
+   "blueprint": {
+    "title": "Markets 360 Blueprint",
+    "by": "Sufyan Alhussein",
+    "date": "Sep 2026",
+    "pdf": "/cnn/media/markets-360/blueprint.pdf",
+    "pages": [
+     "/cnn/media/markets-360/blueprint/p-01.jpg",
+     "/cnn/media/markets-360/blueprint/p-02.jpg",
+     "/cnn/media/markets-360/blueprint/p-03.jpg",
+     "/cnn/media/markets-360/blueprint/p-04.jpg",
+     "/cnn/media/markets-360/blueprint/p-05.jpg",
+     "/cnn/media/markets-360/blueprint/p-06.jpg",
+     "/cnn/media/markets-360/blueprint/p-07.jpg",
+     "/cnn/media/markets-360/blueprint/p-08.jpg",
+     "/cnn/media/markets-360/blueprint/p-09.jpg",
+     "/cnn/media/markets-360/blueprint/p-10.jpg",
+     "/cnn/media/markets-360/blueprint/p-11.jpg",
+     "/cnn/media/markets-360/blueprint/p-12.jpg"
     ]
    }
   }

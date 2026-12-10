@@ -2,6 +2,15 @@
  "_comment": "Newest first. Add one entry per shipped change (any thread), then run python3 cnn/_build/build.py and push. The header shows the first entry and lists the rest. type: new | update | fix | review. icon: a Lucide name in cnn/_build/icons/.",
  "updates": [
   {
+   "at": "2026-12-10T08:30:00+04:00",
+   "page": "/cnn/markets-360",
+   "pageLabel": "Markets 360",
+   "type": "new",
+   "icon": "chart-line",
+   "title": "Markets 360 joins the delivery room",
+   "detail": "A third show page with its blueprint, audience, tone, episode anatomy and a 12-deliverable plan, including a LIVE session package and market data graphics. Final delivery proposed for 24 January 2027."
+  },
+  {
    "at": "2026-12-09T14:55:00+04:00",
    "page": "/cnn/business-dna#task=logo",
    "pageLabel": "Business DNA",
