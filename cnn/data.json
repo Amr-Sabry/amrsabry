@@ -952,9 +952,54 @@
      "format": "Lockup · stacked · avatar",
      "ratio": "1/1",
      "due": "2026-12-22",
-     "status": "upcoming",
-     "previews": [],
-     "icon": "fingerprint"
+     "status": "in-progress",
+     "previews": [
+      {
+       "type": "image",
+       "src": "/cnn/media/markets-360/logo-ideas-sheet.jpg",
+       "caption": "Seven early logo ideas, AI explorations for direction only"
+      },
+      {
+       "type": "image",
+       "src": "/cnn/media/markets-360/logo-idea-1.jpg",
+       "caption": "Idea 01 · The ring: the 0 is a market donut chart, one Teal segment marks the move"
+      },
+      {
+       "type": "image",
+       "src": "/cnn/media/markets-360/logo-idea-2.jpg",
+       "caption": "Idea 02 · Candlesticks: the stems of أسواق become market candles, one Teal"
+      },
+      {
+       "type": "image",
+       "src": "/cnn/media/markets-360/logo-idea-3.jpg",
+       "caption": "Idea 03 · Ticker orbit: a ticker band circles 360, every market in one turn"
+      },
+      {
+       "type": "image",
+       "src": "/cnn/media/markets-360/logo-idea-4.jpg",
+       "caption": "Idea 04 · The line: one market line runs under the name and closes the 0"
+      },
+      {
+       "type": "image",
+       "src": "/cnn/media/markets-360/logo-idea-5.jpg",
+       "caption": "Idea 05 · Top-down: the 0 is the iPad screen, a nod to the show's second camera"
+      },
+      {
+       "type": "image",
+       "src": "/cnn/media/markets-360/logo-idea-6.jpg",
+       "caption": "Idea 06 · The dial: a 360° bezel, one Teal tick marks the read"
+      },
+      {
+       "type": "image",
+       "src": "/cnn/media/markets-360/logo-idea-7.jpg",
+       "caption": "Idea 07 · The turn: the 0 is a full-turn arrow, the market's 360° read"
+      }
+     ],
+     "icon": "fingerprint",
+     "notes": [
+      "Seven exploratory directions generated to choose a path; the selected idea will be rebuilt on a defined construction grid in URW DIN Arabic and the CNNBA sub-brand lockup.",
+      "Ideas 04 and 07 include extra network text from the generator; it will not appear in the final mark."
+     ]
     },
     {
      "id": "color-type",

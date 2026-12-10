@@ -2,6 +2,15 @@
  "_comment": "Newest first. Add one entry per shipped change (any thread), then run python3 cnn/_build/build.py and push. The header shows the first entry and lists the rest. type: new | update | fix | review. icon: a Lucide name in cnn/_build/icons/.",
  "updates": [
   {
+   "at": "2026-12-10T08:45:00+04:00",
+   "page": "/cnn/markets-360#task=logo",
+   "pageLabel": "Markets 360",
+   "type": "review",
+   "icon": "fingerprint",
+   "title": "Markets 360: seven logo ideas",
+   "detail": "Seven early directions for the أسواق 360 mark: ring chart, candlesticks, ticker orbit, market line, top-down screen, 360° dial and full-turn arrow. One will be selected and rebuilt on a construction grid."
+  },
+  {
    "at": "2026-12-10T08:30:00+04:00",
    "page": "/cnn/markets-360",
    "pageLabel": "Markets 360",
