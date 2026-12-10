@@ -2,6 +2,15 @@
  "_comment": "Newest first. Add one entry per shipped change (any thread), then run python3 cnn/_build/build.py and push. The header shows the first entry and lists the rest. type: new | update | fix | review. icon: a Lucide name in cnn/_build/icons/.",
  "updates": [
   {
+   "at": "2026-12-10T08:36:00+04:00",
+   "page": "/cnn/business-dna",
+   "pageLabel": "Business DNA",
+   "type": "update",
+   "icon": "fingerprint",
+   "title": "Business DNA logo v3.3: calligraphic A link",
+   "detail": "The leg of A now bends into the helix as one calligraphic stroke (2u and 3u tangent radii). Logo boards, master SVGs, color and type, graphics kit, covers, carousel, opener, end card, name tags and captions re-rendered on v3.3."
+  },
+  {
    "at": "2026-12-10T08:30:00+04:00",
    "page": "/cnn/markets-360",
    "pageLabel": "Markets 360",
