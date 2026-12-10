@@ -261,11 +261,29 @@ def og_kashida():
     return im.convert("RGB")
 
 
+def og_photography():
+    im, d = og_tool_head("مكتبة صور البراند", "BRAND PHOTOGRAPHY · 16 FRAMES")
+    base = os.path.join(ROOT, "cnn/media/photography/thumbs")
+    names = ["t01-factory-steel-foundry", "t05-tech-robotics-lab", "t10-economy-trading-floor", "t13-portrait-man-16x9",
+             "t08-tech-data-center", "t02-factory-assembly-line", "t12-economy-boardroom", "t15-portrait-woman-16x9"]
+    tw, th, gap = 262, 147, 14
+    for i, n in enumerate(names):
+        f = os.path.join(base, n + ".jpg")
+        if not os.path.exists(f): continue
+        t = Image.open(f).convert("RGBA").resize((tw, th), Image.LANCZOS)
+        im.alpha_composite(t, (64 + (i % 4) * (tw + gap), 236 + (i // 4) * (th + gap)))
+    d.text((64, 140), "Industry · Technology · Economy · Leadership", font=font("Light", 26), fill=(190, 195, 200))
+    return im.convert("RGB")
+
+
 TOOLS = [
     {"id": "motion", "file": "cnn/motion.html", "make": og_motion, "deps": ["cnn/lib/kashida.js"],
      "title": "CNNBA · مولّد قوالب الموشن", "desc": "قوالب موشن 9:16 بهوية CNN Business Arabic: Grid من وحي البورد + Standard حسب الدليل. تصدير MP4 و PNG."},
     {"id": "kashida", "file": "cnn/kashida.html", "make": og_kashida, "deps": ["cnn/lib/kashida.js"],
      "title": "CNNBA · الضبط بالكشيدة", "desc": "ضبط النص العربي (Justify) بمدّ الحروف بالكشيدة بدلًا من توسيع المسافات، بخط URW DIN Arabic."},
+    {"id": "photography", "file": "cnn/photography.html", "make": og_photography,
+     "deps": ["cnn/media/photography/thumbs/" + n for n in sorted(os.listdir(os.path.join(ROOT, "cnn/media/photography/thumbs")))],
+     "title": "CNNBA · Brand Photography", "desc": "مكتبة صور البراند: 16 صورة سينمائية للصناعة والتكنولوجيا والاقتصاد والشخصيات القيادية، بدرجتي Teal و Vermilion."},
 ]
 OG_RE = re.compile(r"<!--OG-->.*?<!--/OG-->", re.S)
 for t in TOOLS:
