@@ -2,6 +2,15 @@
  "_comment": "Newest first. Add one entry per shipped change (any thread), then run python3 cnn/_build/build.py and push. The header shows the first entry and lists the rest. type: new | update | fix | review. icon: a Lucide name in cnn/_build/icons/.",
  "updates": [
   {
+   "at": "2026-12-10T09:08:00+04:00",
+   "page": "/cnn/business-dna",
+   "pageLabel": "Business DNA",
+   "type": "new",
+   "icon": "book-open",
+   "title": "Business DNA show style guide v1",
+   "detail": "A 23-page guide covering the mark, color, type, kit, templates and the collage motion system, with a master files index."
+  },
+  {
    "at": "2026-12-10T09:07:00+04:00",
    "page": "/cnn/business-dna",
    "pageLabel": "Business DNA",

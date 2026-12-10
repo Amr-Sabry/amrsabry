@@ -514,9 +514,45 @@
      "format": "PDF + package",
      "ratio": "16/9",
      "due": "2027-01-20",
-     "status": "upcoming",
-     "previews": [],
-     "icon": "book-open"
+     "status": "review",
+     "previews": [
+      {
+       "type": "image",
+       "src": "/cnn/media/business-dna/guide-p1.jpg",
+       "caption": "Show style guide v1 · cover"
+      },
+      {
+       "type": "image",
+       "src": "/cnn/media/business-dna/guide-p2.jpg",
+       "caption": "System at a glance · six rules"
+      },
+      {
+       "type": "image",
+       "src": "/cnn/media/business-dna/guide-p3.jpg",
+       "caption": "Collage motion · grid, die-cut, thread, choreography"
+      },
+      {
+       "type": "image",
+       "src": "/cnn/media/business-dna/guide-p4.jpg",
+       "caption": "Collage in use across the episode"
+      },
+      {
+       "type": "image",
+       "src": "/cnn/media/business-dna/guide-p5.jpg",
+       "caption": "Master files index"
+      }
+     ],
+     "icon": "book-open",
+     "files": [
+      {
+       "label": "Show style guide v1 (PDF, 23 pages)",
+       "src": "/cnn/media/business-dna/business-dna-style-guide-v1.pdf"
+      }
+     ],
+     "notes": [
+      "Version 1 gathers every approved rule in one document: mark, color, type, graphics kit, covers, carousel, and the collage motion system, each with its ratios.",
+      "The master file package is assembled at handover, once the identity is signed off."
+     ]
     }
    ],
    "milestones": [
