@@ -491,9 +491,20 @@
      "format": "MP4 1080×1920",
      "ratio": "9/16",
      "due": "2027-01-14",
-     "status": "upcoming",
-     "previews": [],
-     "icon": "film"
+     "status": "review",
+     "previews": [
+      {
+       "type": "video",
+       "src": "/cnn/media/business-dna/business-dna-pilot-animatic.mp4",
+       "poster": "/cnn/media/business-dna/pilot-animatic-poster.jpg",
+       "caption": "Pilot animatic · opener, decode with captions, end card (17.9 s)"
+      }
+     ],
+     "icon": "film",
+     "notes": [
+      "Graphics-only animatic that runs the identity end to end on one sample decode: collage opener, four collage scenes with timed captions, and the end card. One thread links every shot and each scene's anchor swaps into the next behind a single wipe edge.",
+      "The sample line is placeholder editorial copy. The pilot on a real episode follows once the first edit and voice-over are received."
+     ]
     },
     {
      "id": "guide",
