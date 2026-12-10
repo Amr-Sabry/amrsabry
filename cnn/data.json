@@ -417,12 +417,18 @@
      "id": "opener",
      "phase": "motion",
      "title": "Opener sting & end card",
-     "description": "A sub-2-second show sting that never delays the hook, plus a CTA end card (follow / question).",
+     "description": "A collage opener built from die-cut photographs linked by one thread that becomes the helix of the mark, a short sting for fast cuts, and a CTA end card.",
      "format": "MOV ProRes 4444 · MP4",
      "ratio": "9/16",
      "due": "2027-01-08",
      "status": "review",
      "previews": [
+      {
+       "type": "video",
+       "src": "/cnn/media/business-dna/business-dna-opener-collage.mp4",
+       "poster": "/cnn/media/business-dna/opener-collage-poster.jpg",
+       "caption": "Collage opener · the thread becomes the helix (5.9 s)"
+      },
       {
        "type": "video",
        "src": "/cnn/media/business-dna/business-dna-opener-v3.mp4",
@@ -454,6 +460,7 @@
       }
      ],
      "notes": [
+      "Collage opener: two clusters of die-cut monochrome photographs assemble on a 60 px module (sizes 3, 5, 8 and 13 modules). One thread, the strand of the logo, runs through every shot; each cluster collapses into its anchor, the anchor swaps behind a single wipe edge, and the thread finally trims to the helix while the name resolves on both ends.",
       "The sting flashes the episode question as paper cut-outs, then draws the mark in reading order in 1.92 s, so it never delays the hook.",
       "ProRes 4444 masters are held for the handover package."
      ]
