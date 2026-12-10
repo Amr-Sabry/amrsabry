@@ -353,6 +353,12 @@
      "previews": [
       {
        "type": "video",
+       "src": "/cnn/media/business-dna/business-dna-captions-collage.mp4",
+       "poster": "/cnn/media/business-dna/business-dna-captions-collage-poster.jpg",
+       "caption": "Captions over a collage shot · keyword strips"
+      },
+      {
+       "type": "video",
        "src": "/cnn/media/business-dna/business-dna-captions-demo.mp4",
        "poster": "/cnn/media/business-dna/captions-demo-poster.jpg",
        "caption": "Kinetic captions demo, word by word"
@@ -389,6 +395,12 @@
      "due": "2027-01-08",
      "status": "review",
      "previews": [
+      {
+       "type": "video",
+       "src": "/cnn/media/business-dna/business-dna-nametags-collage.mp4",
+       "poster": "/cnn/media/business-dna/business-dna-nametags-collage-poster.jpg",
+       "caption": "Name tags over a collage shot · host and guest"
+      },
       {
        "type": "video",
        "src": "/cnn/media/business-dna/business-dna-nametags-demo.mp4",
