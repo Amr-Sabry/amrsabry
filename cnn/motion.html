@@ -11,13 +11,13 @@
 <meta property="og:url" content="https://amrsabry.com/cnn/motion">
 <meta property="og:title" content="CNNBA · مولّد قوالب الموشن">
 <meta property="og:description" content="قوالب موشن 9:16 بهوية CNN Business Arabic: Grid من وحي البورد + Standard حسب الدليل. تصدير MP4 و PNG.">
-<meta property="og:image" content="https://amrsabry.com/cnn/og/motion-b490f08ad9.jpg">
-<meta property="og:image:secure_url" content="https://amrsabry.com/cnn/og/motion-b490f08ad9.jpg">
+<meta property="og:image" content="https://amrsabry.com/cnn/og/motion-1696e51885.jpg">
+<meta property="og:image:secure_url" content="https://amrsabry.com/cnn/og/motion-1696e51885.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://amrsabry.com/cnn/og/motion-b490f08ad9.jpg">
+<meta name="twitter:image" content="https://amrsabry.com/cnn/og/motion-1696e51885.jpg">
 <!--/OG-->
 <meta name="robots" content="noindex">
 <link rel="icon" href="/cnn/img/favicon.png">
@@ -76,6 +76,12 @@ input[type=range]{width:100%;accent-color:var(--teal)}
 .drop svg{color:var(--teal)}
 .drop:hover{border-color:var(--teal);color:var(--paper)}
 .drop input{display:none}
+.lib{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0 4px}
+.lib button{padding:0;border:2px solid transparent;border-radius:9px;overflow:hidden;aspect-ratio:1;cursor:pointer;background:var(--tile2)}
+.lib button img{width:100%;height:100%;object-fit:cover;display:block}
+.lib button.on{border-color:var(--teal)}
+.libh{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;color:var(--mute);margin-top:12px}
+.libh a{color:var(--teal)}
 .concept{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .concept div{border:1px solid var(--line);border-radius:14px;padding:12px;direction:rtl;text-align:right;font-size:12.5px;color:var(--mute);line-height:1.5}
 .concept b{display:flex;align-items:center;gap:8px;color:var(--paper);font-size:13.5px;margin-bottom:4px}
@@ -130,6 +136,8 @@ input[type=range]{width:100%;accent-color:var(--teal)}
         <h3><span class="ico"><svg class="i s"><use href="#i-image-plus"/></svg></span>Background</h3>
         <label class="drop" id="drop"><svg class="i l"><use href="#i-images"/></svg>اسحب صورة أو فيديو إلى هنا، أو انقر للاختيار
           <input type="file" id="file" accept="image/*,video/*"></label>
+        <div class="libh"><span>Brand photography library</span><a href="/cnn/photography">All 16 frames</a></div>
+        <div class="lib" id="lib"><button type="button" data-k="t01-factory-steel-foundry" title="factory steel foundry"><img loading="lazy" alt="" src="/cnn/media/photography/thumbs/t01-factory-steel-foundry.jpg"></button><button type="button" data-k="t02-factory-assembly-line" title="factory assembly line"><img loading="lazy" alt="" src="/cnn/media/photography/thumbs/t02-factory-assembly-line.jpg"></button><button type="button" data-k="t03-factory-refinery" title="factory refinery"><img loading="lazy" alt="" src="/cnn/media/photography/thumbs/t03-factory-refinery.jpg"></button><button type="button" data-k="t04-factory-container-port" title="factory container port"><img loading="lazy" alt="" src="/cnn/media/photography/thumbs/t04-factory-container-port.jpg"></button><button type="button" data-k="t05-tech-robotics-lab" title="tech robotics lab"><img loading="lazy" alt="" src="/cnn/media/photography/thumbs/t05-tech-robotics-lab.jpg"></button><button type="button" data-k="t06-tech-robotic-hand-chip" title="tech robotic hand chip"><img loading="lazy" alt="" src="/cnn/media/photography/thumbs/t06-tech-robotic-hand-chip.jpg"></button><button type="button" data-k="t07-tech-cleanroom" title="tech cleanroom"><img loading="lazy" alt="" src="/cnn/media/photography/thumbs/t07-tech-cleanroom.jpg"></button><button type="button" data-k="t08-tech-data-center" title="tech data center"><img loading="lazy" alt="" src="/cnn/media/photography/thumbs/t08-tech-data-center.jpg"></button><button type="button" data-k="t09-tech-smart-warehouse" title="tech smart warehouse"><img loading="lazy" alt="" src="/cnn/media/photography/thumbs/t09-tech-smart-warehouse.jpg"></button><button type="button" data-k="t10-economy-trading-floor" title="economy trading floor"><img loading="lazy" alt="" src="/cnn/media/photography/thumbs/t10-economy-trading-floor.jpg"></button><button type="button" data-k="t11-economy-gold-vault" title="economy gold vault"><img loading="lazy" alt="" src="/cnn/media/photography/thumbs/t11-economy-gold-vault.jpg"></button><button type="button" data-k="t12-economy-boardroom" title="economy boardroom"><img loading="lazy" alt="" src="/cnn/media/photography/thumbs/t12-economy-boardroom.jpg"></button><button type="button" data-k="t13-portrait-man-16x9" title="portrait man 16x9"><img loading="lazy" alt="" src="/cnn/media/photography/thumbs/t13-portrait-man-16x9.jpg"></button><button type="button" data-k="t14-portrait-man-4x5" title="portrait man 4x5"><img loading="lazy" alt="" src="/cnn/media/photography/thumbs/t14-portrait-man-4x5.jpg"></button><button type="button" data-k="t15-portrait-woman-16x9" title="portrait woman 16x9"><img loading="lazy" alt="" src="/cnn/media/photography/thumbs/t15-portrait-woman-16x9.jpg"></button><button type="button" data-k="t16-portrait-woman-4x5" title="portrait woman 4x5"><img loading="lazy" alt="" src="/cnn/media/photography/thumbs/t16-portrait-woman-4x5.jpg"></button></div>
         <button class="btn2 ghost" id="clearMedia" type="button" style="width:100%;margin-top:8px"><svg class="i s"><use href="#i-x"/></svg>Remove background</button>
         <label class="chk"><input type="checkbox" id="shade" checked> تظليل أسفل الصورة لقراءة النص</label>
         <label class="chk"><input type="checkbox" id="guides"> إظهار مناطق الأمان (المعاينة فقط)</label>
@@ -1066,7 +1074,11 @@ const drop=$('drop');
 ['dragover','dragenter'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.style.borderColor='var(--teal)'}));
 drop.addEventListener('dragleave',()=>drop.style.borderColor='');
 drop.addEventListener('drop',e=>{e.preventDefault();drop.style.borderColor='';loadFile(e.dataTransfer.files[0])});
-$('clearMedia').onclick=()=>{if(state.media&&state.media.type==='video')state.media.el.pause();state.media=null;if(!state.playing)draw()};
+function loadLib(k,quiet){const i=new Image();i.onload=()=>{if(state.media&&state.media.type==='video')state.media.el.pause();state.media={type:'image',el:i};
+  document.querySelectorAll('#lib button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));if(!state.playing)draw();if(!quiet)status('خلفية من مكتبة صور البراند')};i.src='/cnn/media/photography/full/'+k+'.jpg'}
+document.querySelectorAll('#lib button').forEach(b=>b.onclick=()=>loadLib(b.dataset.k));
+if(!state.media)loadLib('t08-tech-data-center',true);
+$('clearMedia').onclick=()=>{if(state.media&&state.media.type==='video')state.media.el.pause();state.media=null;document.querySelectorAll('#lib button').forEach(b=>b.classList.remove('on'));if(!state.playing)draw()};
 
 /* export */
 function status(s){$('status').textContent=s}
