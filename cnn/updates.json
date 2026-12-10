@@ -2,6 +2,15 @@
  "_comment": "Newest first. Add one entry per shipped change (any thread), then run python3 cnn/_build/build.py and push. The header shows the first entry and lists the rest. type: new | update | fix | review. icon: a Lucide name in cnn/_build/icons/.",
  "updates": [
   {
+   "at": "2026-12-10T09:42:00+04:00",
+   "page": "/cnn/media/progress/CNNBA-Progress-Report-Dec-2026.pptx",
+   "pageLabel": "Progress report",
+   "type": "new",
+   "icon": "presentation",
+   "title": "Progress report deck · December 2026",
+   "detail": "16-slide PowerPoint covering the kashida tool, motion templates, brand photography, the Business DNA identity with embedded first-draft videos, and the Markets 360 logo ideas. PDF copy at /cnn/media/progress/CNNBA-Progress-Report-Dec-2026.pdf."
+  },
+  {
    "at": "2026-12-10T09:08:00+04:00",
    "page": "/cnn/business-dna",
    "pageLabel": "Business DNA",
