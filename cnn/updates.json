@@ -2,6 +2,15 @@
  "_comment": "Newest first. Add one entry per shipped change (any thread), then run python3 cnn/_build/build.py and push. The header shows the first entry and lists the rest. type: new | update | fix | review. icon: a Lucide name in cnn/_build/icons/.",
  "updates": [
   {
+   "at": "2026-12-10T08:45:00+04:00",
+   "page": "/cnn/markets-360#task=logo",
+   "pageLabel": "Markets 360",
+   "type": "review",
+   "icon": "fingerprint",
+   "title": "Markets 360: seven logo ideas",
+   "detail": "Seven early directions for the أسواق 360 mark: ring chart, candlesticks, ticker orbit, market line, top-down screen, 360° dial and full-turn arrow. One will be selected and rebuilt on a construction grid."
+  },
+  {
    "at": "2026-12-10T08:36:00+04:00",
    "page": "/cnn/business-dna",
    "pageLabel": "Business DNA",
@@ -29,15 +38,6 @@
    "detail": "The leg of A now bends into the helix on a tangent curve, and the show palette moves to the Teal family, the CNNBA color for business. Logo files, boards, covers, carousel, kit and all motion were re-rendered."
   },
   {
-   "at": "2026-12-09T11:45:00+04:00",
-   "page": "/cnn/business-dna#task=logo",
-   "pageLabel": "Business DNA",
-   "type": "update",
-   "icon": "dna",
-   "title": "Logo v3.1: the helix enters the A",
-   "detail": "The strand now leaves the foot of A as it leaves the Seen, and the code strand passes behind the leg of A, so DNA, the helix and the Arabic word are one continuous mark."
-  },
-  {
    "at": "2026-12-09T13:00:00+04:00",
    "page": "/cnn/business-dna",
    "pageLabel": "Business DNA",
@@ -56,6 +56,15 @@
    "detail": "Approved direction 07 built in URW DIN Arabic Black: the kashida of the Arabic word becomes a double helix that reaches DNA. Construction, symbol, avatar, network lockup and master SVG files."
   },
   {
+   "at": "2026-12-09T11:45:00+04:00",
+   "page": "/cnn/business-dna#task=logo",
+   "pageLabel": "Business DNA",
+   "type": "update",
+   "icon": "dna",
+   "title": "Logo v3.1: the helix enters the A",
+   "detail": "The strand now leaves the foot of A as it leaves the Seen, and the code strand passes behind the leg of A, so DNA, the helix and the Arabic word are one continuous mark."
+  },
+  {
    "at": "2026-12-08T11:30:00+04:00",
    "page": "/cnn/motion",
    "pageLabel": "Motion",
@@ -63,6 +72,15 @@
    "icon": "layers",
    "title": "Motion system v2: staged choreography, zero overlaps",
    "detail": "Every reveal now runs in stages on a 25 fps beat; charts build structure, data and emphasis in sequence, and every template passes a frame-by-frame collision audit."
+  },
+  {
+   "at": "2026-12-08T11:15:00+04:00",
+   "page": "/cnn/motion",
+   "pageLabel": "Motion",
+   "type": "Update",
+   "icon": "hash",
+   "title": "Numbers standardised to Latin digits",
+   "detail": "All motion templates now render figures in Latin digits (0-9); Arabic-Indic input is converted automatically."
   },
   {
    "at": "2026-12-08T11:05:00+04:00",
@@ -81,15 +99,6 @@
    "icon": "fingerprint",
    "title": "Logo concepts v2",
    "detail": "Two concept-led routes with construction, mark family and opener storyboards. Route 1, I’jam, recommended."
-  },
-  {
-   "at": "2026-12-08T11:15:00+04:00",
-   "page": "/cnn/motion",
-   "pageLabel": "Motion",
-   "type": "Update",
-   "icon": "hash",
-   "title": "Numbers standardised to Latin digits",
-   "detail": "All motion templates now render figures in Latin digits (0-9); Arabic-Indic input is converted automatically."
   },
   {
    "at": "2026-12-08T10:50:00+04:00",
