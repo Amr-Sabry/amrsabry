@@ -2,6 +2,15 @@
  "_comment": "Newest first. Add one entry per shipped change (any thread), then run python3 cnn/_build/build.py and push. The header shows the first entry and lists the rest. type: new | update | fix | review. icon: a Lucide name in cnn/_build/icons/.",
  "updates": [
   {
+   "at": "2026-12-10T12:25:00+04:00",
+   "page": "/cnn/media/progress/CNNBA-Progress-Report-Dec-2026.pptx",
+   "pageLabel": "Progress report",
+   "type": "update",
+   "icon": "presentation",
+   "title": "Progress report · Business DNA logo options added",
+   "detail": "Two new slides show every Business DNA logo option: routes A, B and C, concept v2, the seven directions, and the v3 to v3.3 development of The Link. PDF copy at /cnn/media/progress/CNNBA-Progress-Report-Dec-2026.pdf."
+  },
+  {
    "at": "2026-12-10T09:42:00+04:00",
    "page": "/cnn/media/progress/CNNBA-Progress-Report-Dec-2026.pptx",
    "pageLabel": "Progress report",
