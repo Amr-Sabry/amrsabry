@@ -2,6 +2,15 @@
  "_comment": "Newest first. Add one entry per shipped change (any thread), then run python3 cnn/_build/build.py and push. The header shows the first entry and lists the rest. type: new | update | fix | review. icon: a Lucide name in cnn/_build/icons/.",
  "updates": [
   {
+   "at": "2026-12-10T09:05:00+04:00",
+   "page": "/cnn/markets-360#task=logo",
+   "pageLabel": "Markets 360",
+   "type": "fix",
+   "icon": "fingerprint",
+   "title": "Markets 360 logo ideas: six directions",
+   "detail": "Idea 01 is rebuilt in URW DIN Arabic Black with a correct Qaf, the dial direction is removed, and the PDF and sheet now show six ideas."
+  },
+  {
    "at": "2026-12-10T08:55:00+04:00",
    "page": "/cnn/markets-360#task=logo",
    "pageLabel": "Markets 360",
