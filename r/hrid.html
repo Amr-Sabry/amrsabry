@@ -1,0 +1,892 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0A0A0F">
+<title>HRID · Director Room</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap">
+<style>
+/* Layout: slim title bar; the edit across the full screen width; a transport + timeline bar that sticks to the top;
+   one row of filter tabs; then the shot list. Rows are compact and open one at a time for the full breakdown.
+   Picking a shot on the timeline scrolls the list to that shot and opens it.
+   Colour: status colours mean status only; Aroma orange is for actions; selection is white. */
+:root{
+  --bg:#0A0A0F; --card:#11131b; --card2:#171a25; --line:rgba(240,240,239,.08); --line2:rgba(240,240,239,.18);
+  --text:#F0F0EF; --soft:#c9c9c7; --mute:#8d8d93; --dim:#5b5b64;
+  --red:#EF4122; --orange:#FF6B35; --green:#4CAF50; --yellow:#F5B301;
+  --f:'IBM Plex Sans','IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+  --m:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --px:max(24px,env(safe-area-inset-left,0px));
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--f);font-size:15px;line-height:1.6}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+bdi,.ltr{direction:ltr;unicode-bidi:isolate}
+.mono{font-family:var(--m);font-variant-numeric:tabular-nums}
+svg.i{width:18px;height:18px;flex:none;display:block}
+:focus-visible{outline:2px solid var(--orange);outline-offset:2px;border-radius:6px}
+
+/* title bar */
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding:8px var(--px)}
+.ttl{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;min-width:0}
+.kick{font-family:var(--m);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--orange);margin:0;display:flex;align-items:center;gap:8px}
+.kick::before{content:"";width:16px;height:2px;background:var(--red)}
+h1{margin:0;font-size:19px;line-height:1.3;font-weight:700}
+.facts{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:14px;color:var(--mute)}
+.facts b{color:var(--text);font-weight:600}
+.facts .over{color:#ff7b63;font-weight:600}
+
+/* the edit, full width */
+.theater{background:#000}
+.stage{position:relative;width:100%;aspect-ratio:1920/872;max-height:calc(100vh - var(--chrome,220px));max-height:calc(100dvh - var(--chrome,220px));min-height:168px;background:#000;overflow:hidden;direction:ltr}
+.frame,.asframe{position:absolute;top:0;left:50%;transform:translateX(-50%);height:100%;aspect-ratio:1920/872;overflow:hidden;background:#000}
+.frame video,.poster{position:absolute;left:0;top:50%;transform:translateY(-50%);width:100%;aspect-ratio:16/9;height:auto;display:block}
+.frame video{opacity:0;background:transparent}
+.stage.ready .frame video{opacity:1;background:#000}
+.poster{background-color:#000;background-repeat:no-repeat;opacity:.6}
+.stage.ready .poster{display:none}
+.bigplay{position:absolute;inset:0;margin:auto;width:80px;height:80px;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:rgba(10,10,15,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:grid;place-items:center;color:#fff}
+.bigplay svg{width:30px;height:30px;margin-left:4px}
+.stage.playing .bigplay{display:none}
+.verr{position:absolute;left:16px;right:16px;bottom:16px;background:rgba(15,17,23,.92);border:1px solid rgba(239,65,34,.6);border-radius:8px;padding:8px 16px;font-size:13px;color:#ffb4a6;direction:ltr;text-align:start}
+.hud{position:absolute;top:12px;left:16px;display:flex;gap:8px;pointer-events:none}
+.hud span,.flab{font-family:var(--m);font-size:12px;background:rgba(10,10,15,.72);border:1px solid rgba(255,255,255,.16);border-radius:4px;padding:0 8px;color:#fff;line-height:22px}
+.hud .lab{color:#ffb199;border-color:rgba(239,65,34,.6)}
+.flab{position:absolute;bottom:12px;left:16px;display:none;font-family:var(--f);font-weight:600;font-size:12.5px;pointer-events:none}
+/* compare with the Auto stage take: the edit on one half, our model on the other */
+.asframe{display:none;left:75%;background:#07080c}
+.stage.cmp{aspect-ratio:3840/872}
+.stage.cmp .frame:not(.pip){left:25%}
+.stage.cmp .asframe{display:block}
+.stage.cmp .flab{display:block}
+.stage.cmp::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--bg);pointer-events:none}
+.asframe video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;display:block}
+.asnone{position:absolute;inset:0;display:none;place-items:center;align-content:center;justify-items:center;gap:8px;color:var(--mute);font-size:14px;direction:ltr;text-align:center;padding:16px}
+.asnone svg{width:28px;height:28px}
+.asframe.none video{visibility:hidden}
+.asframe.none .asnone{display:grid}
+.asframe.none .flab{display:none}
+/* when the big picture is scrolled away it keeps playing in a corner */
+.frame.pip{position:fixed;top:auto;left:16px;bottom:16px;transform:none;height:auto;width:min(400px,46vw);z-index:25;border-radius:8px;border:1px solid var(--line2);box-shadow:0 16px 48px rgba(0,0,0,.7)}
+.frame.pip .bigplay{width:44px;height:44px}.frame.pip .bigplay svg{width:18px;height:18px;margin-left:2px}
+.frame.pip .hud{top:8px;left:8px}.frame.pip .flab{display:none}
+.pipup{position:absolute;top:8px;right:8px;height:28px;padding:0 10px;border-radius:6px;border:1px solid rgba(255,255,255,.3);background:rgba(10,10,15,.78);color:#fff;font-size:12px;display:inline-flex;align-items:center;gap:6px;direction:ltr}
+.pipup:hover{border-color:var(--orange)}
+.pipup svg{width:14px;height:14px}
+
+/* transport + timeline: sticks to the top */
+.deck{position:sticky;top:0;z-index:30;background:rgba(12,13,19,.97);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line2);padding:6px var(--px) 6px;display:grid;gap:6px;direction:ltr}
+.tr{display:flex;align-items:center;gap:8px 16px;min-width:0}
+.grp{display:flex;align-items:center;gap:4px;flex:none}
+.tb{display:grid;justify-items:center;align-content:center;gap:2px;min-width:60px;height:48px;padding:3px 8px;border-radius:10px;color:var(--soft);flex:none;direction:ltr}
+.tb>svg,.tb .ic svg{width:20px;height:20px}
+.tb>span:last-child{font-size:11.5px;line-height:1.3;white-space:nowrap}
+.tb:hover{background:#1b1e2b;color:#fff}
+.tb.on{background:rgba(255,255,255,.1);color:#fff}
+.tb.pp{min-width:80px;background:var(--red);color:#fff}
+.tb.pp:hover{background:#ff5436}
+.tb.cmpb{border:1px solid rgba(255,107,53,.7);color:#ffb08f;padding-inline:12px}
+.tb.cmpb:hover{background:rgba(255,107,53,.14);color:#fff}
+.tb.cmpb.on{background:var(--orange);border-color:var(--orange);color:#14100e}
+.tb.cmpb.off{border-color:var(--line2);color:var(--dim)}
+.now{flex:1 1 0;min-width:0;display:grid;gap:0;padding:0 8px;direction:ltr;text-align:left}
+.now1{display:flex;align-items:center;gap:12px;min-width:0;overflow:hidden}
+.now1 .pill{flex:none}
+.now .s{font-family:var(--m);font-size:21px;font-weight:600;color:#fff;flex:none;line-height:1.3}
+.now .n{font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.vo{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;min-height:20px}
+.vo svg{width:14px;height:14px}
+.vo span{font-style:italic;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.tcbox{font-family:var(--m);font-variant-numeric:tabular-nums;font-size:15px;color:var(--soft);white-space:nowrap;padding:0 8px;flex:none}
+.tl{position:relative;direction:ltr;user-select:none;-webkit-user-select:none;touch-action:none;--hw:176px}
+.tracks{position:relative;display:grid;gap:3px;cursor:pointer}
+.trk{display:grid;grid-template-columns:var(--hw) minmax(0,1fr);gap:6px;height:22px;--lc:#38BDF8}
+.trk.v1{height:42px;--lc:#fff}
+.trk.hid{height:14px}
+.hd{display:flex;align-items:center;gap:6px;min-width:0;padding:0 3px 0 7px;border-radius:5px;background:#12141c;color:var(--soft);font-size:11.5px;white-space:nowrap;overflow:hidden;cursor:pointer;box-shadow:inset 3px 0 0 var(--lc)}
+.hd:hover{background:#1a1d29;color:#fff}
+.hd svg{width:13px;height:13px;flex:none;color:var(--lc)}
+.hd .code{font-family:var(--m);font-size:10px;font-weight:600;color:var(--lc);flex:none;min-width:17px}
+.hd .nm{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.hd .ct{font-family:var(--m);font-size:10px;color:var(--mute);flex:none;padding:0 2px}
+.hd .eye{width:18px;height:18px;display:grid;place-items:center;border-radius:4px;color:var(--mute);flex:none}
+.hd .eye svg{width:13px;height:13px;color:inherit}
+.hd .eye:hover{color:#fff;background:#262a3a}
+.trk.act .hd{background:#1d2130;color:#fff;box-shadow:inset 3px 0 0 var(--lc),inset 0 0 0 1px var(--lc)}
+.trk.act .lane{box-shadow:inset 0 0 0 1px var(--lc)}
+.trk.hid .hd{font-size:10px}
+.trk.hid .hd>svg,.trk.hid .hd .nm,.trk.hid .hd .ct{display:none}
+.trk.hid .hd .eye{width:14px;height:14px}
+.trk.hid .lane .clip,.trk.hid .lane .lempty{display:none}
+.lane{position:relative;border-radius:5px;background:#12141c;overflow:hidden}
+.clip{position:absolute;top:2px;bottom:2px;border-radius:3px;background:var(--lc);opacity:.5;box-shadow:inset 0 0 0 1px rgba(0,0,0,.4);overflow:hidden;min-width:3px;transition:opacity .12s}
+.clip b{position:absolute;left:4px;top:50%;transform:translateY(-50%);font-family:var(--m);font-size:9.5px;font-weight:600;color:#0A0A0F;pointer-events:none;white-space:nowrap}
+.clip.hov{opacity:.8}
+.clip.cur{opacity:1;box-shadow:0 0 0 1.5px #fff}
+.lempty{position:absolute;inset:0;display:flex;align-items:center;padding:0 10px;font-size:11px;color:var(--dim);direction:ltr;white-space:nowrap;overflow:hidden;pointer-events:none}
+.strip{position:relative;display:flex;height:100%;border-radius:6px;overflow:hidden;background:#12141c}
+.blk{position:relative;min-width:0;height:100%;background:var(--sc);opacity:.5;box-shadow:inset 1px 0 0 var(--bg);overflow:hidden;transition:opacity .12s}
+.blk b{position:absolute;left:5px;bottom:3px;font-family:var(--m);font-size:10.5px;font-weight:500;color:#fff;pointer-events:none}
+.blk.mdl::before{content:"";position:absolute;left:1px;right:0;top:0;height:4px;background:#fff}
+.blk svg{position:absolute;right:3px;top:7px;width:13px;height:13px;color:#fff;pointer-events:none}
+.blk.cur{opacity:1}
+.blk.hov{opacity:.85}
+.blk.off{opacity:.13}
+.blk.off.cur{opacity:.6}
+.ph{position:absolute;top:-2px;bottom:-2px;width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.55),0 0 8px rgba(255,255,255,.7);pointer-events:none;left:calc(var(--hw) + 6px + (100% - var(--hw) - 6px) * var(--p,0));z-index:2}
+.ruler{position:relative;height:14px;font-family:var(--m);font-size:10px;color:var(--dim);margin-left:calc(var(--hw) + 6px)}
+.ruler span{position:absolute;top:2px;transform:translateX(-50%)}
+.ruler span:first-child{transform:none}
+.tip{position:absolute;top:48px;transform:translateX(-50%);background:#fff;color:#0A0A0F;border-radius:6px;padding:4px 10px;font-size:12.5px;font-weight:500;white-space:nowrap;pointer-events:none;z-index:3;max-width:min(420px,92%);overflow:hidden;text-overflow:ellipsis;direction:ltr}
+.under{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px;direction:ltr;font-size:12.5px;color:var(--mute);min-height:22px}
+.howto{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.howto span{display:inline-flex;align-items:center;gap:6px;color:var(--soft)}
+.howto svg{width:15px;height:15px;color:var(--orange)}
+.howto .ar{color:var(--dim)}
+.howto button{width:22px;height:22px;display:grid;place-items:center;border-radius:6px;color:var(--mute)}
+.howto button:hover{background:#1b1e2b;color:#fff}
+.howto button svg{width:13px;height:13px;color:inherit}
+.legend{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;margin-inline-start:auto}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend svg{width:14px;height:14px;color:var(--c,#fff)}
+.pop{position:absolute;top:60px;right:var(--px);width:min(340px,calc(100vw - 32px));background:#1a1d29;border:1px solid var(--line2);border-radius:12px;padding:16px;box-shadow:0 20px 60px rgba(0,0,0,.6);direction:ltr;z-index:40;font-size:13.5px;display:grid;gap:8px}
+.pop h3{margin:0 0 4px;font-size:14px}
+.pop p{margin:0;display:flex;gap:10px;align-items:baseline;color:var(--soft)}
+.pop kbd{font-family:var(--m);font-size:11.5px;border:1px solid var(--line2);border-radius:5px;padding:0 6px;color:#fff;background:#0f1118;flex:none;min-width:30px;text-align:center}
+
+/* below the player */
+.wrap{padding:16px var(--px) 64px;display:grid;gap:16px;min-width:0}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tab{display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 16px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:14.5px;color:var(--soft);white-space:nowrap}
+.tab svg{width:20px;height:20px;color:var(--c,var(--soft))}
+.tab b{font-family:var(--m);font-size:20px;font-weight:600;color:#fff;line-height:1}
+.tab:hover{border-color:var(--line2);color:#fff}
+.tab.on{background:#fff;border-color:#fff;color:#0A0A0F;font-weight:600}
+.tab.on b{color:#0A0A0F}
+.tab.on svg{color:#0A0A0F}
+.tools{display:flex;align-items:center;gap:8px;margin-inline-start:auto;min-width:0}
+.tbtn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:14px;color:var(--soft);white-space:nowrap}
+.tbtn:hover{border-color:var(--line2);color:#fff}
+.tbtn.on{border-color:var(--line2);color:#fff;background:var(--card2)}
+.tbtn b{font-family:var(--m);font-weight:600;color:#fff}
+.tbtn .chv{width:14px;height:14px;transition:transform .15s}
+.tbtn.on .chv{transform:rotate(180deg)}
+.search{height:44px;width:min(260px,60vw);border:1px solid var(--line2);border-radius:10px;background:#12141c;padding:0 14px;font-size:14px;outline:none}
+.search:focus{border-color:var(--orange)}
+.quiet{margin:-8px 0 0;font-size:13px;color:var(--mute)}
+.notes{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.fl{background:var(--card2);border-radius:8px;padding:10px 14px 12px;display:grid;gap:6px;align-content:start}
+.fl h3{margin:0;font-size:14.5px;font-weight:600}
+.fl p{margin:0;font-size:13.5px;color:var(--soft)}
+.idchips{display:flex;flex-wrap:wrap;gap:6px}
+.idc{font-family:var(--m);font-size:12px;border:1px solid var(--line2);background:transparent;border-radius:6px;padding:0 8px;color:var(--soft);direction:ltr;line-height:22px}
+.idc:hover{border-color:var(--orange);color:#fff}
+
+/* shot list */
+.rows{display:grid;gap:8px}
+.row{background:var(--card);border:1px solid var(--line);border-inline-start:4px solid var(--sc);border-radius:10px;scroll-margin-top:calc(var(--deck-h,170px) + 12px)}
+.row:hover{border-color:var(--line2);border-inline-start-color:var(--sc)}
+.row.cur{background:var(--card2);border-color:rgba(255,255,255,.55);border-inline-start-color:var(--sc)}
+.row.flash{animation:fl 1.2s ease-out}
+@keyframes fl{0%{box-shadow:0 0 0 4px rgba(255,255,255,.9),0 0 36px rgba(255,255,255,.35)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+.rh{display:grid;grid-template-columns:112px minmax(0,1.5fr) 168px minmax(0,2fr) 24px;align-items:center;gap:16px;padding:8px 12px 8px 16px;cursor:pointer;border-radius:8px}
+.th{position:relative;width:100%;aspect-ratio:16/9;background-color:#000;background-repeat:no-repeat;border-radius:6px;overflow:hidden}
+.th .onlab{position:absolute;top:4px;left:4px;font-family:var(--m);font-size:9.5px;color:#ffb199;background:rgba(10,10,15,.82);border-radius:3px;padding:0 5px;direction:ltr;line-height:16px}
+.rt{display:grid;gap:2px;min-width:0}
+.rt1{display:flex;align-items:baseline;gap:12px;min-width:0}
+.r-id{font-family:var(--m);font-size:17px;font-weight:600;color:#fff;flex:none}
+.r-name{font-size:15.5px;font-weight:600;direction:ltr;unicode-bidi:isolate;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.rt2{display:flex;flex-wrap:wrap;align-items:center;gap:2px 16px;font-size:13px;color:var(--mute)}
+.rt2 span{display:inline-flex;align-items:center;gap:6px}
+.rt2 svg{width:15px;height:15px}
+.pill{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 12px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap;justify-self:start;color:var(--c);background:rgba(255,255,255,.06);color:color-mix(in srgb,var(--c) 78%,#fff);background:color-mix(in srgb,var(--c) 15%,transparent)}
+.pill svg{width:16px;height:16px;color:var(--c)}
+.tgs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;min-width:0}
+.tg{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:8px;background:rgba(255,255,255,.05);font-size:13px;color:var(--soft);white-space:nowrap}
+.tg svg{width:15px;height:15px;color:var(--mute)}
+.tg b{font-family:var(--m);font-weight:600;color:#fff}
+.tg.mdl{color:#fff}.tg.mdl svg{color:#fff}
+.tg.as{background:rgba(56,189,248,.14);background:color-mix(in srgb,var(--lc,#38BDF8) 16%,transparent);color:#e6f6ff}.tg.as svg{color:var(--lc,#38BDF8)}
+.tg.q{background:rgba(255,255,255,.1);color:#fff}.tg.q svg{color:#fff}
+.chev{display:grid;place-items:center;color:var(--mute);transition:transform .15s}
+.row.open .chev{transform:rotate(180deg);color:#fff}
+.rb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,.9fr);gap:8px 32px;padding:8px 16px 20px;border-top:1px solid var(--line);margin:0 16px}
+.c{display:grid;gap:8px;min-width:0;align-content:start;padding-top:12px}
+.lbl{font-size:12.5px;color:var(--mute);font-weight:600;margin:0;display:flex;align-items:center;gap:8px}
+.lbl svg{width:15px;height:15px}
+.r-desc{margin:0;font-size:14.5px;color:var(--text);overflow-wrap:anywhere}
+.r-vo{margin:0;font-size:13.5px;color:var(--soft);direction:ltr;text-align:left;display:flex;gap:8px;align-items:baseline}
+.r-vo svg{width:14px;height:14px;color:var(--mute);align-self:center}
+.r-vo span{font-style:italic;overflow-wrap:anywhere;min-width:0}
+.r-meta{margin:0;font-size:12.5px;color:var(--mute)}
+.work{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.work li{position:relative;padding-inline-start:20px;font-size:14.5px;overflow-wrap:anywhere}
+.work li::before{content:"";position:absolute;inset-inline-start:2px;top:.62em;width:8px;height:8px;border:1.5px solid var(--mute);border-radius:2px}
+.depts{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12.5px;color:var(--mute)}
+.dp{font-family:var(--m);font-size:11.5px;border:1px solid var(--line2);border-radius:5px;padding:0 7px;color:var(--soft);direction:ltr;white-space:nowrap}
+.qbox{font-size:14px;background:rgba(255,255,255,.08);border-radius:8px;padding:8px 12px;color:#fff;overflow-wrap:anywhere;display:flex;gap:8px;align-items:flex-start}
+.qbox svg{width:16px;height:16px;margin-top:4px}
+.fnote{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.fnote li{position:relative;padding-inline-start:20px;font-size:14px;color:var(--soft);overflow-wrap:anywhere}
+.fnote li::before{content:"";position:absolute;inset-inline-start:4px;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--mute)}
+.asnote{font-size:13.5px;background:rgba(56,189,248,.1);background:color-mix(in srgb,var(--lc,#38BDF8) 11%,transparent);border-radius:8px;padding:8px 12px;color:#dbe9f5;display:flex;gap:8px;align-items:flex-start;overflow-wrap:anywhere}
+.asnote svg{width:16px;height:16px;margin-top:3px;color:var(--lc,#38BDF8)}
+.nil{color:var(--dim);font-size:13.5px}
+.empty{padding:32px;text-align:center;color:var(--mute);border:1px dashed var(--line2);border-radius:10px}
+.foot{color:var(--dim);font-size:12.5px;text-align:center;margin:8px 0 0;display:grid;gap:4px}
+
+@media (max-width:1199px){
+  .rh{grid-template-columns:104px minmax(0,1fr) auto 24px;gap:8px 16px}
+  .tgs{grid-column:2 / 4;grid-row:2}
+  .chev{grid-column:4;grid-row:1}
+  .rb{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 24px}
+  .vo{display:none}
+  .now .n{font-size:15px}
+}
+@media (max-width:1099px){
+  .tb{min-width:44px;height:44px;padding:4px}
+  .tb>span:last-child{display:none}
+  .tb.pp{min-width:56px}
+  .tb.cmpb{display:flex;align-items:center;gap:8px;padding-inline:12px}
+  .tb.cmpb>span:last-child{display:block}
+}
+@media (max-width:860px){
+  .tr{flex-wrap:wrap}
+  .now{order:5;flex-basis:100%;padding:0}
+  .grp.end{margin-left:auto}
+}
+@media (max-width:700px){
+  :root{--px:12px}
+  body{font-size:14.5px}
+  h1{font-size:17px}
+  .facts{font-size:13px;gap:4px 16px}
+  .wrap{padding-top:12px;gap:12px}
+  .tab{height:48px;padding:0 12px;gap:8px;font-size:13.5px}
+  .tab b{font-size:17px}
+  .tools{margin-inline-start:0;width:100%;flex-wrap:wrap}
+  .search{flex:1 1 100%;width:auto;min-width:0;order:3}
+  .rh{grid-template-columns:96px minmax(0,1fr) 20px;gap:8px 12px;padding:8px}
+  .pill{grid-column:1 / -1;grid-row:2}
+  .tgs{grid-column:1 / -1;grid-row:3}
+  .chev{grid-column:3;grid-row:1}
+  .rt1{flex-wrap:wrap;gap:0 8px}
+  .r-name{white-space:normal}
+  .rb{grid-template-columns:minmax(0,1fr);margin:0 8px;padding:4px 8px 16px}
+  .trk.v1{height:38px}
+  .tl{--hw:50px}
+  .hd{padding:0 2px 0 6px;gap:3px}
+  .hd>svg,.hd .nm,.hd .ct{display:none}
+  .lempty{font-size:10px}
+  .tip{top:44px}
+  .ruler,.howto,.tcbox{display:none}
+  .tr{gap:6px 4px}
+  .grp{gap:2px}
+  .tb{min-width:40px;height:40px}
+  .tb.pp{min-width:52px}
+  .tb.cmpb{order:4;height:36px;display:flex;align-items:center;gap:6px;padding-inline:10px}
+  .now{order:5}
+  .now .s{font-size:18px}.now .n{font-size:14.5px}
+  .now1{gap:8px}
+  .now1 .pill{height:26px;padding:0 10px;font-size:12px}
+  .under{font-size:11.5px;min-height:0}
+  .legend{gap:2px 12px;margin-inline-start:0}
+  .stage.cmp{aspect-ratio:1920/1744}
+  .stage.cmp .frame:not(.pip){left:50%;height:50%}
+  .stage.cmp .asframe{left:50%;top:50%;height:50%}
+  .stage.cmp::after{left:0;right:0;top:50%;bottom:auto;width:auto;height:2px;margin:-1px 0 0}
+  .frame.pip{left:8px;bottom:8px;width:52vw}
+  .pop{right:8px;top:56px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+/* boot: everything loads first so playback never waits on the network */
+.boot{position:fixed;inset:0;z-index:999;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px;transition:opacity .35s}
+.boot.out{opacity:0;pointer-events:none}
+.boot .bx{width:min(440px,100%);display:flex;flex-direction:column;gap:12px}
+.boot .bt{font-size:20px;font-weight:600;margin:0}
+.boot .bs{color:var(--mute);font-size:13px;margin:0}
+.boot .bar{height:4px;border-radius:2px;background:var(--line2);overflow:hidden}
+.boot .bar i{display:block;height:100%;width:calc(var(--p,0) * 100%);background:var(--red);transition:width .2s}
+.boot .row{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:12px;color:var(--soft)}
+.boot .skip{font-size:12px;color:var(--mute);text-decoration:underline;text-underline-offset:3px}
+.upd{position:fixed;z-index:998;left:50%;bottom:20px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:10px 16px;border-radius:999px;background:var(--card2);border:1px solid var(--line2);box-shadow:0 8px 30px rgba(0,0,0,.5);font-size:13px}
+.upd button{color:var(--orange);font-weight:600}
+</style>
+</head>
+<body>
+<div class="boot" id="boot" role="status" aria-live="polite"><div class="bx">
+  <p class="bt">Loading the edit and every layer</p>
+  <p class="bs">All the videos load first, so playback and the comparison never stall.</p>
+  <div class="bar" id="boot-bar"><i></i></div>
+  <div class="row"><span class="mono" id="boot-sz">…</span><span class="mono" id="boot-pct">0%</span></div>
+  <div class="row"><span></span><button type="button" class="skip" id="boot-skip">Start without waiting</button></div>
+</div></div>
+<div class="upd" id="upd" hidden>A new version is up · loading…<button type="button" id="upd-go">Update now</button></div>
+
+<header class="top" id="top">
+  <div class="ttl">
+    <p class="kick"><bdi>Aroma Studios · Director Room</bdi></p>
+    <h1 id="h1" dir="auto"></h1>
+  </div>
+  <div class="facts" id="facts"></div>
+</header>
+
+<section class="theater" id="player" aria-label="The edit">
+  <div class="stage" id="stage">
+    <div class="frame" id="frame">
+      <div class="poster" id="poster"></div>
+      <video id="v" playsinline preload="metadata"></video>
+      <div class="hud"><span id="hud-id">SH01</span><span class="lab" id="hud-lab" hidden></span></div>
+      <span class="flab">Edit</span>
+      <button class="bigplay" id="bigplay" type="button" aria-label="Play"><i data-ico="play"></i></button>
+      <button class="pipup" id="pipup" type="button" hidden><i data-ico="up"></i>Back to the big picture</button>
+      <div class="verr" id="verr" hidden></div>
+    </div>
+    <div class="asframe none" id="asframe">
+      <video id="av" muted playsinline preload="auto"></video>
+      <span class="flab" id="as-tag">Auto stage</span>
+      <div class="asnone"><i data-ico="building"></i><span id="as-msg">No Auto stage for this shot</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="deck" id="deck">
+  <div class="tr">
+    <div class="grp">
+      <button class="tb" id="b-prev" type="button" title="Previous shot (←)"><i data-ico="prev"></i><span>Previous</span></button>
+      <button class="tb pp" id="b-play" type="button" title="Play / pause (Space)"><span class="ic" id="pp-ico"></span><span id="pp-lbl">Play</span></button>
+      <button class="tb" id="b-next" type="button" title="Next shot (→)"><i data-ico="next"></i><span>Next</span></button>
+    </div>
+    <div class="grp">
+      <button class="tb" id="b-loop" type="button" title="Keep looping the same shot (L)" aria-pressed="false"><i data-ico="loop"></i><span>Loop shot</span></button>
+      <button class="tb" id="b-mute" type="button" title="Sound (M)" aria-pressed="false"><span class="ic" id="mute-ico"></span><span id="mute-lbl">Sound</span></button>
+      <button class="tb" id="b-rate" type="button" title="Playback speed"><i data-ico="gauge"></i><span>Speed <bdi id="rate-lbl">1×</bdi></span></button>
+    </div>
+    <button class="tb cmpb" id="b-cmp" type="button" aria-pressed="false" hidden><i data-ico="compare"></i><span>Compare</span></button>
+    <div class="now">
+      <div class="now1"><span class="s" id="tc-s">SH01</span><span class="n" id="now-n"></span><span id="now-st"></span></div>
+      <div class="vo" id="vo"></div>
+    </div>
+    <div class="grp end">
+      <span class="tcbox" id="tc" title="Timecode">00:00:00:00</span>
+      <button class="tb" id="b-follow" type="button" title="When you pick a shot on the timeline, the list scrolls to it" aria-pressed="true"><i data-ico="follow"></i><span>List follows</span></button>
+      <button class="tb" id="b-help" type="button" aria-expanded="false" title="How to use this page"><i data-ico="help"></i><span>Help</span></button>
+    </div>
+  </div>
+  <div class="tl" id="tl">
+    <div class="tracks" id="tracks">
+      <div class="trk v1" data-k=""><div class="hd" role="button" tabindex="0" title="The edit alone (no comparison)"><span class="code">V1</span><i data-ico="film"></i><span class="nm" id="v1nm">Edit</span><span class="ct" id="v1ct"></span></div><div class="strip" id="strip"></div></div>
+      <div class="ph" id="ph"></div>
+    </div>
+    <div class="ruler" id="ruler"></div>
+    <div class="tip" id="tip" hidden></div>
+  </div>
+  <div class="under">
+    <div class="howto" id="howto" hidden>
+      <span><i data-ico="hand"></i>Click a shot on the strip</span><i class="ar">→</i>
+      <span><i data-ico="eye"></i>Watch it</span><i class="ar">→</i>
+      <span><i data-ico="list"></i>Its plan opens below</span>
+      <button type="button" id="howto-x" aria-label="Hide" title="Hide"><i data-ico="x"></i></button>
+    </div>
+    <div class="legend" id="legend"></div>
+  </div>
+  <div class="pop" id="help" hidden>
+    <h3>How to use this page</h3>
+    <p><kbd>1</kbd><span>Click any shot on the coloured strip: the video jumps to it and the list below opens its plan.</span></p>
+    <p><kbd>2</kbd><span>Click any row in the list: the shot loops and its plan opens.</span></p>
+    <p><kbd>3</kbd><span>The tabs above the list filter it: to redo, needs work, our buildings…</span></p>
+    <p><kbd>4</kbd><span>Timeline tracks: V1 is the edit, and under it everything we add (Auto stage, Seedance…). Click a clip on any track to show it beside the edit, click a track name to pick it, and the eye hides it.</span></p>
+    <h3 style="margin-top:8px">Keyboard</h3>
+    <p><kbd>Space</kbd><span>Play / pause</span></p>
+    <p><kbd>← →</kbd><span>Previous / next shot</span></p>
+    <p><kbd>L</kbd><span>Loop shot</span></p>
+    <p><kbd>M</kbd><span>Mute</span></p>
+    <p><kbd>C</kbd><span>Compare / edit only</span></p>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="bar">
+    <div class="tabs" id="tabs" role="tablist" aria-label="Filter shots"></div>
+    <div class="tools">
+      <input class="search" id="q" type="search" placeholder="Search: shot number or a word…" autocomplete="off" aria-label="Search shots" hidden>
+      <button class="tbtn" id="b-search" type="button" aria-label="Search" title="Search"><i data-ico="search"></i></button>
+      <button class="tbtn" id="b-notes" type="button" aria-expanded="false" hidden><i data-ico="flag"></i>General notes <b id="fcount"></b><i data-ico="chevron" data-cls="chv"></i></button>
+    </div>
+  </div>
+  <p class="quiet" id="count"></p>
+  <section class="notes" id="notes" hidden aria-label="General notes"></section>
+  <div class="rows" id="rows"></div>
+  <div class="empty" id="empty" hidden>No shots match this filter.</div>
+  <footer class="foot" id="foot"></footer>
+</div>
+
+<script id="hrid-data" type="application/json">{"meta":{"project":"HRID · One Line","edit":"v07 DC","fps":25,"frames":1609,"dur":64.36,"target":60,"src":"/r/hrid/edit_v07.mp4","sprite":"/r/hrid/thumbs_v07.webp","spriteCols":6,"tileW":384,"tileH":216,"updated":"15 Nov 2026","note":"First reading of edit v07. Source, status and time are estimates from the picture — to be confirmed shot by shot.","build":"3ec436759865"},"models":{"dts":{"label":"Downtown Slemani"},"kurdonia":{"label":"Kurdonia Towers"},"slemani":{"label":"SLEMANI Name"},"bridge":{"label":"Crossing Bridge"},"proto":{"label":"Prototype Hall"}},"layers":[{"key":"as","code":"V2","label":"Auto stage","icon":"cube","color":"#38BDF8","note":"3D renders of our own models on the edit's camera moves"},{"key":"sd","code":"V3","label":"Seedance 2.5","icon":"sparkles","color":"#A78BFA","note":"AI previews from Higgsfield · 720p","empty":"No Seedance yet — clips appear here as soon as they are generated"}],"kinds":{"live":{"label":"Live action"},"cg":{"label":"3D"},"ai":{"label":"AI"},"mix":{"label":"3D + AI"}},"status":{"final":{"label":"Final shot · Finishing"},"wip":{"label":"Exists · needs work"},"temp":{"label":"Placeholder · to be redone"}},"sizes":{"S":{"time":"30–60 min","hours":0.75},"M":{"time":"2–4 h","hours":3},"L":{"time":"1–2 days","hours":12},"XL":{"time":"3–5 days","hours":32}},"flags":[{"t":"5 shots are still placeholders","d":"They carry a label on the picture and will be redone; together they are 12.72 s of the film. This is the heavy work.","shots":["SH13","SH15","SH17","SH18","SH21"]},{"t":"The film runs over 60 s","d":"Length 64.36 s (1609 frames) — 4.36 s (109 frames) over. If delivery is 60 s, something has to be cut.","shots":[]},{"t":"No end logo","d":"The film ends on the signature and a fade to black. The treatment has the signature turning into the logo.","shots":["SH36"]},{"t":"Things to remove from the picture","d":"Studio ceiling (SH20, SH27) · a chair (SH20) · the \"02\" (SH34) · the car badge (SH24) · the reference picture and labels in the placeholders.","shots":["SH20","SH27","SH34","SH24","SH15"]},{"t":"Location accuracy","d":"SH34 has water and a marina; Slemani has none · the SH21 towers are not the Downtown design · the SH26 letters and mountain must match the real site · Vesta in SH04 and SH17 must be the same building.","shots":["SH34","SH21","SH26","SH04","SH17"]},{"t":"Frame size is not consistent","d":"The film is 1920×872 (2.20:1). SH13 comes in at 1920×834 and SH22 at 1920×858, and SH28 has a black strip in the corner.","shots":["SH13","SH22","SH28"]},{"t":"Colour","d":"Black and white from SH01 to SH19, colour from the engineer's eye (SH20) to SH34, back to black and white for the signature. This differs from the treatment's monochrome rule — needs confirming as final.","shots":["SH20","SH35"]},{"t":"Kurdonia Towers","d":"No clear Kurdonia shot in v07 — possibly the SH10 flash.","shots":["SH10"]}],"shots":[{"name":"Pens — opening macro","desc":"Macro on fountain pens in their stand, rack focus and light haze. The film opens here.","kind":"live","status":"final","look":"bw","label":null,"work":["Black-and-white grade matched to the desk shots","Match the grain","Fade in from black if needed"],"dept":["Grade"],"size":"S","flags":[],"q":"","id":"SH01","f0":0,"f1":52,"vo":""},{"name":"Architect at desk — from behind","desc":"The architect from behind at his desk, two lamps and haze, slow push in.","kind":"live","status":"final","look":"bw","label":null,"work":["Grade and match the black level","Flares on the right of frame: keep or clean"],"dept":["Grade","Comp"],"size":"S","flags":[],"q":"","id":"SH02","f0":52,"f1":107,"vo":"It begins"},{"name":"Nib lands on paper","desc":"Macro on the nib as it comes down to the paper and starts the first line.","kind":"live","status":"final","look":"bw","label":null,"work":["Grade","Decide the line: natural ink as shot, or a faint sheen that ties it to the robots' line of light"],"dept":["Grade","Comp"],"size":"S","flags":[],"q":"Does the line stay ink as shot, or do we add a faint sheen?","sd":{"v":8,"note":"v8 · Option with a haze filter and bokeh like SH02, on top of v7 (shallow focus on the nib): a soft smoky haze in the air coming from the upper right and drifting slowly, a gentle diffusion glow on the highlights, slightly lifted blacks, and a few very large, very soft out-of-focus light shapes drifting across the right side, as in SH02. Option without haze: /r/hrid/sd/sh03_v7.mp4","src":"/r/hrid/sd/sh03_v8.mp4"},"id":"SH03","f0":107,"f1":177,"vo":"with a line, and a vision of what"},{"name":"Flash — Vesta model","desc":"10-frame flash: a building model (most likely Vesta) on a black reflective floor, backlit.","kind":"ai","status":"wip","look":"bw","label":null,"work":["Confirm the building is the real Vesta","Must match the same building in SH17","Upscale + grain"],"dept":["AI","Grade"],"size":"S","flags":["No 3D or CAD for Vesta — the director's frames are the only reference"],"q":"","id":"SH04","f0":177,"f1":187,"vo":"could"},{"name":"Flash — Downtown model, inverted","desc":"12-frame flash: the ivory Downtown Slemani model, camera upside down over the blocks, smoke.","kind":"mix","status":"wip","look":"bw","label":null,"work":["Match to the real DTS model","Upscale + grain"],"dept":["3D","Grade"],"size":"S","flags":[],"q":"","model":"dts","as":{"note":"Downtown upside down from below, night — move measured from v07","src":"/r/hrid/as/sh05_v1.mp4","v":1},"id":"SH05","f0":187,"f1":199,"vo":""},{"name":"Nib — closer","desc":"Back to the nib, closer, the line extending.","kind":"live","status":"final","look":"bw","label":null,"work":["Grade with the SH03 settings"],"dept":["Grade"],"size":"S","flags":[],"q":"","id":"SH06","f0":199,"f1":212,"vo":"be."},{"name":"Flash — Crossing Bridge interior","desc":"8-frame flash: inside the bridge walkway, railings, haze and light at the end.","kind":"mix","status":"wip","look":"bw","label":null,"work":["Match to the real Crossing Bridge model","Upscale + grain"],"dept":["3D","Grade"],"size":"S","flags":[],"q":"","model":"bridge","as":{"note":"Inside the bridge walkway at eye level — matches the edit","src":"/r/hrid/as/sh07_v1.mp4","v":1},"id":"SH07","f0":212,"f1":220,"vo":""},{"name":"Flash — Silos, low angle","desc":"13-frame flash: the silos from below against a dark sky.","kind":"ai","status":"wip","look":"bw","label":null,"work":["Match the silos to photos of the real site","Upscale + grain"],"dept":["AI","Grade"],"size":"S","flags":["No 3D for the silos — AI only"],"q":"","id":"SH08","f0":220,"f1":233,"vo":""},{"name":"Nib draws the line","desc":"The pen pulls the line fast across the paper, motion blur.","kind":"live","status":"final","look":"bw","label":null,"work":["Grade","Line continuity with SH03 and SH06"],"dept":["Grade"],"size":"S","flags":[],"q":"","sd":{"v":4,"note":"v4 · New treatment, the liquid-ink effect is gone: Seedance 2.5 Edit 720p on the plate, the nib simply draws one clean continuous line of real black fountain-pen ink, wet and glossy right behind the tip, nothing floating, no effect on top, same natural ink as Amr's SH03 pick. Second take of the run (v3 was the first): the line is longer and reads better. Hand, pen, shadow, camera and timing from the plate","src":"/r/hrid/sd/sh09_v4.mp4"},"id":"SH09","f0":233,"f1":268,"vo":""},{"name":"Flash — towers from below, night","desc":"21-frame flash: two towers from below at night, balconies, haze and city lights.","kind":"mix","status":"wip","look":"bw","label":null,"work":["Identify the project and match it to the model","Upscale + grain"],"dept":["3D","Grade"],"size":"S","flags":[],"q":"Is this Kurdonia Towers or Downtown Slemani?","model":"kurdonia","as":{"note":"From below between two Kurdonia blocks, night — camera position needs a manual pass","src":"/r/hrid/as/sh10_v1.mp4","v":1},"id":"SH10","f0":268,"f1":289,"vo":""},{"name":"Plan — top shot","desc":"Top shot on the plan: the architect's hand marks it with pen and ruler while the camera turns.","kind":"live","status":"final","look":"bw","label":null,"work":["Grade","Check the plan itself: a real HRID plan, with nothing on it we don't want seen"],"dept":["Grade"],"size":"S","flags":[],"q":"","sd":{"v":2,"note":"✅ Approved by Amr · v2 · Seedance 2.5 Edit 720p: the master plan's own lines lift off the paper and build the architecture in detail (walls, floors, trees, tiny people), left unfinished; hand, pen, light and move unchanged","src":"/r/hrid/sd/sh11_v2.mp4"},"id":"SH11","f0":289,"f1":364,"vo":"A vision shaped by Hiwa"},{"name":"Drawing hand — low angle","desc":"Low angle on the hand drawing, the lamp and the pen stand behind.","kind":"live","status":"final","look":"bw","label":null,"work":["Grade"],"dept":["Grade"],"size":"S","flags":[],"q":"","model":"bridge","sd":{"v":4,"note":"v4 · Same method as v3 (Amr liked it), bridge made clear: a new end keyframe with the Crossing Bridge drawn much bigger and bolder in black ink (the stair tower with its zig-zag stair, the walkway with arched roof ribs on round piers, the stair down near the pen), then Seedance 2.5 Edit on the plate with that keyframe. The lines run back from the nib and build the bridge: tower first, then the walkway toward the pen. Hand, pen, camera and timing from the plate","src":"/r/hrid/sd/sh12_v4.mp4"},"id":"SH12","f0":364,"f1":429,"vo":"Rauf, bold thinking realised"},{"name":"Robots build the bridge","desc":"Placeholder: robot arms from above around the strip. Final: the robots assemble the Crossing Bridge in the Prototype Hall. This is half of the old SH09 work — robots and bridge here; the city and logo moved to SH15.","kind":"cg","status":"temp","look":"bw","label":"BRIDGE","work":["Pick the option (1 / 2 / 3) and lock the camera move to 2.32 s","Final render from the Prototype Hall: robots + bridge","Dark look: haze, deep blacks, light shafts from the right","Comp + grain","Conform the frame to 1920×872","Remove the label"],"dept":["3D","Comp","Grade"],"size":"XL","flags":["Frame is 1920×834 (2.30); the film is 1920×872 (2.20)"],"q":"Which option of the SH09 work do we build on?","model":"proto","as":{"note":"Prototype Hall option 3, cut 1 (render of 4 Nov), frames 0–80: from high above the robot arms working over the Crossing Bridge on its table, the camera glides down along the deck. Fitted to the 2.32 s slot (1.4x, frame-blended), framed to the film's 2.2:1","src":"/r/hrid/as/sh13_v1.mp4","v":1},"sd":{"v":4,"note":"v4 · Amr 17 Nov 12:12 (v3 hardly changed; it was in fact a little brighter than v2). Same single smooth move, same start and end. A much stronger keyframe in the SH16 look (GPT Image 2 on the v3 frame + SH16 frame): black background and floor, one hard beam from the upper right clearly visible in the haze, only the arms and a strip of the deck lit, a weld spark. Then Seedance 2.5 Edit on v2 with that keyframe and the SH16 frame. Level now close to SH16 (median 24 vs 28; v3 was 39)","src":"/r/hrid/sd/sh13_v4.mp4"},"id":"SH13","f0":429,"f1":487,"vo":"with precision, grounded in"},{"name":"Architect's shadow","desc":"The architect's long shadow on a white floor, slow move.","kind":"live","status":"final","look":"bw","label":null,"work":["Grade","Clean the floor (dots and marks)"],"dept":["Grade","Comp"],"size":"S","flags":[],"q":"","sd":{"v":13,"note":"v13 · Amr 18 Nov 14:20–14:21: building shadows the same way as his shadow, plus small minimal models so it reads as a maquette with the current buildings giant. Keyframe: GPT Image 2 edit of the v10 keyframe with his shadow removed (one low light behind the camera on the right, every building shadow toward the upper left, tiny white blocks with short shadows), then his filmed shadow put back exactly from the c14 matte, aligned with SIFT. Seedance 2.5 Edit on the filmed plate, 720p Unlimited, take 110411, retimed to 100 frames. One shadow only; v12 (a faint ghost second shadow from a keyframe fix) was not published. v11 (long block shadows that hid him): /r/hrid/sd/sh14_v11.mp4","src":"/r/hrid/sd/sh14_v13.mp4"},"id":"SH14","f0":487,"f1":584,"vo":"engineering, guided by integrity and purpose."},{"name":"Flight to the logo","desc":"Placeholder: a flight over mountains and clouds to the Hiwa Rauf logo, with a reference picture of the white model in the corner. Final: the camera passes the bridge and the city (the models) and arrives at the logo.","kind":"cg","status":"temp","look":"bw","label":"BRIDGE + CITY","work":["Final render: bridge → city → logo in 3.88 s","The logo is a model assembled by the robots (nothing rises on its own)","The logo reads in full on the word \"HRID\" in the VO (26.18 s)","Dark look + haze","Comp + grade","Remove the label and the reference picture"],"dept":["3D","Comp","GFX","Grade"],"size":"XL","flags":[],"q":"","model":"proto","as":{"v":3,"note":"v3 · Amr 18 Nov 09:38: SLEMANI raised and in black and white only. The letters are now thick white blocks standing about 8 units proud of the slope (scaled up 1.6 to 1.75x), so they catch the light and cast their own shadows; the mountain is neutral grey. 4 s long (100 frames) for the Seedance test, same move as v2. v2 (3.88 s, thin letters): /r/hrid/as/sh15_v2.mp4","src":"/r/hrid/as/sh15_v3.mp4"},"sd":{"v":9,"note":"v9 · Amr 18 Nov 13:56: the whole shot and the logo in black and white, windows lighting up at random, and the SH17 render quality. Seedance 2.5 Edit on the 4 s Auto stage (v3) with two keyframes: the opening towers (GPT Image 2 from the plate + SH17 frames: dark glass, lit windows) and the photo mountain keyframe made black and white. Take 101347, retimed to 100 frames and made fully grey. The move, timing, SLEMANI and the black-and-white logo hold; the towers came out mid-grey rather than dark glass, and the lit windows barely show, so a stronger pass is in progress. v8 (glass and colour logo): /r/hrid/sd/sh15_v8.mp4","src":"/r/hrid/sd/sh15_v9.mp4"},"id":"SH15","f0":584,"f1":681,"vo":"In 2012, that vision became HRID,"},{"name":"Architect and the ladder","desc":"Silhouette of the architect with rolled plans on a white cyc, a ladder in front of him; he exits frame left.","kind":"live","status":"wip","look":"bw","label":null,"work":["Decide the ladder: keep it, remove it, or replace it with something CG","Clean the cyc and the frame edges","Grade"],"dept":["Comp","Grade"],"size":"M","flags":[],"q":"Is the ladder meant to be in the picture, or a stand-in to be replaced?","sd":{"v":3,"note":"v3 · Amr 17 Nov: the foreground robot at the start is gone, the robot arms now move slowly (one welds with a small spark, one places a part, one adjusts its tool), and the light is dramatic black and white: one hard shaft from the upper right, haze, rim light on the model, deep falloff into the hall. Same method: new keyframe in the plate's camera (GPT Image 2), then Seedance 2.5 Edit on the plate, so the man's walk and the push-in come from the shot itself. Nothing transforms; the model stays a model.","src":"/r/hrid/sd/sh16_v3.mp4"},"id":"SH16","f0":681,"f1":751,"vo":"building on decades of experience"},{"name":"Vesta Tower","desc":"Placeholder: dark glass and light reflections, abstract. Final: a hero shot of Vesta Tower.","kind":"ai","status":"temp","look":"bw","label":"VESTA TOWER","work":["Keyframe of Vesta from the director's frames","Seedance: location and keyframe as references — not a start frame","Dynamic / handheld camera","Upscale + black-and-white grade","Remove the label"],"dept":["AI","Grade"],"size":"L","flags":["No 3D or CAD for Vesta"],"q":"","sd":{"v":1,"note":"v1 · Seedance 2.5 Edit 720p on the reference's own move: the same rotation, Dutch tilt, light streaks and bokeh, but the close-ups are our building's glass and facade, then the camera reveals the whole building as a dark hero in haze, with its reflection. Building: the Kurdonia model (two towers on one podium), which is the building SH04 already shows as Vesta; no Vesta model exists. Label text removed","src":"/r/hrid/sd/sh17_v1.mp4"},"id":"SH17","f0":751,"f1":803,"vo":"to shape a new future for"},{"name":"Silos — wide","desc":"Placeholder: the row of silos with mountains and mist, black and white.","kind":"ai","status":"temp","look":"bw","label":"SILO","work":["Final AI shot of the silos with a camera move","Match the real silos (site photos needed)","Upscale + grade","Remove the label"],"dept":["AI","Grade"],"size":"M","flags":["No 3D for the silos"],"q":"","id":"SH18","f0":803,"f1":834,"vo":"Iraq. Trusted"},{"name":"Silo roof → iris","desc":"The silo roof from above (it reads as an iris) dissolves into the engineer's eye.","kind":"ai","status":"wip","look":"bw","label":null,"work":["Match cut: line up the roof's centre and diameter with the iris frame by frame","QC + upscale of the roof shot"],"dept":["AI","Comp"],"size":"M","flags":[],"q":"","id":"SH19","f0":834,"f1":857,"vo":"public–private"},{"name":"Eye → the engineer, pull back","desc":"Macro on the engineer's eye; the camera pulls back until she is seen in full in a red coat on a white cyc. The first colour shot of the film.","kind":"live","status":"final","look":"color","label":null,"work":["Paint out: studio ceiling and rig above frame, and the chair at frame left at the end of the shot","Clean and extend the cyc","Smooth the speed ramp","Grade: this is where black and white turns to colour","Clean dissolve into SH21"],"dept":["Comp","Grade"],"size":"M","flags":["Studio ceiling visible above frame","A chair visible at frame left at the end of the shot"],"q":"","id":"SH20","f0":857,"f1":946,"vo":"partnerships. Sustainability as"},{"name":"Downtown Slemani — dive from the clouds","desc":"Placeholder: a dive from the clouds onto gold towers. The towers are generic AI, not the real Downtown design.","kind":"mix","status":"temp","look":"color","label":"D.T. SLEMANI","work":["Camera move from the real DTS model (Model Room)","Photoreal AI pass with the 3D as reference","Clouds + comp with the dissolve from SH20","Colour grade","Remove the label"],"dept":["3D","AI","Comp","Grade"],"size":"L","flags":["The current towers are not the Downtown design"],"q":"","model":"dts","as":{"note":"The dive from the clouds down to a look over Downtown","src":"/r/hrid/as/sh21_v1.mp4","v":1},"id":"SH21","f0":946,"f1":1026,"vo":"a standard. Connecting"},{"name":"Plaza crowd — the engineer in red","desc":"People walking in the plaza with the engineer in red among them. Reads as AI.","kind":"ai","status":"wip","look":"color","label":null,"work":["QC of faces and hands in the extras","Match the actress and her wardrobe to SH20 and SH30","The location matches the Downtown plaza","Upscale + grade","Conform the frame to 1920×872"],"dept":["AI","Comp","Grade"],"size":"M","flags":["Frame is 1920×858 (2.24)"],"q":"","model":"dts","as":{"note":"Eye level in front of the building, behind the crowd","src":"/r/hrid/as/sh22_v1.mp4","v":1},"id":"SH22","f0":1026,"f1":1074,"vo":"communities."},{"name":"Towers — top-down spin","desc":"Top-down spin between the towers, a football pitch and city roofs below.","kind":"mix","status":"wip","look":"color","label":null,"work":["Match the towers to the DTS model","QC warping in the small buildings","Upscale + grade"],"dept":["3D","AI","Grade"],"size":"M","flags":[],"q":"","model":"dts","as":{"v":2,"note":"v2: camera just above the roofs between two towers, rising and turning like the edit","src":"/r/hrid/as/sh23_v2.mp4"},"id":"SH23","f0":1074,"f1":1146,"vo":"Rising higher than Iraq has ever seen."},{"name":"Plaza entrance — dusk","desc":"The plaza entrance at sunset: palms, fountain, a car, people, the towers behind.","kind":"ai","status":"wip","look":"color","label":null,"work":["Match to the Downtown design (podium and plaza)","QC the people's movement","Remove the car badge","Upscale + grade"],"dept":["AI","Comp","Grade"],"size":"M","flags":["Car brand badge visible"],"q":"","model":"dts","as":{"note":"Plaza entrance with the towers behind, low sun","src":"/r/hrid/as/sh24_v1.mp4","v":1},"id":"SH24","f0":1146,"f1":1212,"vo":"Creating places to live, work"},{"name":"The boy — framing with his hand","desc":"The boy looks up and frames with his hand; a shadow passes over his face.","kind":"live","status":"final","look":"color","label":null,"work":["Clean the background (banding in the gradient)","Grade"],"dept":["Comp","Grade"],"size":"S","flags":[],"q":"","sd":{"v":7,"note":"v7 · Fully generated, no comp and no roto (Amr, 16:03). Keyframe method: first a keyframe of the same boy in the plate's camera (GPT Image 2) with the low warm sun behind the camera lighting his face, his hand's shadow across it, and behind him the arcades of a calm plaza in warm shade, far out of focus with natural lamp bokeh and haze, nothing bright behind his head. Then Seedance 2.5 Edit 720p on the plate with that keyframe, so his performance, gesture and the camera move are kept","src":"/r/hrid/sd/sh25_v7.mp4"},"id":"SH25","f0":1212,"f1":1241,"vo":"and belong."},{"name":"SLEMANI sign — sunrise","desc":"The word SLEMANI on Goizha mountain with the city below, sun rising.","kind":"mix","status":"wip","look":"color","label":null,"work":["Match the letters to the real survey drawing","The mountain follows the real site","City QC + upscale + grade"],"dept":["3D","AI","Grade"],"size":"M","flags":[],"q":"","model":"slemani","as":{"note":"Mountain and city on the right, SLEMANI letters bottom left — framing needs a manual pass","src":"/r/hrid/as/sh26_v1.mp4","v":1},"id":"SH26","f0":1241,"f1":1292,"vo":"Honouring the identity of a city."},{"name":"The elder — low angle","desc":"The old man from below, smiling and looking up.","kind":"live","status":"final","look":"color","label":null,"work":["Paint out: studio ceiling above frame","Grade"],"dept":["Comp","Grade"],"size":"S","flags":["Studio ceiling visible above frame"],"q":"","sd":{"v":5,"note":"v5 · Amr 17 Nov 16:59: the shadow looked fake (v4 had a hard straight band crossing his face). New start and halfway keyframes with real foliage shade: soft open shade, then sunlight through the leaves with soft irregular leaf shadows and dappled spots, no lines or hard edges; the end stays fully lit. Seedance 2.5 Edit on the ~3x slowed plate, brought back to the plate's 32 frames. Now his face starts in soft tree shade with a few sun spots on his hair, the sun comes through the leaves from above and grows over his face, and he ends lit in warm gold with soft leaf dapples drifting on his forehead and suit. v4 (hard sun line): /r/hrid/sd/sh27_v4.mp4","src":"/r/hrid/sd/sh27_v5.mp4"},"id":"SH27","f0":1292,"f1":1324,"vo":""},{"name":"Light on the walls","desc":"Inside a dark building, warm pools of light moving over the walls and a column.","kind":"ai","status":"wip","look":"color","label":null,"work":["Fix the black strip at bottom right, or redo the shot","Upscale + grade"],"dept":["AI","Comp"],"size":"S","flags":["Small black strip at the bottom right of the picture"],"q":"","id":"SH28","f0":1324,"f1":1349,"vo":"Opening possibilities"},{"name":"Look up — stone walls to the tower","desc":"From below between stone walls up to a glass tower and sky.","kind":"ai","status":"wip","look":"color","label":null,"work":["Match the tower to Downtown","Upscale + grade"],"dept":["AI","Grade"],"size":"S","flags":[],"q":"","model":"dts","as":{"note":"From below looking up the tower, tilted","src":"/r/hrid/as/sh29_v1.mp4","v":1},"id":"SH29","f0":1349,"f1":1370,"vo":"for the"},{"name":"The engineer — close-up","desc":"Close-up of the engineer in profile, looking up.","kind":"live","status":"final","look":"color","label":null,"work":["Light beauty pass","Grade"],"dept":["Comp","Grade"],"size":"S","flags":[],"q":"","sd":{"v":1,"note":"v1 · Amr 17 Nov 13:50–14:07: outdoors, a different place from the boy, background very out of focus, sun haze, the sun moving on the face, dramatic. Keyframe (GPT Image 2 from the plate frame): a construction site in Sulaymaniyah with the new towers and a tower crane far behind her, melted into warm bokeh, low golden sun. Then Seedance 2.5 Edit 720p on the plate, so her face and performance are the shot's own. Through the shot the low sun comes in from behind her and slides onto her hair and cheek, with warm haze in the air","src":"/r/hrid/sd/sh30_v1.mp4"},"id":"SH30","f0":1370,"f1":1394,"vo":"generations to"},{"name":"The boy — close-up","desc":"Close-up of the boy smiling to camera.","kind":"live","status":"final","look":"color","label":null,"work":["Grade and match the background to SH25"],"dept":["Grade"],"size":"S","flags":[],"q":"","sd":{"v":2,"note":"v2 · More dramatic take, same keyframe and method as v1: the low sun is behind him, so his face starts in warm shade with a strong glowing rim on his curly hair and haze behind him, and through the shot the sun slides onto his face as he smiles. Softer v1 (face lit from the start): /r/hrid/sd/sh31_v1.mp4","src":"/r/hrid/sd/sh31_v2.mp4"},"id":"SH31","f0":1394,"f1":1419,"vo":"come. Because"},{"name":"Lobby — people","desc":"A lobby with a glass front onto the towers, people coming and going.","kind":"ai","status":"wip","look":"color","label":null,"work":["QC people's walk","Match the architecture to Downtown","Upscale + grade"],"dept":["AI","Grade"],"size":"M","flags":[],"q":"","id":"SH32","f0":1419,"f1":1447,"vo":"to shape a city"},{"name":"Towers and birds","desc":"Two towers from below against a turquoise sky, with birds.","kind":"ai","status":"wip","look":"color","label":null,"work":["Match the towers to the DTS model","Upscale + grade"],"dept":["AI","Grade"],"size":"S","flags":[],"q":"","model":"dts","as":{"note":"Two towers from below against the sky","src":"/r/hrid/as/sh33_v1.mp4","v":1},"id":"SH33","f0":1447,"f1":1478,"vo":"is to make a promise"},{"name":"Towers — wide, haze","desc":"The towers wide in haze, birds, the city behind.","kind":"ai","status":"wip","look":"color","label":null,"work":["The background has water and a marina — Slemani has none; redo or clean","Remove the \"02\" in the top-left corner","Match the towers to the DTS model","Upscale + grade"],"dept":["AI","Comp","Grade"],"size":"M","flags":["Water and a marina in the background","\"02\" visible in the top-left corner"],"q":"","model":"dts","as":{"note":"The row of towers in haze, long lens — matches the edit","src":"/r/hrid/as/sh34_v1.mp4","v":1},"id":"SH34","f0":1478,"f1":1502,"vo":"to its future."},{"name":"Signing — ring in the foreground","desc":"A hand with a ring in the foreground (out of focus), the architect signing behind.","kind":"live","status":"final","look":"bw","label":null,"work":["Grade: back to black and white"],"dept":["Grade"],"size":"S","flags":[],"q":"","id":"SH35","f0":1502,"f1":1546,"vo":"A promise we put our"},{"name":"The signature","desc":"The \"Hiwa Rauf\" signature completes on the paper inside a cut-corner mask, then fades to black.","kind":"live","status":"wip","look":"bw","label":null,"work":["Decide the ending: the signature alone, or it turns into the HRID logo","End card: logo + any legal line or website","Clean the mask and its edges","Grade"],"dept":["GFX","Comp","Grade"],"size":"M","flags":["No end logo in v07"],"q":"The ending: the signature alone, or must it turn into the HRID logo as in the treatment?","sd":{"v":2,"note":"v2 · Same Seedance take as v1, with the H made whole: the right leg is now one unbroken stroke (the gap is closed along its own curve and thickness), the crossbar runs from the left leg through the right one, and the loose dash under the left leg is gone. Ink tone matched, follows the slight camera drift through the fade. Rest of the frame untouched","src":"/r/hrid/sd/sh36_v2.mp4"},"id":"SH36","f0":1546,"f1":1609,"vo":"name to."}]}</script>
+<script>
+(function(){
+'use strict';
+var D;
+try{ D=JSON.parse(document.getElementById('hrid-data').textContent); }
+catch(e){ document.getElementById('count').textContent='The page data could not be read.'; return; }
+var M=D.meta||{}, S=D.shots||[], KD=D.kinds||{}, ST=D.status||{}, SZ=D.sizes||{}, FL=D.flags||[], MD=D.models||{};
+var FPS=M.fps||25, FRAMES=M.frames||(S.length?S[S.length-1].f1:1), DUR=FRAMES/FPS;
+var SC={final:'#4CAF50',wip:'#F5B301',temp:'#EF4122'};
+var SL={final:'Ready',wip:'Needs work',temp:'To redo'}, SI={final:'check',wip:'wrench',temp:'newbox'}, KI={live:'camera',cg:'cube',ai:'sparkles',mix:'layers'};
+var $=function(id){return document.getElementById(id);};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function p2(n){return (n<10?'0':'')+n;}
+function tc(f){f=Math.max(0,Math.round(f));var s=Math.floor(f/FPS);return p2(Math.floor(s/3600))+':'+p2(Math.floor(s/60)%60)+':'+p2(s%60)+':'+p2(f%FPS);}
+function secs(fr){return (fr/FPS).toFixed(2);}
+function sc(s){return SC[s]||'#888';}
+function stName(s){return SL[s]||((ST[s]&&ST[s].label)||s||'').split(' · ')[0];}
+function kdLabel(k){return (KD[k]&&KD[k].label)||k||'';}
+function mdLabel(k){return (MD[k]&&MD[k].label)||k||'';}
+function store(k,v){try{ if(v===undefined) return JSON.parse(localStorage.getItem('hrid-dr:'+k)); localStorage.setItem('hrid-dr:'+k,JSON.stringify(v)); }catch(e){ return null; }}
+var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---------- icons (inline, one stroke style) ---------- */
+var ICON={
+ play:'<path d="M7 4.5v15l13-7.5z" fill="currentColor" stroke="none"/>',
+ pause:'<path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z" fill="currentColor" stroke="none"/>',
+ prev:'<path d="M19 19.5L9 12l10-7.5z" fill="currentColor"/><path d="M5 5v14"/>',
+ next:'<path d="M5 4.5L15 12 5 19.5z" fill="currentColor"/><path d="M19 5v14"/>',
+ loop:'<path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/>',
+ vol:'<path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/>',
+ mute:'<path d="M11 5L6 9H3v6h3l5 4z"/><path d="M16 9l5 6M21 9l-5 6"/>',
+ gauge:'<path d="M12 14l4-4"/><path d="M3.3 19a10 10 0 1 1 17.4 0"/>',
+ compare:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/>',
+ follow:'<path d="M4 6h10M4 12h7M4 18h7"/><path d="M18 8v10M14 14l4 4 4-4"/>',
+ help:'<circle cx="12" cy="12" r="9"/><path d="M9.2 9.2a3 3 0 0 1 5.6 1c0 2-2.8 2.3-2.8 4"/><path d="M12 17.4h.01"/>',
+ search:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',
+ flag:'<path d="M5 21V4"/><path d="M5 4h13l-3 4.5 3 4.5H5"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ building:'<rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/>',
+ chevron:'<path d="M6 9l6 6 6-6"/>',
+ x:'<path d="M6 6l12 12M18 6L6 18"/>',
+ up:'<path d="M12 19V5M5 12l7-7 7 7"/>',
+ check:'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>',
+ wrench:'<path d="M14.7 6.3a4 4 0 0 0-5.3 5.3L3 18l3 3 6.4-6.4a4 4 0 0 0 5.3-5.3l-2.6 2.6-2.5-.6-.6-2.5z"/>',
+ newbox:'<rect x="4" y="4" width="16" height="16" rx="2" stroke-dasharray="3.2 3"/><path d="M12 8.5v7M8.5 12h7"/>',
+ film:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7.5 4v16M16.5 4v16M3 9h4.5M3 15h4.5M16.5 9H21M16.5 15H21"/>',
+ camera:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+ cube:'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>',
+ sparkles:'<path d="M11 4l1.8 5.2L18 11l-5.2 1.8L11 18l-1.8-5.2L4 11l5.2-1.8z"/><path d="M19 3v4M17 5h4"/>',
+ layers:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+ mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+ qmark:'<path d="M21 12a8.5 8.5 0 0 1-12.7 7.4L3 21l1.6-5.3A8.5 8.5 0 1 1 21 12z"/><path d="M9.8 9.6a2.4 2.4 0 0 1 4.6.8c0 1.6-2.3 1.8-2.3 3.2"/><path d="M12 16.3h.01"/>',
+ hand:'<path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10"/><path d="M12 10V8.5a1.5 1.5 0 0 1 3 0V11"/><path d="M15 11v-.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L3.8 15a1.5 1.5 0 0 1 2.5-1.7L9 16V11"/>',
+ eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+ list:'<path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/>',
+ eyeoff:'<path d="M3 3l18 18"/><path d="M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.1 3.9"/><path d="M6.1 6.1C3.4 8 2 12 2 12s3.6 7 10 7a9.6 9.6 0 0 0 4.9-1.4"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>'
+};
+function ico(n,cls){ return '<svg class="i'+(cls?' '+cls:'')+'" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+(ICON[n]||'')+'</svg>'; }
+[].forEach.call(document.querySelectorAll('[data-ico]'),function(el){ el.outerHTML=ico(el.getAttribute('data-ico'),el.getAttribute('data-cls')||''); });
+
+var COLS=M.spriteCols||6, SROWS=Math.max(1,Math.ceil(S.length/COLS));
+function tile(i){ var c=i%COLS, r=Math.floor(i/COLS);
+  return 'background-image:url('+JSON.stringify(M.sprite||'').replace(/"/g,"'")+');background-size:'+(COLS*100)+'% '+(SROWS*100)+'%;background-position:'+(COLS>1?c/(COLS-1)*100:0)+'% '+(SROWS>1?r/(SROWS-1)*100:0)+'%'; }
+var IDX={}; S.forEach(function(s,i){IDX[s.id]=i;});
+function idchip(id){ return '<button type="button" class="idc" data-go="'+esc(id)+'">'+esc(id)+'</button>'; }
+function pill(k){ return '<span class="pill" style="--c:'+sc(k)+'">'+ico(SI[k]||'check')+esc(stName(k))+'</span>'; }
+/* layers: every thing we add to a shot (Auto stage, Seedance, ...) is a track under the edit */
+var LY=(D.layers||[]).filter(function(l){ return l&&l.key; }), LK={};
+LY.forEach(function(l,i){ LK[l.key]=l; if(!l.code) l.code='V'+(i+2); });
+function clipOf(s,k){ var c=s&&k?s[k]:null; return (c&&c.src)?c:null; }
+function lcount(k){ var n=0; S.forEach(function(s){ if(clipOf(s,k)) n++; }); return n; }
+var anyAS=LY.some(function(l){ return lcount(l.key)>0; });
+var cmpL=store('cmpL'); if(!LK[cmpL]||!lcount(cmpL)){ cmpL=null; LY.some(function(l){ if(lcount(l.key)){ cmpL=l.key; return true; } }); if(!cmpL&&LY.length) cmpL=LY[0].key; }
+var cmpPref=cmpL;
+function hasAS(s){ return !!clipOf(s,cmpL); }
+/* per shot, show the layer the user picked if the shot has it, otherwise whichever layer the shot does have (newest first) */
+function autoL(s){ if(!s||!LY.length) return; var k=clipOf(s,cmpPref)?cmpPref:null; if(!k){ for(var j=LY.length-1;j>=0;j--){ if(clipOf(s,LY[j].key)){ k=LY[j].key; break; } } } if(!k) k=cmpPref||cmpL; if(k!==cmpL){ cmpL=k; asIdx=''; markLayers(); if(!cmp){ var b=$('b-cmp'); if(b) b.lastChild.textContent='Compare · '+lname(k); } } }
+function lname(k){ return (LK[k]&&LK[k].label)||k; }
+
+/* ---------- title bar + footer ---------- */
+$('h1').textContent=M.project||'HRID';
+(function(){
+  var over=(M.target!=null)?(DUR-M.target):0, h='';
+  if(M.edit) h+='<span>Edit <b><bdi>'+esc(M.edit)+'</bdi></b></span>';
+  h+='<span><b><bdi>'+S.length+'</bdi></b> shots</span>';
+  h+='<span><b><bdi>'+DUR.toFixed(2)+'</bdi></b> s'+((M.target!=null&&Math.abs(over)>0.005)?' <span class="over">(<bdi>'+(over>0?'+':'−')+Math.abs(over).toFixed(2)+'</bdi> s vs <bdi>'+esc(M.target)+'</bdi>)</span>':'')+'</span>';
+  $('facts').innerHTML=h;
+  var f='<span><bdi>Aroma Studios</bdi> · <bdi>'+FPS+' fps</bdi> · <bdi>'+FRAMES+' f</bdi>'+(M.updated?' · updated <bdi>'+esc(M.updated)+'</bdi>':'')+'</span>';
+  if(M.note) f+='<span>'+esc(M.note)+'</span>';
+  $('foot').innerHTML=f;
+})();
+
+/* ---------- sizes the layout depends on ---------- */
+var deck=$('deck'), topEl=$('top');
+function measure(){
+  var dh=deck.offsetHeight, th=topEl.offsetHeight, de=document.documentElement;
+  de.style.setProperty('--deck-h',dh+'px'); de.style.setProperty('--chrome',(dh+th+2)+'px');
+}
+measure(); addEventListener('resize',measure); addEventListener('load',measure);
+try{ var ro=new ResizeObserver(measure); ro.observe(deck); ro.observe(topEl); }catch(e){}
+
+/* ---------- timeline ---------- */
+var strip=$('strip'), ph=$('ph'), tip=$('tip'), tracks=$('tracks'), blks=[], clipEls={}, trkEls={}, hidL=store('hidL')||{};
+if(typeof hidL!=='object'||!hidL) hidL={};
+(function(){
+  var frag=document.createDocumentFragment();
+  S.forEach(function(s){ var b=document.createElement('i'); b.className='blk'+(s.model?' mdl':''); b.style.cssText='flex:'+(s.f1-s.f0)+' 1 0;--sc:'+sc(s.status);
+    b.innerHTML='<b>'+esc(String(s.id).replace(/^\D+/,''))+'</b>'+(s.model?ico('building'):''); frag.appendChild(b); blks.push(b); });
+  strip.appendChild(frag);
+  $('v1ct').textContent=S.length; if(M.edit) $('v1nm').parentNode.title='V1 · edit '+M.edit+' — click to see the edit alone';
+  LY.forEach(function(L){
+    var t=document.createElement('div'), n=0, h='';
+    t.className='trk'+(hidL[L.key]?' hid':''); t.dataset.k=L.key; if(L.color) t.style.setProperty('--lc',L.color);
+    clipEls[L.key]=[];
+    S.forEach(function(s,i){ var c=clipOf(s,L.key); if(!c) return; n++;
+      h+='<i class="clip" data-i="'+i+'" style="left:'+(s.f0/FRAMES*100)+'%;width:'+((s.f1-s.f0)/FRAMES*100)+'%" title="'+esc(s.id+' · '+L.label+(c.v!=null?' v'+c.v:''))+'"><b>'+esc(String(s.id).replace(/^\D+/,''))+(c.v!=null?'<small> v'+esc(c.v)+'</small>':'')+'</b></i>'; });
+    t.innerHTML='<div class="hd" role="button" tabindex="0" title="'+esc(L.label+(L.note?' — '+L.note:'')+' · click to show it beside the edit')+'"><span class="code">'+esc(L.code)+'</span>'+ico(L.icon||'layers')+'<span class="nm">'+esc(L.label)+'</span><span class="ct">'+n+'</span><button type="button" class="eye" aria-label="Show / hide track" title="Show / hide track">'+ico(hidL[L.key]?'eyeoff':'eye')+'</button></div>'
+      +'<div class="lane">'+(n?h:'<span class="lempty">'+esc(L.empty||'No clips on this track yet')+'</span>')+'</div>';
+    tracks.insertBefore(t,ph);
+    [].forEach.call(t.querySelectorAll('.clip'),function(el){ clipEls[L.key][+el.dataset.i]=el; });
+    trkEls[L.key]=t;
+  });
+  var r='',step=DUR>40?10:5; for(var t=0;t<=DUR;t+=step) r+='<span style="left:'+(t/DUR*100)+'%">'+t+'s</span>';
+  $('ruler').innerHTML=r;
+  var lg=''; Object.keys(ST).length?Object.keys(ST).forEach(add):['final','wip','temp'].forEach(add);
+  function add(k){ lg+='<span style="--c:'+sc(k)+'">'+ico(SI[k]||'check')+esc(stName(k))+'</span>'; }
+  if(S.some(function(s){return s.model;})) lg+='<span>'+ico('building')+'Our buildings</span>';
+  $('legend').innerHTML=lg;
+})();
+function fitLabels(){ blks.forEach(function(b){ var w=b.offsetWidth; b.firstChild.style.display=w>=21?'':'none'; var sv=b.lastChild; if(sv&&sv.tagName&&sv.tagName.toLowerCase()==='svg') sv.style.display=w>=40?'':'none'; });
+  Object.keys(clipEls).forEach(function(k){ clipEls[k].forEach(function(c){ if(!c) return; var w=c.offsetWidth, b=c.firstChild; b.style.display=w>=18?'':'none'; var sm=b.querySelector('small'); if(sm) sm.style.display=w>=44?'':'none'; }); }); }
+function markLayers(){ Object.keys(trkEls).forEach(function(k){ trkEls[k].classList.toggle('act',cmp&&k===cmpL); }); tracks.querySelector('.trk.v1').classList.toggle('act',!cmp); }
+function setHid(k,on){ if(on) hidL[k]=1; else delete hidL[k]; store('hidL',hidL); var t=trkEls[k]; if(!t) return; t.classList.toggle('hid',!!on); t.querySelector('.eye').innerHTML=ico(on?'eyeoff':'eye'); measure(); fitLabels(); }
+window.addEventListener('resize',fitLabels);
+
+/* ---------- shot list ---------- */
+var rowsEl=$('rows'), rowEls=[], openIdx=-1;
+(function(){
+  var h='';
+  S.forEach(function(s,i){
+    var fr=s.f1-s.f0, fl=s.flags||[], z=SZ[s.size], tags='';
+    if(s.size) tags+='<span class="tg" title="Size and estimated time">'+ico('clock')+'<b>'+esc(s.size)+'</b>'+(z&&z.time?esc(z.time):'')+'</span>';
+    if(s.model) tags+='<span class="tg mdl" title="This shot is on one of our building models">'+ico('building')+esc(mdLabel(s.model))+'</span>';
+    LY.forEach(function(L){ var c=clipOf(s,L.key); if(c) tags+='<span class="tg as" style="--lc:'+esc(L.color||'#38BDF8')+'" title="This shot has '+esc(L.label)+'">'+ico(L.icon||'layers')+esc(L.label)+(c.v!=null?' <bdi>v'+esc(c.v)+'</bdi>':'')+'</span>'; });
+    if(s.q) tags+='<span class="tg q" title="'+esc(s.q)+'">'+ico('qmark')+'Question</span>';
+    if(fl.length) tags+='<span class="tg" title="'+esc(fl.join(' · '))+'">'+ico('flag')+'<bdi>'+fl.length+'</bdi></span>';
+    var notes=(s.q?'<div class="qbox">'+ico('qmark')+'<span>'+esc(s.q)+'</span></div>':'')
+      +(fl.length?'<ul class="fnote">'+fl.map(function(f){return '<li>'+esc(f)+'</li>';}).join('')+'</ul>':'')
+      +LY.map(function(L){ var c=clipOf(s,L.key); return c?'<div class="asnote" style="--lc:'+esc(L.color||'#38BDF8')+'">'+ico(L.icon||'layers')+'<span><b>'+esc(L.code+' · '+L.label)+(c.v!=null?' v'+esc(c.v):'')+'</b>'+(c.note?' — '+esc(c.note):'')+'</span></div>':''; }).join('');
+    h+='<article class="row" data-i="'+i+'" style="--sc:'+sc(s.status)+'">'
+      +'<div class="rh" role="button" tabindex="0" aria-expanded="false" aria-label="'+esc(s.id+' '+(s.name||''))+'">'
+        +'<div class="th" style="'+tile(i)+'">'+(s.label?'<span class="onlab">'+esc(s.label)+'</span>':'')+'</div>'
+        +'<div class="rt"><div class="rt1"><bdi class="r-id">'+esc(s.id)+'</bdi><span class="r-name">'+esc(s.name)+'</span></div>'
+          +'<div class="rt2"><span>'+ico(KI[s.kind]||'film')+esc(kdLabel(s.kind))+'</span><span><bdi>'+secs(fr)+'</bdi> s</span></div></div>'
+        +pill(s.status)
+        +'<div class="tgs">'+tags+'</div>'
+        +'<span class="chev">'+ico('chevron')+'</span>'
+      +'</div>'
+      +'<div class="rb" hidden>'
+        +'<div class="c"><p class="lbl">'+ico('eye')+'The shot</p>'+(s.desc?'<p class="r-desc">'+esc(s.desc)+'</p>':'')
+          +(s.vo?'<p class="r-vo">'+ico('mic')+'<span>'+esc(s.vo)+'</span></p>':'')
+          +'<p class="r-meta">From <bdi class="mono">'+tc(s.f0)+'</bdi> to <bdi class="mono">'+tc(s.f1-1)+'</bdi> · <bdi>'+fr+' f</bdi> · '+(s.look==='color'?'Colour':'Black and white')+(s.label?' · label on the picture: <bdi>'+esc(s.label)+'</bdi>':'')+'</p></div>'
+        +'<div class="c"><p class="lbl">'+ico('list')+'Work to do</p>'+((s.work&&s.work.length)?'<ul class="work">'+s.work.map(function(w){return '<li>'+esc(w)+'</li>';}).join('')+'</ul>':'<span class="nil">—</span>')
+          +((s.dept&&s.dept.length)?'<div class="depts">Departments'+s.dept.map(function(d){return '<span class="dp">'+esc(d)+'</span>';}).join('')+'</div>':'')+'</div>'
+        +'<div class="c"><p class="lbl">'+ico('flag')+'Notes and questions</p>'+(notes||'<span class="nil">No notes on this shot.</span>')+'</div>'
+      +'</div></article>';
+  });
+  rowsEl.innerHTML=h; rowEls=[].slice.call(rowsEl.children);
+})();
+function openRow(i){
+  if(openIdx===i) return;
+  if(openIdx>=0){ var o=rowEls[openIdx]; o.classList.remove('open'); o.lastChild.hidden=true; o.firstChild.setAttribute('aria-expanded','false'); }
+  openIdx=i;
+  if(i>=0){ var r=rowEls[i]; r.classList.add('open'); r.lastChild.hidden=false; r.firstChild.setAttribute('aria-expanded','true'); }
+}
+
+/* ---------- filter tabs (they are the summary too) ---------- */
+var TABS=[{k:'all',ic:'film',lab:'All'}];
+['temp','wip','final'].forEach(function(k){ if(!Object.keys(ST).length||ST[k]) TABS.push({k:k,ic:SI[k],lab:SL[k],c:sc(k)}); });
+TABS.push({k:'model',ic:'building',lab:'Our buildings'},{k:'q',ic:'qmark',lab:'Questions'});
+function inTab(s,k){ return k==='all'||(k==='model'?!!s.model:(k==='q'?!!s.q:s.status===k)); }
+TABS=TABS.filter(function(t){ t.n=S.filter(function(s){return inTab(s,t.k);}).length; return t.k==='all'||t.n>0; });
+var F=store('f2')||{}; if(typeof F!=='object'||!F) F={}; F.tab=F.tab||'all'; F.q=F.q||'';
+if(!TABS.some(function(t){return t.k===F.tab;})) F.tab='all';
+function hay(s){ return [s.id,s.name,s.desc,s.vo,s.label,s.q,(s.work||[]).join(' '),(s.dept||[]).join(' '),(s.flags||[]).join(' '),kdLabel(s.kind),stName(s.status),mdLabel(s.model),s.size].join(' ').toLowerCase(); }
+var HAY=S.map(hay);
+function drawTabs(){
+  $('tabs').innerHTML=TABS.map(function(t){ return '<button type="button" role="tab" class="tab'+(F.tab===t.k?' on':'')+'" aria-selected="'+(F.tab===t.k)+'" data-tab="'+t.k+'"'+(t.c?' style="--c:'+t.c+'"':'')+'>'+ico(t.ic)+esc(t.lab)+'<b>'+t.n+'</b></button>'; }).join('');
+}
+function applyFilters(){
+  var q=(F.q||'').trim().toLowerCase(), n=0, fr=0, hrs=0;
+  S.forEach(function(s,i){ var ok=inTab(s,F.tab)&&(!q||HAY[i].indexOf(q)>=0); rowEls[i].hidden=!ok; blks[i].classList.toggle('off',!ok);
+    if(ok){ n++; fr+=s.f1-s.f0; hrs+=(SZ[s.size]&&SZ[s.size].hours)||0; } });
+  if(openIdx>=0&&rowEls[openIdx].hidden) openRow(-1);
+  $('count').innerHTML=(n===S.length?'<bdi>'+n+'</bdi> shots':'<bdi>'+n+'</bdi> of <bdi>'+S.length+'</bdi> shots')+' · <bdi>'+secs(fr)+'</bdi> s of the film'
+    +(n?' · estimated ≈ <bdi>'+Math.round(hrs)+'</bdi> working hours (≈ <bdi>'+Math.max(1,Math.round(hrs/8))+'</bdi> days for one person) — first estimates':'');
+  $('empty').hidden=n>0; store('f2',F);
+}
+$('tabs').addEventListener('click',function(e){ var b=e.target.closest('.tab'); if(!b) return; F.tab=b.dataset.tab; drawTabs(); applyFilters(); });
+(function(){
+  var q=$('q'), b=$('b-search');
+  function show(on){ q.hidden=!on; b.classList.toggle('on',on); if(on) q.focus(); }
+  q.value=F.q; if(F.q) show(true);
+  b.addEventListener('click',function(){ if(q.hidden) show(true); else if(!q.value) show(false); else q.focus(); });
+  q.addEventListener('input',function(){ F.q=this.value; applyFilters(); });
+  q.addEventListener('keydown',function(e){ if(e.key==='Escape'){ q.value=''; F.q=''; applyFilters(); show(false); } });
+})();
+drawTabs(); applyFilters();
+
+/* ---------- general notes ---------- */
+(function(){
+  if(!FL.length) return;
+  var b=$('b-notes'), p=$('notes'); b.hidden=false; $('fcount').textContent=FL.length;
+  p.innerHTML=FL.map(function(f){
+    return '<article class="fl"><h3>'+esc(f.t)+'</h3>'+(f.d?'<p>'+esc(f.d)+'</p>':'')+((f.shots&&f.shots.length)?'<div class="idchips">'+f.shots.map(idchip).join('')+'</div>':'')+'</article>';
+  }).join('');
+  function set(on){ p.hidden=!on; b.classList.toggle('on',on); b.setAttribute('aria-expanded',on); store('notes',!!on); }
+  set(!!store('notes')); b.addEventListener('click',function(){ set(p.hidden); });
+})();
+
+/* ---------- how-to line + help ---------- */
+(function(){
+  var h=$('howto'); h.hidden=!!store('howto-off');
+  $('howto-x').addEventListener('click',function(){ h.hidden=true; store('howto-off',true); measure(); });
+  var b=$('b-help'), p=$('help');
+  function set(on){ p.hidden=!on; b.classList.toggle('on',on); b.setAttribute('aria-expanded',on); }
+  b.addEventListener('click',function(e){ e.stopPropagation(); set(p.hidden); });
+  document.addEventListener('click',function(e){ if(!p.hidden&&!p.contains(e.target)) set(false); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!p.hidden) set(false); });
+})();
+
+/* ---------- the list follows the chosen shot ---------- */
+var follow=store('follow'); follow=(follow===null||follow===undefined)?true:!!follow;
+function setFollow(on){ follow=!!on; var b=$('b-follow'); b.classList.toggle('on',follow); b.setAttribute('aria-pressed',follow); store('follow',follow); }
+function toRow(i){
+  var el=rowEls[i]; if(!el) return;
+  if(el.hidden){ F.tab='all'; F.q=''; $('q').value=''; drawTabs(); applyFilters(); }
+  openRow(i);
+  el.scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'});
+  el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+}
+
+/* ---------- player ---------- */
+var v=$('v'), av=$('av'), stage=$('stage'), frame=$('frame'), asframe=$('asframe');
+var cur=-1, loopIdx=-1, loop=!!store('loop'), failed=false, listHover=false, pendingT=null, pip=false, cmp=false, asIdx='', asBad=false;
+var RATES=[1,0.5,0.25], rateI=0;
+function nowT(){ return (pendingT!=null)?pendingT:(v.currentTime||0); }
+function frameNow(){ return Math.min(FRAMES-1,Math.max(0,Math.floor(nowT()*FPS+1e-3))); }
+function shotAt(f){ var lo=0,hi=S.length-1; while(lo<hi){ var m=(lo+hi+1)>>1; if(S[m].f0<=f) lo=m; else hi=m-1; } return lo; }
+function setShot(i,playing){
+  if(i===cur) return; if(cur>=0){ blks[cur].classList.remove('cur'); rowEls[cur].classList.remove('cur'); Object.keys(clipEls).forEach(function(k){ var c=clipEls[k][cur]; if(c) c.classList.remove('cur'); }); }
+  cur=i; var s=S[i]; autoL(s); blks[i].classList.add('cur'); rowEls[i].classList.add('cur'); Object.keys(clipEls).forEach(function(k){ var c=clipEls[k][i]; if(c) c.classList.add('cur'); });
+  $('tc-s').textContent=s.id; $('now-n').textContent=s.name||''; $('now-st').innerHTML=pill(s.status);
+  $('hud-id').textContent=s.id; var hl=$('hud-lab'); hl.hidden=!s.label; hl.textContent=s.label||'';
+  $('vo').innerHTML=s.vo?ico('mic')+'<span>'+esc(s.vo)+'</span>':'';
+  $('poster').style.cssText=tile(i);
+  if(anyAS){ var b=$('b-cmp'), ok=hasAS(s); b.classList.toggle('off',!ok&&!cmp); b.title=ok?'The edit beside '+lname(cmpL):'No '+lname(cmpL)+' for this shot yet'; }
+  syncAS();
+  /* while it plays and the list is what is on screen, keep the current row in view */
+  if(playing&&follow&&pip&&!listHover&&!rowEls[i].hidden){ var r=rowEls[i].getBoundingClientRect(); if(r.top<deck.offsetHeight+4||r.bottom>window.innerHeight-8) rowEls[i].scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'}); }
+}
+function paint(){
+  var t=nowT(), f=frameNow();
+  $('tc').textContent=tc(f); ph.style.setProperty('--p',Math.min(1,Math.max(0,t/DUR)));
+  setShot(shotAt(f),!v.paused);
+}
+function seek(t,keepLoop){
+  t=Math.min(DUR-0.001,Math.max(0,t));
+  if(!keepLoop) loopIdx=shotAt(Math.floor(t*FPS+1e-3));
+  if(failed||v.readyState<1){ pendingT=t; } else { pendingT=null; try{ v.currentTime=t; }catch(e){} }
+  paint(); syncAS();
+}
+function goShot(i,play){ i=Math.min(S.length-1,Math.max(0,i)); loopIdx=i; seek(S[i].f0/FPS+0.002,true); if(play) playV(); }
+function playV(){ if(failed) return; var p=v.play(); if(p&&p.catch) p.catch(function(){}); }
+function toggle(){ if(v.paused){ if(v.ended||v.currentTime>=DUR-0.03) seek(0); playV(); } else v.pause(); }
+function setLoop(on){ loop=!!on; var b=$('b-loop'); b.classList.toggle('on',loop); b.setAttribute('aria-pressed',loop); if(loop) loopIdx=cur>=0?cur:0; store('loop',loop); }
+function setMute(on){ v.muted=!!on; var b=$('b-mute'); b.classList.toggle('on',v.muted); b.setAttribute('aria-pressed',v.muted);
+  $('mute-ico').innerHTML=ico(v.muted?'mute':'vol'); $('mute-lbl').textContent=v.muted?'Muted':'Sound'; }
+function setRate(i){ rateI=i%RATES.length; var r=RATES[rateI]; v.playbackRate=r; av.playbackRate=r; $('rate-lbl').textContent=r+'×'; $('b-rate').classList.toggle('on',r!==1); }
+function step(d){ var f=frameNow(), i=shotAt(f), to=(d<0)?((f-S[i].f0>12)?i:Math.max(0,i-1)):Math.min(S.length-1,i+1);
+  if(d>0&&to===i) return; goShot(to,!v.paused); if(follow&&pip) toRow(to); else if(!rowEls[to].hidden) openRow(to); }
+
+/* Auto stage take beside the edit: a second, muted video kept in step with the main one */
+function setCmp(on){
+  cmp=!!on&&anyAS; stage.classList.toggle('cmp',cmp); var b=$('b-cmp'); b.classList.toggle('on',cmp); b.setAttribute('aria-pressed',cmp);
+  b.lastChild.textContent=cmp?'Edit only':'Compare · '+lname(cmpL);
+  if(cur>=0) b.classList.toggle('off',!hasAS(S[cur])&&!cmp);
+  if(!cmp){ try{ av.pause(); }catch(e){} }
+  markLayers(); syncAS(); measure();
+}
+function setLayer(k){ if(!LK[k]) return; cmpL=k; cmpPref=k; store('cmpL',k); asIdx=''; var b=$('b-cmp'); if(!cmp) b.lastChild.textContent='Compare · '+lname(k);
+  if(cur>=0){ var ok=hasAS(S[cur]); b.classList.toggle('off',!ok&&!cmp); b.title=ok?'The edit beside '+lname(k):'No '+lname(k)+' for this shot yet'; }
+  markLayers(); syncAS(); }
+function syncAS(){
+  if(!cmp) return;
+  var s=cur>=0?S[cur]:null;
+  var c=clipOf(s,cmpL), L=LK[cmpL]||{};
+  /* compare stays on by default; a shot with nothing to compare plays the edit full width */
+  if(stage.classList.contains('cmp')!==!!c){ stage.classList.toggle('cmp',!!c); measure(); }
+  if(!c){ asframe.classList.add('none'); $('as-msg').textContent='No '+lname(cmpL)+' for this shot yet'; if(!av.paused) av.pause(); asIdx=''; return; }
+  var key=cur+'|'+cmpL;
+  if(asIdx!==key){ asIdx=key; asBad=false; av.src=clipSrc(c.src); $('as-tag').textContent=(L.code?L.code+' · ':'')+lname(cmpL)+(c.v!=null?' · v'+c.v:'')+(cmpL==='as'&&s.model?' · '+mdLabel(s.model):''); }
+  if(asBad){ asframe.classList.add('none'); $('as-msg').textContent='This shot\'s '+lname(cmpL)+' would not load.'; return; }
+  asframe.classList.remove('none');
+  if(av.readyState<1) return;
+  var d=av.duration||0, t=Math.max(0,nowT()-s.f0/FPS); if(d) t=Math.min(t,Math.max(0,d-0.03));
+  var atEnd=d&&t>=d-0.05;
+  if(Math.abs(av.currentTime-t)>(v.paused?0.03:0.14)){ try{ av.currentTime=t; }catch(e){} }
+  if(av.playbackRate!==v.playbackRate) av.playbackRate=v.playbackRate;
+  if(!v.paused&&!atEnd){ if(av.paused){ var p=av.play(); if(p&&p.catch) p.catch(function(){}); } }
+  else if(!av.paused) av.pause();
+}
+av.addEventListener('error',function(){ if(asIdx){ asBad=true; syncAS(); } });
+av.addEventListener('loadedmetadata',syncAS);
+
+function tick(){
+  if(!v.paused&&!failed){
+    if(loop&&loopIdx>=0){ var s=S[loopIdx], end=s.f1/FPS, t=v.currentTime; if(t>=end-0.9/FPS||t<s.f0/FPS-0.05){ try{ v.currentTime=s.f0/FPS+0.002; }catch(e){} } }
+    paint(); if(cmp) syncAS();
+  }
+  requestAnimationFrame(tick);
+}
+function showErr(){ failed=true; stage.classList.remove('ready','playing'); var e=$('verr'); e.hidden=false;
+  e.innerHTML='The video would not load right now. The list and timings still work — try reloading the page. <bdi class="mono">'+esc(M.src||'')+'</bdi>'; $('bigplay').hidden=true; }
+function ppState(){ var on=!v.paused; $('pp-ico').innerHTML=ico(on?'pause':'play'); $('pp-lbl').textContent=on?'Pause':'Play'; }
+v.addEventListener('error',showErr);
+v.addEventListener('loadedmetadata',function(){ if(pendingT!=null){ var t=pendingT; pendingT=null; try{ v.currentTime=t; }catch(e){} } });
+v.addEventListener('loadeddata',function(){ stage.classList.add('ready'); });
+v.addEventListener('play',function(){ stage.classList.add('playing','ready'); ppState(); syncAS(); });
+v.addEventListener('pause',function(){ stage.classList.remove('playing'); ppState(); paint(); syncAS(); });
+v.addEventListener('seeked',function(){ paint(); syncAS(); }); v.addEventListener('timeupdate',function(){ if(v.paused) paint(); });
+/* ---------- load everything first: the edit and every layer clip go into memory, so nothing waits on the network ---------- */
+var BLOB={}, R=null;
+function clipSrc(u){ return BLOB[u]||u; }
+try{ R=JSON.parse(sessionStorage.getItem('hrid-dr:resume')||'null'); sessionStorage.removeItem('hrid-dr:resume'); }catch(e){ R=null; }
+(function bootLoad(){
+  var ov=$('boot'), started=false;
+  function start(){ if(started) return; started=true; ov.classList.add('out'); setTimeout(function(){ ov.hidden=true; },400);
+    if(M.src) v.src=clipSrc(M.src); else showErr();
+    asIdx=''; syncAS(); measure();
+    if(R){ if(R.cmp===false&&cmp) setCmp(false); if(R.layer&&LK[R.layer]&&R.layer!==cmpL) setLayer(R.layer); seek(R.t||0); if(R.open>=0) openRow(R.open);
+      setTimeout(function(){ window.scrollTo(0,R.y||0); },50); if(R.play){ var pr=v.play(); if(pr&&pr.catch) pr.catch(function(){}); } } }
+  $('boot-skip').addEventListener('click',start);
+  if(!M.src||!window.fetch||!window.Blob||!window.URL){ start(); return; }
+  var urls=[M.src]; S.forEach(function(s){ LY.forEach(function(l){ var c=clipOf(s,l.key); if(c&&urls.indexOf(c.src)<0) urls.push(c.src); }); });
+  var got={}, tot={}, done=0, MB=1048576;
+  function paintBoot(){ var g=0,T=0,unk=0; urls.forEach(function(u){ g+=got[u]||0; if(tot[u]) T+=tot[u]; else unk++; });
+    var p=T?Math.min(1,g/T):0; if(unk) p=Math.min(p,0.95);
+    $('boot-bar').style.setProperty('--p',p); $('boot-pct').textContent=Math.round(p*100)+'%';
+    $('boot-sz').textContent=(g/MB).toFixed(1)+' / '+(T&&!unk?(T/MB).toFixed(1):'…')+' MB · '+done+'/'+urls.length+' files'; }
+  function one(u){
+    return fetch(u).then(function(r){ if(!r.ok) throw new Error(r.status); tot[u]=+r.headers.get('content-length')||0; var type=r.headers.get('content-type')||'';
+      if(!r.body||!r.body.getReader) return r.blob();
+      var rd=r.body.getReader(), parts=[];
+      function pump(){ return rd.read().then(function(x){ if(x.done) return new Blob(parts,{type:type}); parts.push(x.value); got[u]=(got[u]||0)+x.value.length; paintBoot(); return pump(); }); }
+      return pump(); })
+    .then(function(b){ got[u]=tot[u]=b.size; BLOB[u]=URL.createObjectURL(b); })
+    .catch(function(){ tot[u]=tot[u]||got[u]||1; got[u]=tot[u]; })
+    .then(function(){ done++; paintBoot(); });
+  }
+  var q=urls.slice(), act=0;
+  (function next(){ if(!q.length&&!act){ if(!started) start(); return; } while(act<4&&q.length){ act++; one(q.shift()).then(function(){ act--; next(); }); } })();
+  paintBoot();
+})();
+
+/* ---------- live: when a new version of this page goes up, reload into the same spot ---------- */
+(function(){
+  var me=M.build, pend=false; if(!me||!window.fetch||location.protocol==='file:') return;
+  function go(){ try{ sessionStorage.setItem('hrid-dr:resume',JSON.stringify({t:nowT(),play:!v.paused,y:window.scrollY,open:openIdx,cmp:cmp,layer:cmpPref})); }catch(e){} location.reload(); }
+  $('upd-go').addEventListener('click',go);
+  function check(){ if(pend||document.hidden) return;
+    fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.text():''; }).then(function(t){
+      var a=t.indexOf('id="hrid-data"'); if(a<0) return; a=t.indexOf('>',a)+1; var b=t.indexOf('<'+'/script>',a); var nd; try{ nd=JSON.parse(t.slice(a,b)); }catch(e){ return; }
+      var nb=nd&&nd.meta&&nd.meta.build; if(!nb||nb===me) return;
+      pend=true; $('upd').hidden=false;
+      if(v.paused) setTimeout(go,1200); else { v.addEventListener('pause',function(){ setTimeout(go,400); },{once:true}); setTimeout(go,6000); }
+    }).catch(function(){}); }
+  setInterval(check,20000); document.addEventListener('visibilitychange',function(){ if(!document.hidden) check(); });
+})();
+
+$('b-play').addEventListener('click',toggle); $('bigplay').addEventListener('click',toggle);
+v.addEventListener('click',toggle);
+$('b-prev').addEventListener('click',function(){ step(-1); }); $('b-next').addEventListener('click',function(){ step(1); });
+$('b-loop').addEventListener('click',function(){ setLoop(!loop); }); $('b-mute').addEventListener('click',function(){ setMute(!v.muted); });
+$('b-rate').addEventListener('click',function(){ setRate(rateI+1); });
+$('b-follow').addEventListener('click',function(){ setFollow(!follow); });
+$('b-cmp').addEventListener('click',function(){ setCmp(!cmp); });
+$('pipup').addEventListener('click',function(e){ e.stopPropagation(); window.scrollTo({top:0,behavior:reduce?'auto':'smooth'}); });
+if(anyAS){ $('b-cmp').hidden=false; $('b-cmp').lastChild.textContent='Compare · '+lname(cmpL); }
+markLayers();
+
+/* the big picture left the screen -> keep it playing in the corner */
+if('IntersectionObserver' in window){
+  new IntersectionObserver(function(es){ var e=es[es.length-1]; pip=!(e.isIntersecting&&e.intersectionRatio>=0.3);
+    frame.classList.toggle('pip',pip); $('pipup').hidden=!pip; },{threshold:[0,0.3,0.6]}).observe(stage);
+}
+
+/* timeline: click or drag picks the part of the edit; on release the list goes to that shot and opens it */
+(function(){
+  var drag=false, hov=-1, hovK='', downK=null;
+  function at(e){ var r=strip.getBoundingClientRect(); return Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)); }
+  function laneK(e){ var t=e.target.closest&&e.target.closest('.trk'); return t?(t.dataset.k||''):null; }
+  function tipAt(e,k){ var x=at(e), i=shotAt(Math.min(FRAMES-1,Math.floor(x*FRAMES))), s=S[i];
+    if(k==null) k=hovK;
+    if(hov!==i||hovK!==k){ unhov(); hov=i; hovK=k; blks[i].classList.add('hov'); var c=k&&clipEls[k]&&clipEls[k][i]; if(c) c.classList.add('hov'); }
+    var c2=k?clipOf(s,k):null;
+    tip.hidden=false; tip.innerHTML='<bdi class="mono">'+esc(s.id)+'</bdi> · <bdi>'+esc(s.name||'')+'</bdi> · '+(k?(c2?'<b>'+esc(lname(k))+(c2.v!=null?' v'+esc(c2.v):'')+'</b> — click to show':'No '+esc(lname(k))+' here'):esc(stName(s.status)))+' · <bdi>'+secs(s.f1-s.f0)+'</bdi> s';
+    var tl=$('tl').getBoundingClientRect(), sr=strip.getBoundingClientRect(), w=sr.width, half=tip.offsetWidth/2, off=sr.left-tl.left;
+    tip.style.top=(tracks.offsetHeight+6)+'px';
+    tip.style.left=(off+Math.min(w-half,Math.max(half,x*w)))+'px'; }
+  function unhov(){ if(hov>=0){ blks[hov].classList.remove('hov'); if(hovK&&clipEls[hovK]&&clipEls[hovK][hov]) clipEls[hovK][hov].classList.remove('hov'); } hov=-1; hovK=''; }
+  function clr(){ tip.hidden=true; unhov(); }
+  tracks.addEventListener('pointerdown',function(e){ if(e.button!=null&&e.button>0) return; if(e.target.closest('.hd')) return; downK=laneK(e); drag=true; try{ tracks.setPointerCapture(e.pointerId); }catch(x){} seek(at(e)*DUR); tipAt(e,downK); e.preventDefault(); });
+  tracks.addEventListener('pointermove',function(e){ if(!drag&&e.target.closest('.hd')){ clr(); return; } tipAt(e,drag?downK:laneK(e)); if(drag) seek(at(e)*DUR); });
+  function up(e,cancelled){ if(drag){ drag=false; try{ tracks.releasePointerCapture(e.pointerId); }catch(x){}
+      if(!cancelled&&cur>=0){ if(downK&&clipOf(S[cur],downK)){ setLayer(downK); if(!cmp) setCmp(true); } if(follow) toRow(cur); else if(!rowEls[cur].hidden) openRow(cur); } downK=null; }
+    if(e.pointerType!=='mouse') clr(); }
+  tracks.addEventListener('pointerup',function(e){ up(e,false); }); tracks.addEventListener('pointercancel',function(e){ up(e,true); }); tracks.addEventListener('pointerleave',function(){ if(!drag) clr(); });
+  /* track heads: the name picks what shows beside the edit (V1 = the edit alone); the eye folds the track */
+  function headAct(hd){ var t=hd.parentNode, k=t.dataset.k||'';
+    if(!k){ setCmp(false); return; }
+    if(cmp&&cmpL===k){ setCmp(false); return; }
+    setLayer(k); if(trkEls[k].classList.contains('hid')) setHid(k,false); if(anyAS) setCmp(true); }
+  tracks.addEventListener('click',function(e){ var eye=e.target.closest('.eye'); if(eye){ e.stopPropagation(); var k=eye.closest('.trk').dataset.k; setHid(k,!hidL[k]); return; }
+    var hd=e.target.closest('.hd'); if(hd) headAct(hd); });
+  tracks.addEventListener('keydown',function(e){ if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('hd')){ e.preventDefault(); headAct(e.target); } });
+})();
+
+/* rows: a click opens the breakdown and plays the shot on a loop; a click on the open row closes it */
+function rowAct(h){
+  var row=h.parentNode, i=+row.dataset.i, y0=h.getBoundingClientRect().top;
+  if(openIdx===i){ openRow(-1); return; }
+  openRow(i); var dy=h.getBoundingClientRect().top-y0; if(Math.abs(dy)>1) window.scrollBy(0,dy);
+  if(!loop) setLoop(true); goShot(i,true);
+}
+rowsEl.addEventListener('click',function(e){ var h=e.target.closest('.rh'); if(h) rowAct(h); });
+rowsEl.addEventListener('keydown',function(e){ if(e.key==='Enter'&&e.target.classList&&e.target.classList.contains('rh')){ e.preventDefault(); rowAct(e.target); } });
+rowsEl.addEventListener('pointerenter',function(){ listHover=true; }); rowsEl.addEventListener('pointerleave',function(){ listHover=false; });
+document.addEventListener('click',function(e){ var b=e.target.closest('[data-go]'); if(!b) return; var i=IDX[b.dataset.go]; if(i==null) return; goShot(i,false); toRow(i); });
+
+/* keyboard */
+document.addEventListener('keydown',function(e){
+  if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey) return; var t=e.target, tag=(t&&t.tagName)||'';
+  if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT'||(t&&t.isContentEditable)) return;
+  var k=e.key;
+  if(k===' '||k==='Spacebar'){ if(tag==='BUTTON') return; e.preventDefault(); toggle(); }
+  else if(k==='ArrowRight'){ e.preventDefault(); step(1); }
+  else if(k==='ArrowLeft'){ e.preventDefault(); step(-1); }
+  else if(k==='l'||k==='L'||k==='م'){ setLoop(!loop); }
+  else if(k==='m'||k==='M'||k==='ة'){ setMute(!v.muted); }
+  else if((k==='c'||k==='C'||k==='ؤ')&&anyAS){ setCmp(!cmp); }
+});
+
+ppState(); setLoop(loop); setMute(false); setRate(0); setFollow(follow); paint(); if(anyAS) setCmp(true); fitLabels(); measure(); requestAnimationFrame(tick);
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ fitLabels(); measure(); });
+})();
+</script>
+</body>
+</html>

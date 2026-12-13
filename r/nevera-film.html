@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta charset="utf-8">
+<title>Nevera · Film Animatic</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Sans+Arabic:wght@300;400;600;700&display=swap">
+<style>
+/* Layout: a live stage rendered in the page (1600x900 board scaled to fit), transport + scrub timeline under it, the scene feed beside it */
+:root{
+  --bg:#081012; --panel:#0e1a1d; --line:rgba(217,169,91,.24); --line-soft:rgba(217,169,91,.10);
+  --ink:#efe7da; --soft:#d6ccbb; --mute:#9d917c; --amber:#d9a95b; --amber-hi:#f0c987; --teal:#1e7884;
+  --f-ar:'IBM Plex Sans Arabic',system-ui,sans-serif; --f-vo:'Amiri','Times New Roman',serif; --f-en:'Cormorant Garamond',Georgia,serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-ar);
+  background-image:radial-gradient(1100px 600px at 100% -10%,rgba(217,169,91,.13),transparent 60%),radial-gradient(900px 640px at 0% 100%,rgba(30,120,132,.22),transparent 60%);background-attachment:fixed}
+.wrap{max-width:1500px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 56px;display:grid;gap:18px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 20px;border-bottom:1px solid var(--line);padding-bottom:14px}
+.kick{font-family:var(--f-en);font-style:italic;font-size:19px;color:var(--amber-hi);margin:0 0 2px}
+h1{margin:0;font-size:clamp(24px,3.4vw,36px);font-weight:700;text-wrap:balance}
+.chips{display:flex;flex-wrap:wrap;gap:8px;font-size:13px;color:var(--mute)}
+.chips span{border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+.chips .live{color:var(--amber-hi);border-color:rgba(240,201,135,.6);display:inline-flex;align-items:center;gap:7px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--mute)}
+.playing .dot{background:#ff6a4d;animation:pulse 1.4s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(255,106,77,0)}0%{box-shadow:0 0 0 0 rgba(255,106,77,.6)}}
+
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+@media (min-width:1180px){.grid{grid-template-columns:minmax(0,1fr) 400px}}
+.main{display:grid;gap:12px;min-width:0;align-content:start}
+
+/* ---------- stage ---------- */
+.stage{position:relative;aspect-ratio:16/9;max-width:100%;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#071012;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.canvas{position:absolute;top:0;left:0;width:1600px;height:900px;transform-origin:0 0;direction:rtl}
+.bgl{position:absolute;inset:0;background:radial-gradient(1000px 600px at 90% -10%,rgba(217,169,91,.22),transparent 60%),radial-gradient(900px 640px at -5% 115%,rgba(30,120,132,.42),transparent 62%),linear-gradient(180deg,#0c171a,#071012)}
+.glow{position:absolute;inset:0;background:radial-gradient(800px 500px at 22% 40%,rgba(240,201,135,.16),transparent 70%);opacity:0}
+.vign{position:absolute;inset:0;box-shadow:inset 0 0 220px rgba(0,0,0,.75)}
+.top{position:absolute;top:42px;right:72px;left:72px;display:flex;justify-content:space-between;align-items:center}
+.mv{display:flex;align-items:baseline;gap:16px}
+.mv .ar{font-size:24px;font-weight:600;color:var(--amber-hi)}
+.mv .en{font-family:var(--f-en);font-size:18px;letter-spacing:.24em;color:var(--mute);text-transform:uppercase}
+.tc{direction:ltr;font-family:var(--f-en);font-size:30px;font-weight:600;letter-spacing:.04em;font-variant-numeric:lining-nums tabular-nums}
+.tc b{color:var(--amber-hi);font-weight:600}
+.tc small{font-size:18px;color:var(--mute);margin-left:12px}
+.rule{position:absolute;top:92px;right:72px;left:72px;height:1px;background:linear-gradient(90deg,transparent,rgba(217,169,91,.6),transparent)}
+.body{position:absolute;top:116px;right:72px;width:860px;display:grid;gap:16px}
+.head{display:grid;grid-template-columns:auto 1fr;align-items:end;column-gap:20px}
+.no{font-family:var(--f-en);font-weight:600;font-size:92px;line-height:.82;color:transparent;-webkit-text-stroke:1.3px var(--amber);direction:ltr;font-variant-numeric:lining-nums}
+.title{font-size:42px;font-weight:700;line-height:1.15}
+.scene{font-size:21px;font-weight:300;line-height:1.5;color:var(--soft);grid-column:1/-1;margin-top:6px}
+/* the shot being played right now */
+.shot{position:relative;border:1px solid rgba(217,169,91,.42);border-radius:16px;padding:16px 20px 18px;background:rgba(217,169,91,.06);overflow:hidden}
+.shot .meta{display:flex;justify-content:space-between;align-items:center;font-size:16px;color:var(--amber);font-weight:600}
+.shot .meta .ty{border:1px solid rgba(217,169,91,.5);border-radius:999px;padding:2px 12px;color:var(--amber-hi);font-weight:500}
+.shot .txt{font-size:31px;font-weight:600;line-height:1.4;margin-top:8px;min-height:88px}
+.ticks{display:flex;gap:5px;margin-top:12px;direction:rtl}
+.ticks i{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.13)}
+.ticks i.done{background:rgba(217,169,91,.5)} .ticks i.on{background:var(--amber-hi);box-shadow:0 0 10px rgba(240,201,135,.7)}
+.shot.cut .txt{animation:cutin .32s cubic-bezier(.2,.8,.2,1)}
+.shot.cut::after{content:"";position:absolute;inset:0;background:#fff3d6;animation:blink .22s ease-out forwards;pointer-events:none}
+@keyframes cutin{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
+@keyframes blink{from{opacity:.35}to{opacity:0}}
+.fields{display:grid;gap:6px;margin:0}
+.f{display:grid;grid-template-columns:96px 1fr;column-gap:14px;align-items:baseline}
+.f dt{font-size:15px;font-weight:600;color:var(--amber)}
+.f dd{margin:0;font-size:18px;line-height:1.45;color:var(--soft)}
+.f dd .k{color:var(--mute);font-size:15px;margin-inline-end:5px}
+.f dd .arrow{color:var(--amber);margin:0 8px}
+.panel{position:absolute;left:72px;top:150px;width:540px;height:400px;border:1px solid rgba(217,169,91,.35);border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01));overflow:hidden}
+.panel .lbl{position:absolute;top:22px;left:26px;right:26px;display:flex;justify-content:space-between;direction:ltr;font-family:var(--f-en);font-size:14px;letter-spacing:.3em;color:var(--mute)}
+.panel .lbl i{font-style:normal;color:var(--amber)}
+.panel .inst{position:absolute;left:26px;right:26px;top:54px;text-align:right}
+.panel .inst .ar{display:block;font-size:38px;font-weight:700;line-height:1.15}
+.panel .inst .en{display:block;font-family:var(--f-en);font-weight:600;font-size:18px;letter-spacing:.2em;color:var(--mute);direction:ltr;text-align:right;margin-top:6px}
+.panel .inst .bpm{display:inline-block;margin-top:10px;border:1px solid var(--line);border-radius:999px;padding:2px 12px;font-size:15px;color:var(--soft)}
+.panel canvas{position:absolute;left:26px;right:26px;top:190px;width:488px;height:150px}
+.panel .foot{position:absolute;bottom:18px;left:26px;right:26px;font-size:17px;color:var(--mute);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vo{position:absolute;right:72px;left:72px;bottom:64px;border-top:1px solid rgba(217,169,91,.35);padding-top:18px;min-height:150px;text-align:center}
+.vo .tag{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:#0a1416;padding:0 14px;font-family:var(--f-en);font-size:14px;letter-spacing:.3em;color:var(--amber)}
+.vo-en{font-family:var(--f-en);font-weight:600;font-size:44px;line-height:1.2;color:var(--ink);direction:ltr;text-wrap:balance}
+.vo-ar{font-family:var(--f-vo);font-size:25px;line-height:1.5;color:var(--soft);margin-top:6px}
+.w{opacity:.2;transition:opacity .3s ease}
+.w.on{opacity:1}
+.vo-none{font-size:22px;color:var(--mute);padding-top:28px}
+.stl{position:absolute;left:72px;right:72px;bottom:30px;height:5px;direction:ltr}
+.stl i{position:absolute;top:0;height:5px;border-radius:3px;background:rgba(255,255,255,.12)}
+.stl i.past{background:rgba(217,169,91,.45)} .stl i.cur{background:var(--amber-hi);box-shadow:0 0 12px rgba(240,201,135,.7)}
+.stl b{position:absolute;top:-7px;width:3px;height:19px;background:#ffe2a8;border-radius:2px}
+.in .no,.in .title,.in .scene,.in .fields,.in .panel .inst{animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
+.in .title{animation-delay:.04s}.in .scene{animation-delay:.08s}.in .fields{animation-delay:.12s}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+.cover{position:absolute;inset:0;display:grid;place-items:center;background:rgba(5,10,11,.45);border:0;color:var(--ink);cursor:pointer;font:inherit}
+.cover[hidden]{display:none!important}
+.cover span{display:grid;justify-items:center;gap:10px}
+.cover .ring{width:92px;height:92px;border-radius:50%;border:1.5px solid var(--amber-hi);display:grid;place-items:center;background:rgba(217,169,91,.12)}
+.cover .ring::after{content:"";border-style:solid;border-width:16px 0 16px 26px;border-color:transparent transparent transparent var(--amber-hi);margin-left:6px}
+.cover em{font-style:normal;font-size:15px;color:var(--soft)}
+.cover:focus-visible .ring{outline:2px solid var(--amber-hi);outline-offset:4px}
+
+/* ---------- transport ---------- */
+.transport{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.btn{appearance:none;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.btn:hover{border-color:var(--amber)} .btn:focus-visible{outline:2px solid var(--amber-hi);outline-offset:2px}
+.btn.primary{background:var(--amber);color:#1a1307;border-color:var(--amber);font-weight:700;min-width:96px;justify-content:center}
+.btn[aria-pressed="false"]{color:var(--mute);text-decoration:line-through}
+.time{font-family:var(--f-en);font-size:20px;font-weight:600;direction:ltr;font-variant-numeric:lining-nums tabular-nums;color:var(--soft)}
+.spacer{flex:1}
+.status{font-size:13px;color:var(--mute)}
+.scrub{position:relative;height:46px;direction:ltr;cursor:pointer;touch-action:none;user-select:none}
+.scrub .lab{position:absolute;top:0;font-size:12px;color:var(--mute);text-align:center;white-space:nowrap;overflow:hidden;direction:rtl}
+.scrub .lab.on{color:var(--amber-hi)}
+.scrub .seg{position:absolute;top:24px;height:8px;border-radius:4px;background:rgba(255,255,255,.12)}
+.scrub .seg.past{background:rgba(217,169,91,.45)} .scrub .seg.cur{background:var(--amber-hi)}
+.scrub .seg:hover{background:rgba(240,201,135,.75)}
+.scrub .tk{position:absolute;top:34px;width:1px;height:6px;background:rgba(240,201,135,.45)}
+.scrub .ph{position:absolute;top:18px;width:3px;height:22px;margin-left:-1px;background:#ffe2a8;border-radius:2px;box-shadow:0 0 10px rgba(255,226,168,.8)}
+.scrub:focus-visible{outline:2px solid var(--amber-hi);outline-offset:4px;border-radius:6px}
+
+/* ---------- live feed ---------- */
+.feed{border:1px solid var(--line);border-radius:14px;background:rgba(14,26,29,.75);display:grid;grid-template-rows:auto 1fr;min-width:0}
+@media (min-width:1180px){.feed{max-height:calc(100vh - 140px);position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px)}}
+.feed h2{margin:0;padding:14px 16px;font-size:16px;font-weight:600;color:var(--amber-hi);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.feed h2 small{font-size:12px;font-weight:400;color:var(--mute)}
+.list{overflow:auto;padding:6px;display:grid;gap:4px;align-content:start;max-height:640px}
+@media (min-width:1180px){.list{max-height:none}}
+.mvh{padding:12px 10px 4px;font-size:13px;font-weight:600;color:var(--soft);display:flex;justify-content:space-between}
+.mvh em{font-family:var(--f-en);color:var(--mute);font-style:normal;letter-spacing:.14em;text-transform:uppercase;font-size:12px}
+.item{appearance:none;width:100%;text-align:right;border:1px solid transparent;background:transparent;color:var(--ink);font:inherit;border-radius:10px;padding:10px;cursor:pointer;display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px}
+.item:hover{background:rgba(255,255,255,.03);border-color:var(--line-soft)}
+.item:focus-visible{outline:2px solid var(--amber-hi)}
+.item .n{font-family:var(--f-en);font-size:24px;font-weight:600;color:var(--amber);line-height:1;font-variant-numeric:lining-nums}
+.item .n small{display:block;font-size:12px;color:var(--mute);margin-top:4px;direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
+.item strong{display:block;font-size:15px}
+.item .i{display:block;font-size:13px;color:var(--soft)}
+.item .d{display:none;margin-top:8px;font-size:13px;color:var(--soft);line-height:1.6}
+.item .d ol{margin:6px 0 0;padding:0 18px 0 0}
+.item .d li{color:var(--mute)} .item .d li.on{color:var(--amber-hi);font-weight:600}
+.item .d .en{font-family:var(--f-en);font-weight:600;font-size:16px;direction:ltr;text-align:left;color:var(--ink);margin:8px 0 0}
+.item.on{background:rgba(217,169,91,.10);border-color:rgba(240,201,135,.55)}
+.item.on .d{display:block}
+.item.on strong::after{content:"● LIVE";font-family:var(--f-en);font-size:11px;letter-spacing:.2em;color:#ff8a70;margin-inline-start:8px}
+.note{margin:0;color:var(--mute);font-size:14px;line-height:1.7;max-width:80ch}
+/* ---------- storyboard frames (sketch per shot, cut on the beat) ---------- */
+.sk{position:absolute;inset:0;opacity:0;transition:opacity .45s ease;background:#0b0b0b}
+.sk img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .14s linear;filter:contrast(1.04)}
+.sk img.on{opacity:1;animation:kb 7s linear forwards}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.07)}}
+.skshade{position:absolute;inset:0;opacity:0;transition:opacity .45s;background:linear-gradient(180deg,rgba(5,10,11,.88) 0,rgba(5,10,11,.35) 17%,transparent 30%,transparent 58%,rgba(5,10,11,.9) 82%,rgba(5,10,11,.96) 100%)}
+.sbon .sk,.sbon .skshade{opacity:1}
+.sbon .bgl,.sbon .glow{opacity:0!important}
+.sbon .panel,.sbon .fields,.sbon .head .scene{display:none}
+.sbon .body{width:600px;gap:10px}
+.sbon .no{font-size:62px}
+.sbon .title{font-size:30px;text-shadow:0 2px 14px rgba(0,0,0,.8)}
+.sbon .shot{background:rgba(6,11,12,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:12px 16px 14px}
+.sbon .shot .txt{font-size:22px;min-height:0;line-height:1.45}
+.sbon .vo{border-top-color:rgba(240,201,135,.25)}
+.sbon .vo .tag{background:transparent}
+.sbon .vo-en{text-shadow:0 2px 16px rgba(0,0,0,.9)}
+/* ---------- key figures from the project profile, shown as the narrator says them ---------- */
+.sup{position:absolute;left:72px;top:122px;width:640px;display:grid;gap:12px;direction:ltr;pointer-events:none;z-index:2}
+.sup .it{opacity:0;border-left:3px solid var(--amber-hi);padding:8px 26px 9px 18px;background:linear-gradient(90deg,rgba(6,11,12,.86),rgba(6,11,12,.55) 70%,rgba(6,11,12,0));justify-self:start;max-width:640px}
+.sup .big{font-family:var(--f-en);font-weight:600;font-size:52px;line-height:1;color:var(--amber-hi);font-variant-numeric:lining-nums;letter-spacing:.01em;text-shadow:0 2px 18px rgba(0,0,0,.85);unicode-bidi:plaintext;text-align:left}
+.sup .lab{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-top:6px}
+.sup .lab .ar{font-family:var(--f-ar);font-size:20px;font-weight:600;color:var(--ink);direction:rtl}
+.sup .lab .en{font-family:var(--f-en);font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
+.sup .it.sm .big{font-family:var(--f-ar);font-size:28px;font-weight:700;line-height:1.3;letter-spacing:0}
+@media (prefers-reduced-motion:reduce){.sk img.on{animation:none}}
+@media (prefers-reduced-motion:reduce){.in *,.shot.cut .txt,.shot.cut::after{animation:none!important}.w{transition:none}.playing .dot{animation:none}}
+</style>
+<!-- AromaMascot: off for this page -->
+</head>
+<body>
+
+<div class="wrap" dir="rtl">
+  <header>
+    <div>
+      <p class="kick" dir="ltr">The orchestra city · live animatic</p>
+      <h1>أنيماتيك فيلم المدينة</h1>
+    </div>
+    <div class="chips"><span class="live"><i class="dot"></i>لايف</span><span id="durChip"></span><span id="sceneCount"></span><span id="shotCount"></span></div>
+  </header>
+
+  <div class="grid">
+    <div class="main">
+      <div class="stage" id="stage">
+        <div class="canvas" id="cv">
+          <div class="bgl"></div><div class="sk" id="sk"><img id="skA" alt=""><img id="skB" alt=""></div><div class="skshade"></div><div class="glow" id="glow"></div><div class="vign"></div><div class="sup" id="sup" aria-live="polite"></div>
+          <div class="top"><div class="mv"><span class="ar" id="mvAr"></span><span class="en" id="mvEn"></span></div><div class="tc" id="tc"></div></div>
+          <div class="rule"></div>
+          <div class="body">
+            <div class="head"><div class="no" id="no"></div><div class="title" id="title"></div><div class="scene" id="scene"></div></div>
+            <div class="shot" id="shot">
+              <div class="meta"><span id="shotN"></span><span class="ty" id="shotTy"></span></div>
+              <div class="txt" id="shotTxt"></div>
+              <div class="ticks" id="ticks"></div>
+            </div>
+            <dl class="fields">
+              <div class="f"><dt>العازف</dt><dd id="mus"></dd></div>
+              <div class="f"><dt>التجربة</dt><dd id="person"></dd></div>
+              <div class="f"><dt>النقلة</dt><dd id="tr"></dd></div>
+            </dl>
+          </div>
+          <div class="panel" id="panel">
+            <div class="lbl"><span>THE ORCHESTRA</span><i>● LIVE SCORE</i></div>
+            <div class="inst" id="inst"></div>
+            <canvas id="wave" width="976" height="300"></canvas>
+            <div class="foot" id="foot"></div>
+          </div>
+          <div class="vo"><span class="tag">VO</span><div id="vo"></div></div>
+          <div class="stl" id="stl"></div>
+        </div>
+        <button class="cover" id="cover" type="button" aria-label="شغّل الأنيماتيك"><span><i class="ring"></i><em id="coverTxt">بيحمّل الصوت…</em></span></button>
+      </div>
+
+      <div class="transport">
+        <button class="btn primary" id="play" type="button">▶ شغّل</button>
+        <button class="btn" id="prev" type="button" aria-label="المشهد اللي فات">→ اللي فات</button>
+        <button class="btn" id="next" type="button" aria-label="المشهد اللي جاي">اللي جاي ←</button>
+        <span class="time" id="time">0:00.0 / 5:00</span>
+        <span class="spacer"></span>
+        <button class="btn" id="tSb" type="button" aria-pressed="true">الستوري بورد</button>
+        <button class="btn" id="tVo" type="button" aria-pressed="true">الراوي</button>
+        <button class="btn" id="tSub" type="button" aria-pressed="true">الترجمة</button>
+        <span class="status" id="status"></span>
+      </div>
+      <div class="scrub" id="scrub" tabindex="0" role="slider" aria-label="مكان التشغيل" aria-valuemin="0" aria-valuemax="300" aria-valuenow="0"></div>
+      <p class="note">كل مشهد متقسّم لقطات، وكل قطع واقع على ضربة في المزيكا. الراوي متسجّل في تسجيلة واحدة، وكل جملة بتبدأ على نبضة موسيقية، والمزيكا بتوسّع له مكان في الصوت وقت الكلام بدل ما توطى فجأة. اضغط على أي مشهد أو على الشريط عشان تروح له، والمسافة بتشغّل وتوقّف.</p>
+    </div>
+
+    <aside class="feed" aria-label="قائمة المشاهد">
+      <h2>المشاهد واللقطات <small>الحالي بيتعلّم لايف</small></h2>
+      <div class="list" id="list"></div>
+    </aside>
+  </div>
+</div>
+
+<script>
+(function(){
+var S=[{"n": 1, "s": 0.0, "e": 6.0, "mv": "التمهيد", "mv_en": "OVERTURE", "title": "النقش يتحرّك", "scene": "ضوء الفجر يكشف نقشًا فرعونيًا على جدار مقبرة في سقارة.", "mus": "عازفة هارب منقوشة على الجدار", "person": "الكادرات المنقوشة تتحرّك واحدًا تلو الآخر، كأنها أول فيلم في التاريخ.", "from": "الظلام", "to": "النقش", "tempo": "إيقاع حر", "shot": "لقطة قريبة جدًا", "inst_ar": "الهارب", "inst_en": "HARP", "vo": "v01", "vo_en": "Before the world knew what a story was… Egypt was already telling it.", "vo_ar": "قبل أن يعرفَ العالمُ معنى الحكاية… كانت مصرُ ترويها.", "shots": [{"t": 0.0, "type": "ماكرو", "text": "ضوء الفجر يزحف على جدار المقبرة.", "sb": "shot_01-1.jpg"}, {"t": 4.063, "type": "قريبة", "text": "النقوش تتحرّك كادرًا بعد كادر، وعازفة الهارب المنقوشة تبدأ العزف.", "sb": "shot_01-2.jpg"}], "vo_t": 0.2, "vo_at": 0.2, "vo_dur": 6.766, "vx": [], "sup": []}, {"n": 2, "s": 6.0, "e": 12.0, "mv": "التمهيد", "mv_en": "OVERTURE", "title": "الشروق على الأوركسترا", "scene": "الشمس تشرق فتضيء الآلات والعازفين الموزعين في الصحراء، والمايسترو في المنتصف.", "mus": "المايسترو في قلب الصحراء يرفع العصا", "person": "الكمان على كثيب، والطبول على صخرة، والتشيلو على الرمال… والكل ينتظر عصا المايسترو.", "from": "يد العازفة المنقوشة", "to": "المايسترو وسط العازفين في الصحراء", "tempo": "صمت", "shot": "قطعات سريعة ثم لقطة علوية", "inst_ar": "المايسترو", "inst_en": "CONDUCTOR", "vo": "", "vo_en": "", "vo_ar": "", "shots": [{"t": 6.0, "type": "قريبة جدًا", "text": "يد العازفة المنقوشة على الوتر.", "sb": "shot_02-1.jpg"}, {"t": 7.2, "type": "قريبة جدًا", "text": "أول شعاع شمس يلمس يد عازفة هارب حقيقية في الصحراء.", "sb": "shot_02-2.jpg"}, {"t": 8.069, "type": "ماكرو", "text": "الضوء يمرّ على الآلات واحدة بعد الأخرى: النحاس، ثم الأوتار، ثم جلد الطبول.", "sb": "shot_02-3.jpg"}, {"t": 9.6, "type": "علوية", "text": "العازفون موزعون على الكثبان، والمايسترو في المنتصف.", "sb": "shot_02-4.jpg"}, {"t": 10.461, "type": "قريبة", "text": "المايسترو يرفع عصاه… ثم السكون.", "sb": "shot_02-5.jpg"}], "vx": [], "sup": []}, {"n": 3, "s": 12.0, "e": 20.0, "mv": "التمهيد", "mv_en": "OVERTURE", "title": "المدينة تخرج من الرمال", "scene": "الكاميرا تتراجع فتظهر الأهرامات في الخلفية، ومع كل ضربة تخرج المباني من الرمال حول كل عازف.", "mus": "الأوركسترا كاملة", "person": "حول كل عازف يولد مكانه: المحطة حول الكونترباص، والفندق حول التشيلو، والساحة الكبرى حول النحاس، والاستوديوهات حول الكمان… وهي نفس الأماكن التي سنزورها بعد ذلك.", "from": "المايسترو وسط الصحراء", "to": "المدينة كاملة والأهرامات في الخلفية", "tempo": "ضربة واحدة", "shot": "لقطة تتراجع، ثم درون، ثم واسعة ثابتة", "inst_ar": "الأوركسترا كاملة", "inst_en": "FULL ORCHESTRA", "vo": "p03", "vo_en": "And today… at the foot of eternity… a city rises.", "vo_ar": "واليوم… عند أقدامِ الخلود، تنهضُ مدينة.", "shots": [{"t": 12.0, "type": "واسعة", "text": "العصا تهبط مع الضربة الأولى، والكاميرا تتراجع لتكشف الأهرامات خلف الأوركسترا.", "sb": "shot_03-1.jpg"}, {"t": 14.06, "type": "درون سريع", "text": "الرمال ترتجّ حول عازف الكونترباص، ورصيف المحطة يخرج منها.", "sb": "shot_03-2.jpg"}, {"t": 15.07, "type": "متوسطة", "text": "حول عازف التشيلو ينهض الفندق من الرمال.", "sb": "shot_03-3.jpg"}, {"t": 16.834, "type": "علوية", "text": "مع كل ضربة: الساحة الكبرى حول النحاس، والمظلات العملاقة حول الفلوت، والاستوديوهات حول الكمان.", "sb": "shot_03-4.jpg"}, {"t": 18.054, "type": "واسعة ثابتة", "text": "المدينة كاملة قامت حول العازفين، والأهرامات في الخلفية.", "sb": "shot_03-5.jpg"}], "vo_t": 13.96, "vo_at": 1.96, "vo_dur": 6.322, "vx": [], "sup": []}, {"n": 4, "s": 20.0, "e": 56.245, "mv": "المدينة والحياة فيها", "mv_en": "CITY LIFE", "title": "المخطط والوصول", "scene": "المدينة على الخريطة: مساحتها، والمسافات إلى الأهرامات وسقارة والمتحف المصري الكبير ومطار سفنكس، والمحطة المركزية للقطار السريع في قلبها.", "mus": "عازف كونترباص على رصيف محطة القطار السريع", "person": "مسافرة تنزل من القطار وتمشي إلى قلب المدينة، والموسيقى تحملها.", "from": "المدينة كاملة", "to": "قضبان القطار", "tempo": "100 BPM", "shot": "من المدار إلى الأرض", "inst_ar": "الكونترباص", "inst_en": "DOUBLE BASS", "vo": "v12", "vo_en": "Within reach of two seas and the ancient South… and minutes from the world.", "vo_ar": "في متناولِ بحرين، وجنوبٍ عريق… وعلى بُعدِ دقائق من العالم.", "shots": [{"t": 20.0, "type": "من المدار", "text": "المخطط كاملًا من الأعلى، بحدوده الحقيقية.", "sb": "shot_04-1.jpg"}, {"t": 23.324, "type": "خريطة حيّة", "text": "أقواس من الضوء: مطار سفنكس، والمتحف الكبير، والأهرامات، وسقارة ودهشور وأبوصير.", "sb": "shot_04-2.jpg"}, {"t": 27.074, "type": "خريطة حيّة", "text": "خطوط القطار تمتد إلى الساحل، وإلى الأقصر وأسوان.", "sb": "shot_04-3.jpg"}, {"t": 31.324, "type": "خريطة حيّة", "text": "قوس من الضوء إلى أهرامات الجيزة (١٠ كم)، وآخر إلى سقارة (٣ كم).", "sb": "new_04-a.jpg"}, {"t": 37.082, "type": "خريطة حيّة", "text": "قوس ثالث إلى المتحف المصري الكبير (١١ كم).", "sb": "new_04-b.jpg"}, {"t": 40.066, "type": "خريطة حيّة", "text": "قوس إلى مطار سفنكس (٤٠ كم)، وخط ضوء إلى وسط القاهرة (٣٠ دقيقة).", "sb": "new_04-c.jpg"}, {"t": 44.071, "type": "متوسطة", "text": "عازف الكونترباص على رصيف المحطة المركزية للقطار السريع، والقطار يدخل.", "sb": "shot_04-4.jpg"}, {"t": 49.075, "type": "علوية", "text": "المحطة في قلب المدينة، والطرق الإقليمية تضيء حولها: الدائري، وطريق الفيوم، والدائري الأوسطي.", "sb": "new_04-d.jpg"}, {"t": 51.072, "type": "قريبة", "text": "مسافرة تنزل من القطار، والموسيقى تحملها.", "sb": "shot_04-5.jpg"}, {"t": 54.079, "type": "متابعة", "text": "تمشي من المحطة عبر محور المدخل إلى قلب المدينة.", "sb": "shot_04-6.jpg"}], "vo_t": 23.973, "vo_at": 3.973, "vo_dur": 7.131, "vx": [{"vo": "i04a", "t": 31.649, "dur": 12.069, "en": "Ten kilometres from the Pyramids… three from Saqqara… eleven from the Grand Egyptian Museum… and forty from Sphinx Airport.", "ar": "عشرةُ كيلومتراتٍ من الأهرامات… وثلاثةٌ من سقارة… وأحدَ عشرَ من المتحف المصري الكبير… وأربعون من مطار سفنكس."}, {"vo": "i04b", "t": 44.141, "dur": 9.848, "en": "And at its heart, the central high-speed rail station… on the Ring Road, the Fayoum Road, and the Middle Ring Road.", "ar": "وفي قلبها المحطةُ المركزية للقطار السريع… على الطريق الدائري، وطريق الفيوم، والدائري الأوسطي."}], "sup": [{"t": 20.4, "e": 26.9, "big": "8,814", "ar": "فدان · مساحة المشروع", "en": "feddans · project site", "cls": ""}, {"t": 21.1, "e": 26.9, "big": "32.2M m²", "ar": "إجمالي المساحة", "en": "total area", "cls": ""}, {"t": 22.0, "e": 26.9, "big": "BCG · WATG · دار الهندسة", "ar": "تحالف استراتيجي لتطوير المشروع", "en": "strategic alliance", "cls": "sm"}, {"t": 31.65, "e": 43.84, "big": "10 km", "ar": "من أهرامات الجيزة", "en": "from the Pyramids of Giza", "cls": ""}, {"t": 34.75, "e": 43.84, "big": "3 km", "ar": "من سقارة", "en": "from Saqqara", "cls": ""}, {"t": 36.85, "e": 43.84, "big": "11 km", "ar": "من المتحف المصري الكبير", "en": "from the Grand Egyptian Museum", "cls": ""}, {"t": 40.71, "e": 43.84, "big": "40 km", "ar": "من مطار سفنكس", "en": "from Sphinx Airport", "cls": ""}, {"t": 42.87, "e": 43.84, "big": "30 min", "ar": "من وسط القاهرة", "en": "from Downtown Cairo", "cls": ""}, {"t": 45.84, "e": 55.84, "big": "المحطة المركزية", "ar": "للقطار السريع داخل المشروع", "en": "central high-speed rail station", "cls": "sm"}, {"t": 49.56, "e": 55.84, "big": "الدائري · الفيوم · الدائري الأوسطي", "ar": "على الطرق الإقليمية", "en": "Ring Road · Fayoum Road · Middle Ring Road", "cls": "sm"}]}, {"n": 5, "s": 56.245, "e": 77.236, "mv": "المدينة والحياة فيها", "mv_en": "CITY LIFE", "title": "الضيافة الفاخرة", "scene": "فندق فاخر بروح مصرية على حافة الصحراء، والأهرامات في كل نافذة.", "mus": "عازف تشيلو في بهو الفندق", "person": "ضيفة تصل متعبة من الرحلة… يُفتح الستار في جناحها فترى الأهرامات، فتقرّر أن تمدّد إقامتها.", "from": "خطوات المسافرة", "to": "ستار يُفتح على الأهرامات", "tempo": "60 BPM", "shot": "حركة ناعمة مستمرة", "inst_ar": "التشيلو", "inst_en": "SOLO CELLO", "vo": "v15", "vo_en": "One night was never enough… to witness eternity.", "vo_ar": "ليلةٌ واحدة… لم تكن يومًا تكفي لرؤيةِ الخلود.", "shots": [{"t": 56.245, "type": "واسعة", "text": "مدخل الفندق بروح مصرية، والأهرامات خلفه.", "sb": "shot_05-1.jpg"}, {"t": 59.323, "type": "متوسطة", "text": "استقبال دافئ بالقهوة والتمر، وعازف التشيلو في البهو.", "sb": "shot_05-2.jpg"}, {"t": 63.073, "type": "قريبة", "text": "الخادم الشخصي يفتح الستار… والأهرامات في النافذة.", "sb": "shot_05-3.jpg"}, {"t": 65.422, "type": "واسعة جوية", "text": "فنادق ومنتجعات ببحيرات وفلل على حافة الصحراء، والأهرامات في الأفق.", "sb": "new_05-a.jpg"}, {"t": 68.104, "type": "متابعة", "text": "شارع فندقي بواجهات علامات ضيافة عالمية راقية.", "sb": "new_05-b.jpg"}, {"t": 71.03, "type": "متوسطة", "text": "فطور على التراس فوق مسبح يطلّ على الصحراء.", "sb": "shot_05-4.jpg"}, {"t": 73.798, "type": "قريبة", "text": "الضيفة تمدّد إقامتها بلمسة على الشاشة.", "sb": "shot_05-5.jpg"}], "vo_t": 59.229, "vo_at": 2.984, "vo_dur": 4.833, "vx": [{"vo": "i05", "t": 64.517, "dur": 10.789, "en": "Eighteen hotels and resorts… some fifty-seven hundred rooms, from three stars to seven… under the world's finest names.", "ar": "ثمانيةَ عشرَ فندقًا ومنتجعًا… نحو خمسةِ آلافٍ وسبعمئةِ غرفة، من ثلاثِ نجومٍ إلى سبع… تحت أرقى الأسماء العالمية."}], "sup": [{"t": 64.52, "e": 76.84, "big": "18", "ar": "فندقًا ومنتجعًا", "en": "hotels & resorts", "cls": ""}, {"t": 67.64, "e": 76.84, "big": "5,700", "ar": "غرفة وشقة فندقية تقريبًا", "en": "rooms & serviced apartments", "cls": ""}, {"t": 70.04, "e": 76.84, "big": "3 – 7 ★", "ar": "فئات من ٣ إلى ٧ نجوم", "en": "three- to seven-star", "cls": ""}, {"t": 72.66, "e": 76.84, "big": "علامات عالمية راقية", "ar": "أسماء الضيافة الكبرى", "en": "global luxury brands", "cls": "sm"}]}, {"n": 6, "s": 77.236, "e": 89.736, "mv": "المدينة والحياة فيها", "mv_en": "CITY LIFE", "title": "الساحات والملاعب", "scene": "شوارع مظلّلة تتمشّى فيها، وساحات عامة وحدائق، وملاعب مفتوحة لكل العائلة.", "mus": "عازفة فلوت في الساحة، ثم الإيقاع على أطراف الملاعب", "person": "جدّ يمشي مع حفيده في شارع مظلّل… ثم يهتف معه حين يسجّل هدفه الأول.", "from": "ستار الجناح", "to": "صافرة الملعب", "tempo": "80 ← 120 BPM", "shot": "كاميرا محمولة ترافق الناس", "inst_ar": "الفلوت والإيقاع", "inst_en": "FLUTE & PERCUSSION", "vo": "n05", "vo_en": "A city to walk in… and to belong to.", "vo_ar": "مدينةٌ تمشي فيها… وتنتمي إليها.", "shots": [{"t": 77.236, "type": "واسعة", "text": "شارع مظلّل بالأشجار، ومقاهٍ وناس يتمشّون.", "sb": "shot_06-1.jpg"}, {"t": 78.814, "type": "متوسطة", "text": "ساحة عامة ونافورة، وعازفة الفلوت بين الناس.", "sb": "shot_06-2.jpg"}, {"t": 82.564, "type": "قريبة", "text": "جدّ يمسك يد حفيده في الحديقة.", "sb": "shot_06-3.jpg"}, {"t": 85.559, "type": "حركة سريعة", "text": "الملاعب على الإيقاع: كرة قدم وبادل، ودراجات حول البحيرة.", "sb": "shot_06-4.jpg"}, {"t": 87.324, "type": "قريبة", "text": "الحفيد يسجّل هدفه الأول… والجد يهتف.", "sb": "shot_06-5.jpg"}], "vo_t": 78.714, "vo_at": 1.478, "vo_dur": 5.068, "vx": [], "sup": []}, {"n": 7, "s": 89.736, "e": 110.986, "mv": "المدينة والحياة فيها", "mv_en": "CITY LIFE", "title": "جلسة سمر في منطقة التراث العالمي", "scene": "جلسة سمر مصرية على حافة منطقة التراث العالمي (اليونسكو)، تحت سماء مليئة بالنجوم.", "mus": "عازف قانون في جلسة السمر", "person": "سياح من كل مكان يسهرون مع صاحب السمر حول النار، وطفل يشير إلى شهاب يعبر السماء مع آخر نغمة.", "from": "هتاف الملعب", "to": "شرارة النار", "tempo": "80 BPM", "shot": "كرين من النار إلى السماء", "inst_ar": "القانون", "inst_en": "QANUN", "vo": "v13", "vo_en": "Where the desert whispers its secrets… beneath a sky of stars.", "vo_ar": "حيث تهمسُ الصحراءُ بأسرارها… تحت سماءٍ من نجوم.", "shots": [{"t": 89.736, "type": "واسعة", "text": "الغروب على الكثبان، والهرم المدرّج في الأفق.", "sb": "shot_07-1.jpg"}, {"t": 93.57, "type": "متوسطة", "text": "جلسة السمر: مساند على الرمل، وفوانيس، ونار هادئة.", "sb": "shot_07-2.jpg"}, {"t": 96.31, "type": "قريبة", "text": "شاي على الفحم يُصبّ في الكبايات، وعازف القانون إلى جوار النار.", "sb": "shot_07-3.jpg"}, {"t": 100.559, "type": "متوسطة", "text": "السياح يسهرون مع صاحب السمر ويسمعون حكاياته.", "sb": "shot_07-4.jpg"}, {"t": 104.054, "type": "قريبة", "text": "طفل يشير إلى شهاب يعبر السماء.", "sb": "shot_07-5.jpg"}, {"t": 108.559, "type": "كرين", "text": "من النار إلى سماء النجوم فوق منطقة التراث.", "sb": "shot_07-6.jpg"}], "vo_t": 92.468, "vo_at": 2.732, "vo_dur": 5.564, "vx": [{"vo": "i07", "t": 100.624, "dur": 6.687, "en": "A heritage zone held to UNESCO standards… where the past is protected.", "ar": "منطقةُ تراثٍ وفق اشتراطات اليونسكو… يُصانُ فيها الماضي."}], "sup": [{"t": 102.72, "e": 107.91, "big": "1,136", "ar": "فدانًا باشتراطات اليونسكو", "en": "feddans under UNESCO requirements", "cls": ""}]}, {"n": 8, "s": 110.986, "e": 143.016, "mv": "المدينة والحياة فيها", "mv_en": "CITY LIFE", "title": "المدينة الذكية", "scene": "بيت ذكي، ومراكز أعمال ومستشفى دولي، ثم غرفة التحكم: المايسترو يقود المدينة كأنها أوركسترا، وطاقة من الشمس.", "mus": "المايسترو يقود المدينة من غرفة التحكم", "person": "أم تبدأ يومها والبيت يفتح الستائر ويضبط الضوء وحده… وفي غرفة التحكم، المايسترو يقود عازفيه في كل أنحاء المدينة من خلال الشاشات.", "from": "النجوم", "to": "شبكة المدينة", "tempo": "120 BPM", "shot": "لقطات متوازية بين البيت وغرفة التحكم", "inst_ar": "المايسترو والماريمبا", "inst_en": "CONDUCTOR & MARIMBA", "vo": "v16", "vo_en": "A city powered by the very sun that has lit the pyramids for five thousand years.", "vo_ar": "مدينةٌ تستمدُّ قوّتها… من الشمسِ ذاتها التي أضاءت الأهرامات.", "shots": [{"t": 110.986, "type": "قريبة", "text": "البيت الذكي يستيقظ: الستائر تُفتح والضوء يتدرّج وحده.", "sb": "shot_08-1.jpg"}, {"t": 114.556, "type": "واسعة جوية", "text": "مراكز الأعمال والسوق التجاري الراقي (High End Outlet).", "sb": "new_08-a.jpg"}, {"t": 118.549, "type": "متوسطة", "text": "المستشفى الدولي: صرح طبي واستشفائي متكامل.", "sb": "new_08-b.jpg"}, {"t": 121.301, "type": "متوسطة", "text": "الأم تطلب سيارة ذاتية القيادة بصوتها، والقهوة جاهزة.", "sb": "shot_08-2.jpg"}, {"t": 123.31, "type": "قريبة", "text": "عازف الماريمبا على سطح في المدينة، والشمس تنساب على زخارف المباني.", "sb": "shot_08-3.jpg"}, {"t": 125.306, "type": "علوية", "text": "مظلات الألواح الشمسية تضيء واحدة بعد الأخرى مع كل إشارة من العصا.", "sb": "shot_08-6.jpg"}, {"t": 127.303, "type": "واسعة", "text": "غرفة التحكم: المايسترو في المنتصف أمام جدار الشاشات، يرفع عصاه.", "sb": "shot_08-4.jpg"}, {"t": 129.312, "type": "قريبة", "text": "على كل شاشة عازف في مكانه بالمدينة، ومع حركة العصا يتحرّك المرور والطاقة والمياه.", "sb": "shot_08-5.jpg"}, {"t": 131.332, "type": "متوسطة", "text": "مراكز البيانات ومركز الإبداع والابتكار تنبض بالضوء مع إيقاع المدينة.", "sb": "new_08-c.jpg"}, {"t": 136.081, "type": "واسعة", "text": "من خلف المايسترو: الشاشات كلها تنبض معًا… المدينة تُدار من هنا.", "sb": "shot_08-7.jpg"}], "vo_t": 123.124, "vo_at": 12.138, "vo_dur": 8.124, "vx": [{"vo": "i06", "t": 111.131, "dur": 11.781, "en": "Sixty thousand smart homes… business districts, a high-end outlet, an international hospital… everything within reach.", "ar": "ستّون ألفَ وحدةٍ سكنيةٍ ذكية… ومراكزُ أعمال، وسوقٌ تجاريٌّ راقٍ، ومستشفى دولي… كلُّ شيءٍ في متناولك."}, {"vo": "i08", "t": 131.646, "dur": 5.825, "en": "Data centres and an innovation hub… the mind behind the music.", "ar": "مراكزُ بيانات، ومركزٌ للإبداع والابتكار… عقلُ هذه السيمفونية."}], "sup": [{"t": 111.13, "e": 122.82, "big": "60,000", "ar": "وحدة سكنية ذكية", "en": "smart homes", "cls": ""}, {"t": 114.51, "e": 122.82, "big": "مراكز أعمال · High End Outlet", "ar": "مناطق تجارية ومراكز أعمال وتسوق", "en": "business districts · outlet", "cls": "sm"}, {"t": 118.71, "e": 122.82, "big": "مستشفى دولي", "ar": "صرح طبي واستشفائي متكامل", "en": "international hospital", "cls": "sm"}, {"t": 131.65, "e": 142.52, "big": "مراكز بيانات", "ar": "ومركز للإبداع والابتكار", "en": "data centres · innovation hub", "cls": "sm"}]}, {"n": 9, "s": 143.016, "e": 163.501, "mv": "عاصمة الترفيه", "mv_en": "ENTERTAINMENT CAPITAL", "title": "الساحة الكبرى والمدينة الترفيهية", "scene": "مع الغروب تمتلئ الساحة الكبرى بالناس، وتضيء المدينة الترفيهية.", "mus": "فرقة نحاسية في الساحة الكبرى", "person": "طفل على كتفي أبيه يرى الأنوار تضيء مع البوق، وركّاب الأفعوانية يرفعون أيديهم.", "from": "شبكة المدينة", "to": "ضوء على وجه الطفل", "tempo": "110 BPM", "shot": "كاميرا محمولة", "inst_ar": "الفرقة النحاسية", "inst_en": "BRASS BAND", "vo": "n09", "vo_en": "And when the sun goes down… the city rises to celebrate.", "vo_ar": "وحين تغيبُ الشمس… تنهضُ المدينةُ للاحتفال.", "shots": [{"t": 143.016, "type": "متوسطة", "text": "الفرقة النحاسية في الساحة الكبرى.", "sb": "shot_09-1.jpg"}, {"t": 146.096, "type": "قريبة", "text": "طفل على كتفي أبيه.", "sb": "shot_09-2.jpg"}, {"t": 148.093, "type": "واسعة", "text": "أنوار الساحة تضيء مع البوق.", "sb": "shot_09-3.jpg"}, {"t": 151.1, "type": "كاميرا محمولة", "text": "الناس بين المطاعم والعروض المفتوحة.", "sb": "shot_09-4.jpg"}, {"t": 154.107, "type": "واسعة", "text": "المدينة الترفيهية تضيء مع الغروب.", "sb": "shot_09-5.jpg"}, {"t": 157.095, "type": "متوسطة", "text": "ركّاب الأفعوانية يرفعون أيديهم مع ذروة النحاس.", "sb": "shot_09-6.jpg"}, {"t": 161.1, "type": "واسعة", "text": "قاعة المؤتمرات وأرض المعارض مضاءة في الليل.", "sb": "new_09-a.jpg"}], "vo_t": 144.008, "vo_at": 0.992, "vo_dur": 5.172, "vx": [{"vo": "i09", "t": 154.169, "dur": 7.811, "en": "A world-class theme park in the spirit of the Pharaohs… run by a global operator.", "ar": "مدينةُ ملاهٍ عالمية بروحِ الفراعنة… تديرها شركةٌ عالمية متخصّصة."}], "sup": [{"t": 155.37, "e": 163.1, "big": "3.3M m²", "ar": "مساحة قطاع الترفيه", "en": "entertainment district", "cls": ""}, {"t": 157.67, "e": 163.1, "big": "مدينة ملاهٍ عالمية", "ar": "على الطراز الفرعوني بإدارة شركة عالمية", "en": "world-class theme park", "cls": "sm"}, {"t": 161.3, "e": 163.1, "big": "قاعة مؤتمرات وأرض معارض", "ar": "بأحدث التقنيات السمعية والبصرية", "en": "convention & exhibition grounds", "cls": "sm"}]}, {"n": 10, "s": 163.501, "e": 180.401, "mv": "عاصمة الترفيه", "mv_en": "ENTERTAINMENT CAPITAL", "title": "منطقة الأداء العالي", "scene": "سرعة ودقة وخطوط ضوء تشقّ الليل.", "mus": "عازف تيمباني فوق المدرجات", "person": "متفرّج جالس في المدرجات يتابع سيارة الفورميلا وهي تمرّ كالبرق.", "from": "دورة الأفعوانية", "to": "سكون مفاجئ", "tempo": "160 BPM", "shot": "ضبابية حركة", "inst_ar": "التيمباني والتشيلو الكهربائي", "inst_en": "TIMPANI & ELECTRIC CELLO", "vo": "v09", "vo_en": "Speed… that steals the breath.", "vo_ar": "سرعةٌ… تحبسُ الأنفاس.", "shots": [{"t": 163.501, "type": "واسعة", "text": "المدرجات مضاءة في الليل.", "sb": "shot_10-1.jpg"}, {"t": 165.336, "type": "قريبة", "text": "عصا التيمباني تهبط.", "sb": "shot_10-2.jpg"}, {"t": 168.332, "type": "حركة سريعة", "text": "خط ضوء يشقّ الليل.", "sb": "shot_10-3.jpg"}, {"t": 169.342, "type": "قريبة", "text": "عازف التشيلو الكهربائي.", "sb": "shot_10-4.jpg"}, {"t": 171.838, "type": "ضبابية حركة", "text": "خطّان من الضوء يتسابقان.", "sb": "shot_10-5.jpg"}, {"t": 174.334, "type": "قريبة", "text": "متفرّج جالس في المدرجات يتابع سيارة الفورميلا وهي تمرّ كالبرق.", "sb": "shot_10-6.jpg"}, {"t": 176.087, "type": "علوية", "text": "المنطقة كلها خطوط ضوء.", "sb": "shot_10-7.jpg"}, {"t": 179.082, "type": "قريبة", "text": "الضربة الأخيرة… ثم سكون.", "sb": "shot_10-8.jpg"}], "vo_t": 168.241, "vo_at": 4.74, "vo_dur": 3.37, "vx": [], "sup": []}, {"n": 11, "s": 180.401, "e": 223.601, "mv": "المحرك الإبداعي", "mv_en": "THE CREATIVE ENGINE", "title": "مدينة الاستوديوهات", "scene": "النقش يعود على شاشة الاستوديو، ثم البلاتوه، ومواقع التصوير المفتوحة، وكل التصاريح في مكتب واحد.", "mus": "الهارب على شاشة LED، ثم الكمان، ثم الطبول، ثم الوتريات بالنقر", "person": "ممثلة يشتعل أداؤها مع الأوتار، ومؤدّي مشاهد خطرة يقفز على الضربة، ومنتجة تنظر إلى ساعتها غير مصدّقة.", "from": "سكون خطوط الضوء", "to": "الختم على التصريح", "tempo": "120 BPM", "shot": "مونتاج متصل على الإيقاع", "inst_ar": "الهارب والكمان والطبول", "inst_en": "HARP · STRINGS · SNARE", "vo": "v04", "vo_en": "Here, films are not simply made… worlds are born.", "vo_ar": "هنا… لا تُصنعُ الأفلامُ فحسب، بل تُولدُ العوالم.", "shots": [{"t": 180.401, "type": "ماكرو", "text": "نغمة الهارب من المقدمة… والنقش على شاشة LED.", "sb": "shot_11-1.jpg"}, {"t": 182.89, "type": "قريبة", "text": "الكادرات المنقوشة تتحرّك وتتحوّل إلى شريط فيلم.", "sb": "shot_11-2.jpg"}, {"t": 184.864, "type": "قريبة جدًا", "text": "الشريط يدخل الكاميرا… والحكاية تبدأ من جديد.", "sb": "shot_11-3.jpg"}, {"t": 187.664, "type": "متوسطة", "text": "قسم الكمان يعزف داخل الاستوديو.", "sb": "shot_12-1.jpg"}, {"t": 189.661, "type": "قريبة", "text": "الأقواس تتحرّك في وقت واحد.", "sb": "shot_12-2.jpg"}, {"t": 191.716, "type": "جوية", "text": "مجمّع الاستوديوهات: عشرة استوديوهات متجاورة، ومواقع التصوير المفتوحة حولها.", "sb": "new_11-a.jpg"}, {"t": 194.664, "type": "كرين", "text": "الكاميرا تصعد مع الجملة الموسيقية فوق موقع التصوير.", "sb": "shot_12-3.jpg"}, {"t": 196.661, "type": "قريبة", "text": "ممثلة بالأزياء… أداؤها يشتعل مع صعود الأوتار.", "sb": "shot_12-4.jpg"}, {"t": 200.667, "type": "واسعة", "text": "الكاميرا تعبر من البلاتوه إلى المشهد النهائي… والأهرامات الحقيقية خلف باب الاستوديو.", "sb": "shot_12-5.jpg"}, {"t": 203.662, "type": "متوسطة", "text": "طبّال على سطح الديكور يبدأ الإيقاع.", "sb": "shot_13-1.jpg"}, {"t": 204.661, "type": "واسعة", "text": "شارع الديكور يتحوّل من مدينة إلى أخرى.", "sb": "shot_13-2.jpg"}, {"t": 205.671, "type": "حركة بطيئة", "text": "القفزة عبر الشارع على الضربة.", "sb": "shot_13-5.jpg"}, {"t": 206.669, "type": "متوسطة", "text": "الهبوط… والطاقم يهلّل، والمخرج يرفع إبهامه.", "sb": "shot_13-6.jpg"}, {"t": 209.665, "type": "علوية", "text": "بهو مكتب التصوير، وعازفو الوتريات بالنقر.", "sb": "shot_14-1.jpg"}, {"t": 212.161, "type": "قريبة", "text": "تصريح التصوير… ختم.", "sb": "shot_14-2.jpg"}, {"t": 214.158, "type": "قريبة", "text": "تصريح المعدّات… ختم.", "sb": "shot_14-3.jpg"}, {"t": 217.664, "type": "قريبة", "text": "تصريح الموقع… ختم.", "sb": "shot_14-4.jpg"}, {"t": 220.659, "type": "متوسطة", "text": "المنتجة تنظر إلى ساعتها غير مصدّقة.", "sb": "shot_14-5.jpg"}], "vo_t": 184.935, "vo_at": 4.534, "vo_dur": 6.06, "vx": [{"vo": "i12", "t": 191.716, "dur": 10.971, "en": "Seven hundred thousand square metres… ten sound stages of up to three thousand square metres… rising twenty-five metres high.", "ar": "سبعمئةُ ألفِ مترٍ مربّع… عشرةُ استوديوهات تصل مساحتها إلى ثلاثةِ آلافِ متر… وارتفاعها إلى خمسةٍ وعشرين مترًا."}, {"vo": "v05", "t": 204.231, "dur": 4.493, "en": "Every age of the world… beneath a single sky.", "ar": "كلُّ عصورِ الأرض… تحت سماءٍ واحدة."}, {"vo": "v06", "t": 210.567, "dur": 6.269, "en": "Every door stands open… for great stories do not wait.", "ar": "كلُّ الأبوابِ مفتوحة… فالحكاياتُ العظيمةُ لا تنتظر."}], "sup": [{"t": 191.72, "e": 202.99, "big": "700,000 m²", "ar": "مساحة مجمّع الاستوديوهات", "en": "studio complex", "cls": ""}, {"t": 195.34, "e": 202.99, "big": "10", "ar": "استوديوهات", "en": "sound stages", "cls": ""}, {"t": 197.34, "e": 202.99, "big": "1,000 – 3,000 m²", "ar": "مساحة الاستوديو الواحد", "en": "per stage", "cls": ""}, {"t": 200.42, "e": 202.99, "big": "25 m", "ar": "ارتفاع يصل إلى", "en": "clear height up to", "cls": ""}]}, {"n": 12, "s": 223.601, "e": 247.541, "mv": "المحرك الإبداعي", "mv_en": "THE CREATIVE ENGINE", "title": "المجمّع التعليمي للفنون والإعلام", "scene": "حرم جامعي للفنون والإعلام بالشراكة مع جامعات ومعاهد دولية: محاضرات ومعامل واستوديوهات تعليمية.", "mus": "طلاب الموسيقى يعزفون في ساحة الجامعة", "person": "طلاب من كل مكان بين المحاضرات والمعامل والاستوديوهات التعليمية.", "from": "نقرة الوتر", "to": "غرزة على قماش الزيّ", "tempo": "هادئ", "shot": "لقطات متتابعة داخل الحرم الجامعي", "inst_ar": "أوركسترا الطلاب", "inst_en": "STUDENT ORCHESTRA", "vo": "v07", "vo_en": "And a new generation carries the torch of those who built eternity.", "vo_ar": "وجيلٌ جديد… يحملُ الشعلةَ عن أجدادٍ صنعوا الخلود.", "shots": [{"t": 223.601, "type": "واسعة", "text": "ساحة المجمّع التعليمي صباحًا، والطلاب يعبرونها بين المباني.", "sb": "new_12-a.jpg"}, {"t": 227.172, "type": "متوسطة", "text": "طلاب الموسيقى يعزفون في ساحة الجامعة.", "sb": "new_12-b.jpg"}, {"t": 230.168, "type": "متوسطة", "text": "مدرّج محاضرات: أستاذ يشرح، والطلاب يدوّنون.", "sb": "new_12-c.jpg"}, {"t": 233.175, "type": "واسعة", "text": "مكتبة الجامعة… طلاب من جنسيات مختلفة يذاكرون معًا.", "sb": "new_12-d.jpg"}, {"t": 238.1, "type": "قريبة", "text": "استوديو تعليمي: طالبة تُخرج المشهد، وزميلها خلف الكاميرا.", "sb": "new_12-e.jpg"}, {"t": 240.88, "type": "متوسطة", "text": "معمل المونتاج وكتابة السيناريو: شاشات وجداول زمنية وأوراق سيناريو.", "sb": "new_12-f.jpg"}, {"t": 243.04, "type": "متوسطة", "text": "معمل الذكاء الاصطناعي: طلاب يصمّمون مشهدًا على الشاشات.", "sb": "new_12-g.jpg"}, {"t": 244.53, "type": "قريبة", "text": "استوديو تصميم الأزياء: طالبة تضبط زيًّا على المانيكان.", "sb": "new_12-h.jpg"}], "vo_t": 226.601, "vo_at": 3.0, "vo_dur": 6.504, "vx": [{"vo": "i15", "t": 233.244, "dur": 12.878, "en": "A campus for the arts and media, with international universities… directing, cinematography, editing, screenwriting, AI and costume design.", "ar": "مجمّعٌ تعليميٌّ للفنون والإعلام بالشراكة مع جامعاتٍ دولية… الإخراج، والتصوير، والمونتاج، وكتابة السيناريو، والذكاء الاصطناعي، وتصميم الأزياء."}], "sup": [{"t": 235.9, "e": 247.24, "big": "جامعات ومعاهد دولية", "ar": "مجمّع تعليمي متكامل بالشراكة معها", "en": "in partnership with international universities", "cls": "sm"}, {"t": 238.68, "e": 247.24, "big": "الإخراج · التصوير · المونتاج", "ar": "", "en": "directing · cinematography · editing", "cls": "sm"}, {"t": 242.32, "e": 247.24, "big": "السيناريو · الذكاء الاصطناعي · الأزياء", "ar": "", "en": "screenwriting · AI · costume design", "cls": "sm"}]}, {"n": 13, "s": 247.541, "e": 268.691, "mv": "المحرك الإبداعي", "mv_en": "THE CREATIVE ENGINE", "title": "متاحف السينما والموسيقى", "scene": "قرن من السينما والموسيقى المصرية.", "mus": "عازف بيانو في قاعة المتحف", "person": "رجل مسنّ أمام ملصق فيلم شاهده في شبابه، ويده على الزجاج.", "from": "تكّة شريط الفيلم", "to": "لافتة نيون قديمة", "tempo": "72 BPM", "shot": "انزلاق ناعم", "inst_ar": "البيانو", "inst_en": "GRAND PIANO", "vo": "v10", "vo_en": "A century of cinema… and the light still burns.", "vo_ar": "قرنٌ كاملٌ من السينما… ولا يزالُ الضوءُ مشتعلًا.", "shots": [{"t": 247.541, "type": "انزلاق ناعم", "text": "لافتة نيون قديمة تضيء في قاعة المتحف.", "sb": "shot_16-1.jpg"}, {"t": 251.819, "type": "متوسطة", "text": "عازف البيانو في القاعة.", "sb": "shot_16-2.jpg"}, {"t": 258.402, "type": "قريبة", "text": "رجل مسنّ يضع يده على زجاج ملصق فيلم شاهده في شبابه.", "sb": "shot_16-3.jpg"}, {"t": 263.998, "type": "متوسطة", "text": "قاعة الموسيقى: آلات تاريخية خلف الزجاج، ونوتة أول تسجيل.", "sb": "shot_16-4.jpg"}], "vo_t": 250.431, "vo_at": 2.89, "vo_dur": 4.807, "vx": [], "sup": []}, {"n": 14, "s": 268.691, "e": 286.206, "mv": "المحرك الإبداعي", "mv_en": "THE CREATIVE ENGINE", "title": "العرض الأول", "scene": "السجادة الحمراء، والأهرامات في الخلفية.", "mus": "نحاسيات وكورال على السجادة الحمراء", "person": "نجمة عالمية تنزل من السيارة، تلتفت فترى الأهرامات مضاءة… وتتوقف مبهورة.", "from": "ضغطة مفتاح البيانو", "to": "وميض الكاميرات", "tempo": "ذروة", "shot": "حركة بطيئة", "inst_ar": "النحاسيات والكورال", "inst_en": "FANFARE & CHOIR", "vo": "v11", "vo_en": "Where pharaohs once walked… stars now arrive.", "vo_ar": "ونجومٌ تمشي اليوم… حيث مشى الملوك.", "shots": [{"t": 268.691, "type": "قريبة", "text": "ضغطة مفتاح البيانو تتحوّل إلى وميض كاميرا.", "sb": "shot_17-1.jpg"}, {"t": 272.775, "type": "واسعة", "text": "السجادة الحمراء، والأهرامات مضاءة في الخلفية.", "sb": "shot_17-2.jpg"}, {"t": 274.541, "type": "متوسطة", "text": "أوركسترا المهرجان والكورال على جانبي السجادة الحمراء.", "sb": "shot_17-3.jpg"}, {"t": 276.294, "type": "قريبة", "text": "نجمة عالمية تنزل من السيارة.", "sb": "shot_17-4.jpg"}, {"t": 278.059, "type": "حركة بطيئة", "text": "تلتفت… فترى الأهرامات.", "sb": "shot_17-5.jpg"}, {"t": 281.883, "type": "واسعة", "text": "الوميض يملأ المكان مع ذروة الموسيقى.", "sb": "shot_17-6.jpg"}], "vo_t": 271.691, "vo_at": 3.0, "vo_dur": 4.754, "vx": [], "sup": []}, {"n": 15, "s": 286.206, "e": 312.156, "mv": "الخاتمة", "mv_en": "FINALE", "title": "السيمفونية الكاملة", "scene": "المدينة كلها تعزف معًا.", "mus": "الأوركسترا كاملة في كل أنحاء المدينة", "person": "كل من قابلناهم ينظرون إلى الأفق نفسه في اللحظة نفسها.", "from": "وميض الكاميرات", "to": "عصا المايسترو", "tempo": "ذروة ثم صمت تام", "shot": "شاشة مقسّمة متناظرة", "inst_ar": "الأوركسترا والكورال", "inst_en": "TUTTI & CHOIR", "vo": "v17", "vo_en": "Five thousand years of stories… and the symphony is not yet complete.", "vo_ar": "خمسةُ آلافِ عامٍ من الحكايات… والسيمفونيةُ لم تكتمل بعد.", "shots": [{"t": 286.206, "type": "قريبة", "text": "عصا المايسترو ترتفع.", "sb": "shot_18-1.jpg"}, {"t": 289.883, "type": "متوسطة", "text": "الضيفة في جناحها تنظر إلى الأفق.", "sb": "shot_18-2.jpg"}, {"t": 293.377, "type": "متوسطة", "text": "الجد وحفيده في الملعب ينظران إلى الأفق.", "sb": "shot_18-3.jpg"}, {"t": 295.386, "type": "متوسطة", "text": "صاحب السمر وطفل من السياح عند النار تحت النجوم.", "sb": "shot_18-4.jpg"}, {"t": 299.879, "type": "شاشة مقسّمة", "text": "العازفون في كل أنحاء المدينة يعزفون معًا.", "sb": "shot_18-5.jpg"}, {"t": 301.376, "type": "واسعة", "text": "المدينة كاملة تتوهّج في الليل.", "sb": "shot_18-6.jpg"}, {"t": 305.881, "type": "قريبة", "text": "الممثلة والمخرجة الشابة والنجمة في اللحظة نفسها.", "sb": "shot_18-7.jpg"}, {"t": 307.878, "type": "قريبة", "text": "قبضة المايسترو تُغلق… والقاعة تتنفّس.", "sb": "shot_18-8.jpg"}], "vo_t": 291.285, "vo_at": 5.079, "vo_dur": 6.531, "vx": [], "sup": [{"t": 300.0, "e": 306.4, "big": "المرحلة الأولى", "ar": "", "en": "phase one", "cls": "sm"}, {"t": 300.4, "e": 306.4, "big": "8.4M m²", "ar": "المساحة الإجمالية", "en": "total area", "cls": ""}, {"t": 300.9, "e": 306.4, "big": "15,000", "ar": "وحدة", "en": "units", "cls": ""}, {"t": 301.4, "e": 306.4, "big": "1,300", "ar": "مفتاح فندقي", "en": "hotel keys", "cls": ""}]}, {"n": 16, "s": 312.156, "e": 324.906, "mv": "الخاتمة", "mv_en": "FINALE", "title": "الكادر الأخير", "scene": "عودة إلى النقش حيث بدأنا.", "mus": "الهارب", "person": "آخر كادر منقوش فارغ، والضوء يملؤه بأنوار المدينة… ثم: Where Heritage Meets the Future.", "from": "قبضة المايسترو", "to": "النقش", "tempo": "النغمة الأخيرة", "shot": "لقطة نهاية", "inst_ar": "الهارب", "inst_en": "HARP", "vo": "n18", "vo_en": "The next story… is yours to write.", "vo_ar": "الحكايةُ القادمة… تكتبها أنت.", "shots": [{"t": 312.156, "type": "سواد", "text": "صدى الأوركسترا يتلاشى، ثم نغمة هارب.", "sb": "shot_19-1.jpg"}, {"t": 316.527, "type": "قريبة", "text": "النقش من جديد… آخر كادر فارغ.", "sb": "shot_19-2.jpg"}, {"t": 319.987, "type": "واسعة", "text": "الضوء يملأ الكادر بأنوار المدينة… Where Heritage Meets the Future · حيث يلتقي التراث بالمستقبل.", "sb": "shot_19-3.jpg"}], "vo_t": 316.275, "vo_at": 4.119, "vo_dur": 3.344, "vx": [], "sup": []}];
+var TOTAL=S[S.length-1].e;
+var MVN={}; S.forEach(function(s){ if(!(s.mv in MVN)) MVN[s.mv]=String(Object.keys(MVN).length+1).replace(/\d/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[+d]}) });
+/* every narration line in the film: the scene's own line plus its added information lines */
+var V=[]; S.forEach(function(s,i){ if(s.vo) V.push({i:i,vo:s.vo,t:s.vo_t,d:s.vo_dur,en:s.vo_en,ar:s.vo_ar}); (s.vx||[]).forEach(function(x){V.push({i:i,vo:x.vo,t:x.t,d:x.dur,en:x.en,ar:x.ar})}); });
+V.sort(function(a,b){return a.t-b.t});
+function voAt(t,i){ var best=-1,k;
+  for(k=0;k<V.length;k++) if(V[k].i===i&&t>=V[k].t-0.5) best=k;
+  if(best>=0) return best;
+  for(k=0;k<V.length;k++) if(V[k].i===i-1&&t<V[k].t+V[k].d) best=k;
+  if(best>=0) return best;
+  for(k=0;k<V.length;k++) if(V[k].i===i) return k;
+  return -1; }
+var AN=["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"]; function an(n){return String(n).replace(/\d/g,function(d){return AN[+d]})}
+var $=function(id){return document.getElementById(id)};
+function fmt(t,dec){t=Math.max(0,t);var m=Math.floor(t/60),s=t-m*60;return m+":"+(s<10?"0":"")+(dec?s.toFixed(1):Math.floor(s))}
+function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+$("durChip").textContent=fmt(TOTAL)+" دقيقة"; var totalShots=S.reduce(function(a,s){return a+s.shots.length},0); $("shotCount").textContent=an(totalShots)+" لقطة"; $("sceneCount").textContent=an(S.length)+" مشهد"; $("scrub").setAttribute("aria-valuemax",Math.round(TOTAL));
+
+/* ---------- stage scale ---------- */
+var stage=$("stage"), cv=$("cv");
+function fit(){cv.style.transform="scale("+(stage.clientWidth/1600)+")"}
+try{new ResizeObserver(fit).observe(stage)}catch(e){window.addEventListener("resize",fit)} fit();
+
+/* ---------- static builds ---------- */
+var stl=$("stl"), scrub=$("scrub"), list=$("list"), segsStage=[], segsScrub=[], labs=[], items=[];
+S.forEach(function(s){
+  var x=s.s/TOTAL*100, w=(s.e-s.s)/TOTAL*100;
+  var a=document.createElement("i"); a.style.left=x+"%"; a.style.width="calc("+w+"% - 3px)"; stl.appendChild(a); segsStage.push(a);
+  var b=document.createElement("div"); b.className="seg"; b.style.left=x+"%"; b.style.width="calc("+w+"% - 3px)"; b.title=s.n+" · "+s.title; scrub.appendChild(b); segsScrub.push(b);
+  s.shots.forEach(function(sh,k){ if(!k) return; var t=document.createElement("i"); t.className="tk"; t.style.left=(sh.t/TOTAL*100)+"%"; scrub.appendChild(t); });
+});
+var phS=document.createElement("b"); stl.appendChild(phS);
+var mvs=[]; S.forEach(function(s){ if(!mvs.length||mvs[mvs.length-1].mv!==s.mv) mvs.push({mv:s.mv,s:s.s,e:s.e}); else mvs[mvs.length-1].e=s.e; });
+mvs.forEach(function(m){var l=document.createElement("div"); l.className="lab"; l.textContent=m.mv; l.style.left=(m.s/TOTAL*100)+"%"; l.style.width=((m.e-m.s)/TOTAL*100)+"%"; scrub.appendChild(l); labs.push({el:l,mv:m.mv});});
+var ph=document.createElement("div"); ph.className="ph"; scrub.appendChild(ph);
+var lastMv=null;
+S.forEach(function(s,i){
+  if(s.mv!==lastMv){var h=document.createElement("div"); h.className="mvh"; h.innerHTML="<span>الحركة "+MVN[s.mv]+" · "+esc(s.mv)+"</span><em>"+esc(s.mv_en)+"</em>"; list.appendChild(h); lastMv=s.mv;}
+  var b=document.createElement("button"); b.type="button"; b.className="item";
+  b.innerHTML="<span class='n'>"+String(s.n).padStart(2,"0")+"<small>"+fmt(s.s)+"</small></span><span><strong>"+esc(s.title)+"</strong><span class='i'>"+esc(s.inst_ar)+" · "+an(s.shots.length)+" لقطات · <bdi>"+esc(s.tempo)+"</bdi></span>"+
+    "<span class='d'><ol>"+s.shots.map(function(sh){return "<li>"+esc(sh.text)+"</li>"}).join("")+"</ol>"+V.filter(function(v){return v.i===i}).map(function(v){return "<p class='en'>"+esc(v.en)+"</p>"}).join("")+"</span></span>";
+  b.addEventListener("click",function(){seek(s.s+0.01,true)});
+  list.appendChild(b); items.push(b);
+});
+
+/* ---------- scene + shot render ---------- */
+var cur=-1, curShot=-1, curVo=-1, voWords={ar:[],en:[]}, subsOn=true;
+function words(txt){return txt.split(/\s+/).filter(Boolean).map(function(w){return "<span class='w'>"+esc(w)+"</span>"}).join(" ")}
+function setScene(i,animate){
+  if(i===cur) return; cur=i; curShot=-1; var s=S[i];
+  $("mvAr").textContent="الحركة "+MVN[s.mv]+" · "+s.mv; $("mvEn").textContent=s.mv_en;
+  $("no").textContent=String(s.n).padStart(2,"0");
+  $("title").textContent=s.title; $("scene").textContent=s.scene;
+  $("mus").textContent=s.mus; $("person").textContent=s.person;
+  $("tr").innerHTML="<span class='k'>من</span>"+esc(s.from)+"<span class='arrow'>←</span><span class='k'>إلى</span>"+esc(s.to);
+  $("inst").innerHTML="<span class='ar'>"+esc(s.inst_ar)+"</span><span class='en'>"+esc(s.inst_en)+"</span><span class='bpm'><bdi>"+esc(s.tempo)+"</bdi></span>";
+  $("foot").textContent=s.mus;
+  $("ticks").innerHTML=s.shots.map(function(){return "<i></i>"}).join("");
+  curVo=-2; buildSup(i);
+  segsStage.forEach(function(el,k){el.className=k<i?"past":(k===i?"cur":"")});
+  segsScrub.forEach(function(el,k){el.className="seg"+(k<i?" past":(k===i?" cur":""))});
+  labs.forEach(function(l){l.el.classList.toggle("on",l.mv===s.mv)});
+  items.forEach(function(el,k){el.classList.toggle("on",k===i)});
+  var it=items[i]; list.scrollTo({top:it.offsetTop-list.offsetTop-list.clientHeight/4,behavior:animate?"smooth":"auto"});
+  if(animate){cv.classList.remove("in"); void cv.offsetWidth; cv.classList.add("in");}
+}
+function setVo(k){
+  if(k===curVo) return; curVo=k; var vo=$("vo"), v=k>=0?V[k]:null;
+  if(v){vo.innerHTML="<div class='vo-en'>"+words(v.en)+"</div><div class='vo-ar'>"+words(v.ar)+"</div>";
+    voWords.en=[].slice.call(vo.querySelectorAll(".vo-en .w")); voWords.ar=[].slice.call(vo.querySelectorAll(".vo-ar .w"));}
+  else {vo.innerHTML="<div class='vo-none'>مزيكا فقط · MUSIC ONLY</div>"; voWords={ar:[],en:[]};}
+  vo.style.visibility=subsOn?"visible":"hidden";
+}
+var supEl=$("sup"), supItems=[];
+function buildSup(i){ supEl.innerHTML="";
+  supItems=(S[i].sup||[]).map(function(u){var d=document.createElement("div"); d.className="it"+(u.cls?" "+u.cls:"");
+    d.innerHTML="<div class='big'>"+esc(u.big)+"</div><div class='lab'>"+(u.ar?"<span class='ar'>"+esc(u.ar)+"</span>":"")+(u.en?"<span class='en'>"+esc(u.en)+"</span>":"")+"</div>";
+    d.style.display="none"; supEl.appendChild(d); return {el:d,u:u}}); }
+function supTick(t){ supItems.forEach(function(x){
+  var a=Math.max(0,Math.min(1,(t-x.u.t)/0.35)), b=Math.max(0,Math.min(1,(x.u.e-t)/0.35)), o=Math.min(a,b);
+  x.el.style.display=o>0?"":"none"; x.el.style.opacity=o.toFixed(3); x.el.style.transform="translateX("+((1-a)*-18).toFixed(1)+"px)"; }); }
+function setShot(i,k,animate){
+  if(k===curShot) return; curShot=k; var s=S[i], sh=s.shots[k]; skShow(i,k);
+  $("shotN").textContent="لقطة "+an(k+1)+" من "+an(s.shots.length);
+  $("shotTy").textContent=sh.type; $("shotTxt").textContent=sh.text;
+  [].slice.call($("ticks").children).forEach(function(el,j){el.className=j<k?"done":(j===k?"on":"")});
+  var lis=items[i].querySelectorAll("li"); [].slice.call(lis).forEach(function(el,j){el.classList.toggle("on",j===k)});
+  if(animate){var b=$("shot"); b.classList.remove("cut"); void b.offsetWidth; b.classList.add("cut");}
+}
+var SBP="/r/nevera-film/sb/", sbOn=true, skFlip=false, skCache={};
+function skUrl(i,k){var sh=S[i].shots[k]; if(sh&&sh.sb===null) return null; if(sh&&sh.sb) return SBP+sh.sb; var n=S[i].n; return SBP+"shot_"+(n<10?"0":"")+n+"-"+(k+1)+".jpg"}
+function skPre(i,k){for(var a=0;a<4;a++){var s=S[i]; if(!s) return; if(k>=s.shots.length){i++;k=0;continue}
+  var u=skUrl(i,k); if(u&&!skCache[u]){var im=new Image(); im.src=u; skCache[u]=im} k++}}
+function skShow(i,k){var u=skUrl(i,k), a=$("skA"), b=$("skB"); if(!u){a.classList.remove("on"); b.classList.remove("on"); skPre(i,k+1); return}
+  var on=skFlip?a:b, off=skFlip?b:a; skFlip=!skFlip;
+  on.classList.remove("on"); void on.offsetWidth; on.src=u; on.classList.add("on"); off.classList.remove("on"); skPre(i,k+1)}
+function sceneAt(t){for(var i=S.length-1;i>=0;i--) if(t>=S[i].s) return i; return 0}
+function shotAt(s,t){for(var k=s.shots.length-1;k>=0;k--) if(t>=s.shots[k].t) return k; return 0}
+
+/* ---------- audio engine: score bus + narration bus, mixed live ---------- */
+var AC=window.AudioContext||window.webkitAudioContext, ctx=null, score=null, vo={}, analyser, mEq, mGain, vComp, vGain, verb, verbGain, master;
+var playing=false, startCtx=0, offset=0, nodes=[], voOn=true, loaded=false;
+function status(t){$("status").textContent=t}
+function hallIR(sec){var n=Math.floor(ctx.sampleRate*sec), b=ctx.createBuffer(2,n,ctx.sampleRate);
+  for(var c=0;c<2;c++){var d=b.getChannelData(c), lp=0; for(var i=0;i<n;i++){var a=0.25+0.7*i/n; lp=(1-a)*(Math.random()*2-1)+a*lp; d[i]=lp*Math.exp(-6.9*i/n)}} return b}
+function load(){
+  try{ctx=new AC()}catch(e){status("المتصفح ده مش بيشغّل الصوت التفاعلي"); return}
+  analyser=ctx.createAnalyser(); analyser.fftSize=2048; analyser.smoothingTimeConstant=0.6;
+  mEq=ctx.createBiquadFilter(); mEq.type="peaking"; mEq.frequency.value=2300; mEq.Q.value=0.8; mEq.gain.value=0;
+  mGain=ctx.createGain();
+  vComp=ctx.createDynamicsCompressor(); vComp.threshold.value=-26; vComp.ratio.value=3; vComp.attack.value=0.008; vComp.release.value=0.2; vComp.knee.value=8;
+  vGain=ctx.createGain(); verb=ctx.createConvolver(); verb.buffer=hallIR(2.2); verbGain=ctx.createGain(); verbGain.gain.value=0.16;
+  master=ctx.createDynamicsCompressor(); master.threshold.value=-12; master.ratio.value=2.2; master.knee.value=10; master.attack.value=0.02; master.release.value=0.25;
+  analyser.connect(mEq); mEq.connect(mGain); mGain.connect(master);
+  vComp.connect(vGain); vGain.connect(master); vGain.connect(verb); verb.connect(verbGain); verbGain.connect(master);
+  master.connect(ctx.destination);
+  function get(u){return fetch(u).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}).then(function(b){return new Promise(function(res,rej){ctx.decodeAudioData(b,res,rej)})})}
+  var jobs=[get("/r/nevera-film/score.mp3").then(function(b){score=b})];
+  V.forEach(function(v){ if(!(v.vo in vo)){ vo[v.vo]=null; jobs.push(get("/r/nevera-film/vo/"+v.vo+".mp3").then(function(b){vo[v.vo]=b})) } });
+  var done=0; jobs.forEach(function(j){j.then(function(){done++; $("coverTxt").textContent="بيحمّل الصوت… "+an(Math.round(done/jobs.length*100))+"٪"})});
+  Promise.all(jobs).then(function(){loaded=true; $("coverTxt").textContent="شغّل الأنيماتيك"}).catch(function(){$("coverTxt").textContent="الصوت ما اتحمّلش. اعمل ريفرش للصفحة"});
+}
+function now(){return playing?Math.min(TOTAL,offset+(ctx.currentTime-startCtx)):offset}
+function stopNodes(){nodes.forEach(function(n){try{n.stop()}catch(e){}}); nodes=[]}
+function start(at){
+  if(!loaded) return;
+  stopNodes(); offset=Math.max(0,Math.min(TOTAL-0.05,at));
+  var t0=ctx.currentTime+0.06; startCtx=t0;
+  var src=ctx.createBufferSource(); src.buffer=score; src.connect(analyser); src.start(t0,offset); nodes.push(src);
+  src.onended=function(){ if(playing&&now()>=TOTAL-0.25){pause(); offset=TOTAL} };
+  var g=mGain.gain, q=mEq.gain; g.cancelScheduledValues(0); q.cancelScheduledValues(0);
+  g.setValueAtTime(1,ctx.currentTime); q.setValueAtTime(0,ctx.currentTime);
+  vGain.gain.setValueAtTime(voOn?1:0,ctx.currentTime);
+  V.forEach(function(s){
+    if(!vo[s.vo]) return;
+    var ws=s.t, we=s.t+vo[s.vo].duration; if(we<=offset) return;
+    var n=ctx.createBufferSource(); n.buffer=vo[s.vo]; n.connect(vComp);
+    if(ws>=offset) n.start(t0+(ws-offset)); else n.start(t0,offset-ws);
+    nodes.push(n);
+    if(!voOn) return;
+    // make room for the voice: a soft dip in level plus a scoop in the speech band, eased in and out
+    var a=Math.max(t0,t0+(ws-offset)-0.6), b=t0+(we-offset);
+    g.setTargetAtTime(0.6,a,0.22); q.setTargetAtTime(-4.5,a,0.22);
+    g.setTargetAtTime(1,b,0.7); q.setTargetAtTime(0,b,0.7);
+  });
+  playing=true; document.body.classList.add("playing"); $("play").textContent="❚❚ وقّف";
+}
+function pause(){ if(!playing) return; offset=now(); playing=false; stopNodes(); document.body.classList.remove("playing"); $("play").textContent="▶ شغّل"; }
+/* phones: start the audio inside the tap, route it as media playback (so the iPhone silent switch does not mute it) */
+var unlocked=false, SILENT="data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//NwwAAAAAAAAAAAAEluZm8AAAAPAAAACAAAA/oAR0dHR0dHR0dHR0dHYmJiYmJiYmJiYmJifHx8fHx8fHx8fHx8fJaWlpaWlpaWlpaWlrGxsbGxsbGxsbGxsbHLy8vLy8vLy8vLy8vl5eXl5eXl5eXl5eXl////////////////AAAAAExhdmM2MC4zMQAAAAAAAAAAAAAAACQC1AAAAAAAAAP6yysejgAAAAAAAAAAAAAAAAD/80DEAAAAA0gAAAAATEFNRTMuMTAwVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsRbAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQMSkAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxKMAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NAxKQAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80LEowAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80DEpAAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsSjAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVQ==";
+function unlock(){ try{ if(navigator.audioSession) navigator.audioSession.type="playback"; }catch(e){}
+  if(ctx&&ctx.state!=="running") ctx.resume();
+  if(!unlocked){ unlocked=true; try{ var a=new Audio(SILENT); a.setAttribute("playsinline",""); a.play().catch(function(){}); }catch(e){} } }
+function play(){ if(!loaded) return; $("cover").hidden=true; unlock(); start(offset>=TOTAL-0.1?0:offset); }
+function seek(t,autoplay){ var was=playing||autoplay; offset=Math.max(0,Math.min(TOTAL,t)); if(was&&loaded){ $("cover").hidden=true; unlock(); start(offset)} }
+
+/* ---------- controls ---------- */
+$("cover").addEventListener("click",play);
+$("play").addEventListener("click",function(){ if(!loaded) return; $("cover").hidden=true; playing?pause():play() });
+$("prev").addEventListener("click",function(){var t=now(),i=sceneAt(t); seek(t-S[i].s>1.5?S[i].s+0.01:S[Math.max(0,i-1)].s+0.01)});
+$("next").addEventListener("click",function(){var i=sceneAt(now()); seek(S[Math.min(S.length-1,i+1)].s+0.01)});
+$("tVo").addEventListener("click",function(){voOn=!voOn; this.setAttribute("aria-pressed",voOn); if(playing) start(now())});
+$("tSb").addEventListener("click",function(){sbOn=!sbOn; this.setAttribute("aria-pressed",sbOn); $("cv").classList.toggle("sbon",sbOn)});
+$("tSub").addEventListener("click",function(){subsOn=!subsOn; this.setAttribute("aria-pressed",subsOn); $("vo").style.visibility=subsOn?"visible":"hidden"});
+document.addEventListener("keydown",function(e){
+  if(e.code==="Space"){ if(e.target.closest&&e.target.closest("input,textarea")) return; e.preventDefault(); if(loaded){$("cover").hidden=true; playing?pause():play()} }
+  else if(e.key==="ArrowLeft"){e.preventDefault(); $("next").click()}
+  else if(e.key==="ArrowRight"){e.preventDefault(); $("prev").click()}
+});
+var drag=false;
+function scrubTo(e){var r=scrub.getBoundingClientRect(); return Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*TOTAL}
+scrub.addEventListener("pointerdown",function(e){drag=true; scrub.setPointerCapture(e.pointerId); if(playing) pause(); offset=scrubTo(e)});
+scrub.addEventListener("pointermove",function(e){ if(drag) offset=scrubTo(e)});
+scrub.addEventListener("pointerup",function(e){ if(!drag) return; drag=false; seek(scrubTo(e),true)});
+
+/* ---------- live draw ---------- */
+var wave=$("wave"), wx=wave.getContext("2d"), td=new Uint8Array(2048), fd=new Uint8Array(1024), glow=$("glow"), panel=$("panel");
+function draw(){
+  var W=wave.width,H=wave.height, level=0; wx.clearRect(0,0,W,H);
+  if(playing){
+    analyser.getByteFrequencyData(fd); analyser.getByteTimeDomainData(td);
+    var bars=64; for(var k=0;k<bars;k++){var v=fd[Math.floor(Math.pow(k/bars,1.7)*fd.length*0.7)]/255; level+=v; var bh=v*H*0.55; wx.fillStyle="rgba(217,169,91,"+(0.1+v*0.25)+")"; wx.fillRect(k*(W/bars)+2,H-bh,W/bars-4,bh)}
+    level/=bars;
+    wx.beginPath(); for(var i=0;i<td.length;i+=4){var x=i/td.length*W, y=H/2+(td[i]-128)/128*H*0.42; i?wx.lineTo(x,y):wx.moveTo(x,y)}
+    wx.strokeStyle="#f0c987"; wx.lineWidth=3; wx.shadowColor="rgba(240,201,135,.6)"; wx.shadowBlur=12; wx.stroke(); wx.shadowBlur=0;
+  } else { wx.beginPath(); wx.moveTo(0,H/2); wx.lineTo(W,H/2); wx.strokeStyle="rgba(240,201,135,.45)"; wx.lineWidth=2; wx.stroke(); }
+  glow.style.opacity=Math.min(1,level*2.2).toFixed(3);
+  panel.style.borderColor="rgba(217,169,91,"+(0.35+level*0.9).toFixed(3)+")";
+  panel.style.boxShadow="0 0 "+Math.round(level*60)+"px rgba(240,201,135,"+(level*0.35).toFixed(3)+")";
+}
+function tick(){
+  var t=now(), i=sceneAt(t), s=S[i];
+  if(i!==cur) setScene(i,playing);
+  setShot(i,shotAt(s,t),playing);
+  $("tc").innerHTML="<b>"+fmt(t,true)+"</b> — "+fmt(s.e)+"<small>"+Math.round(s.e-s.s)+"s</small>";
+  $("time").textContent=fmt(t,true)+" / "+fmt(TOTAL);
+  var p=t/TOTAL*100; phS.style.left="calc("+p+"% - 1px)"; ph.style.left=p+"%"; scrub.setAttribute("aria-valuenow",Math.round(t));
+  setVo(voAt(t,i)); supTick(t);
+  var vs=curVo>=0?V[curVo]:null; if(vs&&vo[vs.vo]){var f=(t-vs.t-0.1)/(vo[vs.vo].duration*0.9);
+    [voWords.en,voWords.ar].forEach(function(arr){var n=arr.length; arr.forEach(function(w,k){w.classList.toggle("on",f>=k/n)})});}
+}
+function loop(){ tick(); draw(); requestAnimationFrame(loop) }
+$("cv").classList.add("sbon"); setScene(0,false); setShot(0,0,false); tick(); requestAnimationFrame(loop); load();
+})();
+</script>
+
+<!-- aroma-notes -->
+<script>window.AROMA_NOTES={room:'nevera-film',endpoint:'/api/notes'};</script>
+<script src="/r/hub/aroma-notes.js?v=5a77139a96" defer></script>
+<!-- /aroma-notes -->
+</body>
+</html>
