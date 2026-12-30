@@ -39,3 +39,11 @@ input[type=range]{width:100%;height:38px;accent-color:var(--ac);margin:0;cursor:
 nav,aside{position:static;border:0;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;width:auto}nav{padding:14px}aside{padding:6px 6px 24px}#tree{overflow:visible}.g{position:static;background:none}#ui{display:flex;flex-direction:column}nav{order:-1}.wide{flex:1 1 100%;max-width:none}.b{min-height:42px}.sw{width:42px;height:42px}#q{font-size:16px;height:44px}.end{margin:0}
 #info{inset-block:auto calc(54% + 8px);inset-inline:10px;width:auto;padding:10px 12px}#info p{display:none}#info .row{margin-top:8px}}
 header{background:var(--gl);border:1px solid var(--ln);border-radius:14px;padding:6px 8px 6px 14px;inset-block-start:10px;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}[dir=rtl] header{padding:6px 14px 6px 8px}
+
+#pad{position:fixed;inset-block-end:calc(var(--nh,214px) + 28px);left:16px;direction:ltr;display:grid;grid-template:"h h h" auto "s u ." 48px "l d r" 48px/48px 48px 48px;gap:6px;padding:10px;background:var(--gl);border:1px solid var(--ln);border-radius:18px;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+#pad button{padding:0;justify-content:center;min-height:0;touch-action:none;user-select:none;-webkit-user-select:none}#pad [data-k=u]{grid-area:u}#pad [data-k=d]{grid-area:d}#pad [data-k=l]{grid-area:l}#pad [data-k=r]{grid-area:r}
+#hint{grid-area:h;font-size:12px;color:var(--dim);text-align:center;max-width:156px;line-height:1.4}#pad output{grid-area:s;font-size:11px;color:var(--dim);line-height:1.15;align-self:center;text-align:center}#kmh{display:block;font-size:21px;font-weight:400;color:var(--ink)}
+@media(max-width:900px){#pad{inset-block-end:calc(54% + 8px);inset-inline:10px;background:none;border:0;padding:0;backdrop-filter:none;-webkit-backdrop-filter:none;pointer-events:none;grid-template:"l r s d u" 48px/48px 48px 1fr 48px 48px}#pad button{pointer-events:auto;background:var(--gl)}#pad button.on{background:var(--ink)}#hint{display:none}#info:not([hidden])~#pad{display:none}}
+@media(min-width:901px) and (max-height:640px){#hint{display:none}}
+@media(min-width:901px){[dir=rtl] #pad{left:auto;right:16px}}
+#hint{unicode-bidi:plaintext}
