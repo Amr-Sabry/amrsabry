@@ -8,8 +8,8 @@
 <meta property="og:title" content="IM LS8 | Interactive 3D Model">
 <meta property="og:description" content="Explore the IM LS8 in 3D: open the doors, step inside the cabin, drive and brake, and take the whole car apart, piece by piece.">
 <meta property="og:url" content="https://aromahub.studio/ls8-3d">
-<meta property="og:image" content="https://aromahub.studio/r/ls8-3d/ls8-3d-preview-1231b.jpg">
-<meta property="og:image:secure_url" content="https://aromahub.studio/r/ls8-3d/ls8-3d-preview-1231b.jpg">
+<meta property="og:image" content="https://aromahub.studio/r/ls8-3d/ls8-3d-preview-1231c.jpg">
+<meta property="og:image:secure_url" content="https://aromahub.studio/r/ls8-3d/ls8-3d-preview-1231c.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -17,8 +17,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
-<link rel="stylesheet" href="style.css?v=1798662925"></head><body>
+<link rel="stylesheet" href="style.css?v=1798664536"></head><body>
 <canvas id="c" aria-label="LS8 3D"></canvas>
+<div id="notes" hidden></div>
 <header><svg class="mark" viewBox="-.52 -.32 1.04 .64" aria-hidden="true"><path d="M0.408 0.300L0.370 0.295L0.336 0.276L0.312 0.247L0.301 0.210L0.305 0.170L0.323 0.137L0.338 0.122L0.355 0.111L0.392 0.100L0.431 0.104L0.464 0.122L0.487 0.149L0.500 0.185L0.498 0.227L0.491 0.245L0.479 0.263L0.465 0.278L0.447 0.289L0.430 0.296L0.408 0.300ZM-0.393 0.300L-0.423 0.298L-0.449 0.287L-0.473 0.269L-0.489 0.247L-0.498 0.222L-0.500 0.194L-0.494 0.166L-0.478 0.137L-0.060 -0.280L-0.027 -0.297L0.010 -0.300L0.037 -0.294L0.063 -0.279L0.087 -0.250L0.096 -0.231L0.100 -0.212L0.097 -0.174L0.080 -0.139L-0.332 0.273L-0.360 0.292L-0.393 0.300ZM0.007 0.300L-0.022 0.298L-0.049 0.287L-0.071 0.270L-0.088 0.247L-0.097 0.222L-0.100 0.195L-0.094 0.168L-0.079 0.140L0.341 -0.280L0.373 -0.297L0.410 -0.300L0.438 -0.294L0.463 -0.279L0.487 -0.252L0.500 -0.216L0.498 -0.174L0.480 -0.139L0.069 0.273L0.041 0.292L0.007 0.300ZM-0.394 -0.100L-0.433 -0.106L-0.452 -0.115L-0.468 -0.126L-0.491 -0.158L-0.500 -0.194L-0.499 -0.216L-0.494 -0.234L-0.476 -0.266L-0.446 -0.290L-0.409 -0.300L-0.389 -0.300L-0.368 -0.295L-0.350 -0.287L-0.333 -0.275L-0.310 -0.244L-0.303 -0.227L-0.300 -0.205L-0.306 -0.167L-0.325 -0.135L-0.339 -0.121L-0.358 -0.110L-0.394 -0.100Z"/></svg><h1>LS8 <span data-t="title"></span></h1><button id="lang" class="b"></button><button id="sky" class="b"></button><button class="b solid" id="reset"></button></header>
 <div id="load"><b data-t="loading"></b><i><u id="bar"></u></i></div>
 <section id="info" hidden><strong id="iname"></strong><p id="inote"></p><div class="row"><button class="b" id="bsolo"></button><button class="b" id="bhide"></button><button class="b" id="bback"></button></div></section>
@@ -29,10 +30,11 @@
  <div class="grp wide"><label for="ex"><span data-t="explode"></span><output id="exo">0%</output></label><input id="ex" type="range" min="0" max="100" value="0"></div>
  <div class="grp"><span class="lb" data-t="views"></span><div class="row" id="views"></div></div>
  <div class="grp"><span class="lb" data-t="motion"></span><div class="row" id="acts"></div></div>
+ <div class="grp"><span class="lb" data-t="wins"></span><div class="row" id="wins"></div></div>
  <div class="grp"><span class="lb" data-t="layers"></span><div class="row" id="layers"></div></div>
  <div class="grp"><span class="lb" data-t="paint"></span><div class="row" id="paint"></div></div>
  <div class="grp"><span class="lb" data-t="trim"></span><div class="row" id="trim"></div></div>
  <div class="grp"><span class="lb" data-t="led"></span><div class="row" id="ledc"></div></div>
  <div class="grp"><span class="lb" data-t="wheels"></span><div class="row" id="wheels"></div></div>
 </nav></div>
-<script type="module" src="app.js?v=1798662925"></script></body></html>
+<script type="module" src="app.js?v=1798664536"></script></body></html>
