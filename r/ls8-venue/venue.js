@@ -378,7 +378,7 @@ function word(x,s,cx,y,z,w,al,o={}){if(!s||al<=0)return;x.save();x.globalAlpha=a
 /* figures keep a fixed width so that a running counter does not shake */
 function num2(x,n,unit,cx,y,z,al,w=200,al_,ur=.27){if(al<=0)return;x.save();x.globalAlpha=al;x.fillStyle='#fff';x.textBaseline='alphabetic';x.textAlign='center';x.direction='ltr';const S=v=>{if('letterSpacing' in x)x.letterSpacing=v+'px'};S(0);x.font=`${w} ${z}px Inter`;const d=x.measureText('0').width*.985,W=[...n].map(c=>/\d/.test(c)?d:x.measureText(c).width*.98),T=W.reduce((a,b)=>a+b,0);x.font=`400 ${z*ur}px Inter`;const uw=unit?x.measureText(unit).width+z*.10:0;let p=al_==='left'?cx:cx-(T+uw)/2;x.font=`${w} ${z}px Inter`;[...n].forEach((c,i)=>{x.fillText(c,p+W[i]/2,y);p+=W[i]});if(unit){x.textAlign='left';x.font=`400 ${z*ur}px Inter`;x.fillText(unit,p+z*.10,y)}x.restore()}
 function letter(){const{sc,lt}=SH,m=byS.main,x=m.cv.getContext('2d'),W=m.cv.width,H=m.cv.height,C=COPY[sc],dur=(SCN[sc+1]?.t||END)-SCN[sc].t;x.clearRect(0,0,W,H);const out=1-ss(dur-.6,dur-.15,lt),A=(a,d=.9)=>ss(a,a+d,lt)*out,pr=PU.pr.value,up=a=>H*.02*(1-a);
-const cx=W*[.5,.5,.5,.225,.5,.5,.5,.5,.5][sc];
+const cx=W*(sc===3?.5-.55*Math.min(m.w/2,7.6)/m.w:.5);
 if(C?.b){const d0=sc===0?4.2:.9,a=A(d0,1.4),b=A(d0+.9,1.2);word(x,C.b,cx,H*(sc===0?.30:.27)+up(a),H*(sc===6?.20:.155),250,a,{ls:-.03});word(x,C.c,cx,H*(sc===0?.395:.365)+up(b),H*.062,400,b,{op:.92})}
 else if(C&&sc!==7){const n=A(.4,.8),a=A(.8),b=A(1.6),q=sc===3?.06:0;const f=sc===1?Math.round(1500*pr).toLocaleString('en-US')+(pr>=1?'+':''):sc===3?''+Math.round(938*pr):sc===4?'25':'4D';word(x,C.a,cx,H*(.12+q)+up(a),H*.064,450,a);num2(x,f,sc===1?'km':sc===3?'L':'',cx,H*(.365+q),H*.285,n);word(x,C.c,cx,H*(.462+q)+up(b),H*.056,400,b,{op:.92})}
 if(sc===7&&lt>2.3){const u=cl((lt-2.3)/7.3),v=100*(1-Math.exp(-1.7*u))/(1-Math.exp(-1.7)),a=ss(2.3,2.7,lt)*out;word(x,C.a,cx,H*.12,H*.064,450,a);num2(x,''+Math.round(v),'km/h',cx,H*.365,H*.285,a);num2(x,(7.3*u).toFixed(1),'s',cx,H*.478,H*.095,a,300,0,.62)}
@@ -444,7 +444,7 @@ function frame(t){const dt=Math.min(t-last,80);last=t;const k=dt/1000;if(go2.on)
 if(SH.on)runShow(t);else if(turn)PIV.rotation.y+=k*.11;draw(t,dt);
 /* stay smooth: a slower device paints fewer screens per frame, then a slightly smaller picture */
 if(++fr>40){slow+=(dt>30?1:dt<19?-.6:0);if(slow>40){slow=0;if(SH.on&&SH.q>.5){SH.q*=.75;mk();SS.forEach(s=>s.u.t.value=s.rt.texture)}else if(budget>1)budget=1;else if(ZM>.62){ZM*=.86;size()}}slow=Math.max(slow,-60)}requestAnimationFrame(frame)}
-addEventListener('resize',size);ui();size();await load();go(Q.get('v')||(VW[store.view]?store.view:'stage'),true);
+addEventListener('resize',size);ui();size();await load();go([Q.get('v'),store.view,'stage'].find(k=>Object.hasOwn(VW,k)),true);
 if(Q.has('still')){for(const s of SC)paint(s,0);gather();reflect(0);draw(0,0)}else requestAnimationFrame(t=>{last=t;frame(t)});
 $('load').classList.add('off');setTimeout(()=>$('load').remove(),700);
 window.VEN={SH,AU,show:t=>{begin(t);set(t);shot(t);PIV.rotation.y=keyv(KY,t);lights();pic(1);reflect(0);lights();draw(0,0)},end,go,me,draw,SC,byS,paint,gather,reflect,setLoop,build,cam,R,S,pick,size,PEOPLE,turn:v=>turn=v,PIV,frameAt:(p,t,f)=>{const[y,q]=aim(p,t);me.p.set(...p);me.yaw=y;me.pit=q;if(f){cam.fov=f;cam.updateProjectionMatrix()}},still:()=>{for(const s of SC)paint(s,0);gather();reflect(0);draw(0,0)},st:()=>({budget,ZM})};
